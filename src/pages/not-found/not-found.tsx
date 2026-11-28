@@ -85,7 +85,7 @@ function NotFouCom () : React.JSX.Element {
 
 
 
-			<div className={ cssModObj.notActDiv }>{ /* What: Not Found Actions Div Element. Why: Each way onward gets its own button. How: This sets the two buttons in a row, wrapping onto two lines where they don't fit. */ }
+			<div className={ cssModObj.notActDiv }>{ /* What: Not Found Actions Div Element. Why: Each way onward gets its own button. How: This sets the two buttons side by side above 480px wide, and one above the other at one width at 480px and below. */ }
 
 
 				<Link

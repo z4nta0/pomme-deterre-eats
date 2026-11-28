@@ -65,19 +65,33 @@
 
 /* #region notActDiv */
 
-.notActDiv { /* What: Not Found Actions Div. Why: The two buttons sit together, wrapping onto two lines where they don't fit, each keeping its own width, which grid can't do without fixed tracks. How: This sets them in a centered, wrapping row a piece's tier apart, a little below the text. */
+.notActDiv { /* What: Not Found Actions Div. Why: The two buttons sit together under the text, each as wide as its words. How: This sets them side by side in a centered row a piece's tier apart, a little below the text. */
 
 
-	display         : flex;
-	flex-wrap       : wrap;
+	display         : grid;
 	gap             : var( --tie-ver-005 ) var( --tie-hor-005 ); /* Tier Vertical 5 = 11px, Tier Horizontal 5, about 6.268px - 11px */
+	grid-auto-flow  : column;
 	justify-content : center;
 	margin-top      : var( --spa-ver-m02 );                      /* Spacing Vertical Base Minus 2 ~= 8.304px */
 
 
 }
+@media ( max-width : 480px ) { /* What: Narrowest Not Found Actions Div. Why: The two buttons stop fitting side by side on a phone, and one above the other at their own widths they'd look uneven. How: This applies at 480px wide and below. */
 
-.butBasAnc { /* What: Button Base Anchor. Why: The page's links read as buttons. How: This sets them bold with rounded corners and padding, easing their hover fill and lift, their press, and their focus ring. */
+
+	.notActDiv { /* What: Stacked Not Found Actions Div. Why: Stacked buttons read best at one width, and the column's full width would be too much for them. How: This stacks them in one centered column as wide as the wider button's words, so the narrower one stretches to match it. */
+
+
+		grid-auto-flow        : row;
+		grid-template-columns : minmax( 0, max-content ); /* What: Stacked Column Width. Why: The column should be as wide as the wider button's words, but never wider than the screen has room for. How: This sizes it to those words, shrinking where the screen is narrower, as measured in WebKit at 280px wide. */
+
+
+	}
+
+
+}
+
+.butBasAnc { /* What: Button Base Anchor. Why: The page's links read as buttons. How: This sets them bold with centered words, rounded corners, and padding, easing their hover fill and lift, their press, and their focus ring. */
 
 
 	border        : var( --bor-wid-lar ) solid var( --acc-mai-col ); /* Border Width Large ~= 2.035px, Accent Main Color = #12355b */
@@ -86,6 +100,7 @@
 	font-size     : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
 	font-weight   : 800;
 	padding       : var( --spa-ver-bas ) var( --spa-hor-p02 );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 2 ~= 25.572px */
+	text-align    : center;
 	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
@@ -133,6 +148,20 @@
 
 	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
 	color      : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+
+
+}
+@media ( max-width : 440px ) { /* What: Narrowest Button Base Anchor. Why: On the narrowest phones the longer button's words stop fitting on one line. How: This applies at 440px wide and below. */
+
+
+	.butBasAnc { /* What: Fitted Button Base Anchor. Why: A button's words should stay on one line. How: This trims the button's side padding and shrinks its words with the screen below about 371px wide, never under Base Plus 1. */
+
+
+		font-size : clamp( var( --fon-siz-p01 ), 5.2vw, var( --fon-siz-p02 ) ); /* Font Size Base Plus 1 ~= 14.572px, Font Size Base Plus 2 ~= 19.304px */
+		padding   : var( --spa-ver-bas ) var( --spa-hor-bas );                  /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
+
+
+	}
 
 
 }
