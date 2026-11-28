@@ -109,10 +109,11 @@
 
 }
 
-.carDesPar { /* What: Card Description Paragraph. Why: The sentence about the place reads quieter than its name. How: This sets it in slate gray. */
+.carDesPar { /* What: Card Description Paragraph. Why: The sentence about the place reads quieter than its name. How: This sets it in slate gray, its lines capped at the base text width. */
 
 
-	color : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
 
 
 }

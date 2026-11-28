@@ -312,11 +312,12 @@
 
 /* What: Sidebar Title Heading Pointer. Why: This panel's element carries the class too. How: Its rule sits in the facCarSec region. */
 
-.sidTexPar { /* What: Sidebar Text Paragraph. Why: A panel's text reads quieter than the prose beside it. How: This sets it in slate at the body size. */
+.sidTexPar { /* What: Sidebar Text Paragraph. Why: A panel's text reads quieter than the prose beside it. How: This sets it in slate at the body size, its lines capped at the base text width. */
 
 
 	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
 	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
 
 
 }
