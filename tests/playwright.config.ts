@@ -20,12 +20,12 @@ import { fileURLToPath } from 'node:url';         // What: File URL To Path. Why
  * nothing about the others. Each suite lives in its own folder under tests/,
  * such as accessibility, which the pre-commit check runs. Playwright starts
  * the Vite dev server on port 5207 for the run, and a production build served
- * by vite preview on 5208 for the security suite, and stops both afterwards,
- * so a dev server already running on the usual 5173, or a sibling project's
- * suites on their own ports, are never touched. Reports and failure
- * screenshots land in tests/output, which git ignores, while the rendering
- * suite's approved screenshots live in tests/rendering/baselines and are
- * committed.
+ * by vite preview on 5208 for the security suite and the SEO suite's raw page
+ * checks, and stops both afterwards, so a dev server already running on the
+ * usual 5173, or a sibling project's suites on their own ports, are never
+ * touched. Reports and failure screenshots land in tests/output, which git
+ * ignores, while the rendering suite's approved screenshots live in
+ * tests/rendering/baselines and are committed.
  *
  * Sections:
  *  - Constants
@@ -128,7 +128,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 		},
 
-		{ // What: Preview Server. Why: The security suite reads what ships, and the dev server's inline scripts would break a strict policy. How: This builds the site and serves the build on 5208.
+		{ // What: Preview Server. Why: The security suite and the SEO suite's raw page checks read what ships, and the dev server's inline scripts would break a strict policy. How: This builds the site and serves the build on 5208.
 
 
 			command             : 'npm run build && npx vite preview --port 5208 --strictPort', // What: Command. Why: The preview serves only a fresh build, and a strict port fails loudly. How: This type checks and builds the site, then serves dist/ on 5208.

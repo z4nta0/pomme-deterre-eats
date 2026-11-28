@@ -5,14 +5,14 @@
 <html lang='en'><!-- What: Root HTML Element. Why: Screen readers and translation tools need the page's language. How: This marks the document as English. -->
 
 
-	<head><!-- What: Document Head Element. Why: The page's metadata and icons load before the body paints. How: This holds them in the sections below. -->
+	<head><!-- What: Document Head Element. Why: The page's metadata, icons, social tags, and structured data load before the body paints. How: This holds them in the sections below. -->
 
 
 		<!-- #region Document -->
 
 		<meta charset='UTF-8' />                                                 <!-- What: Character Set Meta. Why: The browser has to decode the page as UTF-8 before it reads anything else. How: This sits first in the head, inside the first 1,024 bytes the browser reads. -->
 		<meta name='viewport' content='width=device-width, initial-scale=1.0' /> <!-- What: Viewport Meta. Why: Phones should lay the site out at device width instead of a zoomed-out desktop width. How: This sets the layout width to the device's and starts at no zoom. -->
-		<title>Lake Pomme de Terre Eats | Where to Eat Around the Lake</title>    <!-- What: Page Title Element. Why: Link checkers and crawlers that never run the site's script read only this file, so it carries the home page's title in full. How: Every other page renders its own title, which React places ahead of this one. -->
+		<title>Lake Pomme de Terre Eats | Where to Eat Around the Lake</title>   <!-- What: Page Title Element. Why: Link checkers and crawlers that never run the site's script read only this file, so it carries the home page's title in full. How: Every other page renders its own title, which React places ahead of this one. -->
 
 		<!-- #endregion Document -->
 
@@ -34,8 +34,8 @@
 
 
 
-		<meta name='author'      content='techgeek.dev' />                                                                                                         <!-- What: Author Meta. Why: Search engines and link preview inspectors look for who built a page. How: This names techgeek.dev, which builds and runs the guide. -->
-		<meta name='description' content='Every place to eat around Lake Pomme de Terre in one guide: diners, marina grills, pizza, barbecue, and more by the lake.' /> <!-- What: Description Meta. Why: Search listings show a summary under the title, and checkers and crawlers read it from this file. How: This carries the home page's description, which other pages swap while they show. -->
+		<meta name='author'      content='techgeek.dev' /> <!-- What: Author Meta. Why: Search engines and link preview inspectors look for who built a page. How: This names techgeek.dev, which builds and runs the guide. -->
+		<meta name='description' content='Every place to eat around Lake Pomme de Terre, Missouri, in one guide: diners, marina grills, pizza, barbecue, and sweets.' /> <!-- What: Description Meta. Why: Search listings show a summary under the title, and checkers and crawlers read it from this file. How: This carries the home page's description, which other pages swap while they show. -->
 
 		<!-- #endregion Search -->
 
@@ -49,9 +49,131 @@
 
 		<!-- #region Icons -->
 
-		<link href='/favicon.svg' rel='icon' type='image/svg+xml' /> <!-- What: SVG Icon Link. Why: A vector favicon stays sharp at any size. How: This points at the site's mark in public/. -->
+		<!--
+			index.html = Icons Section
+
+			@summary
+			The SVG comes first, since it stays sharp at any size, then the
+			root favicon.ico, then the PNG sizes from smallest to largest.
+			Every raster icon is rendered from the mark by npm run icons, the
+			small ones as the plain disc and the large ones with its ring.
+			The order is the order of preference, so it stays as written
+			rather than alphabetical.
+
+			@author z4nta0 <https://github.com/z4nta0>
+
+		-->
+
+
+
+		<link href='/favicon.svg'         rel='icon' type='image/svg+xml' />             <!-- What: SVG Icon Link. Why: A vector favicon stays sharp at any size. How: This points at the site's mark in public/. -->
+		<link href='/favicon.ico'         rel='icon' sizes='any' />                      <!-- What: ICO Icon Link. Why: The favicon is offered in the ICO format too. How: This points at the root favicon.ico, which also answers the request browsers make for it on their own. -->
+		<link href='/favicon-16x16.png'   rel='icon' sizes='16x16'   type='image/png' /> <!-- What: Small PNG Icon Link. Why: The favicon is offered as a raster icon drawn at 16px. How: This offers the 16px PNG. -->
+		<link href='/favicon-32x32.png'   rel='icon' sizes='32x32'   type='image/png' /> <!-- What: Medium PNG Icon Link. Why: The favicon is offered as a raster icon drawn at 32px. How: This offers the 32px PNG. -->
+		<link href='/favicon-192x192.png' rel='icon' sizes='192x192' type='image/png' /> <!-- What: Large PNG Icon Link. Why: The favicon is offered as a raster icon drawn at 192px. How: This offers the 192px PNG, the ringed mark. -->
+		<link href='/favicon-512x512.png' rel='icon' sizes='512x512' type='image/png' /> <!-- What: Extra Large PNG Icon Link. Why: The favicon is offered as a raster icon drawn at 512px. How: This offers the 512px PNG, the ringed mark. -->
 
 		<!-- #endregion Icons -->
+
+
+		<!-- #region Home Screen -->
+
+		<link href='/apple-touch-icon.png' rel='apple-touch-icon' sizes='180x180' /> <!-- What: Apple Touch Icon Link. Why: iOS draws the home screen icon, and some apps the icon beside a shared link, from this link. How: This points at the 180px touch icon, the ringed mark on white. -->
+
+		<!-- #endregion Home Screen -->
+
+
+		<!-- #region Open Graph -->
+
+		<!--
+			index.html = Open Graph Section
+
+			@summary
+			Link scrapers read only this file and never run the site's script,
+			so every page shares this one card, describing the home page: its
+			title and description, and the card npm run og-image renders. A
+			page that ever needs a card of its own would need the site
+			prerendered first.
+
+			@author z4nta0 <https://github.com/z4nta0>
+
+		-->
+
+
+
+		<meta property='og:description'  content='Every place to eat around Lake Pomme de Terre, Missouri, in one guide: diners, marina grills, pizza, barbecue, and sweets.' /> <!-- What: Open Graph Description Meta. Why: A shared link shows a summary under its title. How: This matches the home page's description. -->
+		<meta property='og:image'        content='https://pommedeterreeats.com/og-image.png' />                                                                                  <!-- What: Open Graph Image Meta. Why: A shared link shows a preview image. How: This points at the 1,200x630 card in public/, by its absolute address, since scrapers can't resolve a relative one. -->
+		<meta property='og:image:alt'    content='The Lake Pomme de Terre Eats mark, a bitten apple over a lake, above the words Where to eat around the lake.' />               <!-- What: Open Graph Image Alt Meta. Why: Screen readers on social sites read the preview image's description. How: This describes the card. -->
+		<meta property='og:image:height' content='630' />                                                                                                                        <!-- What: Open Graph Image Height Meta. Why: Sites can lay out the preview before the image loads. How: This gives the card's height. -->
+		<meta property='og:image:type'   content='image/png' />                                                                                                                  <!-- What: Open Graph Image Type Meta. Why: Some apps check an image's type before fetching it. How: This names PNG. -->
+		<meta property='og:image:width'  content='1200' />                                                                                                                       <!-- What: Open Graph Image Width Meta. Why: Sites can lay out the preview before the image loads. How: This gives the card's width. -->
+		<meta property='og:locale'       content='en_US' />                                                                                                                      <!-- What: Open Graph Locale Meta. Why: Sites can tell which language the page is in. How: This names US English. -->
+		<meta property='og:site_name'    content='Lake Pomme de Terre Eats' />                                                                                                   <!-- What: Open Graph Site Name Meta. Why: Previews show which site a link belongs to. How: This names the guide. -->
+		<meta property='og:title'        content='Lake Pomme de Terre Eats | Where to Eat Around the Lake' />                                                                    <!-- What: Open Graph Title Meta. Why: A shared link shows a title. How: This matches the home page's title. -->
+		<meta property='og:type'         content='website' />                                                                                                                    <!-- What: Open Graph Type Meta. Why: Sites shape a preview by what kind of page it is. How: This marks it a website. -->
+		<meta property='og:url'          content='https://pommedeterreeats.com/' />                                                                                              <!-- What: Open Graph URL Meta. Why: Shares from any address should count as one page. How: This names the live address, matching the home page's canonical link. -->
+
+		<!-- #endregion Open Graph -->
+
+
+		<!-- #region Twitter Card -->
+
+		<meta name='twitter:card'        content='summary_large_image' />                                                                                                        <!-- What: Twitter Card Meta. Why: X and similar sites pick a preview layout from this tag. How: This asks for the large image layout, which suits the 1,200x630 card. -->
+		<meta name='twitter:description' content='Every place to eat around Lake Pomme de Terre, Missouri, in one guide: diners, marina grills, pizza, barbecue, and sweets.' /> <!-- What: Twitter Description Meta. Why: The preview shows a summary. How: This matches the home page's description. -->
+		<meta name='twitter:image'       content='https://pommedeterreeats.com/og-image.png' />                                                                                  <!-- What: Twitter Image Meta. Why: The preview shows an image. How: This points at the same card as Open Graph. -->
+		<meta name='twitter:image:alt'   content='The Lake Pomme de Terre Eats mark, a bitten apple over a lake, above the words Where to eat around the lake.' />               <!-- What: Twitter Image Alt Meta. Why: Screen readers read the preview image's description. How: This describes the card. -->
+		<meta name='twitter:title'       content='Lake Pomme de Terre Eats | Where to Eat Around the Lake' />                                                                    <!-- What: Twitter Title Meta. Why: The preview shows a title. How: This matches the home page's title. -->
+
+		<!-- #endregion Twitter Card -->
+
+
+		<!-- #region Structured Data -->
+
+		<script type='application/ld+json'>
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://pommedeterreeats.com/#organization",
+						"name": "Lake Pomme de Terre Eats",
+						"url": "https://pommedeterreeats.com/",
+						"email": "contact@pommedeterreeats.com",
+						"logo": "https://pommedeterreeats.com/favicon-512x512.png",
+						"image": "https://pommedeterreeats.com/og-image.png",
+						"areaServed": {
+							"@id": "https://pommedeterreeats.com/#lake"
+						}
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://pommedeterreeats.com/#website",
+						"name": "Lake Pomme de Terre Eats",
+						"url": "https://pommedeterreeats.com/",
+						"description": "Every place to eat around Lake Pomme de Terre, Missouri, in one guide: diners, marina grills, pizza, barbecue, and sweets.",
+						"inLanguage": "en-US",
+						"about": {
+							"@id": "https://pommedeterreeats.com/#lake"
+						},
+						"publisher": {
+							"@id": "https://pommedeterreeats.com/#organization"
+						}
+					},
+					{
+						"@type": "LakeBodyOfWater",
+						"@id": "https://pommedeterreeats.com/#lake",
+						"name": "Lake Pomme de Terre",
+						"address": {
+							"@type": "PostalAddress",
+							"addressRegion": "MO",
+							"addressCountry": "US"
+						}
+					}
+				]
+			}
+		</script><!-- What: Site Structured Data Script. Why: Search engines read JSON-LD to tell what a site is, who runs it, and where it's about, which is what ties the guide to searches near the lake. How: This describes the guide as a WebSite about Lake Pomme de Terre in Missouri, published by an Organization with the email the Contact page shows, serving that same lake. It claims nothing about any one place to eat, which waits for the places' own pages. -->
+
+		<!-- #endregion Structured Data -->
 
 
 	</head>
