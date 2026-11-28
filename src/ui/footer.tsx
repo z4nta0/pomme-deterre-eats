@@ -136,8 +136,8 @@ function FooWavCom () : React.JSX.Element {
 			<path
 				className={ cssModObj.wavBacPat }
 
-				d='M0 22C240 0 480 0 720 22S1200 46 1440 18V48H0z'
-			/>{ /* What: Wave Back Path Element. Why: A lighter wave behind gives the edge depth. How: This fills the taller wave in the raised navy. */ }
+				d='M0 22C240 0 480 0 720 22S1200 46 1440 18V45H0z'
+			/>{ /* What: Wave Back Path Element. Why: A lighter wave behind gives the edge depth, and mustn't reach the drawing's bottom edge, where it showed through the front wave's softened edge as a hairline. How: This fills the taller wave in the raised navy, closing it 3 units above the bottom, under the front wave. */ }
 
 			<path
 				className={ cssModObj.wavFroPat }
