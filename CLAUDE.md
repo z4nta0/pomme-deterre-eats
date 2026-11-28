@@ -203,7 +203,8 @@ src/
   `design/`.
 - **The rest of the test suites** (interaction, rendering, responsive,
   security, SEO, and the scripted accessibility checks), copied from the
-  siblings and adapted. Only the axe scan exists so far.
+  siblings and adapted. Only the axe scan and the scripted check of form
+  fields' labels and placeholder text exist so far.
 - **The user's curation of the listings**, before launch.
 
 ## Test server
