@@ -420,10 +420,11 @@
 @media ( max-width : 640px ) { /* What: Phone Footer Towns Nav. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
 
 
-	.fooTowNav { /* What: Centered Footer Towns Nav. Why: The towns block should sit in the middle of the column, its words still starting at its own left edge. How: This shrinks the block to its content and centers it across the column. */
+	.fooTowNav { /* What: Centered Footer Towns Nav. Why: The towns block should sit in the middle of the column under the link columns, its words still starting at its own left edge, which a row of towns wrapping across the whole column can't do. How: This caps the block at about the width of the pair of link columns above it, so the towns wrap inside it, and centers it across the column. */
 
 
 		justify-self : center;
+		max-width    : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.516px */
 
 
 	}
