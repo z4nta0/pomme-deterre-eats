@@ -23,9 +23,9 @@ import { useState    } from 'react';                   // What: Use State. Why: 
  *
  * @summary
  * The site's landing page: a hero over a map of the lake that
- * says what the guide is and searches it, three steps on how to use it, three
- * places chosen at random from the better confirmed ones under "Worth the
- * drive", and a navy band inviting owners to add their place or update its
+ * says what the guide is and searches it, three steps on how to use it, a
+ * few places chosen at random from the better confirmed ones under "Worth
+ * the drive", and a navy band inviting owners to add their place or update its
  * listing. Its title and description are index.html's own, so it sets
  * neither.
  *
@@ -43,7 +43,7 @@ import { useState    } from 'react';                   // What: Use State. Why: 
 
 // #region Constants
 
-const PIC_COU_NUM = 3; // What: Pick Count Number. Why: Three picks fill one row of cards on a wide screen. How: picPlaFun chooses this many places.
+const PIC_COU_NUM = 4; // What: Pick Count Number. Why: Four picks fill two rows of two cards on a narrower screen, and the first three fill one row on a wide one. How: picPlaFun chooses this many places.
 
 
 
@@ -130,7 +130,7 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
  *
  * @example
  * ```ts
- * picPlaFun() // => three place records
+ * picPlaFun() // => four place records
  * ```
  *
 */
@@ -386,7 +386,7 @@ function HomPagCom () : React.JSX.Element {
 
 
 
-				<div className={ cssModObj.picGriDiv }>{ /* What: Picks Grid Div Element. Why: The three picks read as one row of cards. How: This sets them three across above 960px wide, two across with the third centered below from 960px down to 641px, and one across at 640px and below. */ }
+				<div className={ cssModObj.picGriDiv }>{ /* What: Picks Grid Div Element. Why: The picks read as full rows of cards. How: This sets the first three across above 960px wide, where the fourth is left out, all four two across from 960px down to 641px, and one across at 640px and below. */ }
 
 
 					{ picPlaArr.map( ( plaRecObj ) => ( // What: Pick Map. Why: Each pick gets a card. How: This renders one card per chosen place.

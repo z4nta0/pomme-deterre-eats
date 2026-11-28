@@ -108,7 +108,10 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   slight blur, as wide as the words need above 640px and across the column
   at 640px and below), map pins
   instead of circles for how it works (`ui/map-pin.tsx`, also beside each
-  card's town), and the "Worth the drive" heading for the picks.
+  card's town), and the "Worth the drive" heading for the picks. The picks are four
+  places (decided by the user 2026-11-28): three across above 960px, where
+  the fourth is left out, two by two from 960px down to 641px, and stacked
+  at 640px and below.
 - **Footer**: bigger and roomy, modeled on the TechGeek footer's layout:
   brand and tagline beside two link columns, then the copyright and "A
   project by techgeek.dev". The techgeek.dev link wears that site's own orange

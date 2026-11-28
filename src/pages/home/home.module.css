@@ -554,7 +554,7 @@
 
 /* #endregion picHeaDiv */
 
-.picGriDiv { /* What: Picks Grid Div. Why: The three picks read as one row of cards, never leaving a short row hanging. How: This sets them in three equal columns, an item's tier apart. */
+.picGriDiv { /* What: Picks Grid Div. Why: The picks read as full rows of cards, never leaving a short row hanging. How: This sets them in three equal columns, an item's tier apart. */
 
 
 	display               : grid;
@@ -563,27 +563,26 @@
 
 
 }
+@media ( min-width : 961px ) { /* What: Wide Picks Grid Div. Why: Three cards fill the row on a wide screen, where a fourth would hang alone below them. How: This applies above 960px wide. */
+
+
+	.picGriDiv > :nth-child( 4 ) { /* What: Hidden Fourth Picks Grid Card. Why: The fourth pick is there to fill the narrower layouts' rows. How: This leaves the fourth card out; the cards are rendered by their own component, so the grid names it by position. */
+
+
+		display : none;
+
+
+	}
+
+
+}
 @media ( max-width : 960px ) { /* What: Narrow Picks Grid Div. Why: Three cards across get too narrow for their text. How: This applies 960px wide and below. */
 
 
-	.picGriDiv { /* What: Paired Picks Grid Div. Why: Two cards fit across, and the third keeps their width, centered below them. How: This sets four tracks, each card spanning two, and starts the third card on the second track. */
+	.picGriDiv { /* What: Paired Picks Grid Div. Why: Two cards fit across, and four picks fill two rows of them. How: This sets two equal columns. */
 
 
-		grid-template-columns : repeat( 4, 1fr );
-
-
-	}
-	.picGriDiv > * { /* What: Paired Picks Grid Cards. Why: Each card takes half the row. How: This spans every card across two of the four tracks; the cards are rendered by their own component, so the grid names them by position. */
-
-
-		grid-column : span 2;
-
-
-	}
-	.picGriDiv > :nth-child( 3 ) { /* What: Centered Third Picks Grid Card. Why: The odd card should sit centered at its neighbors' width, never hanging at the row's start. How: This starts the third card on the second track. */
-
-
-		grid-column : 2 / span 2;
+		grid-template-columns : repeat( 2, 1fr );
 
 
 	}
@@ -597,14 +596,6 @@
 
 
 		grid-template-columns : 1fr;
-
-
-	}
-	.picGriDiv > *,
-	.picGriDiv > :nth-child( 3 ) { /* What: Stacked Picks Grid Cards. Why: Each card takes the whole column. How: This resets every card's span to the one track. */
-
-
-		grid-column : auto;
 
 
 	}
