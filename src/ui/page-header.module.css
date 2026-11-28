@@ -1,0 +1,239 @@
+
+
+
+/**
+ * page-header.module.css = Page Header Module
+ *
+ * @summary
+ * Styles for PagHeaCom: the navy band across the page, its words in the
+ * centered column in the inverse text colors, the contour lines and pin
+ * behind them, fading out toward the words, and the two-layer wave along its
+ * bottom edge, every color read from the color tokens.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region pagHeaHed */
+
+.pagHeaHed { /* What: Page Header Header. Why: An inner page opens on a navy band that stands off the page. How: This fills the band with the navy, pads it by a section's tier above and by that plus the wave's height below, positions its drawings, starts a stacking context for them, and hands its links the light focus ring, which holds up on the navy. */
+
+
+	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Band Focus Ring Color. Why: The navy focus ring would sink into the band. How: This hands every link inside the pale lake blue instead. */
+
+	background : var( --acc-mai-col );                                                                             /* Accent Main Color = #12355b */
+	isolation  : isolate;                                                                                          /* What: Band Stacking Context. Why: The drawings and the words layer against each other only inside the band. How: This makes the band its own stacking context. */
+	padding    : var( --tie-ver-002 ) 0 calc( var( --tie-ver-002 ) + var( --ver-rhy-p04 ) * 1rem );                /* Tier Vertical 2 ~= 59.447px, Vertical Rhythm Base Plus 4 ~= 44.876px */
+	position   : relative;
+
+
+}
+
+
+/* #region heaMapSvg */
+
+.heaMapSvg { /* What: Header Map SVG. Why: The map is a backdrop that mustn't run behind the band's words. How: This covers the band, lets the pointer pass through, and fades the drawing out from the band's middle toward its left, where the words sit. */
+
+
+	-webkit-mask-image : linear-gradient( to right, transparent 30%, black 62% ); /* What: Map Fade. Why: Contour lines behind the words would tangle with them. How: This hides the drawing over the band's left third and brings it in by about three fifths across, the black only marking what shows, since a mask reads only transparency. */
+	height             : 100%;
+	inset              : 0;
+	mask-image         : linear-gradient( to right, transparent 30%, black 62% ); /* What: Map Fade. Why: Contour lines behind the words would tangle with them. How: This hides the drawing over the band's left third and brings it in by about three fifths across, the black only marking what shows, since a mask reads only transparency. */
+	pointer-events     : none;
+	position           : absolute;
+	width              : 100%;
+
+
+}
+
+.mapConGro { /* What: Map Contours Group. Why: The contour lines should sit quietly on the navy. How: This strokes them thin in the raised navy, with no fill. */
+
+
+	fill         : none;
+	stroke       : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
+	stroke-width : 1.5;                  /* What: Contour Stroke Width. Why: The line's width is in the SVG's own drawing space, which scales with the map. How: This sets it in drawing units, a thin line at any size. */
+
+
+}
+
+
+/* #region mapPinGro */
+
+@media ( max-width : 640px ) { /* What: Phone Map Pin Group. Why: On a phone the band's words cross the map's center, where the pin stands. How: This applies at 640px wide and below. */
+
+
+	.mapPinGro { /* What: Hidden Map Pin Group. Why: A pin behind the words would tangle with them. How: This leaves the pin out. */
+
+
+		display : none;
+
+
+	}
+
+
+}
+
+.pinBodPat { /* What: Pin Body Path. Why: The pin should stand out softly on the navy. How: This fills it with the light accent. */
+
+
+	fill : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
+
+
+}
+
+.pinDotCir { /* What: Pin Dot Circle. Why: The pin's dot is the brand's coral. How: This fills it with the secondary accent. */
+
+
+	fill : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+
+
+}
+
+/* #endregion mapPinGro */
+
+/* #endregion heaMapSvg */
+
+
+
+/* #region heaInnDiv */
+
+.heaInnDiv { /* What: Header Inner Div. Why: The band's words sit in the page's centered column, above the drawing. How: This stacks them a part's tier apart within the capped column and its side padding, layered over the map. */
+
+
+	display   : grid;
+	margin    : 0 auto;
+	max-width : var( --con-max-wid );   /* Container Maximum Width ~= 1,094.093px */
+	padding   : 0 var( --gut-sid-pad ); /* Gutter Side Padding, about 19.304px - 44.876px */
+	position  : relative;
+	row-gap   : var( --tie-ver-004 );   /* Tier Vertical 4 ~= 19.304px */
+	width     : 100%;
+
+
+}
+
+.heaEyePar { /* What: Header Eyebrow Paragraph. Why: The eyebrow names the page without competing with the heading. How: This sets it small, extra bold, uppercase, and spaced in the light coral. */
+
+
+	color          : var( --acs-lig-col );                   /* Accent-Secondary Light Color = #ffb29e */
+	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
+	font-weight    : 800;
+	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
+	text-transform : uppercase;
+
+
+}
+
+.heaTitHea { /* What: Header Title Heading. Why: The page's one heading should be its largest text, growing with the screen. How: This sets it in white between Base Plus 4 and Base Plus 5, scaling with the viewport between them, capped so it wraps onto a couple of lines. */
+
+
+	color     : var( --tex-inv-col );                                     /* Text Inverse Color = #ffffff */
+	font-size : clamp( var( --fon-siz-p04 ), 5vw, var( --fon-siz-p05 ) ); /* Font Size Base Plus 4 ~= 33.876px, Font Size Base Plus 5 ~= 44.876px */
+	max-width : calc( var( --cdn-pow-010 ) * 1em );                       /* Core-Design-Number to the Power of 10 ~= 16.643em */
+
+
+}
+
+.heaLeaPar { /* What: Header Lead Paragraph. Why: The lead reads a step larger than body text but quieter than the heading. How: This sets it at Base Plus 2 in the pale blue, capped at the base text width. */
+
+
+	color     : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+/* #region heaNotPar */
+
+.heaNotPar { /* What: Header Note Paragraph. Why: A page's note is a quiet aside under its lead. How: This sets it in the pale blue at the body size. */
+
+
+	color : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+
+
+}
+
+.heaNotPar a { /* What: Header Note Paragraph Anchor. Why: A link in the note should read as one within its sentence, and the page hands the note in as children, which the band can't put a class on. How: This names the link by its tag under the note's class, setting it bold in white with an underline, easing its hover color, press dim, and focus ring. */
+
+
+	color                 : var( --tex-inv-col );                   /* Text Inverse Color = #ffffff */
+	font-weight           : 700;
+	text-decoration       : underline;
+	text-underline-offset : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.heaNotPar a:hover { /* What: Hovered Header Note Paragraph Anchor. Why: A link should respond to the pointer. How: This shifts it to the light coral. */
+
+
+	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+}
+.heaNotPar a:active { /* What: Pressed Header Note Paragraph Anchor. Why: A press should register before the page changes. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Header Note Paragraph Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.heaNotPar a { /* What: Motionless Header Note Paragraph Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion heaNotPar */
+
+/* #endregion heaInnDiv */
+
+
+
+/* #region heaWavSvg */
+
+.heaWavSvg { /* What: Header Wave SVG. Why: The wave runs along the band's bottom edge, across its full width. How: This places the stretched drawing on that edge, about 45px tall, sunk a hairline past it so no seam shows where the band ends. */
+
+
+	bottom         : calc( var( --bor-wid-bas ) * -1 );   /* Border Width Base ~= -1.160px */
+	height         : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+	left           : 0;
+	pointer-events : none;
+	position       : absolute;
+	width          : 100%;
+
+
+}
+
+.wavBacPat { /* What: Wave Back Path. Why: The back wave is a step lighter than the band, giving the edge depth. How: This fills it with the raised navy. */
+
+
+	fill : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
+
+
+}
+
+.wavFroPat { /* What: Wave Front Path. Why: The front wave is the page rising into the band. How: This fills it with the page's own gray. */
+
+
+	fill : var( --bac-pag-col ); /* Background Page Color = #f6f8fa */
+
+
+}
+
+/* #endregion heaWavSvg */
+
+/* #endregion pagHeaHed */
+
+

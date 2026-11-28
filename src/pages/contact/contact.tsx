@@ -6,11 +6,12 @@
 import cssModObj from './contact.module.css'; // What: CSS Module Object. Why: The Contact page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
+import { PagHeaCom       } from '../../ui/page-header.tsx';     // What: Page Header Component. Why: The page opens with the shared header band. How: This renders the band with the page's eyebrow, heading, and lead.
+import { useEffect       } from 'react';                        // What: Use Effect. Why: Focus has to move once the thank-you, the form, or an error appears. How: This runs each move after the render that shows it.
 import { usePagDesFun    } from '../../ui/page-description.ts'; // What: Use Page Description Function. Why: The Contact page has its own search description. How: This swaps index.html's description tag while the page shows.
-import { useEffect       } from 'react';                       // What: Use Effect. Why: Focus has to move once the thank-you, the form, or an error appears. How: This runs each move after the render that shows it.
-import { useRef          } from 'react';                       // What: Use Ref. Why: The focus moves need the fields and headings themselves. How: This attaches a reference to each.
-import { useSearchParams } from 'react-router';                // What: Use Search Params. Why: A link may name the message's reason and its place. How: This reads the address's query.
-import { useState        } from 'react';                       // What: Use State. Why: The form's fields and its sending, sent, and error states change as it's used. How: This holds each.
+import { useRef          } from 'react';                        // What: Use Ref. Why: The focus moves need the fields and headings themselves. How: This attaches a reference to each.
+import { useSearchParams } from 'react-router';                 // What: Use Search Params. Why: A link may name the message's reason and its place. How: This reads the address's query.
+import { useState        } from 'react';                        // What: Use State. Why: The form's fields and its sending, sent, and error states change as it's used. How: This holds each.
 
 // #endregion Imports
 
@@ -276,7 +277,7 @@ function ConPagCom () : React.JSX.Element {
 	return (
 
 
-		<div className={ cssModObj.conPagDiv }>{ /* What: Contact Page Div Element. Why: The page arrives gently and holds its heading and its two columns in order. How: This fades the page in and stacks them in the page's centered column. */ }
+		<div className={ cssModObj.conPagDiv }>{ /* What: Contact Page Div Element. Why: The page arrives gently, its band and its column together. How: This fades the page in as a whole. */ }
 
 
 			<title>Contact Lake Pomme de Terre Eats</title>{ /* What: Page Title Element. Why: A visitor's tab, history, and search listings should name the page. How: React places this ahead of index.html's title while the page shows. */ }
@@ -286,296 +287,298 @@ function ConPagCom () : React.JSX.Element {
 				rel='canonical'
 			/>{ /* What: Page Canonical Link Element. Why: Every address that reaches the page, with or without a reason, should count as one page. How: React places this in the head while the page shows. */ }
 
-			<div className={ cssModObj.conHeaDiv }>{ /* What: Contact Heading Div Element. Why: The page opens by saying who it's for. How: This stacks the eyebrow, the heading, and the lead. */ }
 
 
-				<p className={ cssModObj.conEyePar }>Get in touch</p>{ /* What: Contact Eyebrow Paragraph Element. Why: A short label names the page. How: This shows it small and uppercase in the coral's text shade. */ }
-
-				<h1 className={ cssModObj.conTitHea }>Add your place, or tell me what's changed</h1>{ /* What: Contact Title Heading Element. Why: The page's one heading says what the form is mostly for. How: This shows it large in navy. */ }
-
-				<p className={ cssModObj.conLeaPar }>Own a place to eat around Lake Pomme de Terre? Send me its details and I'll add it to the guide, or send changes to its listing. Visitors with a tip or a question are welcome too.</p>{ /* What: Contact Lead Paragraph Element. Why: A visitor should know who the form is for. How: This invites owners first, then everyone else. */ }
-
-
-			</div>
+			<PagHeaCom
+				eyeTexStr='Get in touch'
+				leaTexStr="Own a place to eat around Lake Pomme de Terre? Send me its details and I'll add it to the guide, or send changes to its listing. Visitors with a tip or a question are welcome too."
+				titTexStr="Add your place, or tell me what's changed"
+			/>{ /* What: Page Header Component. Why: The page opens by naming itself. How: This renders the shared band with the page's eyebrow, heading, and lead. */ }
 
 
 
-			<div className={ cssModObj.conGriDiv }>{ /* What: Contact Grid Div Element. Why: The form and the notes sit side by side on a wide screen. How: This sets the form in a wider column beside the notes above 960px wide, and stacks the notes below the form at 960px and below. */ }
+			<div className={ cssModObj.conColDiv }>{ /* What: Contact Column Div Element. Why: The form and its notes sit in the page's centered column, below the band. How: This holds them in the capped column. */ }
 
 
-				<div className={ cssModObj.forWraDiv }>{ /* What: Form Wrap Div Element. Why: The form and its thank-you share one white panel. How: This holds whichever one shows. */ }
+				<div className={ cssModObj.conGriDiv }>{ /* What: Contact Grid Div Element. Why: The form and the notes sit side by side on a wide screen. How: This sets the form in a wider column beside the notes above 960px wide, and stacks the notes below the form at 960px and below. */ }
 
 
-					{ isaSenBoo ? ( // What: Sent Or Form Check. Why: A sent message replaces the form with a thank-you. How: This renders the thank-you once sent, or the form otherwise.
+					<div className={ cssModObj.forWraDiv }>{ /* What: Form Wrap Div Element. Why: The form and its thank-you share one white panel. How: This holds whichever one shows. */ }
 
 
-						<div className={ cssModObj.sucStaDiv }>{ /* What: Success State Div Element. Why: A visitor learns the message went out and what happens next. How: This rises into view with its heading, text, and button. */ }
+						{ isaSenBoo ? ( // What: Sent Or Form Check. Why: A sent message replaces the form with a thank-you. How: This renders the thank-you once sent, or the form otherwise.
 
 
-							<h2
-								ref={ sucTitRef }
+							<div className={ cssModObj.sucStaDiv }>{ /* What: Success State Div Element. Why: A visitor learns the message went out and what happens next. How: This rises into view with its heading, text, and button. */ }
 
-								className={ cssModObj.sucTitHea }
 
-								tabIndex={ -1 } // What: Programmatic Focus Target. Why: The heading takes focus after sending without becoming a Tab stop. How: A tabIndex of -1 lets script focus it while Tab skips it.
-							>Message sent. Thank you!</h2>{ /* What: Success Title Heading Element. Why: The thank-you's heading says what happened. How: This shows it, taking focus as the thank-you appears. */ }
+								<h2
+									ref={ sucTitRef }
 
-							<p className={ cssModObj.sucTexPar }>I read every message and will reply by email.</p>{ /* What: Success Text Paragraph Element. Why: A visitor should know what happens next. How: This says a reply comes by email. */ }
+									className={ cssModObj.sucTitHea }
 
-							<button
-								className={ cssModObj.butOutBut }
+									tabIndex={ -1 } // What: Programmatic Focus Target. Why: The heading takes focus after sending without becoming a Tab stop. How: A tabIndex of -1 lets script focus it while Tab skips it.
+								>Message sent. Thank you!</h2>{ /* What: Success Title Heading Element. Why: The thank-you's heading says what happened. How: This shows it, taking focus as the thank-you appears. */ }
 
-								type='button'
+								<p className={ cssModObj.sucTexPar }>I read every message and will reply by email.</p>{ /* What: Success Text Paragraph Element. Why: A visitor should know what happens next. How: This says a reply comes by email. */ }
 
-								onClick={ resForFun }
-							>Send another message</button>{ /* What: Button Outline Button Element. Why: A visitor may have more to send. How: This empties the form and shows it again. */ }
+								<button
+									className={ cssModObj.butOutBut }
+
+									type='button'
+
+									onClick={ resForFun }
+								>Send another message</button>{ /* What: Button Outline Button Element. Why: A visitor may have more to send. How: This empties the form and shows it again. */ }
+
+
+							</div>
+
+
+						) : ( // What: Form Branch. Why: Until a message is sent, the form shows. How: This renders the form.
+
+
+							<form
+								className={ cssModObj.conForFor }
+
+								name='contact'
+
+								onSubmit={ subForFun }
+							>{ /* What: Contact Form Form Element. Why: The page's main action is sending a message. How: This stacks the fields, the alert, and the button, setting the name and email side by side above 640px wide and stacking them at 640px and below, and sends through subForFun once the browser passes the fields. */ }
+
+
+								<p
+									className={ cssModObj.honPotPar }
+
+									aria-hidden='true'
+								>{ /* What: Honeypot Paragraph Element. Why: Bots fill every field they find, which a person never sees. How: This holds the hidden honeypot field, moved off the screen and out of the accessibility tree. */ }
+
+
+									<label>Leave this field blank <input name='bot-field' tabIndex={ -1 } value={ forDatObj[ 'bot-field' ] } onChange={ chaFieFun } /></label>{ /* What: Honeypot Label Element. Why: A filled honeypot marks a bot. How: This wraps the bot-field input, which Tab skips, writing into the form's state through the shared change handler. */ }
+
+
+								</p>
+
+
+								<div className={ cssModObj.forRowDiv }>{ /* What: Form Row Div Element. Why: The name and email are short and sit together. How: This sets their fields side by side above 640px wide, and stacks them at 640px and below. */ }
+
+
+									<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the name's label above its box. */ }
+
+
+										<label
+											className={ cssModObj.forLabLab }
+
+											htmlFor='conNamInp'
+										>Your name</label>{ /* What: Form Label Label Element. Why: The box needs a visible name. How: This labels the name field. */ }
+
+										<input
+											id='conNamInp'
+											ref={ forNamRef }
+
+											className={ cssModObj.forConInp }
+
+											name='name'
+
+											autoComplete='name'
+											required
+											type='text'
+											value={ forDatObj.name }
+
+											onChange={ chaFieFun }
+										/>{ /* What: Form Control Input Element. Why: The email should say who wrote. How: This is the required name field. */ }
+
+
+									</div>
+
+									<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the email's label above its box. */ }
+
+
+										<label
+											className={ cssModObj.forLabLab }
+
+											htmlFor='conEmaInp'
+										>Your email</label>{ /* What: Form Label Label Element. Why: The box needs a visible name. How: This labels the email field. */ }
+
+										<input
+											id='conEmaInp'
+
+											className={ cssModObj.forConInp }
+
+											name='email'
+
+											autoComplete='email'
+											required
+											type='email'
+											value={ forDatObj.email }
+
+											onChange={ chaFieFun }
+										/>{ /* What: Form Control Input Element. Why: A reply needs an address. How: This is the required email field, which the browser checks for an address's shape. */ }
+
+
+									</div>
+
+
+								</div>
+
+
+								<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the reason's label above its menu. */ }
+
+
+									<label
+										className={ cssModObj.forLabLab }
+
+										htmlFor='conReaSel'
+									>What's this about?</label>{ /* What: Form Label Label Element. Why: The menu needs a visible name. How: This labels the reason menu. */ }
+
+
+									<select
+										id='conReaSel'
+
+										className={ cssModObj.forConSel }
+
+										name='reason'
+
+										required
+										value={ forDatObj.reason }
+
+										onChange={ chaFieFun }
+									>{ /* What: Form Control Select Element. Why: The guide should know at a glance what each message is for. How: This offers the reasons, required, starting on the address's reason when it names one. */ }
+
+
+										<option value=''>Choose one</option>{ /* What: Choose Option Element. Why: The menu shouldn't guess a reason. How: Its empty value fails the required check until a reason is chosen. */ }
+
+										{ REA_OPT_ARR.map( ( reaOptObj ) => <option key={ reaOptObj.ideStr } value={ reaOptObj.ideStr }>{ reaOptObj.labStr }</option> ) }{ /* What: Reason Option Map. Why: Each reason gets an option. How: This renders one option per row of REA_OPT_ARR, its key as its value. */ }
+
+
+									</select>
+
+
+								</div>
+
+
+								<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the place's label and hint above its box. */ }
+
+
+									<label
+										className={ cssModObj.forLabLab }
+
+										htmlFor='conPlaInp'
+									>Place name <span className={ cssModObj.forOptSpa }>(if it's about one)</span></label>{ /* What: Form Label Label Element. Why: The box needs a visible name, and should say it's optional. How: This labels the place field, its note in a quieter span. */ }
+
+									<input
+										id='conPlaInp'
+
+										className={ cssModObj.forConInp }
+
+										name='place'
+
+										autoComplete='organization'
+										type='text'
+										value={ forDatObj.place }
+
+										onChange={ chaFieFun }
+									/>{ /* What: Form Control Input Element. Why: A message about one place should name it. How: This is the optional place field, starting on the address's place when it names one. */ }
+
+
+								</div>
+
+								<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the message's label above its box. */ }
+
+
+									<label
+										className={ cssModObj.forLabLab }
+
+										htmlFor='conMesTex'
+									>Your message</label>{ /* What: Form Label Label Element. Why: The box needs a visible name. How: This labels the message field. */ }
+
+									<textarea
+										id='conMesTex'
+
+										className={ cssModObj.forConTex }
+
+										name='message'
+
+										placeholder='For a new place: its address, phone, hours, and a link to its menu or page.'
+										required
+										rows={ 6 }
+										value={ forDatObj.message }
+
+										onChange={ chaFieFun }
+									/>{ /* What: Form Control Textarea Element. Why: The message is the point of the form. How: This is the required message field, its placeholder saying what a new place's message should hold. */ }
+
+
+								</div>
+
+								<div
+									className={ cssModObj.errAleDiv }
+
+									role='alert'
+								>{ errMesStr }</div>{ /* What: Error Alert Div Element. Why: A failed send has to be heard as well as seen. How: This alert region is in the page and empty from the first render, gaining the error message when a send fails, and leaves the layout while it's empty. */ }
+
+								<button
+									ref={ subForRef }
+
+									className={ cssModObj.butSolBut }
+
+									disabled={ isaLoaBoo }
+									type='submit'
+								>{ isaLoaBoo ? 'Sending...' : 'Send message' }</button>{ /* What: Button Solid Button Element. Why: The form needs one clear way to send. How: This submits the form, reading "Sending..." and disabled while the message is out. */ }
+
+
+							</form>
+
+
+						) }
+
+
+					</div>
+
+
+
+					<aside className={ cssModObj.conNotAsi }>{ /* What: Contact Notes Aside Element. Why: Owners should know what to send, and anyone may prefer plain email. How: This stacks two notes beside the form above 960px wide, and below it at 960px and below. */ }
+
+
+						<div className={ cssModObj.notCarDiv }>{ /* What: Note Card Div Element. Why: Each note reads as a panel of its own. How: This holds the owners' checklist. */ }
+
+
+							<h2 className={ cssModObj.notTitHea }>Adding a place?</h2>{ /* What: Note Title Heading Element. Why: Each note names its subject. How: This shows the note's heading. */ }
+
+							<p className={ cssModObj.notTexPar }>Include as much of this as you can:</p>{ /* What: Note Text Paragraph Element. Why: The list needs an introduction. How: This leads into it. */ }
+
+
+							<ul className={ cssModObj.notLisUno }>{ /* What: Note List Unordered Element. Why: The details an owner should send read as a checklist. How: This lists them. */ }
+
+
+								<li>The place's name and address</li>{ /* What: Note Item Element. Why: A listing starts with where the place is. How: This asks for its name and address. */ }
+
+								<li>A phone number</li>{ /* What: Note Item Element. Why: Visitors like to call ahead. How: This asks for a number. */ }
+
+								<li>Your hours, and whether you close for the season</li>{ /* What: Note Item Element. Why: Lakeside places often keep seasonal hours. How: This asks for both. */ }
+
+								<li>A link to your menu, website, or Facebook page</li>{ /* What: Note Item Element. Why: A listing links to the place's own page. How: This asks for one. */ }
+
+
+							</ul>
 
 
 						</div>
 
 
-					) : ( // What: Form Branch. Why: Until a message is sent, the form shows. How: This renders the form.
+						<div className={ cssModObj.notCarDiv }>{ /* What: Note Card Div Element. Why: Each note reads as a panel of its own. How: This holds the email note. */ }
 
 
-						<form
-							className={ cssModObj.conForFor }
+							<h2 className={ cssModObj.notTitHea }>Rather email?</h2>{ /* What: Note Title Heading Element. Why: Each note names its subject. How: This shows the note's heading. */ }
 
-							name='contact'
+							<p className={ cssModObj.notTexPar }>Write to <a className={ cssModObj.notEmaAnc } href={ `mailto:${ CON_EMA_STR }` }>{ CON_EMA_STR }</a> and I'll reply from there.</p>{ /* What: Note Text Paragraph Element. Why: Some people would rather use their own email. How: This shows the guide's address as a mail link. */ }
 
-							onSubmit={ subForFun }
-						>{ /* What: Contact Form Form Element. Why: The page's main action is sending a message. How: This stacks the fields, the alert, and the button, setting the name and email side by side above 640px wide and stacking them at 640px and below, and sends through subForFun once the browser passes the fields. */ }
 
+						</div>
 
-							<p
-								className={ cssModObj.honPotPar }
 
-								aria-hidden='true'
-							>{ /* What: Honeypot Paragraph Element. Why: Bots fill every field they find, which a person never sees. How: This holds the hidden honeypot field, moved off the screen and out of the accessibility tree. */ }
-
-
-								<label>Leave this field blank <input name='bot-field' tabIndex={ -1 } value={ forDatObj[ 'bot-field' ] } onChange={ chaFieFun } /></label>{ /* What: Honeypot Label Element. Why: A filled honeypot marks a bot. How: This wraps the bot-field input, which Tab skips, writing into the form's state through the shared change handler. */ }
-
-
-							</p>
-
-
-							<div className={ cssModObj.forRowDiv }>{ /* What: Form Row Div Element. Why: The name and email are short and sit together. How: This sets their fields side by side above 640px wide, and stacks them at 640px and below. */ }
-
-
-								<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the name's label above its box. */ }
-
-
-									<label
-										className={ cssModObj.forLabLab }
-
-										htmlFor='conNamInp'
-									>Your name</label>{ /* What: Form Label Label Element. Why: The box needs a visible name. How: This labels the name field. */ }
-
-									<input
-										id='conNamInp'
-										ref={ forNamRef }
-
-										className={ cssModObj.forConInp }
-
-										name='name'
-
-										autoComplete='name'
-										required
-										type='text'
-										value={ forDatObj.name }
-
-										onChange={ chaFieFun }
-									/>{ /* What: Form Control Input Element. Why: The email should say who wrote. How: This is the required name field. */ }
-
-
-								</div>
-
-								<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the email's label above its box. */ }
-
-
-									<label
-										className={ cssModObj.forLabLab }
-
-										htmlFor='conEmaInp'
-									>Your email</label>{ /* What: Form Label Label Element. Why: The box needs a visible name. How: This labels the email field. */ }
-
-									<input
-										id='conEmaInp'
-
-										className={ cssModObj.forConInp }
-
-										name='email'
-
-										autoComplete='email'
-										required
-										type='email'
-										value={ forDatObj.email }
-
-										onChange={ chaFieFun }
-									/>{ /* What: Form Control Input Element. Why: A reply needs an address. How: This is the required email field, which the browser checks for an address's shape. */ }
-
-
-								</div>
-
-
-							</div>
-
-
-							<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the reason's label above its menu. */ }
-
-
-								<label
-									className={ cssModObj.forLabLab }
-
-									htmlFor='conReaSel'
-								>What's this about?</label>{ /* What: Form Label Label Element. Why: The menu needs a visible name. How: This labels the reason menu. */ }
-
-
-								<select
-									id='conReaSel'
-
-									className={ cssModObj.forConSel }
-
-									name='reason'
-
-									required
-									value={ forDatObj.reason }
-
-									onChange={ chaFieFun }
-								>{ /* What: Form Control Select Element. Why: The guide should know at a glance what each message is for. How: This offers the reasons, required, starting on the address's reason when it names one. */ }
-
-
-									<option value=''>Choose one</option>{ /* What: Choose Option Element. Why: The menu shouldn't guess a reason. How: Its empty value fails the required check until a reason is chosen. */ }
-
-									{ REA_OPT_ARR.map( ( reaOptObj ) => <option key={ reaOptObj.ideStr } value={ reaOptObj.ideStr }>{ reaOptObj.labStr }</option> ) }{ /* What: Reason Option Map. Why: Each reason gets an option. How: This renders one option per row of REA_OPT_ARR, its key as its value. */ }
-
-
-								</select>
-
-
-							</div>
-
-
-							<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the place's label and hint above its box. */ }
-
-
-								<label
-									className={ cssModObj.forLabLab }
-
-									htmlFor='conPlaInp'
-								>Place name <span className={ cssModObj.forOptSpa }>(if it's about one)</span></label>{ /* What: Form Label Label Element. Why: The box needs a visible name, and should say it's optional. How: This labels the place field, its note in a quieter span. */ }
-
-								<input
-									id='conPlaInp'
-
-									className={ cssModObj.forConInp }
-
-									name='place'
-
-									autoComplete='organization'
-									type='text'
-									value={ forDatObj.place }
-
-									onChange={ chaFieFun }
-								/>{ /* What: Form Control Input Element. Why: A message about one place should name it. How: This is the optional place field, starting on the address's place when it names one. */ }
-
-
-							</div>
-
-							<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: Each field's label sits above it. How: This stacks the message's label above its box. */ }
-
-
-								<label
-									className={ cssModObj.forLabLab }
-
-									htmlFor='conMesTex'
-								>Your message</label>{ /* What: Form Label Label Element. Why: The box needs a visible name. How: This labels the message field. */ }
-
-								<textarea
-									id='conMesTex'
-
-									className={ cssModObj.forConTex }
-
-									name='message'
-
-									placeholder='For a new place: its address, phone, hours, and a link to its menu or page.'
-									required
-									rows={ 6 }
-									value={ forDatObj.message }
-
-									onChange={ chaFieFun }
-								/>{ /* What: Form Control Textarea Element. Why: The message is the point of the form. How: This is the required message field, its placeholder saying what a new place's message should hold. */ }
-
-
-							</div>
-
-							<div
-								className={ cssModObj.errAleDiv }
-
-								role='alert'
-							>{ errMesStr }</div>{ /* What: Error Alert Div Element. Why: A failed send has to be heard as well as seen. How: This alert region is in the page and empty from the first render, gaining the error message when a send fails, and leaves the layout while it's empty. */ }
-
-							<button
-								ref={ subForRef }
-
-								className={ cssModObj.butSolBut }
-
-								disabled={ isaLoaBoo }
-								type='submit'
-							>{ isaLoaBoo ? 'Sending...' : 'Send message' }</button>{ /* What: Button Solid Button Element. Why: The form needs one clear way to send. How: This submits the form, reading "Sending..." and disabled while the message is out. */ }
-
-
-						</form>
-
-
-					) }
+					</aside>
 
 
 				</div>
-
-
-
-				<aside className={ cssModObj.conNotAsi }>{ /* What: Contact Notes Aside Element. Why: Owners should know what to send, and anyone may prefer plain email. How: This stacks two notes beside the form above 960px wide, and below it at 960px and below. */ }
-
-
-					<div className={ cssModObj.notCarDiv }>{ /* What: Note Card Div Element. Why: Each note reads as a panel of its own. How: This holds the owners' checklist. */ }
-
-
-						<h2 className={ cssModObj.notTitHea }>Adding a place?</h2>{ /* What: Note Title Heading Element. Why: Each note names its subject. How: This shows the note's heading. */ }
-
-						<p className={ cssModObj.notTexPar }>Include as much of this as you can:</p>{ /* What: Note Text Paragraph Element. Why: The list needs an introduction. How: This leads into it. */ }
-
-
-						<ul className={ cssModObj.notLisUno }>{ /* What: Note List Unordered Element. Why: The details an owner should send read as a checklist. How: This lists them. */ }
-
-
-							<li>The place's name and address</li>{ /* What: Note Item Element. Why: A listing starts with where the place is. How: This asks for its name and address. */ }
-
-							<li>A phone number</li>{ /* What: Note Item Element. Why: Visitors like to call ahead. How: This asks for a number. */ }
-
-							<li>Your hours, and whether you close for the season</li>{ /* What: Note Item Element. Why: Lakeside places often keep seasonal hours. How: This asks for both. */ }
-
-							<li>A link to your menu, website, or Facebook page</li>{ /* What: Note Item Element. Why: A listing links to the place's own page. How: This asks for one. */ }
-
-
-						</ul>
-
-
-					</div>
-
-
-					<div className={ cssModObj.notCarDiv }>{ /* What: Note Card Div Element. Why: Each note reads as a panel of its own. How: This holds the email note. */ }
-
-
-						<h2 className={ cssModObj.notTitHea }>Rather email?</h2>{ /* What: Note Title Heading Element. Why: Each note names its subject. How: This shows the note's heading. */ }
-
-						<p className={ cssModObj.notTexPar }>Write to <a className={ cssModObj.notEmaAnc } href={ `mailto:${ CON_EMA_STR }` }>{ CON_EMA_STR }</a> and I'll reply from there.</p>{ /* What: Note Text Paragraph Element. Why: Some people would rather use their own email. How: This shows the guide's address as a mail link. */ }
-
-
-					</div>
-
-
-				</aside>
 
 
 			</div>

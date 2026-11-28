@@ -148,6 +148,14 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   over a navy underline, a hovered link in the dark coral; in the phone
   menu the current and hovered rows take the pale tint instead of the
   underline.
+- **Page headers** (decided by the user 2026-11-28, from three options
+  mocked up on the Places page): Places, About, and Contact open with a
+  shared navy band (`ui/page-header.tsx`) holding the page's eyebrow, its
+  h1, its lead, and an optional note, over faint contour rings fading out
+  toward the words, one pale blue pin above 640px, and the footer's
+  two-layer wave as its bottom edge. Each page's own parts sit in a column
+  div below it. The home page keeps its hero and the 404 page its apple
+  pin.
 - **Phone menu** (decided by the user 2026-11-25, following the sibling
   sites' fix for a bare drawer): the links become roomy rows with arrows,
   then the "Add your place" button, then a pale panel with a chip per town,
@@ -183,9 +191,9 @@ src/
                          arrow, shared by two pages)
   core/                  places.ts, the listings table and its filter lists
   pages/                 home/, places/, about/, contact/, not-found/
-  ui/                    the bar, the footer, the mark, the map pin, the
-                         apple, the place card, and the page description
-                         and scroll hooks
+  ui/                    the bar, the footer, the page header band, the
+                         mark, the map pin, the apple, the place card,
+                         and the page description and scroll hooks
   styles/                fonts.css, styles.css
 ```
 

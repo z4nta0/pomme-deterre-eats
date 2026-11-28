@@ -5,11 +5,10 @@
  * about.module.css = About Page Module
  *
  * @summary
- * Styles for AboPagCom: the heading block, then a column of headed prose
+ * Styles for AboPagCom: a column of headed prose
  * capped at the base text width, its links bold and underlined in navy,
  * beside a sidebar of three panels above 960px wide, and above it from
- * there down. The page sits in the shared centered column, padded by the
- * page frame's tier above and below.
+ * there down. They sit below the shared header band in the centered column.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -19,17 +18,10 @@
 
 /* #region aboPagDiv */
 
-.aboPagDiv { /* What: About Page Div. Why: The page arrives gently and holds its parts in the centered column. How: This plays the shared page entrance fade, and stacks the heading above the prose a section's tier apart within the capped column, its side padding, and the page frame's tier above and below. */
+.aboPagDiv { /* What: About Page Div. Why: The page arrives gently, its band and its column together. How: This plays the shared page entrance fade on the page as a whole. */
 
 
-	align-content : start;
-	animation     : global( pageEnterFadeIn ) var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-	display       : grid;
-	margin        : 0 auto;
-	max-width     : var( --con-max-wid );                                                /* Container Maximum Width ~= 1,094.093px */
-	padding       : var( --tie-ver-001 ) var( --gut-sid-pad );                           /* Tier Vertical 1 ~= 104.323px, Gutter Side Padding, about 19.304px - 44.876px */
-	row-gap       : var( --tie-ver-002 );                                                /* Tier Vertical 2 ~= 59.447px */
-	width         : 100%;
+	animation : global( pageEnterFadeIn ) var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
@@ -48,50 +40,21 @@
 }
 
 
-/* #region aboHeaDiv */
+/* #region aboColDiv */
 
-.aboHeaDiv { /* What: About Heading Div. Why: The eyebrow, the heading, and the lead read as one block. How: This stacks them a part's tier apart. */
-
-
-	display : grid;
-	row-gap : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+.aboColDiv { /* What: About Column Div. Why: Below the band, the page holds its parts in the centered column. How: This stacks the parts a section's tier apart within the capped column and its side padding, a section's tier below the band and the page frame's tier above the footer. */
 
 
-}
-
-.aboEyePar { /* What: About Eyebrow Paragraph. Why: The eyebrow names the page without competing with the heading. How: This sets it small, extra bold, uppercase, and spaced in the coral's text shade. */
-
-
-	color          : var( --acs-dar-col );                   /* Accent-Secondary Dark Color = #b13d22 */
-	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
-	font-weight    : 800;
-	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
-	text-transform : uppercase;
+	align-content : start;
+	display       : grid;
+	margin        : 0 auto;
+	max-width     : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
+	padding       : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
+	row-gap       : var( --tie-ver-002 );                                           /* Tier Vertical 2 ~= 59.447px */
+	width         : 100%;
 
 
 }
-
-.aboTitHea { /* What: About Title Heading. Why: The page's one heading should be its largest text, growing with the screen. How: This sets it between Base Plus 4 and Base Plus 5, scaling with the viewport between them, capped so it wraps onto a couple of lines. */
-
-
-	font-size : clamp( var( --fon-siz-p04 ), 5vw, var( --fon-siz-p05 ) ); /* Font Size Base Plus 4 ~= 33.876px, Font Size Base Plus 5 ~= 44.876px */
-	max-width : calc( var( --cdn-pow-010 ) * 1em );                       /* Core-Design-Number to the Power of 10 ~= 16.643em */
-
-
-}
-
-.aboLeaPar { /* What: About Lead Paragraph. Why: The lead reads a step larger than body text but quieter than the heading. How: This sets it at Base Plus 2 in slate, capped at the base text width. */
-
-
-	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
-	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
-
-
-}
-
-/* #endregion aboHeaDiv */
-
 
 
 /* #region aboLayDiv */
@@ -496,6 +459,8 @@
 /* #endregion aboSidAsi */
 
 /* #endregion aboLayDiv */
+
+/* #endregion aboColDiv */
 
 /* #endregion aboPagDiv */
 

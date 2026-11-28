@@ -5,12 +5,11 @@
  * places.module.css = Places Page Module
  *
  * @summary
- * Styles for PlaPagCom: the heading block, the white filter panel with its
- * search box, two selects drawn with the site's own arrow, and its clear
- * button, the match count, and the grid of place cards, or the white note
- * shown when nothing matches. The page sits in the shared centered column,
- * padded by the page frame's tier above and below, its parts a section's or
- * a heading's tier apart.
+ * Styles for PlaPagCom: the white filter panel with its search box, two
+ * selects drawn with the site's own arrow, and its clear button, the match
+ * count, and the grid of place cards, or the white note shown when nothing
+ * matches. They sit below the shared header band in the centered column, a
+ * section's or a heading's tier apart.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -20,17 +19,10 @@
 
 /* #region plaPagDiv */
 
-.plaPagDiv { /* What: Places Page Div. Why: The page arrives gently and holds its parts in the centered column. How: This plays the shared page entrance fade, and stacks the parts a heading's tier apart within the capped column, its side padding, and the page frame's tier above and below. */
+.plaPagDiv { /* What: Places Page Div. Why: The page arrives gently, its band and its column together. How: This plays the shared page entrance fade on the page as a whole. */
 
 
-	align-content : start;
-	animation     : global( pageEnterFadeIn ) var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-	display       : grid;
-	margin        : 0 auto;
-	max-width     : var( --con-max-wid );                                                /* Container Maximum Width ~= 1,094.093px */
-	padding       : var( --tie-ver-001 ) var( --gut-sid-pad );                           /* Tier Vertical 1 ~= 104.323px, Gutter Side Padding, about 19.304px - 44.876px */
-	row-gap       : var( --tie-ver-003 );                                                /* Tier Vertical 3 ~= 33.876px */
-	width         : 100%;
+	animation : global( pageEnterFadeIn ) var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
@@ -49,89 +41,21 @@
 }
 
 
-/* #region plaHeaDiv */
+/* #region plaColDiv */
 
-.plaHeaDiv { /* What: Places Heading Div. Why: The heading, the lead, and the note read as one block. How: This stacks them a part's tier apart. */
-
-
-	display : grid;
-	row-gap : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+.plaColDiv { /* What: Places Column Div. Why: Below the band, the page holds its parts in the centered column. How: This stacks the parts a heading's tier apart within the capped column and its side padding, a section's tier below the band and the page frame's tier above the footer. */
 
 
-}
-
-.plaTitHea { /* What: Places Title Heading. Why: The page's one heading should be its largest text, growing with the screen. How: This sets it between Base Plus 4 and Base Plus 5, scaling with the viewport between them. */
-
-
-	font-size : clamp( var( --fon-siz-p04 ), 5vw, var( --fon-siz-p05 ) ); /* Font Size Base Plus 4 ~= 33.876px, Font Size Base Plus 5 ~= 44.876px */
+	align-content : start;
+	display       : grid;
+	margin        : 0 auto;
+	max-width     : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
+	padding       : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
+	row-gap       : var( --tie-ver-003 );                                           /* Tier Vertical 3 ~= 33.876px */
+	width         : 100%;
 
 
 }
-
-.plaLeaPar { /* What: Places Lead Paragraph. Why: The lead reads a step larger than body text but quieter than the heading. How: This sets it at Base Plus 2 in slate, capped at the base text width. */
-
-
-	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
-	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
-
-
-}
-
-
-/* #region plaNotPar */
-
-.plaNotPar { /* What: Places Note Paragraph. Why: The invitation to add a place is a quiet aside. How: This sets it in the muted gray. */
-
-
-	color : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
-
-
-}
-
-.plaNotAnc { /* What: Places Note Anchor. Why: The link should read as one within its sentence. How: This sets it bold in navy with an underline, easing its hover color, press dim, and focus ring. */
-
-
-	color                 : var( --acc-mai-col );                   /* Accent Main Color = #12355b */
-	font-weight           : 700;
-	text-decoration       : underline;
-	text-underline-offset : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
-	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-
-
-}
-.plaNotAnc:hover { /* What: Hovered Places Note Anchor. Why: A link should respond to the pointer. How: This shifts it to the coral's text shade. */
-
-
-	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
-
-
-}
-.plaNotAnc:active { /* What: Pressed Places Note Anchor. Why: A press should register before the page changes. How: This dims the link slightly while it's held, as every text link does on press. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Places Note Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
-
-
-	.plaNotAnc { /* What: Motionless Places Note Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-/* #endregion plaNotPar */
-
-/* #endregion plaHeaDiv */
-
 
 
 /* #region filPanFor */
@@ -462,6 +386,8 @@
 }
 
 /* #endregion resNonDiv */
+
+/* #endregion plaColDiv */
 
 /* #endregion plaPagDiv */
 

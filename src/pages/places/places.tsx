@@ -7,6 +7,7 @@ import cssModObj from './places.module.css'; // What: CSS Module Object. Why: Th
 
 
 import { Link            } from 'react-router';                 // What: Link. Why: The note under the heading moves to the Contact page without a full page load. How: This renders it as a router link.
+import { PagHeaCom       } from '../../ui/page-header.tsx';     // What: Page Header Component. Why: The listing opens with the shared header band. How: This renders the band with the page's eyebrow, heading, and lead.
 import { PLA_REC_ARR     } from '../../core/places.ts';         // What: Place Record Array. Why: The listing shows the guide's places. How: This is the table it searches.
 import { PlaCarCom       } from '../../ui/place-card.tsx';      // What: Place Card Component. Why: Each place shows as a card. How: This renders one card per match.
 import { seaPlaFun       } from './search.ts';                  // What: Search Places Function. Why: The listing narrows to the visitor's choices. How: This returns the matching places.
@@ -134,7 +135,7 @@ function PlaPagCom () : React.JSX.Element {
 	return (
 
 
-		<div className={ cssModObj.plaPagDiv }>{ /* What: Places Page Div Element. Why: The page arrives gently and holds its heading, its panel, and its cards in order. How: This fades the page in and stacks them in the page's centered column. */ }
+		<div className={ cssModObj.plaPagDiv }>{ /* What: Places Page Div Element. Why: The page arrives gently, its band and its column together. How: This fades the page in as a whole. */ }
 
 
 			<title>Places to Eat Around Lake Pomme de Terre</title>{ /* What: Page Title Element. Why: The listing's tab and search result need their own title. How: React places this ahead of index.html's title while the page shows. */ }
@@ -145,188 +146,195 @@ function PlaPagCom () : React.JSX.Element {
 			/>{ /* What: Page Canonical Link Element. Why: Search engines should index the listing at one address, whatever its query. How: React places this in the head while the page shows. */ }
 
 
-			<div className={ cssModObj.plaHeaDiv }>{ /* What: Places Heading Div Element. Why: The page opens by naming itself and inviting additions. How: This stacks the heading, the lead, and the note. */ }
 
+			<PagHeaCom
+				eyeTexStr='The listing'
+				leaTexStr='Diners, marina grills, pizza, barbecue, and sweets, from Hermitage to Pittsburg to Wheatland and the towns around them. Search by name or food, or narrow the list by town or kind.'
+				titTexStr='Every place to eat around the lake'
+			>{ /* What: Page Header Component. Why: The page opens by naming itself and inviting additions. How: This renders the shared band with the page's eyebrow, heading, and lead, and the note below as its children. */ }
 
-				<h1 className={ cssModObj.plaTitHea }>Every place to eat around the lake</h1>{ /* What: Places Title Heading Element. Why: The page's one heading names the listing. How: This shows it large in navy. */ }
 
-				<p className={ cssModObj.plaLeaPar }>Diners, marina grills, pizza, barbecue, and sweets, from Hermitage to Pittsburg to Wheatland and the towns around them. Search by name or food, or narrow the list by town or kind.</p>{ /* What: Places Lead Paragraph Element. Why: A sentence says what the listing holds and how to use it. How: This shows it a step larger than body text, in slate. */ }
+				Know a place I missed? <Link to='/contact?reason=add'>Tell me about it</Link>.
 
-				<p className={ cssModObj.plaNotPar }>Know a place I missed? <Link className={ cssModObj.plaNotAnc } to='/contact?reason=add'>Tell me about it</Link>.</p>{ /* What: Places Note Paragraph Element. Why: Visitors and owners alike can help the guide grow. How: This links to the Contact page with adding a place chosen. */ }
 
+			</PagHeaCom>
 
-			</div>
 
 
+			<div className={ cssModObj.plaColDiv }>{ /* What: Places Column Div Element. Why: The panel, the count, and the cards sit in the page's centered column, below the band. How: This stacks them in the capped column. */ }
 
-			<form
-				className={ cssModObj.filPanFor }
 
-				role='search'
+				<form
+					className={ cssModObj.filPanFor }
 
-				onSubmit={ ( subEveObj ) => subEveObj.preventDefault() } // What: Submit Prevent Handler. Why: The list narrows as the visitor types, so pressing Enter in the box shouldn't reload the page. How: This cancels the browser's own submit.
-			>{ /* What: Filter Panel Form Element. Why: The search and the filters read as one panel. How: This sets the search box and the two filters in a row with the clear button above 960px wide, the box on its own row from 960px down to 641px, and every control stacked at 640px and below, marked as a search landmark. */ }
+					role='search'
 
+					onSubmit={ ( subEveObj ) => subEveObj.preventDefault() } // What: Submit Prevent Handler. Why: The list narrows as the visitor types, so pressing Enter in the box shouldn't reload the page. How: This cancels the browser's own submit.
+				>{ /* What: Filter Panel Form Element. Why: The search and the filters read as one panel. How: This sets the search box and the two filters in a row with the clear button above 960px wide, the box on its own row from 960px down to 641px, and every control stacked at 640px and below, marked as a search landmark. */ }
 
-				<div className={ cssModObj.filFieDiv }>{ /* What: Filter Field Div Element. Why: Each control's label sits above it. How: This stacks the search box's label above the box. */ }
 
+					<div className={ cssModObj.filFieDiv }>{ /* What: Filter Field Div Element. Why: Each control's label sits above it. How: This stacks the search box's label above the box. */ }
 
-					<label
-						className={ cssModObj.filLabLab }
 
-						htmlFor='plaSeaInp'
-					>Search</label>{ /* What: Filter Label Label Element. Why: The box needs a visible name. How: This labels the search box. */ }
+						<label
+							className={ cssModObj.filLabLab }
 
-					<input
-						id='plaSeaInp'
-						ref={ seaInpRef }
+							htmlFor='plaSeaInp'
+						>Search</label>{ /* What: Filter Label Label Element. Why: The box needs a visible name. How: This labels the search box. */ }
 
-						className={ cssModObj.filConInp }
+						<input
+							id='plaSeaInp'
+							ref={ seaInpRef }
 
-						placeholder='Name, town, or food'
-						type='search'
-						value={ queTexStr }
+							className={ cssModObj.filConInp }
 
-						onChange={ ( chaEveObj ) => setChoFun( 'q', chaEveObj.target.value ) }
-					/>{ /* What: Filter Control Input Element. Why: The visitor types what they're looking for. How: This shows the address's words and writes each change back as q. */ }
+							placeholder='Name, town, or food'
+							type='search'
+							value={ queTexStr }
 
+							onChange={ ( chaEveObj ) => setChoFun( 'q', chaEveObj.target.value ) }
+						/>{ /* What: Filter Control Input Element. Why: The visitor types what they're looking for. How: This shows the address's words and writes each change back as q. */ }
 
-				</div>
 
+					</div>
 
 
-				<div className={ cssModObj.filFieDiv }>{ /* What: Filter Field Div Element. Why: Each control's label sits above it. How: This stacks the town filter's label above its select. */ }
 
+					<div className={ cssModObj.filFieDiv }>{ /* What: Filter Field Div Element. Why: Each control's label sits above it. How: This stacks the town filter's label above its select. */ }
 
-					<label
-						className={ cssModObj.filLabLab }
 
-						htmlFor='plaTowSel'
-					>Town</label>{ /* What: Filter Label Label Element. Why: The select needs a visible name. How: This labels the town filter. */ }
+						<label
+							className={ cssModObj.filLabLab }
 
+							htmlFor='plaTowSel'
+						>Town</label>{ /* What: Filter Label Label Element. Why: The select needs a visible name. How: This labels the town filter. */ }
 
-					<select
-						id='plaTowSel'
 
-						className={ cssModObj.filConSel }
+						<select
+							id='plaTowSel'
 
-						value={ towNamStr }
+							className={ cssModObj.filConSel }
 
-						onChange={ ( chaEveObj ) => setChoFun( 'town', chaEveObj.target.value ) }
-					>{ /* What: Filter Control Select Element. Why: A visitor staying in one town looks for places near it. How: This offers every town, showing the address's choice and writing each change back as town. */ }
+							value={ towNamStr }
 
+							onChange={ ( chaEveObj ) => setChoFun( 'town', chaEveObj.target.value ) }
+						>{ /* What: Filter Control Select Element. Why: A visitor staying in one town looks for places near it. How: This offers every town, showing the address's choice and writing each change back as town. */ }
 
-						<option value=''>Every town</option>{ /* What: Every Town Option Element. Why: The filter starts open to every town. How: Its empty value drops the town from the address. */ }
 
-						{ TOW_NAM_ARR.map( ( towOptStr ) => <option key={ towOptStr }>{ towOptStr }</option> ) }{ /* What: Town Option Map. Why: Each town gets an option. How: This renders one option per town, its text its value. */ }
+							<option value=''>Every town</option>{ /* What: Every Town Option Element. Why: The filter starts open to every town. How: Its empty value drops the town from the address. */ }
 
+							{ TOW_NAM_ARR.map( ( towOptStr ) => <option key={ towOptStr }>{ towOptStr }</option> ) }{ /* What: Town Option Map. Why: Each town gets an option. How: This renders one option per town, its text its value. */ }
 
-					</select>
 
+						</select>
 
-				</div>
 
+					</div>
 
 
-				<div className={ cssModObj.filFieDiv }>{ /* What: Filter Field Div Element. Why: Each control's label sits above it. How: This stacks the kind filter's label above its select. */ }
 
+					<div className={ cssModObj.filFieDiv }>{ /* What: Filter Field Div Element. Why: Each control's label sits above it. How: This stacks the kind filter's label above its select. */ }
 
-					<label
-						className={ cssModObj.filLabLab }
 
-						htmlFor='plaTagSel'
-					>Kind of food or place</label>{ /* What: Filter Label Label Element. Why: The select needs a visible name. How: This labels the kind filter. */ }
+						<label
+							className={ cssModObj.filLabLab }
 
+							htmlFor='plaTagSel'
+						>Kind of food or place</label>{ /* What: Filter Label Label Element. Why: The select needs a visible name. How: This labels the kind filter. */ }
 
-					<select
-						id='plaTagSel'
 
-						className={ cssModObj.filConSel }
+						<select
+							id='plaTagSel'
 
-						value={ tagNamStr }
+							className={ cssModObj.filConSel }
 
-						onChange={ ( chaEveObj ) => setChoFun( 'kind', chaEveObj.target.value ) }
-					>{ /* What: Filter Control Select Element. Why: A visitor may be hungry for one thing. How: This offers every kind, showing the address's choice and writing each change back as kind. */ }
+							value={ tagNamStr }
 
+							onChange={ ( chaEveObj ) => setChoFun( 'kind', chaEveObj.target.value ) }
+						>{ /* What: Filter Control Select Element. Why: A visitor may be hungry for one thing. How: This offers every kind, showing the address's choice and writing each change back as kind. */ }
 
-						<option value=''>Every kind</option>{ /* What: Every Kind Option Element. Why: The filter starts open to every kind. How: Its empty value drops the kind from the address. */ }
 
-						{ TAG_NAM_ARR.map( ( tagOptStr ) => <option key={ tagOptStr }>{ tagOptStr }</option> ) }{ /* What: Kind Option Map. Why: Each kind gets an option. How: This renders one option per kind, its text its value. */ }
+							<option value=''>Every kind</option>{ /* What: Every Kind Option Element. Why: The filter starts open to every kind. How: Its empty value drops the kind from the address. */ }
 
+							{ TAG_NAM_ARR.map( ( tagOptStr ) => <option key={ tagOptStr }>{ tagOptStr }</option> ) }{ /* What: Kind Option Map. Why: Each kind gets an option. How: This renders one option per kind, its text its value. */ }
 
-					</select>
 
+						</select>
 
-				</div>
 
+					</div>
 
 
-				<button
-					className={ cssModObj.filCleBut }
-
-					disabled={ !anyChoBoo }
-					type='button'
-
-					onClick={ cleChoFun }
-				>Clear</button>{ /* What: Filter Clear Button Element. Why: A visitor should get back to every place in one press. How: This empties every choice, disabled while none is made. */ }
-
-
-			</form>
-
-
-
-			<p
-				className={ cssModObj.resCouPar }
-
-				role='status'
-			>{ anyChoBoo ? `Showing ${ matPlaArr.length } of ${ PLA_REC_ARR.length } places` : `Showing all ${ PLA_REC_ARR.length } places` }</p>{ /* What: Results Count Paragraph Element. Why: The visitor should know how many places match, and screen reader users should hear it change. How: This counts the matches against the whole guide as a status region, which announces each new count. */ }
-
-
-
-			{ matPlaArr.length > 0 ? ( // What: Results Choice. Why: The cards show when something matches, and a note when nothing does. How: This renders the grid for one match or more, and the empty note otherwise.
-
-
-				<div className={ cssModObj.resGriDiv }>{ /* What: Results Grid Div Element. Why: The matches read as a grid of cards. How: This sets them two across above 640px wide, an odd last card centered below the others, and one across at 640px and below. */ }
-
-
-					{ matPlaArr.map( ( plaRecObj ) => ( // What: Result Map. Why: Each match gets a card. How: This renders one card per matching place.
-
-
-						<PlaCarCom
-							key={ plaRecObj.sluStr }
-
-							heaLevNum={ 2 }
-							plaRecObj={ plaRecObj }
-						/> // What: Place Card Component. Why: Each match shows as a place card. How: This renders the card for the place.
-
-
-					))}
-
-
-				</div>
-
-
-			) : (
-
-
-				<div className={ cssModObj.resNonDiv }>{ /* What: Results None Div Element. Why: An empty search should say so plainly and offer a way back. How: This sets the note and its button on a white panel. */ }
-
-
-					<p className={ cssModObj.resNonPar }>No places match those choices. Try fewer words, or another town or kind.</p>{ /* What: Results None Paragraph Element. Why: The visitor should know nothing matched and what to try. How: This says so. */ }
 
 					<button
-						className={ cssModObj.resNonBut }
+						className={ cssModObj.filCleBut }
 
+						disabled={ !anyChoBoo }
 						type='button'
 
 						onClick={ cleChoFun }
-					>Show every place</button>{ /* What: Results None Button Element. Why: The quickest way back is clearing every choice. How: This empties them and moves focus to the search box. */ }
+					>Clear</button>{ /* What: Filter Clear Button Element. Why: A visitor should get back to every place in one press. How: This empties every choice, disabled while none is made. */ }
 
 
-				</div>
+				</form>
 
 
-			) }
+
+				<p
+					className={ cssModObj.resCouPar }
+
+					role='status'
+				>{ anyChoBoo ? `Showing ${ matPlaArr.length } of ${ PLA_REC_ARR.length } places` : `Showing all ${ PLA_REC_ARR.length } places` }</p>{ /* What: Results Count Paragraph Element. Why: The visitor should know how many places match, and screen reader users should hear it change. How: This counts the matches against the whole guide as a status region, which announces each new count. */ }
+
+
+
+				{ matPlaArr.length > 0 ? ( // What: Results Choice. Why: The cards show when something matches, and a note when nothing does. How: This renders the grid for one match or more, and the empty note otherwise.
+
+
+					<div className={ cssModObj.resGriDiv }>{ /* What: Results Grid Div Element. Why: The matches read as a grid of cards. How: This sets them two across above 640px wide, an odd last card centered below the others, and one across at 640px and below. */ }
+
+
+						{ matPlaArr.map( ( plaRecObj ) => ( // What: Result Map. Why: Each match gets a card. How: This renders one card per matching place.
+
+
+							<PlaCarCom
+								key={ plaRecObj.sluStr }
+
+								heaLevNum={ 2 }
+								plaRecObj={ plaRecObj }
+							/> // What: Place Card Component. Why: Each match shows as a place card. How: This renders the card for the place.
+
+
+						))}
+
+
+					</div>
+
+
+				) : (
+
+
+					<div className={ cssModObj.resNonDiv }>{ /* What: Results None Div Element. Why: An empty search should say so plainly and offer a way back. How: This sets the note and its button on a white panel. */ }
+
+
+						<p className={ cssModObj.resNonPar }>No places match those choices. Try fewer words, or another town or kind.</p>{ /* What: Results None Paragraph Element. Why: The visitor should know nothing matched and what to try. How: This says so. */ }
+
+						<button
+							className={ cssModObj.resNonBut }
+
+							type='button'
+
+							onClick={ cleChoFun }
+						>Show every place</button>{ /* What: Results None Button Element. Why: The quickest way back is clearing every choice. How: This empties them and moves focus to the search box. */ }
+
+
+					</div>
+
+
+				) }
+
+
+			</div>
 
 
 		</div>
