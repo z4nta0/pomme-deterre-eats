@@ -461,6 +461,20 @@
 
 
 }
+@media ( max-width : 440px ) { /* What: Narrowest Button Base Anchor. Why: On the narrowest phones the longer button's words stop fitting on one line. How: This applies at 440px wide and below. */
+
+
+	.butBasAnc { /* What: Fitted Button Base Anchor. Why: A button's words should stay on one line. How: This trims the button's side padding and shrinks its words with the screen below about 371px wide, never under Base Plus 1. */
+
+
+		font-size : clamp( var( --fon-siz-p01 ), 5.2vw, var( --fon-siz-p02 ) ); /* Font Size Base Plus 1 ~= 14.572px, Font Size Base Plus 2 ~= 19.304px */
+		padding   : var( --spa-ver-bas ) var( --spa-hor-bas );                  /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
+
+
+	}
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Button Base Anchor. Why: Someone who asked for less motion should see the buttons' looks switch at once. How: This applies only when the reduced-motion preference is set. */
 
 

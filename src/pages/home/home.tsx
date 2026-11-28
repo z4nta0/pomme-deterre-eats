@@ -438,7 +438,7 @@ function HomPagCom () : React.JSX.Element {
 
 
 
-					<div className={ cssModObj.ownActDiv }>{ /* What: Owners Actions Div Element. Why: Each way in gets its own button. How: This sets the two buttons in a row, wrapping onto two lines where they don't fit. */ }
+					<div className={ cssModObj.ownActDiv }>{ /* What: Owners Actions Div Element. Why: Each way in gets its own button. How: This sets the two buttons side by side above 640px wide, and one above the other at one width at 640px and below. */ }
 
 
 						<Link
