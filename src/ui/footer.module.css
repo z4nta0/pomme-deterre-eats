@@ -118,12 +118,21 @@
 @media ( max-width : 640px ) { /* What: Phone Footer Top Div. Why: The brand and the columns don't fit side by side on a phone. How: This applies 640px wide and below. */
 
 
-	.fooTopDiv { /* What: Stacked Footer Top Div. Why: The links read best below the brand. How: This stacks the two areas a section's tier apart. */
+	.fooTopDiv { /* What: Stacked Footer Top Div. Why: The links read best below the brand, with a rule between them, since the two centered blocks start at different left edges. How: This stacks the brand, the rule, and the links a heading's tier apart. */
 
 
-		grid-template-areas   : 'fooBraDiv' 'fooLinNav';
+		grid-template-areas   : 'fooBraDiv' 'fooTopRul' 'fooLinNav';
 		grid-template-columns : 1fr;
-		row-gap               : var( --tie-ver-002 );    /* Tier Vertical 2 ~= 59.447px */
+		row-gap               : var( --tie-ver-003 );                /* Tier Vertical 3 ~= 33.876px */
+
+
+	}
+	.fooTopDiv::before { /* What: Stacked Footer Top Div Rule. Why: A faint rule sets the brand apart from the links below it, as the one above the fine print does. How: This draws the rule across the column in its own grid area, named for what it is, since a pseudo-element has no class to name it after. */
+
+
+		border-top : var( --bor-wid-bas ) solid oklch( from var( --tex-inm-col ) l c h / var( --cdn-pow-007-rec ) ); /* Border Width Base ~= 1.160px, Text Inverse-Muted Color = #c7d3e0 @ 0.140 opacity */
+		content    : '';
+		grid-area  : fooTopRul;
 
 
 	}
