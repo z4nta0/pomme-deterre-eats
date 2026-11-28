@@ -16,10 +16,10 @@ import { AppShaCom } from '../../ui/apple-shape.tsx'; // What: Apple Shape Compo
  * apple-pin.tsx = Apple Pin
  *
  * @summary
- * The 404 page's picture: a navy map pin with a coral apple inside its
- * round head, stem and leaf and all, for the name's "apple of the earth" and the
- * page's "rolled off the map". It's decoration beside a heading that says
- * what happened, so it's hidden from screen readers.
+ * The 404 page's picture: a navy map pin with a coral apple inside its round
+ * head, stem and leaf and all, for the name's "apple of the earth" and the
+ * page's "rolled off the map". It's decoration beside a heading that says what
+ * happened, so it's hidden from screen readers.
  *
  * Sections:
  *  - Components

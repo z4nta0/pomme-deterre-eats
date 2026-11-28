@@ -8,15 +8,14 @@
  * Styles for NavBarCom: the white bar across the top of the page, with the
  * brand (the mark and the name, its last word in coral) on the left and the
  * page links as navy words on the right, the current page's in coral over a
- * navy underline, ending in the navy "Add your place" button. At 960px wide and below the links become
- * roomy rows with arrows and, with the button and a pale panel of town
- * chips, the guide's email, and the name's note, move into a panel below
- * the bar, which fades in over a scrim that
- * dims the page while the three-bar toggle has it open, its rows arriving one
- * after another, and the toggle's bars turn into a cross. The bar's states
- * are attributes rather than classes: aria-expanded on the toggle,
- * data-mobile-menu-open on the links and the scrim, and aria-current on the
- * current page's link.
+ * navy underline, ending in the navy "Add your place" button. At 960px wide
+ * and below the links become roomy rows with arrows and, with the button and a
+ * pale panel of town chips, the guide's email, and the name's note, move into
+ * a panel below the bar, which fades in over a scrim that dims the page while
+ * the three-bar toggle has it open, its rows arriving one after another, and
+ * the toggle's bars turn into a cross. The bar's states are attributes rather
+ * than classes: aria-expanded on the toggle, data-mobile-menu-open on the
+ * links and the scrim, and aria-current on the current page's link.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -789,6 +788,7 @@
 }
 
 /* #endregion menTowUno */
+
 
 
 /* #region menEmaPar */

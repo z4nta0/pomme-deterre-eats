@@ -63,7 +63,7 @@ const norTexFun = ( rawTexStr : string ) => rawTexStr.normalize( 'NFD' ).replace
  *
  * @example
  * ```ts
- * seaPlaFun(PLA_REC_ARR, 'pizza', 'Wheatland', '') // => the Wheatland pizza places
+ * seaPlaFun(PLA_REC_ARR, 'pizza', 'Wheatland', '') // => Wheatland's pizza
  * ```
  *
 */

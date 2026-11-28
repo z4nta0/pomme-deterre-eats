@@ -6,9 +6,9 @@
 import cssModObj from './footer.module.css'; // What: CSS Module Object. Why: The footer is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
-import { AppShaCom   } from './apple-shape.tsx';  // What: Apple Shape Component. Why: The footer map's pin carries the site's apple. How: This draws it inside the pin's own group, which places and sizes it.
-import { BraMarCom   } from './brand-mark.tsx';   // What: Brand Mark Component. Why: The footer's brand opens with the site's mark. How: This draws it beside the name.
-import { Link        } from 'react-router';       // What: Link. Why: The footer's links move between routes without a full page load. How: This renders each one as a router link.
+import { AppShaCom   } from './apple-shape.tsx'; // What: Apple Shape Component. Why: The footer map's pin carries the site's apple. How: This draws it inside the pin's own group, which places and sizes it.
+import { BraMarCom   } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The footer's brand opens with the site's mark. How: This draws it beside the name.
+import { Link        } from 'react-router';      // What: Link. Why: The footer's links move between routes without a full page load. How: This renders each one as a router link.
 import { TOW_NAM_ARR } from '../core/places.ts'; // What: Town Name Array. Why: The footer links to the listing for each town with places in the guide. How: This lists the towns.
 
 // #endregion Imports

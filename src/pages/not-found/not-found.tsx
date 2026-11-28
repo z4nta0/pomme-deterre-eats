@@ -7,7 +7,7 @@ import cssModObj from './not-found.module.css'; // What: CSS Module Object. Why:
 
 
 import { AppPinCom } from './apple-pin.tsx'; // What: Apple Pin Component. Why: The page's picture is an apple on a map pin, for an apple that rolled off the map. How: This draws it.
-import { Link      } from 'react-router';   // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
+import { Link      } from 'react-router';    // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
 
 // #endregion Imports
 
@@ -18,9 +18,9 @@ import { Link      } from 'react-router';   // What: Link. Why: The page's butto
  *
  * @summary
  * The page every unknown address shows, kept out of search: an apple tipping
- * off a map pin, for the name's "apple of the earth", a short message that
- * the page isn't here, and two ways onward, back home and on to the listing. It keeps index.html's description, since
- * search engines never show it.
+ * off a map pin, for the name's "apple of the earth", a short message that the
+ * page isn't here, and two ways onward, back home and on to the listing. It
+ * keeps index.html's description, since search engines never show it.
  *
  * Sections:
  *  - Components

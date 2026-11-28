@@ -71,7 +71,6 @@
 
 
 
-
 /* #region fooInnDiv */
 
 .fooInnDiv { /* What: Footer Inner Div. Why: The footer's content sits in the page's centered column. How: This caps it at the container width with the side gutter, and stacks the top block above the closing row a section's tier apart. */

@@ -15,8 +15,9 @@ import cssModObj from './apple-shape.module.css'; // What: CSS Module Object. Wh
  * @summary
  * The site's apple, for the name's "apple of the earth" and its "eats": a
  * coral apple with a bite out of its left side, a stem, and a green leaf,
- * drawn as an SVG group for another drawing to place, size, and turn. It holds no SVG element of its own, so whatever
- * draws it decides its box and hides it from screen readers.
+ * drawn as an SVG group for another drawing to place, size, and turn. It holds
+ * no SVG element of its own, so whatever draws it decides its box and hides it
+ * from screen readers.
  *
  * Sections:
  *  - Components
