@@ -143,22 +143,35 @@
 
 
 }
+@media ( max-width : 640px ) { /* What: Phone Footer Brand Div. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
+
+
+	.fooBraDiv { /* What: Centered Footer Brand Div. Why: The brand block should sit in the middle of the column, its words still starting at its own left edge. How: This shrinks the block to its content and centers it across the column. */
+
+
+		justify-self : center;
+
+
+	}
+
+
+}
 
 
 /* #region fooBraAnc */
 
-.fooBraAnc { /* What: Footer Brand Anchor. Why: The mark and the name read as one link home, larger than the bar's, so the footer has a presence of its own. How: This sets the mark beside the name in a row, in the extra bold white at Base Plus 3, easing its press and focus. */
+.fooBraAnc { /* What: Footer Brand Anchor. Why: The mark and the name read as one link home, larger than the bar's, so the footer has a presence of its own. How: This sets the mark beside the name in a row, in the extra bold white at Base Plus 3, smaller on a narrow phone, easing its hover and press dims and its focus ring. */
 
 
 	align-items     : center;
-	color           : var( --tex-inv-col );                    /* Text Inverse Color = #ffffff */
-	column-gap      : var( --tie-hor-005 );                    /* Tier Horizontal 5, about 6.268px - 11px */
+	color           : var( --tex-inv-col );                                       /* Text Inverse Color = #ffffff */
+	column-gap      : var( --tie-hor-005 );                                       /* Tier Horizontal 5, about 6.268px - 11px */
 	display         : grid;
-	font-size       : var( --fon-siz-p03 );                    /* Font Size Base Plus 3 ~= 25.572px */
+	font-size       : clamp( var( --fon-siz-p01 ), 5.5vw, var( --fon-siz-p03 ) ); /* Font Size Base Plus 1 ~= 14.572px, Font Size Base Plus 3 ~= 25.572px */ /* What: Brand Size Slope. Why: At its full size the name wrapped onto a second line on a phone. How: This shrinks the brand with the screen below about 465px wide, so the name stays on one line down to 280px, as measured. */
 	font-weight     : 800;
 	grid-auto-flow  : column;
 	justify-content : start;
-	letter-spacing  : calc( var( --cdn-pow-014-rec ) * -1em ); /* Core-Design-Number to the Power of 14 Reciprocal ~= -0.020em */
+	letter-spacing  : calc( var( --cdn-pow-014-rec ) * -1em );                    /* Core-Design-Number to the Power of 14 Reciprocal ~= -0.020em */
 	transition      : opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
@@ -233,6 +246,19 @@
 	grid-area             : fooLinNav;
 	grid-template-columns : auto auto;
 	justify-content       : start;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Footer Links Nav. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
+
+
+	.fooLinNav { /* What: Centered Footer Links Nav. Why: The pair of link columns should sit in the middle of the column, their words still starting at each column's left edge. How: This shrinks the pair to its content and centers it across the column. */
+
+
+		justify-self : center;
+
+
+	}
 
 
 }
@@ -391,6 +417,19 @@
 
 
 }
+@media ( max-width : 640px ) { /* What: Phone Footer Towns Nav. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
+
+
+	.fooTowNav { /* What: Centered Footer Towns Nav. Why: The towns block should sit in the middle of the column, its words still starting at its own left edge. How: This shrinks the block to its content and centers it across the column. */
+
+
+		justify-self : center;
+
+
+	}
+
+
+}
 
 /* What: Footer Column Heading Pointer. Why: The towns row's heading shares the link columns' heading class. How: Its rule sits in the fooColDiv region above. */
 
@@ -428,12 +467,14 @@
 @media ( max-width : 640px ) { /* What: Narrow Footer Bottom Div. Why: The two lines don't fit side by side on a phone. How: This applies 640px wide and below. */
 
 
-	.fooBotDiv { /* What: Stacked Footer Bottom Div. Why: The project note reads best below the copyright. How: This stacks them a piece's tier apart, aligned to the start. */
+	.fooBotDiv { /* What: Stacked Footer Bottom Div. Why: The project note reads best below the copyright, and the fine print closes the centered column. How: This stacks them a piece's tier apart, each line centered with its words centered. */
 
 
 		grid-auto-flow  : row;
-		justify-content : start;
+		justify-content : center;
+		justify-items   : center;
 		row-gap         : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+		text-align      : center;
 
 
 	}
