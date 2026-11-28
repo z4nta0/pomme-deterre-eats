@@ -1,0 +1,566 @@
+
+
+
+/**
+ * footer.module.css = Site Footer Module
+ *
+ * @summary
+ * Styles for SitFooCom: the deep navy footer with generous room above and
+ * below, a layered wave along its top edge, the brand with its tagline and
+ * the note on the name beside two columns of links and a small trail map, a
+ * wrapping row of town links, and a closing row of fine print
+ * below a faint rule. The brand and the columns
+ * sit side by side above 640px wide and stack at 640px and below, where the
+ * closing row stacks too. Its links shift color on hover and dim on press,
+ * and its focus rings draw in the light accent, which holds up on the navy.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region sitFooFoo */
+
+.sitFooFoo { /* What: Site Footer Footer. Why: Every page ends on the same calm, roomy footer. How: This sets the deep navy with the inverse text colors, pads it by the page frame's tier above and below, positions its wave, and sets focus rings to the light accent for the dark surface. */
+
+
+	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Footer Focus Ring Color. Why: The navy focus ring would sink into the footer. How: This hands every link inside the pale lake blue instead. */
+
+	background : var( --bac-inv-col );   /* Background Inverse Color = #0b2340 */
+	isolation  : isolate;                /* What: Footer Stacking Context. Why: The map sits behind the footer's words at a negative layer, which has to stay inside the footer. How: This makes the footer its own stacking context. */
+	color      : var( --tex-inm-col );   /* Text Inverse-Muted Color = #c7d3e0 */
+	padding    : var( --tie-ver-001 ) 0; /* Tier Vertical 1 ~= 104.323px */
+	position   : relative;
+
+
+}
+
+
+/* #region fooWavSvg */
+
+.fooWavSvg { /* What: Footer Wave SVG. Why: The wave rises from the page just above the footer, across its full width. How: This places the stretched drawing on the footer's top edge, about 59px tall, outside its box. */
+
+
+	bottom   : calc( 100% - var( --bor-wid-bas ) ); /* Border Width Base ~= 1.160px */ /* What: Wave Overlap. Why: A wave ending exactly at the footer's edge can leave a hairline seam where the two meet. How: This sinks the wave a hairline into the footer, which covers the seam. */
+	height   : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+	left     : 0;
+	position : absolute;
+	width    : 100%;
+
+
+}
+
+.wavBacPat { /* What: Wave Back Path. Why: The back wave is a step lighter than the footer, giving the edge depth. How: This fills it with the raised navy. */
+
+
+	fill : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
+
+
+}
+
+.wavFroPat { /* What: Wave Front Path. Why: The front wave flows into the footer itself. How: This fills it with the footer's deep navy. */
+
+
+	fill : var( --bac-inv-col ); /* Background Inverse Color = #0b2340 */
+
+
+}
+
+/* #endregion fooWavSvg */
+
+
+
+
+/* #region fooInnDiv */
+
+.fooInnDiv { /* What: Footer Inner Div. Why: The footer's content sits in the page's centered column. How: This caps it at the container width with the side gutter, and stacks the top block above the closing row a section's tier apart. */
+
+
+	display   : grid;
+	margin    : 0 auto;
+	max-width : var( --con-max-wid );   /* Container Maximum Width ~= 1,094.093px */
+	padding   : 0 var( --gut-sid-pad ); /* Gutter Side Padding, about 19.304px - 44.876px */
+	position  : relative;
+	row-gap   : var( --tie-ver-002 );   /* Tier Vertical 2 ~= 59.447px */
+
+
+}
+
+
+/* #region fooTopDiv */
+
+.fooTopDiv { /* What: Footer Top Div. Why: The brand leads on the left, with the link columns and the small map at the right. How: This places the brand in a wide first column, then the links and the map, each a section's tier apart. */
+
+
+	align-items           : start;
+	column-gap            : var( --tie-hor-002 );            /* Tier Horizontal 2, about 33.876px - 59.447px */
+	display               : grid;
+	grid-template-areas   : 'fooBraDiv fooLinNav fooMapSvg';
+	grid-template-columns : 1fr auto auto;
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Footer Top Div. Why: The map drops out on a narrower screen. How: This applies 960px wide and below. */
+
+
+	.fooTopDiv { /* What: Mapless Footer Top Div. Why: The brand and the columns share the row without the map. How: This drops the map's area and column. */
+
+
+		grid-template-areas   : 'fooBraDiv fooLinNav';
+		grid-template-columns : 1fr auto;
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Footer Top Div. Why: The brand and the columns don't fit side by side on a phone. How: This applies 640px wide and below. */
+
+
+	.fooTopDiv { /* What: Stacked Footer Top Div. Why: The links read best below the brand, with a rule between them, since the two centered blocks start at different left edges. How: This stacks the brand, the rule, and the links a heading's tier apart. */
+
+
+		grid-template-areas   : 'fooBraDiv' 'fooTopRul' 'fooLinNav';
+		grid-template-columns : 1fr;
+		row-gap               : var( --tie-ver-003 );                /* Tier Vertical 3 ~= 33.876px */
+
+
+	}
+	.fooTopDiv::before { /* What: Stacked Footer Top Div Rule. Why: A faint rule sets the brand apart from the links below it, as the one above the fine print does. How: This draws the rule across the column in its own grid area, named for what it is, since a pseudo-element has no class to name it after. */
+
+
+		border-top : var( --bor-wid-bas ) solid oklch( from var( --tex-inm-col ) l c h / var( --cdn-pow-007-rec ) ); /* Border Width Base ~= 1.160px, Text Inverse-Muted Color = #c7d3e0 @ 0.140 opacity */
+		content    : '';
+		grid-area  : fooTopRul;
+
+
+	}
+
+
+}
+
+
+/* #region fooBraDiv */
+
+.fooBraDiv { /* What: Footer Brand Div. Why: The brand and its tagline read as one block. How: This stacks them a part's tier apart. */
+
+
+	display   : grid;
+	grid-area : fooBraDiv;
+	row-gap   : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Footer Brand Div. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
+
+
+	.fooBraDiv { /* What: Centered Footer Brand Div. Why: The brand block should sit in the middle of the column, its words still starting at its own left edge. How: This shrinks the block to its content and centers it across the column. */
+
+
+		justify-self : center;
+
+
+	}
+
+
+}
+
+
+/* #region fooBraAnc */
+
+.fooBraAnc { /* What: Footer Brand Anchor. Why: The mark and the name read as one link home, larger than the bar's, so the footer has a presence of its own. How: This sets the mark beside the name in a row, in the extra bold white at Base Plus 3, smaller on a narrow phone, easing its hover and press dims and its focus ring. */
+
+
+	align-items     : center;
+	color           : var( --tex-inv-col );                                       /* Text Inverse Color = #ffffff */
+	column-gap      : var( --tie-hor-005 );                                       /* Tier Horizontal 5, about 6.268px - 11px */
+	display         : grid;
+	font-size       : clamp( var( --fon-siz-p01 ), 5.5vw, var( --fon-siz-p03 ) ); /* Font Size Base Plus 1 ~= 14.572px, Font Size Base Plus 3 ~= 25.572px */ /* What: Brand Size Slope. Why: At its full size the name wrapped onto a second line on a phone. How: This shrinks the brand with the screen below about 465px wide, so the name stays on one line down to 280px, as measured. */
+	font-weight     : 800;
+	grid-auto-flow  : column;
+	justify-content : start;
+	letter-spacing  : calc( var( --cdn-pow-014-rec ) * -1em );                    /* Core-Design-Number to the Power of 14 Reciprocal ~= -0.020em */
+	transition      : opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.fooBraAnc:hover { /* What: Hovered Footer Brand Anchor. Why: The brand link should respond to the pointer. How: This dims it slightly, the press dimming it further. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.fooBraAnc:active { /* What: Pressed Footer Brand Anchor. Why: A press should register before the page changes. How: This dims the brand further while it's held. */
+
+
+	opacity : var( --cdn-pow-002-rec ); /* Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Footer Brand Anchor. Why: Someone who asked for less motion should see the hover, press, and focus switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.fooBraAnc { /* What: Motionless Footer Brand Anchor. Why: The brand's looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.fooEatSpa { /* What: Footer Eats Span. Why: The name's last word carries the brand's coral, as in the bar. How: This sets "Eats" in the light coral, which holds up on the navy. */
+
+
+	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+}
+
+/* #endregion fooBraAnc */
+
+.fooTagPar { /* What: Footer Tagline Paragraph. Why: The tagline says in a line what the guide is. How: This sets it at Base Plus 2 in the quiet pale blue, capped at the small text width. */
+
+
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	max-width : var( --tex-wid-sma ); /* Text Width Small ~= 22.047em */
+
+
+}
+
+.fooSigPar { /* What: Footer Sign-Off Paragraph. Why: The note on the name is an aside under the tagline, quieter than it but easy to read. How: This sets it at the body size in the light coral, capped at the small text width. */
+
+
+	color     : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+	max-width : var( --tex-wid-sma ); /* Text Width Small ~= 22.047em */
+
+
+}
+
+/* #endregion fooBraDiv */
+
+
+
+/* #region fooLinNav */
+
+.fooLinNav { /* What: Footer Links Nav. Why: The two link columns sit side by side. How: This sets them in two columns a section's tier apart. */
+
+
+	column-gap            : var( --tie-hor-002 ); /* Tier Horizontal 2, about 33.876px - 59.447px */
+	display               : grid;
+	grid-area             : fooLinNav;
+	grid-template-columns : auto auto;
+	justify-content       : start;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Footer Links Nav. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
+
+
+	.fooLinNav { /* What: Centered Footer Links Nav. Why: The pair of link columns should sit in the middle of the column, their words still starting at each column's left edge. How: This shrinks the pair to its content and centers it across the column. */
+
+
+		justify-self : center;
+
+
+	}
+
+
+}
+
+
+/* #region fooColDiv */
+
+.fooColDiv { /* What: Footer Column Div. Why: Each column's heading leads its links. How: This stacks the heading above the list a part's tier apart. */
+
+
+	align-content : start;
+	display       : grid;
+	row-gap       : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+
+.fooColHea { /* What: Footer Column Heading. Why: A column's heading labels its links without competing with them. How: This sets it small, bold, uppercase, and spaced in the light coral. */
+
+
+	color          : var( --acs-lig-col );                   /* Accent-Secondary Light Color = #ffb29e */
+	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
+	font-weight    : 800;
+	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
+	line-height    : var( --ver-rhy-p01 );                   /* Vertical Rhythm Base Plus 1 ~= 1.755 */
+	text-transform : uppercase;
+
+
+}
+
+
+/* #region fooLinUno */
+
+.fooLinUno { /* What: Footer Links Unordered. Why: A column's links stack with room to tap each one. How: This drops the list's bullets and stacks its items a piece's tier apart. */
+
+
+	display    : grid;
+	list-style : none;
+	row-gap    : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+.fooLinAnc { /* What: Footer Link Anchor. Why: Each link should read as a link and respond to the pointer without jostling the column. How: This sets it at Base Plus 1 in the pale blue, easing its hover color, press dim, and focus ring. */
+
+
+	color      : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+	transition : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.fooLinAnc:hover { /* What: Hovered Footer Link Anchor. Why: A link should respond to the pointer. How: This brightens it to white. */
+
+
+	color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+
+
+}
+.fooLinAnc:active { /* What: Pressed Footer Link Anchor. Why: A press should register before the page changes. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Footer Link Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.fooLinAnc { /* What: Motionless Footer Link Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion fooLinUno */
+
+/* #endregion fooColDiv */
+
+/* #endregion fooLinNav */
+
+
+
+/* #region fooMapSvg */
+
+.fooMapSvg { /* What: Footer Map SVG. Why: The small map sits beside the link columns, sized so the apple reads. How: This places it in its own grid area, about 183px wide, its height following its shape. */
+
+
+	grid-area : fooMapSvg;
+	width     : calc( var( --ver-rhy-p09 ) * 1rem ); /* Vertical Rhythm Base Plus 9 ~= 183.074px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Footer Map SVG. Why: The map would crowd the brand and the columns on a narrower screen. How: This applies 960px wide and below. */
+
+
+	.fooMapSvg { /* What: Hidden Footer Map SVG. Why: The map is decoration the narrower footer can do without. How: This takes it out of the layout. */
+
+
+		display : none;
+
+
+	}
+
+
+}
+
+.mapConGro { /* What: Map Contours Group. Why: The contour lines should sit quietly on the navy. How: This strokes them in the raised navy, a step off the footer's own, with no fill. */
+
+
+	fill         : none;
+	stroke       : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
+	stroke-width : 3;                    /* What: Contour Stroke Width. Why: The line's width is in the SVG's own drawing space, which scales with the map. How: This sets it in drawing units. */
+
+
+}
+
+.mapTraPat { /* What: Map Trail Path. Why: The trail leads the eye to the apple without shouting. How: This strokes it as round coral dots at a little over half strength, with no fill. */
+
+
+	fill             : none;
+	opacity          : var( --cdn-pow-002-rec ); /* Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
+	stroke           : var( --acc-sec-col );     /* Accent Secondary Color = #f26a4b */
+	stroke-dasharray : 2 18;                     /* What: Trail Dash Pattern. Why: The trail reads as a dotted line, as on the hero's map. How: This sets short dashes, rounded into dots by the line cap, in drawing units. */
+	stroke-linecap   : round;
+	stroke-width     : 7;                        /* What: Trail Stroke Width. Why: The dots should be bolder than the contours. How: This sets the line's width in drawing units. */
+
+
+}
+
+.pinBodPat { /* What: Pin Body Path. Why: The pin stands out softly on the navy. How: This fills it in the pale blue gray. */
+
+
+	fill : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+
+
+}
+
+/* #endregion fooMapSvg */
+
+/* #endregion fooTopDiv */
+
+
+
+/* #region fooTowNav */
+
+.fooTowNav { /* What: Footer Towns Nav. Why: The towns row's heading leads its links. How: This stacks the heading above the row a part's tier apart. */
+
+
+	display : grid;
+	row-gap : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Footer Towns Nav. Why: The footer is a single column on a phone, where a block held to the left leaves the column lopsided. How: This applies at 640px wide and below. */
+
+
+	.fooTowNav { /* What: Centered Footer Towns Nav. Why: The towns block should sit in the middle of the column under the link columns, its words still starting at its own left edge, which a row of towns wrapping across the whole column can't do. How: This caps the block at about the width of the pair of link columns above it, so the towns wrap inside it, and centers it across the column. */
+
+
+		justify-self : center;
+		max-width    : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.516px */
+
+
+	}
+
+
+}
+
+/* What: Footer Column Heading Pointer. Why: The towns row's heading shares the link columns' heading class. How: Its rule sits in the fooColDiv region above. */
+
+.fooTowUno { /* What: Footer Towns Unordered. Why: The towns run across the footer, wrapping onto more lines as they need, each keeping its own width, which grid can't do without fixed tracks. How: This drops the list's bullets and wraps its items a piece's tier apart. */
+
+
+	display    : flex;
+	flex-wrap  : wrap;
+	gap        : var( --tie-ver-005 ) var( --tie-hor-003 ); /* Tier Vertical 5 = 11px, Tier Horizontal 3, about 19.304px - 33.876px */
+	list-style : none;
+
+
+}
+
+/* What: Footer Link Anchor Pointer. Why: The town links share the link columns' link class. How: Its rule sits in the fooLinUno region above. */
+
+/* #endregion fooTowNav */
+
+
+
+/* #region fooBotDiv */
+
+.fooBotDiv { /* What: Footer Bottom Div. Why: The fine print closes the footer, set apart from the links. How: This draws a faint rule above it, padded a section's tier below it, and sets the copyright and the project note at the row's two ends. */
+
+
+	border-top      : var( --bor-wid-bas ) solid oklch( from var( --tex-inm-col ) l c h / var( --cdn-pow-007-rec ) ); /* Border Width Base ~= 1.160px, Text Inverse-Muted Color = #c7d3e0 @ 0.140 opacity */
+	column-gap      : var( --tie-hor-003 );                                                                           /* Tier Horizontal 3, about 19.304px - 33.876px */
+	display         : grid;
+	grid-auto-flow  : column;
+	justify-content : space-between;
+	padding-top     : var( --tie-ver-003 );                                                                           /* Tier Vertical 3 ~= 33.876px */
+
+
+}
+@media ( max-width : 640px ) { /* What: Narrow Footer Bottom Div. Why: The two lines don't fit side by side on a phone. How: This applies 640px wide and below. */
+
+
+	.fooBotDiv { /* What: Stacked Footer Bottom Div. Why: The project note reads best below the copyright, and the fine print closes the centered column. How: This stacks them a piece's tier apart, each line centered with its words centered. */
+
+
+		grid-auto-flow  : row;
+		justify-content : center;
+		justify-items   : center;
+		row-gap         : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+		text-align      : center;
+
+
+	}
+
+
+}
+
+.fooCopPar { /* What: Footer Copyright Paragraph. Why: The fine print reads small and quiet. How: This sets it at the base size. */
+
+
+	font-size : var( --fon-siz-bas ); /* Font Size Base = 1rem */
+
+
+}
+
+
+/* #region fooBuiAnc */
+
+.fooBuiAnc { /* What: Footer Builder Anchor. Why: The builder's link should read as a link within its line. How: This sets it bold in its builder's orange with an underline, easing its hover color, press dim, and focus ring. */
+
+
+	color                 : var( --bui-bra-col );                   /* Builder Brand Color = #f26419 */
+	font-weight           : 700;
+	text-decoration       : underline;
+	text-underline-offset : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.fooBuiAnc:hover { /* What: Hovered Footer Builder Anchor. Why: A link should respond to the pointer. How: This shifts it to white. */
+
+
+	color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+
+
+}
+.fooBuiAnc:active { /* What: Pressed Footer Builder Anchor. Why: A press should register before the new tab opens. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Footer Builder Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.fooBuiAnc { /* What: Motionless Footer Builder Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.visHidSpa { /* What: Visually Hidden Span. Why: The new tab note is for screen reader users only. How: This shrinks the span to a clipped single pixel off to the side, out of view but still read aloud. */
+
+
+	clip-path   : inset( 50% );
+	height      : 1px;
+	overflow    : hidden;
+	position    : absolute;
+	white-space : nowrap;
+	width       : 1px;
+
+
+}
+
+/* #endregion fooBuiAnc */
+
+/* #endregion fooBotDiv */
+
+/* #endregion fooInnDiv */
+
+/* #endregion sitFooFoo */
+
+

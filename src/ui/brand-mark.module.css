@@ -1,0 +1,58 @@
+
+
+
+/**
+ * brand-mark.module.css = Brand Mark Module
+ *
+ * @summary
+ * Styles for BraMarCom: the mark's size, an em square that follows the font
+ * size of the text beside it, and the colors of its navy disc, pale blue
+ * lake and ring, and the apple's stem, read from the color tokens.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region braMarSvg */
+
+.braMarSvg { /* What: Brand Mark SVG. Why: The mark should match the size of the name beside it, and its apple's stem should show on the navy at the mark's small size. How: This sizes it to a square a little larger than the text's own em, and hands the apple a pale coral, thicker stem. */
+
+
+	--app-ste-col : var( --acs-lig-col ); /* Accent Secondary Light Color = #ffb29e */
+	--app-ste-wid : 3.4;                  /* What: Apple Stem Width. Why: The apple is drawn at under half its size here, where its usual stem would thin away. How: This widens the stem, in the apple's own drawing units. */
+
+	height : calc( var( --cdn-pow-002 ) * 1em ); /* Core-Design-Number to the Power of 2 ~= 1.755em */
+	width  : calc( var( --cdn-pow-002 ) * 1em ); /* Core-Design-Number to the Power of 2 ~= 1.755em */
+
+
+}
+
+.marRinCir { /* What: Mark Ring Circle. Why: The ring matches the lake, so the two read as one shape. How: This fills the circle under the disc with the light accent. */
+
+
+	fill : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
+
+
+}
+
+.marDisCir { /* What: Mark Disc Circle. Why: The mark sits on the brand's navy. How: This fills the disc with the accent color. */
+
+
+	fill : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+
+.marWatPat { /* What: Mark Water Path. Why: The lake is the mark's pale blue. How: This fills it with the light accent. */
+
+
+	fill : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
+
+
+}
+
+/* #endregion braMarSvg */
+
+

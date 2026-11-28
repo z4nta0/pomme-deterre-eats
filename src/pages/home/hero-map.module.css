@@ -1,0 +1,148 @@
+
+
+
+/**
+ * hero-map.module.css = Hero Map Module
+ *
+ * @summary
+ * Styles for HerMapCom: the map covers the hero behind its words, taking no
+ * pointer events, with a pale blue lake, contour lines in the strong border
+ * gray, a dotted coral trail, and navy pins with coral dots that drop into
+ * place as the page opens, every color read from the color tokens. At 640px
+ * wide and below, the map centers its lake in the hero.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region herMapSvg */
+
+.herMapSvg { /* What: Hero Map SVG. Why: The map is a backdrop, filling the hero behind its words without catching clicks. How: This covers the hero, which positions it, and lets the pointer pass through. */
+
+
+	height         : 100%;
+	inset          : 0;
+	pointer-events : none;
+	position       : absolute;
+	width          : 100%;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Map SVG. Why: Held to the hero's right edge, the lake slides off a narrow screen's left side. How: This applies at 640px wide and below. */
+
+
+	.herMapSvg { /* What: Centered Hero Map SVG. Why: On a narrow screen the lake should sit in the middle of the hero. How: This sizes the map from the hero's height at the drawing's own shape, starts it at the hero's center line, and pulls it back by the lake's place across the drawing, letting the contour lines past the drawing's edges show, which the hero clips. */
+
+
+		aspect-ratio : 1280 / 520;           /* What: Map Shape. Why: The map's width has to follow its height for the pull back below to land on the lake. How: This is the drawing space's own width over its height. */
+		inset        : 0 auto 0 50%;
+		overflow     : visible;
+		transform    : translateX( -78.3% ); /* What: Lake Centering Shift. Why: The lake's middle sits 1,002 units across the drawing's 1,280. How: This pulls the map back by that share of its own width, so the lake's middle lands on the hero's center line. */
+		width        : auto;
+
+
+	}
+
+
+}
+
+.mapConGro { /* What: Map Contours Group. Why: The contour lines should sit quietly behind the words. How: This strokes them thin in the strong border gray, with no fill. */
+
+
+	fill         : none;
+	stroke       : var( --bor-str-col ); /* Border Strong Color = #c9d3de */
+	stroke-width : 1.5;                  /* What: Contour Stroke Width. Why: The line's width is in the SVG's own drawing space, which scales with the map. How: This sets it in drawing units, a thin line at any size. */
+
+
+}
+
+.mapLakPat { /* What: Map Lake Path. Why: The lake should read as water without competing with the words. How: This fills it with the light accent at a little under half its strength. */
+
+
+	fill : oklch( from var( --acc-lig-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Light Color = #9fc3e8, Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+
+
+}
+
+.mapTraPat { /* What: Map Trail Path. Why: The trail is the map's one bright line. How: This strokes it as round coral dots spaced along the path, with no fill. */
+
+
+	fill             : none;
+	stroke           : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+	stroke-dasharray : 2 12;                 /* What: Trail Dash Pattern. Why: The trail reads as a dotted line. How: This sets short dashes, rounded into dots by the line cap, in the SVG's own drawing units. */
+	stroke-linecap   : round;
+	stroke-width     : 4;                    /* What: Trail Stroke Width. Why: The dots should be bolder than the contours. How: This sets the line's width in drawing units. */
+
+
+}
+
+/* #region mapPinGro */
+
+.mapPinGro { /* What: Map Pin Group. Why: The pins drop into place one after another as the page opens, a small welcome that plays once. How: This plays the drop on each pin, delayed by one stagger step per place in the trail, holding each pin hidden until its turn, its own box the origin of its move. */
+
+
+	animation     : mapPinGroEnterDrop var( --dur-ani-p04 ) var( --mot-ove-eas ) calc( var( --dur-ani-p01 ) * ( var( --pin-ind ) + 2 ) ) backwards; /* Duration Animation Base Plus 4 ~= 486.1ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ), Duration Animation Base Plus 1 ~= 209.1ms, Pin Index, set by each pin's style */
+	transform-box : fill-box;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Map Pin Group. Why: Someone who asked for less motion should see the pins already in place. How: This applies only when the reduced-motion preference is set. */
+
+
+	.mapPinGro { /* What: Still Map Pin Group. Why: The pins should simply be there. How: This turns the drop off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+@keyframes mapPinGroEnterDrop { /* What: Map Pin Group Enter Drop. Why: A pin dropping onto the map reads as marking a spot. How: This fades each pin in from a step above its place, settling with a gentle overshoot. */
+
+
+	from {
+
+
+		opacity   : 0;
+		transform : translateY( calc( var( --spa-ver-p02 ) * -1 ) ); /* Spacing Vertical Base Plus 2 ~= -25.572px */
+
+
+	}
+
+	to {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+
+}
+
+.pinBodPat { /* What: Pin Body Path. Why: The pins are the brand's navy markers. How: This fills each with the accent color. */
+
+
+	fill : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+
+.pinDotCir { /* What: Pin Dot Circle. Why: Each pin's dot is the brand's coral. How: This fills each with the secondary accent. */
+
+
+	fill : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+
+
+}
+
+/* #endregion mapPinGro */
+
+/* #endregion herMapSvg */
+
+

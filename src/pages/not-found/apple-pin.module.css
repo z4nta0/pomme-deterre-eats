@@ -1,0 +1,41 @@
+
+
+
+/**
+ * apple-pin.module.css = Apple Pin Module
+ *
+ * @summary
+ * Styles for AppPinCom: the drawing's size, about 105px tall with its width
+ * following its 60 by 72 shape, the navy of its pin, and the light coral it
+ * hands the apple for its stem.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region appPinSvg */
+
+.appPinSvg { /* What: Apple Pin SVG. Why: The picture leads the page without crowding its heading. How: This sets it about 105px tall, its width following its shape, and hands the apple its stem color. */
+
+
+	--app-ste-col : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */ /* What: Apple Stem Color. Why: The apple's navy stem would sink into the pin's navy head. How: This hands the apple the light coral for its stem. */
+
+	aspect-ratio : 60 / 72;
+	height       : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+
+
+}
+
+.pinBodPat { /* What: Pin Body Path. Why: The pin is the brand's navy marker. How: This fills it with the accent color. */
+
+
+	fill : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+
+/* #endregion appPinSvg */
+
+
