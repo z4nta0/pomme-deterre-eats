@@ -380,6 +380,7 @@ function ConPagCom () : React.JSX.Element {
 											name='name'
 
 											autoComplete='name'
+											placeholder='John'
 											required
 											type='text'
 											value={ forDatObj.name }
@@ -407,6 +408,7 @@ function ConPagCom () : React.JSX.Element {
 											name='email'
 
 											autoComplete='email'
+											placeholder='you@example.com'
 											required
 											type='email'
 											value={ forDatObj.email }
@@ -473,6 +475,7 @@ function ConPagCom () : React.JSX.Element {
 										name='place'
 
 										autoComplete='organization'
+										placeholder="The place's name"
 										type='text'
 										value={ forDatObj.place }
 

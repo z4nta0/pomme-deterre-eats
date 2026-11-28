@@ -308,7 +308,8 @@
 
 
 }
-.forConTex::placeholder { /* What: Form Control Textarea Placeholder. Why: The hint should read clearly but stay quieter than typed words. How: This sets it in the muted gray. */
+.forConInp::placeholder,
+.forConTex::placeholder { /* What: Form Control Fields Placeholder. Why: Each box's example or hint should read clearly but stay quieter than typed words. How: This sets it in the muted gray. */
 
 
 	color : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
