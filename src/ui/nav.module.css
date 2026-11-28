@@ -183,7 +183,7 @@
 
 /* #region navBraAnc */
 
-.navBraAnc { /* What: Navigation Brand Anchor. Why: The mark and the name read as one link home. How: This sets the mark beside the name in a row, in the extra bold navy at Base Plus 2, with no underline, easing its press and focus. */
+.navBraAnc { /* What: Navigation Brand Anchor. Why: The mark and the name read as one link home. How: This sets the mark beside the name in a row, in the extra bold navy at Base Plus 2, with no underline, easing its hover and press dims and its focus ring. */
 
 
 	align-items     : center;
@@ -200,10 +200,17 @@
 
 
 }
-.navBraAnc:active { /* What: Pressed Navigation Brand Anchor. Why: A press should register before the page changes. How: This dims the brand slightly while it's held, as every text link does on press. */
+.navBraAnc:hover { /* What: Hovered Navigation Brand Anchor. Why: The brand link should respond to the pointer in a way the eye can see. How: This dims the mark and the name slightly, the press dimming them further. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.navBraAnc:active { /* What: Pressed Navigation Brand Anchor. Why: A press should register before the page changes. How: This dims the brand further while it's held. */
+
+
+	opacity : var( --cdn-pow-002-rec ); /* Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
 
 
 }
@@ -220,41 +227,10 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Navigation Brand Anchor. Why: Someone who asked for less motion should see the press and focus switch at once. How: This applies only when the reduced-motion preference is set. */
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Navigation Brand Anchor. Why: Someone who asked for less motion should see the hover, press, and focus switch at once. How: This applies only when the reduced-motion preference is set. */
 
 
-	.navBraAnc { /* What: Motionless Navigation Brand Anchor. Why: The press and focus looks should simply switch. How: This turns the transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-
-/* #region braNamSpa */
-
-.braNamSpa { /* What: Brand Name Span. Why: The name should show the brand link responds to the pointer. How: This eases its color, which deepens on hover. */
-
-
-	transition : color var( --dur-tra-p01 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
-
-
-}
-.navBraAnc:hover .braNamSpa { /* What: Hovered Brand Name Span. Why: The brand link should respond to the pointer, and the name is what shows it. How: This deepens the name to the hover navy while the link is hovered. */
-
-
-	color : var( --acc-hov-col ); /* Accent Hover Color = #0b2340 */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Brand Name Span. Why: Someone who asked for less motion should see the color switch at once. How: This applies only when the reduced-motion preference is set. */
-
-
-	.braNamSpa { /* What: Motionless Brand Name Span. Why: The hover color should simply switch. How: This turns the transition off. */
+	.navBraAnc { /* What: Motionless Navigation Brand Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
 
 
 		transition : none;
@@ -272,8 +248,6 @@
 
 
 }
-
-/* #endregion braNamSpa */
 
 /* #endregion navBraAnc */
 
@@ -340,10 +314,10 @@
 
 
 }
-.navTogBut:hover .togBarSpa { /* What: Hovered Toggle Bar Span. Why: The toggle should respond to the pointer, and its bars are what shows it. How: This deepens every bar to the hover navy while the button is hovered. */
+.navTogBut:hover .togBarSpa { /* What: Hovered Toggle Bar Span. Why: The toggle should respond to the pointer, and its bars are what shows it. How: This turns every bar the dark coral while the button is hovered, as the bar's links turn. */
 
 
-	background : var( --acc-hov-col ); /* Accent Hover Color = #0b2340 */
+	background : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
 
 
 }

@@ -289,7 +289,7 @@ function NavBarCom () : React.JSX.Element {
 
 						<BraMarCom />{ /* What: Brand Mark Component. Why: The brand opens with the site's mark. How: This draws the mark, hidden from screen readers, so the link is announced by the name alone. */ }
 
-						<span className={ cssModObj.braNamSpa }>Lake Pomme de Terre <span className={ cssModObj.braEatSpa }>Eats</span></span>{ /* What: Brand Name Span Element. Why: The bar names the site, its last word in the brand's coral. How: This shows the name beside the mark, with "Eats" in a span of its own. */ }
+						<span>Lake Pomme de Terre <span className={ cssModObj.braEatSpa }>Eats</span></span>{ /* What: Brand Name Span Element. Why: The bar names the site, its last word in the brand's coral. How: This shows the name beside the mark, with "Eats" in a span of its own. */ }
 
 
 					</NavLink>
