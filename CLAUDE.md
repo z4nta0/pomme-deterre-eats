@@ -327,10 +327,8 @@ src/
 - **The user's curation of the listings**, before launch.
 - **The other places' pages**, in the listing's order, one branch each,
   each verified by the user first.
-- **For the user to confirm on 254 Cafe's page**: the side orders' prices,
-  read off a curled page, and whether its burgers are still half-pound
-  ones, since the menu's heading looks struck through. The user gave the
-  prices the menu photo hid on 2026-11-29.
+- **254 Cafe's page is confirmed**: the user checked every price and that
+  its burgers are half-pound ones on 2026-11-29.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
