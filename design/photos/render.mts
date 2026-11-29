@@ -20,9 +20,10 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
  * this folder, one folder per place, which git ignores since they're large.
  * Each row of PHO_REC_ARR names an original, where its copy goes under
  * src/assets/places, and the size the copy is cut to: the original is
- * cropped about its center to that shape, scaled down to that size, three
- * times the largest size the site shows it at and never larger than the
- * original, and encoded as WebP at 0.85 quality. The originals are JPEGs,
+ * cropped to that shape, across its middle and as far down as the row says,
+ * scaled down to that size, three times the largest size the site shows it
+ * at and never larger than the original, and encoded as WebP at 0.85
+ * quality. The originals are JPEGs,
  * logos included, so each is encoded as a photograph. Run it with npm run
  * photos whenever a photo is added or replaced, or a display size changes; a
  * row whose original isn't on this machine is skipped with a message, since
@@ -44,7 +45,7 @@ const OUT_DIR_STR = fileURLToPath( new URL( '../../src/assets/places/', import.m
 const PHO_DIR_STR = fileURLToPath( new URL( './', import.meta.url ) );                       // What: Photo Directory String. Why: The originals live in folders beside this script. How: This resolves this script's own folder.
 const WEB_QUA_NUM = 0.85;                                                                    // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality every copy is encoded at.
 
-type PhoRecTyp = { heiNum : number, outStr : string, souStr : string, widNum : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same four facts. How: This names its copy's height and width in pixels, its copy's file name, and its original's path under this folder.
+type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, and its original's path under this folder.
 
 // #region PHO_REC_ARR
 
@@ -55,6 +56,9 @@ type PhoRecTyp = { heiNum : number, outStr : string, souStr : string, widNum : n
  * Every photo the places' pages show. Every row shares the PhoRecTyp shape,
  * so its fields carry no comments of their own:
  *
+ * - `focNum` (Number): Focus Number, where the crop sits down the original,
+ *   from 0 for its top to 1 for its bottom, 0.5 being its middle.
+ *
  * - `heiNum` (Number): Height Number, the copy's height in pixels.
  *
  * - `outStr` (String): Output String, the copy's file name under
@@ -62,8 +66,9 @@ type PhoRecTyp = { heiNum : number, outStr : string, souStr : string, widNum : n
  *
  * - `souStr` (String): Source String, the original's path under this folder.
  *
- * - `widNum` (Number): Width Number, the copy's width in pixels, three times
- *   the largest width the site shows it at, rounded down.
+ * - `widNum` (Number): Width Number, the copy's width in pixels, at most
+ *   three times the largest width the site shows it at, and never wider than
+ *   the original.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -72,24 +77,50 @@ type PhoRecTyp = { heiNum : number, outStr : string, souStr : string, widNum : n
 const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every photo is rebuilt from one list. How: Each row names an original, its copy, and the size the copy is cut to.
 
 
-	{ // What: 254 Cafe Front Row. Why: 254 Cafe's hero shows the front of the cafe. How: This cuts the photo to the 4 by 3 frame the hero shows it in, at three times its largest shown width of about 425px.
+	{ // What: 254 Cafe Front Row. Why: 254 Cafe's hero fills its band with the front of the cafe. How: This cuts the photo to a band twice as wide as it's tall at the original's full width, set high enough to keep the whole sign.
 
 
-		heiNum : 957,
+		focNum : 0.15,
+		heiNum : 1193,
 		outStr : '254-cafe-front.webp',
-		souStr : '254-cafe/254 Cafe Banner Photo.jpg',
-		widNum : 1276
+		souStr : '254-cafe/254 Cafe Banner Photo Upscaled.jpg',
+		widNum : 2386
 
 
 	},
 
-	{ // What: 254 Cafe Logo Row. Why: 254 Cafe's hero shows its round logo. How: This cuts the logo to a square at three times its largest shown width of about 138px.
+	{ // What: 254 Cafe Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		heiNum : 414,
+		focNum : 0.15,
+		heiNum : 640,
+		outStr : '254-cafe-front-small.webp',
+		souStr : '254-cafe/254 Cafe Banner Photo Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: 254 Cafe Logo Row. Why: 254 Cafe's hero and About section show its round logo. How: This cuts the logo to a square at three times its largest shown width of about 242px.
+
+
+		focNum : 0.5,
+		heiNum : 726,
 		outStr : '254-cafe-logo.webp',
 		souStr : '254-cafe/254 Cafe Logo.jpg',
-		widNum : 414
+		widNum : 726
+
+
+	},
+
+	{ // What: 254 Cafe Logo Small Row. Why: 254 Cafe's card shows its logo as a small badge, which shouldn't download the page's copy. How: This cuts the logo to a square at three times the badge's width of about 59px.
+
+
+		focNum : 0.5,
+		heiNum : 178,
+		outStr : '254-cafe-logo-small.webp',
+		souStr : '254-cafe/254 Cafe Logo.jpg',
+		widNum : 178
 
 
 	}
@@ -125,7 +156,7 @@ for ( const phoRecObj of PHO_REC_ARR ) { // What: Photo Loop. Why: Each photo is
 
 
 
-	const webB64Str = await draPagObj.evaluate( async ( [ souDatStr, tarHeiNum, tarWidNum, webQuaNum ] ) => { // What: WebP Base64 String. Why: The canvas lives in the page, so the finished photo comes back as text. How: This runs the drawing in the page and returns the WebP as base64.
+	const webB64Str = await draPagObj.evaluate( async ( [ souDatStr, tarFocNum, tarHeiNum, tarWidNum, webQuaNum ] ) => { // What: WebP Base64 String. Why: The canvas lives in the page, so the finished photo comes back as text. How: This runs the drawing in the page and returns the WebP as base64.
 
 
 		const souImaEle = new Image(); // What: Source Image Element. Why: The original has to be decoded before it's drawn. How: This loads it from its base64 data.
@@ -154,14 +185,14 @@ for ( const phoRecObj of PHO_REC_ARR ) { // What: Photo Loop. Why: Each photo is
 		finCotObj.imageSmoothingQuality = 'high'; // What: Smoothing Quality Assignment. Why: A photo scaled down in one step should stay smooth. How: This asks for the browser's best resampling.
 
 
-		finCotObj.drawImage( souImaEle, ( souImaEle.naturalWidth - croWidNum ) / 2, ( souImaEle.naturalHeight - croHeiNum ) / 2, croWidNum, croHeiNum, 0, 0, tarWidNum, tarHeiNum ); // What: Photo Draw Call. Why: This draws the copy itself. How: This draws the centered crop of the original across the whole canvas.
+		finCotObj.drawImage( souImaEle, ( souImaEle.naturalWidth - croWidNum ) / 2, ( souImaEle.naturalHeight - croHeiNum ) * tarFocNum, croWidNum, croHeiNum, 0, 0, tarWidNum, tarHeiNum ); // What: Photo Draw Call. Why: This draws the copy itself. How: This draws the crop of the original, centered across and set down it by the focus, over the whole canvas.
 
 
 
 		return finCanEle.toDataURL( 'image/webp', webQuaNum ).split( ',' )[ 1 ]; // What: WebP Data Return. Why: The bytes have to leave the page as text. How: This encodes the canvas as WebP at the given quality and returns its base64 part.
 
 
-	}, [ souB64Str, phoRecObj.heiNum, phoRecObj.widNum, WEB_QUA_NUM ] as const ); // What: Drawing Arguments. Why: The page can't read this script's variables. How: This hands the original's data, the copy's size, and the quality into the page. // What: Type Assertion Note. Why: Without it the array widens to one mixed type, so the page function's destructured parameters lose their own types. How: as const keeps it a readonly tuple, so each parameter is typed by its position.
+	}, [ souB64Str, phoRecObj.focNum, phoRecObj.heiNum, phoRecObj.widNum, WEB_QUA_NUM ] as const ); // What: Drawing Arguments. Why: The page can't read this script's variables. How: This hands the original's data, the crop's place, the copy's size, and the quality into the page. // What: Type Assertion Note. Why: Without it the array widens to one mixed type, so the page function's destructured parameters lose their own types. How: as const keeps it a readonly tuple, so each parameter is typed by its position.
 
 	const webBufObj = Buffer.from( webB64Str, 'base64' ); // What: WebP Buffer Object. Why: The file is written as bytes, not text. How: This decodes the base64 WebP into a buffer.
 

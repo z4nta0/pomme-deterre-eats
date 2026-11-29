@@ -3,11 +3,10 @@
 
 // #region Imports
 
-import cssModObj from './place-detail.module.css';                 // What: CSS Module Object. Why: The page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
-import tffFroUrl from '../../assets/places/254-cafe-front.webp';   // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of its front. How: Vite resolves this to the photo's hashed address.
-import tffLogUrl from '../../assets/places/254-cafe-logo.webp';    // What: Two-Five-Four Logo URL. Why: 254 Cafe's hero shows its logo. How: Vite resolves this to the logo's hashed address.
+import cssModObj from './place-detail.module.css'; // What: CSS Module Object. Why: The page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
+import { imaLooFun    } from '../../ui/place-images.ts';      // What: Images Lookup Function. Why: The page shows the place's photo and logo where the guide has them. How: This finds them by the place's slug.
 import { Link         } from 'react-router';                  // What: Link. Why: The page's links to the guide's own pages move without a full page load. How: This renders each as a router link.
 import { mapHreFun    } from '../../utils/links.ts';          // What: Map Hypertext-Reference Function. Why: The directions buttons open a map search. How: This builds that search's address from the place's address.
 import { NotFouCom    } from '../not-found/not-found.tsx';    // What: Not Found Component. Why: An address for a place with no page shouldn't show an empty one. How: The page renders the 404 page in its place.
@@ -32,11 +31,12 @@ import type { PlaRecTyp } from '../../core/places.ts';        // What: Place Rec
  *
  * @summary
  * A place's own page, at /places/ and its slug: a hero with its name, kinds,
- * address, phone, links, logo, and a photo of its front, then its menu, a
- * Visit section with its address, directions, and hours, and an About section.
- * The page wears the place's colors, which the app root sets, and carries its
- * own title, description, canonical link, and structured data. A slug with no
- * page shows the 404 page.
+ * address, phone, hours, links, and logo over a photo of its front, then its
+ * menu, a Visit section with a map, its address, directions, and hours for
+ * each day, and an About section beside its logo. The page wears the place's
+ * colors, which the app root sets, and carries its own title, description,
+ * canonical link, and structured data. A slug with no page shows the 404
+ * page.
  *
  * Sections:
  *  - Constants
@@ -53,9 +53,7 @@ import type { PlaRecTyp } from '../../core/places.ts';        // What: Place Rec
 
 const LIV_URL_STR = 'https://pommedeterreeats.com'; // What: Live URL String. Why: A canonical link and structured data name the live site. How: This is its address, with no closing slash.
 
-type PlaImaTyp = { froUrlStr : string, logUrlStr : string }; // What: Place Images Type. Why: A place's hero shows a photo of its front and its logo. How: This types the two images' addresses.
-
-const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { '254-cafe' : { froUrlStr : tffFroUrl, logUrlStr : tffLogUrl } }; // What: Place Images Object. Why: A place's hero shows its photo and logo where the guide has them. How: This maps a place's slug to its two images.
+const DAY_NAM_ARR = [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ]; // What: Day Name Array. Why: The Visit section lists a place's hours for each day of the week. How: This names the days in the order the list shows them.
 
 // #endregion Constants
 
@@ -256,13 +254,17 @@ type DbcProTyp = { plaDetObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Deta
  * DetBodCom = Detail Body Component
  *
  * @summary
- * Renders a place's page from its detail and its listing record. The hero sets
- * the place's words beside its photo and logo above 640px wide and under them
- * at 640px and below, and the Visit section's two panels sit side by side
- * above 640px and stack at 640px and below. A phone number, a Facebook page, a
- * website, and a notice each show only when the place has one. Links that
- * leave the site open in a new tab that can't reach back to this one, and say
- * so to screen readers.
+ * Renders a place's page from its detail and its listing record. The hero
+ * sets the place's words over a photo of its front, the photo filling the
+ * band behind them above 640px wide and sitting above them at 640px and
+ * below, with the logo beside the words above 960px and over them at 960px
+ * and below. The Visit section's two panels sit side by side above 960px
+ * and stack at 960px and below, and the About section sets the logo beside
+ * its text above 640px and over it at 640px and below. A phone number, a
+ * Facebook page, a website, a notice, and the pictures each show only when
+ * the place has them. Links that leave the site open in a new tab that
+ * can't reach back to this one, and say so to screen readers. The hours
+ * list marks the visitor's own today.
  *
  * When the address arrives with a section's ID as its hash, the page waits
  * for the fonts, jumps to that section, and replaces the address with the
@@ -320,8 +322,13 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const adrObj    = plaDetObj.adrObj;                                                                             // What: Address Object. Why: The address is shown in several places and read in parts. How: This holds the place's address parts.
 	const adrLinStr = `${ adrObj.strStr }, ${ adrObj.locStr }, ${ adrObj.regStr } ${ adrObj.posStr }`;              // What: Address Line String. Why: The hero and the map link give the address on one line. How: This joins the street, the town, the state, and the ZIP code.
 	const canUrlStr = `${ LIV_URL_STR }/places/${ plaRecObj.sluStr }`;                                              // What: Canonical URL String. Why: Search engines should index the page at one address. How: This joins the live site, the listing's path, and the place's slug.
+	const houSumStr = plaDetObj.houArr.map( ( houRowObj ) => `${ houRowObj.labStr }, ${ houRowObj.timStr }` ).join( '; ' ); // What: Hours Summary String. Why: The hero says at a glance when the place is open. How: This joins each run of days with its times.
 	const kinLinStr = [ ...plaRecObj.tagArr, `${ adrObj.locStr }, ${ adrObj.regStr }` ].join( ' · ' );              // What: Kinds Line String. Why: The hero says what kind of place this is and where. How: This joins the place's kinds and its town and state with dots.
-	const plaImaObj = Object.hasOwn( PLA_IMA_OBJ, plaRecObj.sluStr ) ? PLA_IMA_OBJ[ plaRecObj.sluStr ] : undefined; // What: Place Images Object. Why: Only some places have a photo and a logo. How: This reads the place's images from the table, or holds undefined.
+	const plaImaObj = imaLooFun( plaRecObj.sluStr );                                                                // What: Place Images Object. Why: Only some places have a photo and a logo. How: This looks the place's images up by its slug, or is undefined.
+
+	const mapUrlStr = `https://www.google.com/maps?q=${ encodeURIComponent( `${ plaRecObj.namStr }, ${ adrLinStr }` ) }&output=embed`; // What: Map URL String. Why: The Visit section shows the place on a map. How: This builds the address of Google's embeddable map, searching for the place's name and address.
+	const todNamStr = DAY_NAM_ARR[ ( new Date().getDay() + 6 ) % 7 ];                                                                // What: Today Name String. Why: The hours list marks today's row. How: This reads the visitor's day of the week, which counts from Sunday, and shifts it to the list's Monday-first order.
+	const weeRowArr = DAY_NAM_ARR.map( ( dayNamStr ) => ( { dayStr : dayNamStr, timStr : plaDetObj.houArr.find( ( houRowObj ) => houRowObj.dayArr.includes( dayNamStr ) )?.timStr ?? 'Closed' } ) ); // What: Week Row Array. Why: The hours list shows every day of the week, closed days included. How: This pairs each day with the times of the run that holds it, or with "Closed".
 
 	const ldjDatObj = { // What: Linked-Data-JSON Data Object. Why: Search engines read a restaurant's details from structured data, which ties the page to searches near the lake. How: This describes the place as a Restaurant with what the page itself shows: its name, address, phone, hours, menu, and Facebook page.
 
@@ -382,10 +389,48 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 				className={ cssModObj.detHerSec }
 
 				aria-labelledby='detHerHea'
-			>{ /* What: Detail Hero Section Element. Why: The page opens by saying which place this is and how to reach it. How: This sets the place's words and its logo on a band in its main color, named by its heading. */ }
+			>{ /* What: Detail Hero Section Element. Why: The page opens by saying which place this is and how to reach it. How: This sets the place's words and logo over a photo of its front on a band in its main color, named by its heading. */ }
 
 
-				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's content sits in the page's centered column. How: This sets the words beside the place's pictures above 640px wide and under them at 640px and below. */ }
+				{ plaImaObj && ( // What: Front Photo Check. Why: Only some places have a photo of their front. How: This renders the photo when the place has one.
+
+
+					<img
+						className={ cssModObj.herFroIma }
+
+						height={ 1193 } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the height the photo script cuts every front photo to.
+						sizes='100vw'
+						src={ plaImaObj.froUrlStr }
+						srcSet={ `${ plaImaObj.frsUrlStr } 1280w, ${ plaImaObj.froUrlStr } 2386w` } // What: Front Image Sources. Why: A narrow screen shouldn't download the full-width photo. How: This offers the smaller copy beside the full one, each with its width, and the browser picks by the screen.
+						width={ 2386 } // What: Front Image Width. Why: The page shouldn't shift while the photo loads. How: This gives the width the photo script cuts every front photo to.
+
+						alt={ plaDetObj.froStr ?? '' } // What: Front Image Alt. Why: Anyone who can't see the photo should hear what it shows. How: This reads the place's description of it, or leaves the photo unannounced where there's none.
+					/> // What: Hero Front Image Element. Why: A photo of the place's front helps a visitor spot it from the road. How: This fills the band behind the words above 640px wide, and sits as a strip above them at 640px and below.
+
+
+				) }
+
+
+
+				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's content sits in the page's centered column, over the photo. How: This sets the logo beside the words above 960px wide and over them at 960px and below. */ }
+
+
+					{ plaImaObj && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the logo when the place has one.
+
+
+						<img
+							className={ cssModObj.herLogIma }
+
+							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
+							src={ plaImaObj.logUrlStr }
+							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
+
+							alt={ `${ plaRecObj.namStr } logo` }
+						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo as a round badge beside the words.
+
+
+					) }
+
 
 
 					<div className={ cssModObj.herTexDiv }>{ /* What: Hero Text Div Element. Why: The hero's words read as one block. How: This stacks the kinds, the name, the tagline, the facts, and the buttons. */ }
@@ -407,6 +452,8 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 							<li>{ adrLinStr }</li>{ /* What: Hero Address Item Element. Why: A visitor needs to know where the place is. How: This shows the address on one line. */ }
+
+							<li>Open { houSumStr }</li>{ /* What: Hero Hours Item Element. Why: A visitor checks when the place is open before anything else. How: This shows each run of days with its times on one line. */ }
 
 							{ plaRecObj.phoStr && ( // What: Phone Item Check. Why: Only a place with a phone number can be called. How: This renders the number when the place has one.
 
@@ -503,40 +550,6 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 					</div>
 
 
-
-					{ plaImaObj && ( // What: Images Check. Why: Only some places have a photo and a logo. How: This renders the hero's pictures when the place has them.
-
-
-						<div className={ cssModObj.herMedDiv }>{ /* What: Hero Media Div Element. Why: The place's front and its logo show the visitor what to look for from the road. How: This holds the photo with the logo set over its lower corner, beside the words above 640px wide and above them at 640px and below. */ }
-
-
-							<img
-								className={ cssModObj.herFroIma }
-
-								height={ 957 } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the height the photo script cuts every front photo to.
-								src={ plaImaObj.froUrlStr }
-								width={ 1276 } // What: Front Image Width. Why: The page shouldn't shift while the photo loads. How: This gives the width the photo script cuts every front photo to.
-
-								alt={ plaDetObj.froStr ?? '' } // What: Front Image Alt. Why: Anyone who can't see the photo should hear what it shows. How: This reads the place's description of it, or leaves the photo unannounced where there's none.
-							/>{ /* What: Hero Front Image Element. Why: A photo of the place's front helps a visitor spot it. How: This shows the photo in a frame with rounded corners. */ }
-
-							<img
-								className={ cssModObj.herLogIma }
-
-								height={ 414 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
-								src={ plaImaObj.logUrlStr }
-								width={ 414 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
-
-								alt={ `${ plaRecObj.namStr } logo` }
-							/>{ /* What: Hero Logo Image Element. Why: The place's own logo marks its page. How: This shows the logo as a round badge over the photo's lower corner. */ }
-
-
-						</div>
-
-
-					) }
-
-
 				</div>
 
 
@@ -597,111 +610,202 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 
-				<div className={ cssModObj.visGriDiv }>{ /* What: Visit Grid Div Element. Why: Where the place is and when it's open read as two panels. How: This sets them side by side above 640px wide and one above the other at 640px and below. */ }
+				<div className={ cssModObj.visGriDiv }>{ /* What: Visit Grid Div Element. Why: Where the place is and when it's open read as two panels. How: This sets them side by side above 960px wide and one above the other at 960px and below. */ }
 
 
-					<div className={ cssModObj.visPanDiv }>{ /* What: Visit Panel Div Element. Why: The address and the way there read as one panel. How: This stacks the title, the address, the directions button, and the phone line on a white panel. */ }
+					<div className={ cssModObj.visPanDiv }>{ /* What: Visit Panel Div Element. Why: The map, the address, and the ways there read as one panel. How: This sets a titled band over the panel's body, on a white panel edged in the place's main color. */ }
 
 
-						<h3 className={ cssModObj.panTitHea }>Find it</h3>{ /* What: Panel Title Heading Element. Why: The panel says what it holds. How: This titles it "Find it". */ }
+						<h3 className={ cssModObj.panTitHea }>{ /* What: Panel Title Heading Element. Why: The panel says what it holds, in the place's main color. How: This titles it "Find it" beside a map pin, in white on the band. */ }
 
-						<address className={ cssModObj.visAdrAdd }>{ adrObj.strStr }<br />{ adrObj.locStr }, { adrObj.regStr } { adrObj.posStr }</address>{ /* What: Visit Address Address Element. Why: The address is the place's contact detail. How: This shows the street on one line and the town, state, and ZIP code on the next. */ }
 
-						<a
-							className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncSolid } `}
+							<svg
+								className={ cssModObj.panIcoSvg }
 
-							href={ mapHreFun( adrLinStr ) }
-							rel='noopener noreferrer'
-							target='_blank'
-						>Get directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Button Base Anchor Solid Element. Why: The map is the panel's main action. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers. */ }
+								viewBox='0 0 24 24'
 
-						{ plaRecObj.phoStr && <p className={ cssModObj.visPhoPar }>Or call <a className={ cssModObj.visPhoAnc } href={ telHreFun( plaRecObj.phoStr ) }>{ plaRecObj.phoStr }</a></p> }{ /* What: Visit Phone Paragraph Element. Why: A visitor may want to call for the way or to check the place is open. How: This shows the number as a tel: link when the place has one. */ }
+								aria-hidden='true'
+							>{ /* What: Panel Icon SVG Element. Why: A map pin says at a glance that the panel is about where the place is. How: This draws the pin, hidden from screen readers as decoration. */ }
+
+
+								<path d='M12 22s7-7.6 7-13a7 7 0 0 0-14 0c0 5.4 7 13 7 13zm0-10.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z' />{ /* What: Icon Pin Path Element. Why: The icon is a map pin. How: This draws the pin's teardrop with a round hole in its head. */ }
+
+
+							</svg>
+
+							Find it
+
+							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals. */ }
+
+
+						</h3>
+
+
+
+						<div className={ cssModObj.panBodDiv }>{ /* What: Panel Body Div Element. Why: The panel's content sits under its band. How: This stacks the map, the address, and the buttons. */ }
+
+
+							<iframe
+								className={ cssModObj.visMapIfr }
+
+								loading='lazy'
+								referrerPolicy='no-referrer-when-downgrade'
+								src={ mapUrlStr }
+
+								title={ `Map showing ${ plaRecObj.namStr }` }
+							/>{ /* What: Visit Map Iframe Element. Why: A map shows where the place sits better than an address alone. How: This embeds Google's map of the place, loaded only as it nears the screen, sending Google the page's address as its embed asks, and titled for screen readers. */ }
+
+							<address className={ cssModObj.visAdrAdd }>{ adrObj.strStr }<br />{ adrObj.locStr }, { adrObj.regStr } { adrObj.posStr }</address>{ /* What: Visit Address Address Element. Why: The address is the place's contact detail. How: This shows the street on one line and the town, state, and ZIP code on the next. */ }
+
+
+
+							<div className={ cssModObj.panActDiv }>{ /* What: Panel Actions Div Element. Why: Directions and a call are the two things a visitor does from here. How: This sets the buttons in a row that wraps. */ }
+
+
+								<a
+									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncSolid } `}
+
+									href={ mapHreFun( adrLinStr ) }
+									rel='noopener noreferrer'
+									target='_blank'
+								>Get directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Button Base Anchor Solid Element. Why: The way there is the panel's main action. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers. */ }
+
+								{ plaRecObj.phoStr && ( // What: Call Button Check. Why: Only a place with a phone number can be called. How: This renders the call button when the place has a number.
+
+
+									<a
+										className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncGhost } `}
+
+										href={ telHreFun( plaRecObj.phoStr ) }
+
+										aria-label={ `Call ${ plaRecObj.namStr } at ${ plaRecObj.phoStr }` } // What: Call Label. Why: The button's word alone doesn't say whom it calls. How: This names the place and the number.
+									>Call</a> // What: Button Base Anchor Ghost Element. Why: A visitor may want to call for the way or to check the place is open. How: This links to the number's tel: address, set as an outlined button.
+
+
+								) }
+
+
+							</div>
+
+
+						</div>
 
 
 					</div>
 
 
 
-					<div className={ cssModObj.visPanDiv }>{ /* What: Visit Panel Div Element. Why: The hours read as one panel. How: This stacks the title, the regular hours, and any notice on a white panel. */ }
+					<div className={ cssModObj.visPanDiv }>{ /* What: Visit Panel Div Element. Why: The hours read as one panel. How: This sets a titled band over the panel's body, on a white panel edged in the place's main color. */ }
 
 
-						<h3 className={ cssModObj.panTitHea }>Hours</h3>{ /* What: Panel Title Heading Element. Why: The panel says what it holds. How: This titles it "Hours". */ }
+						<h3 className={ cssModObj.panTitHea }>{ /* What: Panel Title Heading Element. Why: The panel says what it holds, in the place's main color. How: This titles it "Hours" beside a clock, in white on the band. */ }
+
+
+							<svg
+								className={ cssModObj.panIcoSvg }
+
+								viewBox='0 0 24 24'
+
+								aria-hidden='true'
+							>{ /* What: Panel Icon SVG Element. Why: A clock says at a glance that the panel is about when the place is open. How: This draws the clock, hidden from screen readers as decoration. */ }
+
+
+								<path d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 4.5v5.1l3.6 2.1-1 1.7L11 12.7V6.5z' />{ /* What: Icon Clock Path Element. Why: The icon is a clock. How: This draws a disc with its two hands cut out. */ }
+
+
+							</svg>
+
+							Hours
+
+							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals. */ }
+
+
+						</h3>
 
 
 
-						<dl className={ cssModObj.houLisDes }>{ /* What: Hours List Description Element. Why: Hours pair days with times. How: This sets each run of days beside its times. */ }
+						<div className={ cssModObj.panBodDiv }>{ /* What: Panel Body Div Element. Why: The panel's content sits under its band. How: This stacks the week's hours above any notice. */ }
 
 
-							{ plaDetObj.houArr.map( ( houRowObj ) => ( // What: Hours Row Map. Why: Each run of days gets a row. How: This renders one row per run.
+							<dl className={ cssModObj.houLisDes }>{ /* What: Hours List Description Element. Why: Hours pair days with times. How: This lists each day of the week beside its times, marking today's. */ }
 
 
-								<div
-									key={ houRowObj.labStr }
-
-									className={ cssModObj.houRowDiv }
-								>{ /* What: Hours Row Div Element. Why: A run's days and times read as one line. How: This sets the days on the left and the times on the right. */ }
+								{ weeRowArr.map( ( weeRowObj ) => ( // What: Week Row Map. Why: Each day of the week gets a row. How: This renders one row per day, Monday first.
 
 
-									<dt className={ cssModObj.houDayTer }>{ houRowObj.labStr }</dt>{ /* What: Hours Day Term Element. Why: The row says which days it covers. How: This shows the run's days in bold. */ }
+									<div
+										key={ weeRowObj.dayStr }
 
-									<dd className={ cssModObj.houTimDet }>{ houRowObj.timStr }</dd>{ /* What: Hours Time Details Element. Why: The row says when the place is open on those days. How: This shows the run's times. */ }
+										className={ cssModObj.houRowDiv }
+
+										data-hours-row-closed={ weeRowObj.timStr === 'Closed' || undefined } // What: Hours Row Closed Flag. Why: A closed day reads quieter than an open one. How: This marks the row while the place is closed that day, and is left off otherwise.
+										data-hours-row-today={ weeRowObj.dayStr === todNamStr || undefined } // What: Hours Row Today Flag. Why: Today's hours are the ones a visitor wants first. How: This marks the row for the visitor's own day of the week, and is left off the others.
+									>{ /* What: Hours Row Div Element. Why: A day and its times read as one line. How: This sets the day on the left and the times on the right, tinted on today's row. */ }
+
+
+										<dt className={ cssModObj.houDayTer }>{ weeRowObj.dayStr }{ weeRowObj.dayStr === todNamStr && <span className={ cssModObj.houTodSpa }>Today</span> }</dt>{ /* What: Hours Day Term Element. Why: The row says which day it covers. How: This shows the day in bold, with a small "Today" tag on the visitor's own day. */ }
+
+										<dd className={ cssModObj.houTimDet }>{ weeRowObj.timStr }</dd>{ /* What: Hours Time Details Element. Why: The row says when the place is open that day. How: This shows the day's times, or "Closed". */ }
+
+
+									</div>
+
+
+								))}
+
+
+							</dl>
+
+
+
+							{ plaDetObj.notObj && ( // What: Notice Check. Why: Only some places have posted temporary hours. How: This renders the notice when the place has one.
+
+
+								<div className={ cssModObj.houNotDiv }>{ /* What: Hours Notice Div Element. Why: Temporary hours have to stand out beside the regular ones. How: This stacks the notice's title, rows, and source on a tinted panel. */ }
+
+
+									<h4 className={ cssModObj.notTitHea }>{ plaDetObj.notObj.titStr }</h4>{ /* What: Notice Title Heading Element. Why: The notice says what it's about. How: This shows its title. */ }
+
+
+
+									<dl className={ cssModObj.notLisDes }>{ /* What: Notice List Description Element. Why: The notice pairs dates with what happens then. How: This sets each date beside its change. */ }
+
+
+										{ plaDetObj.notObj.rowArr.map( ( notRowObj ) => ( // What: Notice Row Map. Why: Each dated change gets a row. How: This renders one row per change.
+
+
+											<div
+												key={ notRowObj.labStr }
+
+												className={ cssModObj.notRowDiv }
+											>{ /* What: Notice Row Div Element. Why: A date and its change read as one line. How: This sets the date on the left and the change on the right. */ }
+
+
+												<dt className={ cssModObj.notDayTer }>{ notRowObj.labStr }</dt>{ /* What: Notice Day Term Element. Why: The row says which date it covers. How: This shows the date in bold. */ }
+
+												<dd className={ cssModObj.notTexDet }>{ notRowObj.texStr }</dd>{ /* What: Notice Text Details Element. Why: The row says what happens then. How: This shows the change. */ }
+
+
+											</div>
+
+
+										))}
+
+
+									</dl>
+
+
+
+									<p className={ cssModObj.notSouPar }>{ plaDetObj.notObj.souStr }</p>{ /* What: Notice Source Paragraph Element. Why: A visitor should know where the notice came from and how old it is. How: This shows its source in small quiet text. */ }
 
 
 								</div>
 
 
-							))}
+							) }
 
 
-						</dl>
-
-
-
-						{ plaDetObj.notObj && ( // What: Notice Check. Why: Only some places have posted temporary hours. How: This renders the notice when the place has one.
-
-
-							<div className={ cssModObj.houNotDiv }>{ /* What: Hours Notice Div Element. Why: Temporary hours have to stand out beside the regular ones. How: This stacks the notice's title, rows, and source on a tinted panel. */ }
-
-
-								<h4 className={ cssModObj.notTitHea }>{ plaDetObj.notObj.titStr }</h4>{ /* What: Notice Title Heading Element. Why: The notice says what it's about. How: This shows its title. */ }
-
-
-
-								<dl className={ cssModObj.houLisDes }>{ /* What: Hours List Description Element. Why: The notice pairs dates with what happens then. How: This sets each date beside its change. */ }
-
-
-									{ plaDetObj.notObj.rowArr.map( ( notRowObj ) => ( // What: Notice Row Map. Why: Each dated change gets a row. How: This renders one row per change.
-
-
-										<div
-											key={ notRowObj.labStr }
-
-											className={ cssModObj.houRowDiv }
-										>{ /* What: Hours Row Div Element. Why: A date and its change read as one line. How: This sets the date on the left and the change on the right. */ }
-
-
-											<dt className={ cssModObj.houDayTer }>{ notRowObj.labStr }</dt>{ /* What: Hours Day Term Element. Why: The row says which date it covers. How: This shows the date in bold. */ }
-
-											<dd className={ cssModObj.houTimDet }>{ notRowObj.texStr }</dd>{ /* What: Hours Time Details Element. Why: The row says what happens then. How: This shows the change. */ }
-
-
-										</div>
-
-
-									))}
-
-
-								</dl>
-
-
-
-								<p className={ cssModObj.notSouPar }>{ plaDetObj.notObj.souStr }</p>{ /* What: Notice Source Paragraph Element. Why: A visitor should know where the notice came from and how old it is. How: This shows its source in small quiet text. */ }
-
-
-							</div>
-
-
-						) }
+						</div>
 
 
 					</div>
@@ -720,33 +824,64 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 				className={ cssModObj.detAboSec }
 
 				aria-labelledby='detAboHea'
-			>{ /* What: Detail About Section Element. Why: The page ends with the place's story and the ways onward. How: This stacks the heading, the paragraphs, and the links in the page's centered column, named by its heading. */ }
+			>{ /* What: Detail About Section Element. Why: The page ends with the place's story and the ways onward, on a band of its own. How: This spreads a pale band across the page, named by its heading. */ }
 
 
-				<h2
-					id='detAboHea'
-
-					className={ cssModObj.secTitHea }
-				>About { plaRecObj.namStr }</h2>{ /* What: Section Title Heading Element. Why: The section names itself and the place. How: This shows "About" and the place's name, naming the section through its ID. */ }
-
-				{ plaDetObj.aboArr.map( ( aboTexStr ) => <p key={ aboTexStr } className={ cssModObj.aboTexPar }>{ aboTexStr }</p> ) }{ /* What: About Text Paragraph Element. Why: The place's story reads as a few short paragraphs. How: This renders one paragraph per entry of the place's About text. */ }
+				<div className={ cssModObj.aboInnDiv }>{ /* What: About Inner Div Element. Why: The band's content sits in the page's centered column. How: This sets the logo beside the text above 640px wide and over it at 640px and below. */ }
 
 
+					{ plaImaObj && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the logo when the place has one.
 
-				<div className={ cssModObj.aboLinDiv }>{ /* What: About Links Div Element. Why: The page ends with the way back to the guide and the way in for the place's owner. How: This sets the two links in a row that wraps. */ }
+
+						<img
+							className={ cssModObj.aboLogIma }
+
+							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
+							loading='lazy'
+							src={ plaImaObj.logUrlStr }
+							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
+
+							alt='' // What: Logo Image Alt. Why: The hero's logo already names itself, and the heading beside this one names the place. How: This leaves the second logo unannounced, as decoration.
+						/> // What: About Logo Image Element. Why: The place's logo fills out its story. How: This shows the logo large and round beside the text, loaded only as it nears the screen.
 
 
-					<Link
-						className={ cssModObj.aboLinAnc }
+					) }
 
-						to='/places'
-					>Every place to eat<span className={ cssModObj.linArrSpa } aria-hidden='true'>→</span></Link>{ /* What: About Link Anchor Link. Why: A visitor may want to see the other places around the lake. How: This routes to the listing, with an arrow that nudges on hover. */ }
 
-					<Link
-						className={ cssModObj.aboLinAnc }
 
-						to={ `/contact?reason=update&place=${ encodeURIComponent( plaRecObj.namStr ) }` } // What: Owner Update Address. Why: An owner who spots a mistake should land on a form that already knows the place. How: This names updating a listing as the reason and fills in the place's name.
-					>Own this place? Update its page<span className={ cssModObj.linArrSpa } aria-hidden='true'>→</span></Link>{ /* What: About Link Anchor Link. Why: Owners are the guide's other audience, and each page should offer them the way in. How: This routes to the Contact page with updating chosen and the place named. */ }
+					<div className={ cssModObj.aboTexDiv }>{ /* What: About Text Div Element. Why: The heading, the story, and the links read as one block. How: This stacks them. */ }
+
+
+						<h2
+							id='detAboHea'
+
+							className={ cssModObj.secTitHea }
+						>About { plaRecObj.namStr }</h2>{ /* What: Section Title Heading Element. Why: The section names itself and the place. How: This shows "About" and the place's name, naming the section through its ID. */ }
+
+						{ plaDetObj.aboArr.map( ( aboTexStr ) => <p key={ aboTexStr } className={ cssModObj.aboTexPar }>{ aboTexStr }</p> ) }{ /* What: About Text Paragraph Element. Why: The place's story reads as a few short paragraphs. How: This renders one paragraph per entry of the place's About text. */ }
+
+
+
+						<div className={ cssModObj.aboLinDiv }>{ /* What: About Links Div Element. Why: The page ends with the way back to the guide and the way in for the place's owner. How: This sets the two links in a row that wraps. */ }
+
+
+							<Link
+								className={ cssModObj.aboLinAnc }
+
+								to='/places'
+							>Every place to eat<span className={ cssModObj.linArrSpa } aria-hidden='true'>→</span></Link>{ /* What: About Link Anchor Link. Why: A visitor may want to see the other places around the lake. How: This routes to the listing, with an arrow that nudges on hover. */ }
+
+							<Link
+								className={ cssModObj.aboLinAnc }
+
+								to={ `/contact?reason=update&place=${ encodeURIComponent( plaRecObj.namStr ) }` } // What: Owner Update Address. Why: An owner who spots a mistake should land on a form that already knows the place. How: This names updating a listing as the reason and fills in the place's name.
+							>Own this place? Update its page<span className={ cssModObj.linArrSpa } aria-hidden='true'>→</span></Link>{ /* What: About Link Anchor Link. Why: Owners are the guide's other audience, and each page should offer them the way in. How: This routes to the Contact page with updating chosen and the place named. */ }
+
+
+						</div>
+
+
+					</div>
 
 
 				</div>

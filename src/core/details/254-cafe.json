@@ -608,42 +608,57 @@
 				{
 					"iteArr": [
 						{
-							"namStr": "Dinner Salad"
+							"namStr": "Dinner Salad",
+							"priStr": "$5.89"
 						},
 						{
-							"desStr": "Also sold as a 1/2 order.",
-							"namStr": "Chicken Strip Salad"
+							"extArr": [
+								{
+									"namStr": "1/2 order",
+									"priStr": "$10.79"
+								}
+							],
+							"namStr": "Chicken Strip Salad",
+							"priStr": "$13.29"
 						},
 						{
-							"desStr": "Also sold as a 1/2 order.",
-							"namStr": "Chef Salad"
+							"extArr": [
+								{
+									"namStr": "1/2 order",
+									"priStr": "$10.79"
+								}
+							],
+							"namStr": "Chef Salad",
+							"priStr": "$13.29"
 						}
 					],
-					"namStr": "Salads",
-					"notStr": "Ask the cafe for salad prices."
+					"namStr": "Salads"
 				},
 				{
 					"iteArr": [
 						{
 							"desStr": "See the board for the selection.",
-							"namStr": "Homemade Pie by the Slice"
+							"namStr": "Homemade Pie by the Slice",
+							"priStr": "$3.99"
 						},
 						{
-							"namStr": "Whole Pie"
+							"namStr": "Whole Pie",
+							"priStr": "$22.50"
 						}
 					],
-					"namStr": "Desserts",
-					"notStr": "Ask the cafe for pie prices."
+					"namStr": "Desserts"
 				},
 				{
 					"iteArr": [
 						{
 							"desStr": "Coke, Diet Coke, Coke Zero, Root Beer, Dr. Pepper, Diet Dr. Pepper, Sprite, Sweet & Unsweet Tea, Lemonade.",
-							"namStr": "Soft Drinks"
+							"namStr": "Soft Drinks",
+							"priStr": "$2.25"
 						},
 						{
 							"desStr": "Monster Nitro Super Dry, Java Monster Mean Bean.",
-							"namStr": "Energy Drinks"
+							"namStr": "Energy Drinks",
+							"priStr": "$3.25"
 						},
 						{
 							"namStr": "Apple Juice",

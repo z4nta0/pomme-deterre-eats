@@ -290,13 +290,15 @@ async function opeStaFun ( curPagObj : Page, staRecObj : StaRecTyp ) : Promise< 
 
 	await curPagObj.setViewportSize( { height : staRecObj.heiNum, width : staRecObj.widNum } ); // What: Viewport Size Call. Why: The state's layout depends on its width. How: This sizes the page before it loads, so breakpoints apply from the first paint.
 
+	await curPagObj.route( 'https://www.google.com/**', ( rouCurObj ) => rouCurObj.fulfill( { body : "<!doctype html><html lang='en'><title>Map</title><body></body></html>", contentType : 'text/html' } ) ); // What: Map Stub Route. Why: A place's page frames a Google map, whose tiles change and need a connection, so a check of it couldn't repeat. How: This answers every request to Google's origin with an empty titled page.
+
 	await curPagObj.goto( staRecObj.patStr ); // What: Page Load Call. Why: Each state starts from a fresh load of its route. How: This opens the path on the suite's server.
 
 	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text measured before its web font loads would have the wrong size and wrapping. How: This waits until the fonts the page uses have loaded.
 
 	await revPagFun( curPagObj ); // What: Page Reveal Call. Why: Lazy images stay blank until scrolled near. How: This scrolls through the page and back to the top.
 
-	await curPagObj.evaluate( () => Promise.all( Array.from( document.images, ( imaCurEle ) => imaCurEle.decode() ) ) ); // What: Images Decoded Wait. Why: A check shouldn't measure or capture the page before its images are drawn. How: This waits until every image on the page has finished decoding.
+	await curPagObj.evaluate( () => Promise.all( Array.from( document.images ).filter( ( imaCurEle ) => imaCurEle.getClientRects().length > 0 ).map( ( imaCurEle ) => imaCurEle.decode() ) ) ); // What: Images Decoded Wait. Why: A check shouldn't measure or capture the page before its images are drawn, while a lazy image inside a hidden part never loads, so waiting on it would never end. How: This waits until every image the page draws has finished decoding.
 
 
 

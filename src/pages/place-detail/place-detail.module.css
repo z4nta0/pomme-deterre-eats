@@ -6,11 +6,11 @@
  *
  * @summary
  * Styles for a place's own page: the hero band in the place's main color with
- * its words, facts, buttons, photo, and logo; the menu, whose sections flow
- * down columns like a printed menu's; the Visit section's two white panels;
- * and the About section's text and links. Every color reads a token, so the
- * page wears whichever place's colors the app root sets, and the space between
- * its parts reads the spacing tiers.
+ * its words, facts, buttons, and logo over a photo of its front; the menu,
+ * whose sections flow down columns like a printed menu's; the Visit section's
+ * two titled panels; and the About section's band, logo, text, and links.
+ * Every color reads a token, so the page wears whichever place's colors the
+ * app root sets, and the space between its parts reads the spacing tiers.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -46,13 +46,94 @@
 
 /* #region detHerSec */
 
-.detHerSec { /* What: Detail Hero Section. Why: The hero opens the page on a band in the place's main color. How: This fills the band in the main accent with white text, and hands the links inside it a focus ring that shows on it. */
+.detHerSec { /* What: Detail Hero Section. Why: The hero opens the page on a band in the place's main color, over a photo of its front. How: This fills the band in the main accent with white text, holds the photo and its shade inside it, and hands the links inside it a focus ring that shows on it. */
 
 
 	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Band Focus Ring Color. Why: The main accent's focus ring would sink into the band. How: This hands every link inside the band the light accent for its ring. */
 
 	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
 	color      : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	overflow   : hidden;
+	position   : relative;
+
+
+}
+.detHerSec::after { /* What: Detail Hero Section Shade. Why: The words have to read clearly over the photo's near edge, while the place's front still shows. How: This lays the main accent over the band, solid where there's no photo, thinning across the photo's first third, and light over the rest of it, where the sign shows through. */
+
+
+	background     : linear-gradient( 90deg, var( --acc-mai-col ) 0%, var( --acc-mai-col ) 42%, rgb( from var( --acc-mai-col ) r g b / 0.7 ) 54%, rgb( from var( --acc-mai-col ) r g b / var( --cdn-pow-004-rec ) ) 66%, rgb( from var( --acc-mai-col ) r g b / var( --cdn-pow-007-rec ) ) 100% ); /* Accent Main Color = #12355b, Core-Design-Number to the Power of 4 Reciprocal ~= 0.325, Core-Design-Number to the Power of 7 Reciprocal ~= 0.140 */
+	content        : '';
+	inset          : 0;
+	pointer-events : none;
+	position       : absolute;
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Detail Hero Section Shade. Why: Once the logo sits over the words, the words run further across the photo. How: This applies at 960px wide and below. */
+
+
+	.detHerSec::after { /* What: Even Detail Hero Section Shade. Why: The words need an even shade wherever they reach. How: This lays the main accent over the whole photo at 0.85, a literal since no step lands within 10%. */
+
+
+		background : rgb( from var( --acc-mai-col ) r g b / 0.85 ); /* Accent Main Color = #12355b @ 0.85 opacity */
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Detail Hero Section Shade. Why: On a phone the photo sits above the words rather than behind them. How: This applies at 640px wide and below. */
+
+
+	.detHerSec::after { /* What: Hidden Detail Hero Section Shade. Why: A photo with no words over it needs no shade. How: This removes it. */
+
+
+		display : none;
+
+
+	}
+
+
+}
+
+.herFroIma { /* What: Hero Front Image. Why: The photo of the place's front should show its sign, the middle of the picture, clear of the words. How: This sets it over the band's right three fifths at the band's full height, cropped to fill, so it's drawn no larger than the band's height needs. */
+
+
+	height          : 100%;
+	inset           : 0 0 0 auto;
+	object-fit      : cover;
+	object-position : 80% center; /* What: Sign Position. Why: A front's sign most often sits right of the photo's middle, and the band's right edge is where the shade is lightest. How: This holds the crop four fifths of the way across the photo. */
+	position        : absolute;
+	width           : 60%;
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Hero Front Image. Why: Once the words stack under the logo they run across the band, so the photo sits behind all of them. How: This applies at 960px wide and below. */
+
+
+	.herFroIma { /* What: Full Hero Front Image. Why: Under an even shade the photo reads best across the whole band. How: This stretches it over the band's full width. */
+
+
+		width : 100%;
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Front Image. Why: Behind the words on a phone, the photo would be hidden by them. How: This applies at 640px wide and below. */
+
+
+	.herFroIma { /* What: Strip Hero Front Image. Why: The photo reads best as a strip above the words. How: This sets it in the page's flow across the band, at its own shape. */
+
+
+		display  : block;
+		height   : auto;
+		position : static;
+		width    : 100%;
+
+
+	}
 
 
 }
@@ -61,29 +142,84 @@
 
 /* #region herInnDiv */
 
-.herInnDiv { /* What: Hero Inner Div. Why: The hero's words sit beside the place's pictures in the page's centered column. How: This sets the words in a wide column and the pictures in one as wide as they need, a section's tier apart, within the capped column and its side padding. */
+.herInnDiv { /* What: Hero Inner Div. Why: The hero's logo and words sit over the photo in the page's centered column. How: This sets the logo in a column as wide as it needs and the words in the rest, a heading's tier apart, within the capped column and its side padding, above the shade. */
 
 
-	align-items           : center;
-	column-gap            : var( --tie-hor-002 );                     /* Tier Horizontal 2, about 33.876px - 59.447px */
+	align-items           : start;
+	column-gap            : var( --tie-hor-003 );                      /* Tier Horizontal 3, about 19.304px - 33.876px */
 	display               : grid;
-	grid-template-areas   : 'herTexDiv herMedDiv';
-	grid-template-columns : 1fr auto;
+	grid-template-areas   : 'herLogIma herTexDiv';
+	grid-template-columns : auto 1fr;
 	margin                : 0 auto;
-	max-width             : var( --con-max-wid );                     /* Container Maximum Width ~= 1,094.093px */
+	max-width             : var( --con-max-wid );                      /* Container Maximum Width ~= 1,094.093px */
 	padding               : var( --tie-ver-002 ) var( --gut-sid-pad ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px */
-	row-gap               : var( --tie-ver-003 );                     /* Tier Vertical 3 ~= 33.876px */
+	position              : relative;
+	row-gap               : var( --tie-ver-004 );                      /* Tier Vertical 4 ~= 19.304px */
+	z-index               : 1;                                         /* What: Content Layer. Why: The words and the logo have to sit above the shade over the photo. How: This lifts them one layer above the shade, which sits at the band's own level. */
 
 
 }
-@media ( max-width : 640px ) { /* What: Phone Hero Inner Div. Why: The words and the pictures don't fit side by side on a phone. How: This applies at 640px wide and below. */
+@media ( max-width : 960px ) { /* What: Narrow Hero Inner Div. Why: Beside the logo the words get too narrow on a mid-width screen. How: This applies at 960px wide and below. */
 
 
-	.herInnDiv { /* What: Stacked Hero Inner Div. Why: The pictures read best above the words on a narrow screen. How: This stacks the pictures over the words in one column. */
+	.herInnDiv { /* What: Stacked Hero Inner Div. Why: The words read best under the logo, using the column's width. How: This stacks the logo over the words in one column. */
 
 
-		grid-template-areas   : 'herMedDiv' 'herTexDiv';
+		grid-template-areas   : 'herLogIma' 'herTexDiv';
 		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Inner Div. Why: Under the photo's strip the words need less room above them. How: This applies at 640px wide and below. */
+
+
+	.herInnDiv { /* What: Close Hero Inner Div. Why: The logo overlaps the strip, so the column starts right under it. How: This drops the column's top padding and keeps a heading's tier below. */
+
+
+		padding : 0 var( --gut-sid-pad ) var( --tie-ver-003 ); /* Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 3 ~= 33.876px */
+
+
+	}
+
+
+}
+
+.herLogIma { /* What: Hero Logo Image. Why: The place's round logo brands its page like a badge. How: This sets it round in the logo's area, ringed in white with a soft shadow so it stands off the photo. */
+
+
+	border        : var( --bor-wid-xla ) solid var( --tex-inv-col ); /* Border Width Extra Large ~= 3.572px, Text Inverse Color = #ffffff */
+	border-radius : 50%;
+	box-shadow    : var( --ele-med-sha );                            /* Elevation Medium Shadow ~= 0 8.304px 25.572px plus 0 3.572px 8.304px -2.035px */
+	grid-area     : herLogIma;
+	height        : calc( var( --ver-rhy-p08 ) * 1rem );             /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	width         : calc( var( --ver-rhy-p08 ) * 1rem );             /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Hero Logo Image. Why: Over the words the full-size badge would push them down the screen. How: This applies at 960px wide and below. */
+
+
+	.herLogIma { /* What: Smaller Hero Logo Image. Why: The badge should lead the words without crowding them. How: This shrinks it a rhythm step. */
+
+
+		height : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+		width  : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Logo Image. Why: On a phone the badge ties the photo's strip to the words under it. How: This applies at 640px wide and below. */
+
+
+	.herLogIma { /* What: Overlapping Hero Logo Image. Why: The badge should sit half over the strip's lower edge. How: This pulls it up by half its height. */
+
+
+		margin-top : calc( var( --ver-rhy-p07 ) * -1rem / 2 ); /* Vertical Rhythm Base Plus 7 ~= -52.162px */
 
 
 	}
@@ -131,7 +267,7 @@
 
 	color     : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
 	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+	max-width : var( --tex-wid-sma ); /* Text Width Small ~= 22.047em */
 
 
 }
@@ -311,6 +447,22 @@
 
 
 }
+.butBasAnc--ghost { /* What: Button Base Anchor Ghost. Why: On a white panel the second action reads quieter than the filled one. How: This draws an outline and text in the main accent. */
+
+
+	border-color : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color        : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+.butBasAnc--ghost:hover { /* What: Hovered Button Base Anchor Ghost. Why: The outlined button should fill in under the pointer. How: This fills it in the main accent with white text. */
+
+
+	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color      : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+
+
+}
 @media ( max-width : 440px ) { /* What: Narrowest Button Base Anchor. Why: On the narrowest phones a button's words stop fitting on one line. How: This applies at 440px wide and below. */
 
 
@@ -342,91 +494,6 @@
 /* #endregion herActDiv */
 
 /* #endregion herTexDiv */
-
-
-
-/* #region herMedDiv */
-
-.herMedDiv { /* What: Hero Media Div. Why: The photo and the logo read as one picture, the logo set over the photo's lower corner. How: This places them in the pictures' area, as wide as the photo's frame, leaving room below and beside the photo for the part of the logo that hangs past it. */
-
-
-	grid-area     : herMedDiv;
-	margin-bottom : calc( var( --ver-rhy-p08 ) * 1rem / 3 ); /* Vertical Rhythm Base Plus 8 ~= 46.066px */
-	margin-left   : calc( var( --ver-rhy-p08 ) * 1rem / 3 ); /* Vertical Rhythm Base Plus 8 ~= 46.066px */
-	position      : relative;
-	width         : calc( var( --ver-rhy-p12 ) * 1rem );     /* Vertical Rhythm Base Plus 12 ~= 425.596px */
-
-
-}
-@media ( max-width : 960px ) { /* What: Narrow Hero Media Div. Why: Beside the words the full-size photo would squeeze them on a mid-width screen. How: This applies at 960px wide and below. */
-
-
-	.herMedDiv { /* What: Smaller Hero Media Div. Why: The words need the room. How: This narrows the photo's frame a rhythm step. */
-
-
-		width : calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.273px */
-
-
-	}
-
-
-}
-@media ( max-width : 640px ) { /* What: Phone Hero Media Div. Why: Once the hero stacks, the photo can use the column. How: This applies at 640px wide and below. */
-
-
-	.herMedDiv { /* What: Wide Hero Media Div. Why: The photo reads best as wide as the phone allows, never wider than its full size. How: This fills the column past the logo's overhang, capped at the photo's full frame. */
-
-
-		max-width : calc( var( --ver-rhy-p12 ) * 1rem );                  /* Vertical Rhythm Base Plus 12 ~= 425.596px */
-		width     : calc( 100% - var( --ver-rhy-p08 ) * 1rem / 3 );       /* Vertical Rhythm Base Plus 8 ~= 46.066px */
-
-
-	}
-
-
-}
-
-.herFroIma { /* What: Hero Front Image. Why: The photo of the place's front sits in a frame with the site's rounded corners. How: This fills the frame's width at the photo's own shape, with rounded corners and a soft shadow. */
-
-
-	border-radius : var( --rad-bor-med ); /* Radius Border Medium = 11px */
-	box-shadow    : var( --ele-med-sha ); /* Elevation Medium Shadow ~= 0 8.304px 25.572px plus 0 3.572px 8.304px -2.035px */
-	display       : block;
-	height        : auto;
-	width         : 100%;
-
-
-}
-
-.herLogIma { /* What: Hero Logo Image. Why: The place's round logo marks the photo like a badge. How: This sets it round over the photo's lower left corner, a third of it hanging past the photo, ringed in the band's color so it stands off the photo. */
-
-
-	border        : var( --bor-wid-xla ) solid var( --acc-mai-col );  /* Border Width Extra Large ~= 3.572px, Accent Main Color = #12355b */
-	border-radius : 50%;
-	bottom        : calc( var( --ver-rhy-p08 ) * -1rem / 3 );         /* Vertical Rhythm Base Plus 8 ~= -46.066px */
-	height        : calc( var( --ver-rhy-p08 ) * 1rem );              /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-	left          : calc( var( --ver-rhy-p08 ) * -1rem / 3 );         /* Vertical Rhythm Base Plus 8 ~= -46.066px */
-	position      : absolute;
-	width         : calc( var( --ver-rhy-p08 ) * 1rem );              /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-
-
-}
-@media ( max-width : 960px ) { /* What: Narrow Hero Logo Image. Why: On the smaller photo the full-size badge would cover too much of it. How: This applies at 960px wide and below. */
-
-
-	.herLogIma { /* What: Smaller Hero Logo Image. Why: The badge should stay in proportion to the photo. How: This shrinks it a rhythm step, still hanging past the photo by the same room. */
-
-
-		height : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
-		width  : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
-
-
-	}
-
-
-}
-
-/* #endregion herMedDiv */
 
 /* #endregion herInnDiv */
 
@@ -747,7 +814,7 @@
 
 
 }
-@media ( max-width : 640px ) { /* What: Phone Visit Grid Div. Why: Two panels across get too narrow on a phone. How: This applies at 640px wide and below. */
+@media ( max-width : 960px ) { /* What: Narrow Visit Grid Div. Why: Two panels across leave the map too small on a mid-width screen. How: This applies at 960px wide and below. */
 
 
 	.visGriDiv { /* What: Stacked Visit Grid Div. Why: The panels read best one above another. How: This sets them in one column. */
@@ -764,99 +831,117 @@
 
 /* #region visPanDiv */
 
-.visPanDiv { /* What: Visit Panel Div. Why: Each panel holds one kind of fact on the site's white surface. How: This stacks its parts an item's tier apart on a white panel with a faint border and rounded corners. */
+.visPanDiv { /* What: Visit Panel Div. Why: Each panel holds one kind of fact, dressed in the place's main color. How: This stacks a titled band over the panel's body on the white surface, edged in the main accent, with rounded corners that clip the band. */
 
 
-	background    : var( --bac-sur-col );                         /* Background Surface Color = #ffffff */
-	border        : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
-	border-radius : var( --rad-bor-med );                         /* Radius Border Medium = 11px */
+	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
+	border        : var( --bor-wid-lar ) solid var( --acc-mai-col ); /* Border Width Large ~= 2.035px, Accent Main Color = #12355b */
+	border-radius : var( --rad-bor-med );                            /* Radius Border Medium = 11px */
 	display       : grid;
-	padding       : var( --tie-ver-003 ) var( --tie-hor-003 );    /* Tier Vertical 3 ~= 33.876px, Tier Horizontal 3, about 19.304px - 33.876px */
-	row-gap       : var( --tie-ver-004 );                         /* Tier Vertical 4 ~= 19.304px */
+	overflow      : hidden;
 
 
 }
 
-.panTitHea { /* What: Panel Title Heading. Why: Each panel names itself. How: This sets the title at Base Plus 2. */
+
+/* #region panTitHea */
+
+.panTitHea { /* What: Panel Title Heading. Why: Each panel names itself on a band in the place's main color, like a sign. How: This sets the title in white at Base Plus 2 on the main accent over a stripe of the second accent, its icon, its words, and the place's name in columns laid out by flow, since a bare run of text can't take a named area, the words taking the room between. */
 
 
-	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-
-
-}
-
-.visAdrAdd { /* What: Visit Address Address. Why: The address should read as plain text, not in the italics a browser gives an address. How: This sets it upright, a step larger than body text. */
-
-
-	font-size  : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	font-style : normal;
-
-
-}
-
-/* What: Button Base Anchor Pointer. Why: The directions button shares the hero's button looks. How: Its rules sit in the herActDiv region. */
-
-
-/* #region visPhoPar */
-
-.visPhoPar { /* What: Visit Phone Paragraph. Why: The phone line reads quieter than the address. How: This sets it in the secondary text color. */
-
-
-	color : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	align-items           : center;
+	background            : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
+	border-bottom         : var( --bor-wid-xla ) solid var( --acc-sec-col ); /* Border Width Extra Large ~= 3.572px, Accent Secondary Color = #f26a4b */
+	color                 : var( --tex-inv-col );                            /* Text Inverse Color = #ffffff */
+	column-gap            : var( --tie-hor-005 );                            /* Tier Horizontal 5, about 6.268px - 11px */
+	display               : grid;
+	font-size             : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
+	grid-template-columns : auto 1fr auto;
+	padding               : var( --tie-ver-004 ) var( --tie-hor-003 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 3, about 19.304px - 33.876px */
 
 
 }
 
-.visPhoAnc { /* What: Visit Phone Anchor. Why: The number should read as a link and respond to the pointer without moving its line. How: This sets it bold and underlined in the main accent, easing its hover color, press dim, and focus ring. */
+.panIcoSvg { /* What: Panel Icon SVG. Why: The title's icon should stand out a little from its words. How: This sizes it at a rhythm step and fills it in the light accent that reads on the band. */
 
 
-	color                 : var( --acc-mai-col ); /* Accent Main Color = #12355b */
-	font-weight           : 700;
-	text-decoration       : underline;
-	text-underline-offset : 0.2em;
-	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-
-
-}
-.visPhoAnc:hover { /* What: Hovered Visit Phone Anchor. Why: A link should respond to the pointer. How: This shifts it to the accent's text shade. */
-
-
-	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
-
-
-}
-.visPhoAnc:active { /* What: Pressed Visit Phone Anchor. Why: A press should register before the call starts. How: This dims the link slightly while it's held, as every text link does on press. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Visit Phone Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
-
-
-	.visPhoAnc { /* What: Motionless Visit Phone Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
-
-
-		transition : none;
-
-
-	}
+	fill   : var( --acs-lig-col );                /* Accent-Secondary Light Color = #ffb29e */
+	height : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */
+	width  : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */
 
 
 }
 
-/* #endregion visPhoPar */
+.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is without competing with the title. How: This sets it small, bold, and uppercase in the second accent's light shade, with its letters spaced out. */
 
+
+	color          : var( --acs-lig-col );                   /* Accent-Secondary Light Color = #ffb29e */
+	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
+	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
+	text-transform : uppercase;
+
+
+}
+
+/* #endregion panTitHea */
+
+
+
+/* #region panBodDiv */
+
+.panBodDiv { /* What: Panel Body Div. Why: The panel's content sits under its band with room around it. How: This stacks its parts an item's tier apart, padded a heading's tier. */
+
+
+	display : grid;
+	padding : var( --tie-ver-003 ) var( --tie-hor-003 ); /* Tier Vertical 3 ~= 33.876px, Tier Horizontal 3, about 19.304px - 33.876px */
+	row-gap : var( --tie-ver-004 );                      /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+
+.visMapIfr { /* What: Visit Map Iframe. Why: The map should fill the panel's width at a steady shape, with no frame of its own. How: This sets it 4 by 3 across the panel with rounded corners and no border, on the pale tint until the map loads. */
+
+
+	aspect-ratio  : 4 / 3;
+	background    : var( --acc-tin-col ); /* Accent Tint Color = #eaf0f6 */
+	border        : 0;
+	border-radius : var( --rad-bor-sma ); /* Radius Border Small ~= 8.304px */
+	display       : block;
+	height        : auto;
+	width         : 100%;
+
+
+}
+
+.visAdrAdd { /* What: Visit Address Address. Why: The address should read as plain text, not in the italics a browser gives an address. How: This sets it upright and bold, a step larger than body text. */
+
+
+	font-size   : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	font-style  : normal;
+	font-weight : 700;
+
+
+}
+
+.panActDiv { /* What: Panel Actions Div. Why: The two buttons sit together, each keeping its own width and wrapping onto a new line when they don't both fit, which grid can't do without fixed tracks. How: This sets them in a row that wraps, a part's tier apart. */
+
+
+	display   : flex;
+	flex-wrap : wrap;
+	gap       : var( --tie-ver-005 ) var( --tie-hor-004 ); /* Tier Vertical 5 = 11px, Tier Horizontal 4, about 11px - 19.304px */
+
+
+}
+
+/* What: Button Base Anchor Pointer. Why: The panel's buttons share the hero's button looks. How: Their rules sit in the herActDiv region. */
 
 
 /* #region houLisDes */
 
-.houLisDes { /* What: Hours List Description. Why: Hours pair days with times, one pair to a line. How: This stacks the rows a part's tier apart. */
+.houLisDes { /* What: Hours List Description. Why: The week's hours read as a list, one day to a line. How: This stacks the rows with no gap, each row padding itself. */
 
 
 	display : grid;
-	row-gap : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
 
 
 }
@@ -864,33 +949,38 @@
 
 /* #region houRowDiv */
 
-.houRowDiv { /* What: Hours Row Div. Why: A row's days and times read as one line, their starts lined up down the list. How: This sets the days in a column a rhythm step wide and the times in the rest, a part's tier apart, their first lines level. */
+.houRowDiv { /* What: Hours Row Div. Why: A day and its times read as one line, the times at the row's end. How: This sets the day in a column that takes the room and the times in one as wide as they need, their first lines level, with padding and rounded corners for today's tint. */
 
 
 	align-items           : baseline;
-	column-gap            : var( --tie-hor-004 );                         /* Tier Horizontal 4, about 11px - 19.304px */
+	border-radius         : var( --rad-bor-sma );                      /* Radius Border Small ~= 8.304px */
+	column-gap            : var( --tie-hor-004 );                      /* Tier Horizontal 4, about 11px - 19.304px */
 	display               : grid;
 	grid-template-areas   : 'houDayTer houTimDet';
-	grid-template-columns : calc( var( --ver-rhy-p08 ) * 1rem ) 1fr;       /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	grid-template-columns : 1fr auto;
+	padding               : var( --tie-ver-005 ) var( --tie-hor-004 ); /* Tier Vertical 5 = 11px, Tier Horizontal 4, about 11px - 19.304px */
 
 
 }
-@media ( max-width : 440px ) { /* What: Narrowest Hours Row Div. Why: On the narrowest phones the two columns squeeze the times. How: This applies at 440px wide and below. */
+.houRowDiv[data-hours-row-closed] { /* What: Closed Hours Row Div. Why: A closed day reads quieter than an open one. How: This sets the row in the secondary text color. */
 
 
-	.houRowDiv { /* What: Stacked Hours Row Div. Why: The times read best under their days on a narrow screen. How: This stacks the two in one column. */
+	color : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
 
 
-		grid-template-areas   : 'houDayTer' 'houTimDet';
-		grid-template-columns : 1fr;
+}
+.houRowDiv[data-hours-row-today] { /* What: Today Hours Row Div. Why: Today's hours are the ones a visitor wants first. How: This tints the row with the accent's pale tint. */
 
 
-	}
+	background : var( --acc-tin-col ); /* Accent Tint Color = #eaf0f6 */
 
 
 }
 
-.houDayTer { /* What: Hours Day Term. Why: The days lead their row. How: This sets them bold in the days' area. */
+
+/* #region houDayTer */
+
+.houDayTer { /* What: Hours Day Term. Why: The day leads its row. How: This sets it bold in the day's area. */
 
 
 	font-weight : 700;
@@ -899,7 +989,25 @@
 
 }
 
-.houTimDet { /* What: Hours Time Details. Why: The times follow their days. How: This places them in the times' area. */
+.houTodSpa { /* What: Hours Today Span. Why: The tint alone doesn't say why a row stands out. How: This sets "Today" as a small uppercase tag in white on the main accent, a part's tier after the day. */
+
+
+	background     : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	border-radius  : var( --rad-bor-sma ); /* Radius Border Small ~= 8.304px */
+	color          : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	font-size      : var( --fon-siz-bas ); /* Font Size Base = 11px */
+	letter-spacing : 0.08em;
+	margin-left    : var( --tie-hor-005 ); /* Tier Horizontal 5, about 6.268px - 11px */
+	padding        : 0.2em 0.6em;
+	text-transform : uppercase;
+
+
+}
+
+/* #endregion houDayTer */
+
+
+.houTimDet { /* What: Hours Time Details. Why: The times follow their day. How: This places them in the times' area. */
 
 
 	grid-area : houTimDet;
@@ -937,7 +1045,69 @@
 
 }
 
-/* What: Hours List Description Pointer. Why: The notice's dated rows are laid out like the regular hours. How: Their rules sit in the houLisDes region. */
+
+/* #region notLisDes */
+
+.notLisDes { /* What: Notice List Description. Why: The notice pairs dates with what happens then, one pair to a line. How: This stacks the rows a part's tier apart. */
+
+
+	display : grid;
+	row-gap : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+
+/* #region notRowDiv */
+
+.notRowDiv { /* What: Notice Row Div. Why: A row's date and its change read as one line, their starts lined up down the list. How: This sets the dates in a column a rhythm step wide and the changes in the rest, an item's tier apart, their first lines level. */
+
+
+	align-items           : baseline;
+	column-gap            : var( --tie-hor-004 );                    /* Tier Horizontal 4, about 11px - 19.304px */
+	display               : grid;
+	grid-template-areas   : 'notDayTer notTexDet';
+	grid-template-columns : calc( var( --ver-rhy-p08 ) * 1rem ) 1fr; /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
+@media ( max-width : 440px ) { /* What: Narrowest Notice Row Div. Why: On the narrowest phones the two columns squeeze the changes. How: This applies at 440px wide and below. */
+
+
+	.notRowDiv { /* What: Stacked Notice Row Div. Why: A change reads best under its date on a narrow screen. How: This stacks the two in one column. */
+
+
+		grid-template-areas   : 'notDayTer' 'notTexDet';
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
+.notDayTer { /* What: Notice Day Term. Why: The date leads its row. How: This sets it bold in the date's area. */
+
+
+	font-weight : 700;
+	grid-area   : notDayTer;
+
+
+}
+
+.notTexDet { /* What: Notice Text Details. Why: The change follows its date. How: This places it in the change's area. */
+
+
+	grid-area : notTexDet;
+
+
+}
+
+/* #endregion notRowDiv */
+
+/* #endregion notLisDes */
+
+
 
 .notSouPar { /* What: Notice Source Paragraph. Why: Where the notice came from should be there without drawing the eye. How: This sets it small in the secondary text color. */
 
@@ -950,6 +1120,8 @@
 
 /* #endregion houNotDiv */
 
+/* #endregion panBodDiv */
+
 /* #endregion visPanDiv */
 
 /* #endregion visGriDiv */
@@ -960,15 +1132,84 @@
 
 /* #region detAboSec */
 
-.detAboSec { /* What: Detail About Section. Why: The About section closes the page in its centered column, a section's tier below the Visit section and a frame's tier above the footer. How: This stacks the heading, the paragraphs, and the links an item's tier apart, within the capped column and its side padding. */
+.detAboSec { /* What: Detail About Section. Why: The About section closes the page on a band of its own, a section's tier below the Visit section. How: This spreads the accent's pale tint across the page. */
+
+
+	background : var( --acc-tin-col ); /* Accent Tint Color = #eaf0f6 */
+	margin-top : var( --tie-ver-002 ); /* Tier Vertical 2 ~= 59.447px */
+
+
+}
+
+
+
+/* #region aboInnDiv */
+
+.aboInnDiv { /* What: About Inner Div. Why: The logo sits beside the place's story in the page's centered column. How: This sets the logo in a column as wide as it needs and the text in the rest, a section's tier apart, their middles level, within the capped column and its side padding, with the page frame's tier below it, before the footer. */
+
+
+	align-items           : center;
+	column-gap            : var( --tie-hor-002 );                      /* Tier Horizontal 2, about 33.876px - 59.447px */
+	display               : grid;
+	grid-template-areas   : 'aboLogIma aboTexDiv';
+	grid-template-columns : auto 1fr;
+	margin                : 0 auto;
+	max-width             : var( --con-max-wid );                      /* Container Maximum Width ~= 1,094.093px */
+	padding               : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
+	row-gap               : var( --tie-ver-003 );                                           /* Tier Vertical 3 ~= 33.876px */
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone About Inner Div. Why: The logo and the text don't fit side by side on a phone. How: This applies at 640px wide and below. */
+
+
+	.aboInnDiv { /* What: Stacked About Inner Div. Why: The text reads best under the logo on a narrow screen. How: This stacks the logo over the text in one column. */
+
+
+		grid-template-areas   : 'aboLogIma' 'aboTexDiv';
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
+.aboLogIma { /* What: About Logo Image. Why: The place's logo fills out its story. How: This sets it large and round in the logo's area. */
+
+
+	border-radius : 50%;
+	grid-area     : aboLogIma;
+	height        : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+	width         : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow About Logo Image. Why: The full-size logo squeezes the text on a mid-width screen. How: This applies at 960px wide and below. */
+
+
+	.aboLogIma { /* What: Smaller About Logo Image. Why: The text needs the room. How: This shrinks the logo two rhythm steps. */
+
+
+		height : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+		width  : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+	}
+
+
+}
+
+
+
+/* #region aboTexDiv */
+
+.aboTexDiv { /* What: About Text Div. Why: The heading, the story, and the links read as one block. How: This stacks them an item's tier apart in the text's area. */
 
 
 	display   : grid;
-	margin    : 0 auto;
-	max-width : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
-	padding   : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
-	row-gap   : var( --tie-ver-004 );                                           /* Tier Vertical 4 ~= 19.304px */
-	width     : 100%;
+	grid-area : aboTexDiv;
+	row-gap   : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
 
 
 }
@@ -1069,6 +1310,10 @@
 /* #endregion aboLinAnc */
 
 /* #endregion aboLinDiv */
+
+/* #endregion aboTexDiv */
+
+/* #endregion aboInnDiv */
 
 /* #endregion detAboSec */
 

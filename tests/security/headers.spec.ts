@@ -89,13 +89,16 @@ test( 'the content security policy allows only the site itself', () => { // What
 	expect( cspValStr ).not.toMatch( /(^|\s)\*(\s|;|$)/ );     // What: No Wildcard Assertion. Why: A bare * would let any origin load resources. How: This checks no directive allows every origin.
 
 
-	for ( const dirTexStr of cspValStr.split( ';' ).map( ( dirRawStr ) => dirRawStr.trim() ).filter( ( dirCurStr ) => dirCurStr.length > 0 ) ) { // What: Directive Loop. Why: The site loads everything from itself, so any source but its own origin or none would let another site's files in, a blob address included. How: This checks each directive in turn.
+	for ( const dirTexStr of cspValStr.split( ';' ).map( ( dirRawStr ) => dirRawStr.trim() ).filter( ( dirCurStr ) => dirCurStr.length > 0 ) ) { // What: Directive Loop. Why: The site loads everything from itself but a place's map, so any other source would let another site's files in, a blob address included. How: This checks each directive in turn.
 
 
 		const souLisArr = dirTexStr.split( /\s+/ ).slice( 1 ); // What: Source List Array. Why: The sources follow the directive's name. How: This splits the directive and drops its name.
 
 
-		expect( souLisArr.filter( ( souCurStr ) => souCurStr !== "'self'" && souCurStr !== "'none'" ), dirTexStr ).toEqual( [] ); // What: Own Sources Assertion. Why: Only 'self' and 'none' keep every resource on the site's own origin, and a data: image source would let markup injected into the page draw any picture it carries. How: This checks the directive lists no other source, data: included, and names the directive when it fails.
+		const mapFraBoo = dirTexStr.startsWith( 'frame-src ' ); // What: Map Frame Boolean. Why: A place's page shows a Google map in a frame, the one thing the site loads from elsewhere. How: This is true for the frame-src directive.
+
+
+		expect( souLisArr.filter( ( souCurStr ) => souCurStr !== "'self'" && souCurStr !== "'none'" ), dirTexStr ).toEqual( mapFraBoo ? [ 'https://www.google.com' ] : [] ); // What: Own Sources Assertion. Why: Only 'self' and 'none' keep a resource on the site's own origin, and a data: image source would let markup injected into the page draw any picture it carries. How: This checks the directive lists no other source, data: included, apart from Google's origin in frame-src, and names the directive when it fails.
 
 
 	}

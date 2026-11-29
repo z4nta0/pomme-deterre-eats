@@ -69,7 +69,6 @@ const LAY_CAS_ARR : LayCasTyp[] = [ // What: Layout Case Array. Why: Every page 
 
 
 
-const HER_FAU_ARR = [ 641, 768, 961 ];                                                                           // What: Hero Fault Array. Why: A place's hero is known to scroll the page sideways at some widths, a fault left for the user to settle. How: This lists the measured widths where it does, which the place's cases mark as needing a fix instead of running.
 const MEN_MAX_NUM = 960;                                                                                         // What: Menu Maximum Number. Why: The phone menu exists only up to the bar's 960px breakpoint. How: A menu case is measured only at widths up to this.
 const WID_LIS_ARR = [ 280, 320, 360, 390, 440, 441, 480, 481, 640, 641, 768, 960, 961, 1280, 1439, 1440, 1920 ]; // What: Width List Array. Why: Layouts crowd at the narrowest widths and switch at the breakpoints. How: This lists common screen widths (such as 390px, a phone) plus the site's 440px, 480px, 640px, and 960px breakpoints with the pixel past each, and 1,440px, where the background's contour lines appear, with the pixel before it.
 
@@ -337,10 +336,6 @@ for ( const layCasObj of LAY_CAS_ARR ) { // What: Case Loop. Why: Every page and
 
 
 		test( `${ layCasObj.ideStr } holds its layout at ${ widCurNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj } ) => { // What: Layout Test. Why: The layout should hold together at every width. How: This opens the case at the width and lists its layout problems.
-
-
-			test.fixme( layCasObj.patStr === '/places/254-cafe' && HER_FAU_ARR.includes( widCurNum ), "A place's hero sets its words beside its photo above 640px wide, but its two buttons keep the words' column at least 396px wide, so with the photo's column the page scrolls sideways from 641px to about 880px wide and from 961px to about 990px. Fixing it means choosing how the hero lays out at those widths." ); // What: Hero Fault Fixme. Why: The sideways scroll is a real fault in the place's hero, and its fix is a layout decision rather than a test's. How: This marks the place's cases at the faulty widths as needing a fix, so they're reported without running until the hero changes.
-
 
 
 			await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: Entrance animations don't change the layout, so waiting on them only slows the run. How: This makes the page match prefers-reduced-motion, which turns them off.
