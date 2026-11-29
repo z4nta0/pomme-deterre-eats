@@ -3,11 +3,12 @@
 
 // #region Imports
 
-import { expect } from '@playwright/test'; // What: Expect. Why: Each check passes only when the menu behaves as it should. How: This asserts on the menu's state, the page's inert parts, and focus.
-import { test   } from '@playwright/test'; // What: Test. Why: Each way of using the menu is its own test. How: This declares them.
+import { CLI_KIN_ARR } from '../support/links.ts'; // What: Click Kind Array. Why: Both ways of asking for a new tab have to close the menu. How: Each row pairs a name for the test title with the click options that make that kind of click.
+import { expect      } from '@playwright/test';    // What: Expect. Why: Each check passes only when the menu behaves as it should. How: This asserts on the menu's state, the page's inert parts, and focus.
+import { test        } from '@playwright/test';    // What: Test. Why: Each way of using the menu is its own test. How: This declares them.
 
 
-import type { Locator } from '@playwright/test'; // What: Locator. Why: The click kinds pass Playwright's own click options. How: This types the options each row holds.
+import type { Locator } from '@playwright/test'; // What: Locator. Why: The new tab helper hands a link's click its options. How: This types those options from the click method's own parameter.
 import type { Page    } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameters.
 
 // #endregion Imports
@@ -44,8 +45,6 @@ import type { Page    } from '@playwright/test'; // What: Page. Why: The helpers
 
 
 // #region Constants
-
-const CLI_KIN_ARR : Array< [ string, Parameters< Locator[ 'click' ] >[ 0 ] ] > = [ [ 'Ctrl or Cmd', { modifiers : [ 'ControlOrMeta' ] } ], [ 'middle', { button : 'middle' } ] ]; // What: Click Kind Array. Why: Both ways of asking for a new tab have to close the menu. How: Each row pairs a name for the test title with the click options that make that kind of click.
 
 const MEN_LIN_ARR = [ // What: Menu Link Array. Why: A page link, the call to action, and a town chip have to close the open menu. How: Each entry is a link's accessible name: a page link, the call to action, then a town chip.
 

@@ -32,5 +32,10 @@ tests/output
 
 
 
+# What: Original Photos Block. Why: Each place's original photos and menu pictures are large, and the repo would grow with every place added. How: This ignores each place's folder of originals under design/photos, leaving the script beside them tracked, as are the small copies it renders into src.
+design/photos/*/
+
+
+
 # What: Re-Include Block. Why: A shared file inside an ignored folder still belongs in the project, and a re-include only works after the pattern it overrides. How: This re-includes .vscode/extensions.json, so the editor's extension recommendations stay shared.
 !.vscode/extensions.json

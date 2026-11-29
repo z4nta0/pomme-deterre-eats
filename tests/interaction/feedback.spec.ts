@@ -126,7 +126,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		attStr : 'aria-expanded',
 		inaStr : 'false',
 		selStr : '[class*="navTogBut"]',
-		staArr : [ 'home-phone', 'places-phone', 'about-phone', 'contact-phone', 'not-found-phone', 'menu-phone' ]
+		staArr : [ 'home-phone', 'places-phone', 'place-254-cafe-phone', 'about-phone', 'contact-phone', 'not-found-phone', 'menu-phone', 'place-254-cafe-menu-phone' ]
 
 
 	},
@@ -144,26 +144,26 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Open Menu Row. Why: The phone menu's panel slides down and fades in while it's open, its rows arriving one after another. How: This flips its data-mobile-menu-open, on the open menu state, the only one where it shows.
+	{ // What: Open Menu Row. Why: The phone menu's panel slides down and fades in while it's open, its rows arriving one after another. How: This flips its data-mobile-menu-open, on the open menu states, the only ones where it shows.
 
 
 		actStr : '',
 		attStr : 'data-mobile-menu-open',
 		inaStr : null,
 		selStr : '[class*="navLinNav"]',
-		staArr : [ 'menu-phone' ]
+		staArr : [ 'menu-phone', 'place-254-cafe-menu-phone' ]
 
 
 	},
 
-	{ // What: Open Scrim Row. Why: The page dims behind the open phone menu. How: This flips the scrim's data-mobile-menu-open, on the open menu state, where it shows.
+	{ // What: Open Scrim Row. Why: The page dims behind the open phone menu. How: This flips the scrim's data-mobile-menu-open, on the open menu states, where it shows.
 
 
 		actStr : '',
 		attStr : 'data-mobile-menu-open',
 		inaStr : null,
 		selStr : '[class*="navScrDiv"]',
-		staArr : [ 'menu-phone' ]
+		staArr : [ 'menu-phone', 'place-254-cafe-menu-phone' ]
 
 
 	},
@@ -511,7 +511,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 	const skiFouArr = await Promise.all( conHanArr.map( ( conCurObj ) => conCurObj.evaluate( ( conCurEle ) => conCurEle.textContent?.trim() === 'Skip to main content' && conCurEle.getBoundingClientRect().bottom <= 0 ) ) ); // What: Skip Found Array. Why: The skip link is the control that waits above the screen until it's focused, so the probe's focus-first branch has to reach it. How: This marks each control that is the skip link resting above the screen.
 
 
-	if ( staIdeStr !== 'menu-phone' && !skiFouArr.includes( true ) ) proLisArr.push( "the skip link isn't probed waiting above the screen" ); // What: Missing Skip Link Check. Why: A skip link that stopped waiting above the screen, or went missing, would let the focus-first branch drop out without failing. How: This records a problem when no probed control is the skip link resting above the screen, on every state but the open menu, which makes the page behind it inert, the skip link included.
+	if ( !staIdeStr.endsWith( 'menu-phone' ) && !skiFouArr.includes( true ) ) proLisArr.push( "the skip link isn't probed waiting above the screen" ); // What: Missing Skip Link Check. Why: A skip link that stopped waiting above the screen, or went missing, would let the focus-first branch drop out without failing. How: This records a problem when no probed control is the skip link resting above the screen, on every state but the open menu ones, where the menu makes the page behind it inert, the skip link included.
 
 
 

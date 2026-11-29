@@ -49,13 +49,14 @@ type MeaCasTyp = { ideStr : string, menBoo : boolean, patStr : string }; // What
 const MEA_CAS_ARR : MeaCasTyp[] = [ // What: Measure Case Array. Why: Every page and the open menu hold paragraphs. How: Each row names a case, whether it opens the menu, and its path.
 
 
-	{ ideStr : 'home',         menBoo : false, patStr : '/'              }, // What: Home Case. Why: The home page holds paragraphs in several sections, such as the place cards. How: This measures it as loaded.
-	{ ideStr : 'places',       menBoo : false, patStr : '/places'        }, // What: Places Case. Why: The Places page holds paragraphs in several parts, such as the place cards. How: This measures it as loaded.
-	{ ideStr : 'places-empty', menBoo : false, patStr : '/places?q=zzzz' }, // What: Places Empty Case. Why: A search that matches nothing shows a note in place of the cards. How: This measures the listing with a query no place matches.
-	{ ideStr : 'about',        menBoo : false, patStr : '/about'         }, // What: About Case. Why: The About page holds paragraphs in several parts, such as its prose. How: This measures it as loaded.
-	{ ideStr : 'contact',      menBoo : false, patStr : '/contact'       }, // What: Contact Case. Why: The Contact page holds paragraphs in several parts, such as the note cards. How: This measures it as loaded.
-	{ ideStr : 'not-found',    menBoo : false, patStr : '/missing'       }, // What: Not Found Case. Why: Every unknown address lands on the 404 page. How: This measures an address the site doesn't have.
-	{ ideStr : 'menu',         menBoo : true,  patStr : '/'              }  // What: Menu Case. Why: The open menu holds paragraphs of its own, such as its tagline. How: This measures the home page with the menu open.
+	{ ideStr : 'home',           menBoo : false, patStr : '/'                }, // What: Home Case. Why: The home page holds paragraphs in several sections, such as the place cards. How: This measures it as loaded.
+	{ ideStr : 'places',         menBoo : false, patStr : '/places'          }, // What: Places Case. Why: The Places page holds paragraphs in several parts, such as the place cards. How: This measures it as loaded.
+	{ ideStr : 'places-empty',   menBoo : false, patStr : '/places?q=zzzz'   }, // What: Places Empty Case. Why: A search that matches nothing shows a note in place of the cards. How: This measures the listing with a query no place matches.
+	{ ideStr : 'place-254-cafe', menBoo : false, patStr : '/places/254-cafe' }, // What: Place 254 Cafe Case. Why: A place's own page holds paragraphs in several parts, such as its menu's item descriptions. How: This measures 254 Cafe's page as loaded.
+	{ ideStr : 'about',          menBoo : false, patStr : '/about'           }, // What: About Case. Why: The About page holds paragraphs in several parts, such as its prose. How: This measures it as loaded.
+	{ ideStr : 'contact',        menBoo : false, patStr : '/contact'         }, // What: Contact Case. Why: The Contact page holds paragraphs in several parts, such as the note cards. How: This measures it as loaded.
+	{ ideStr : 'not-found',      menBoo : false, patStr : '/missing'         }, // What: Not Found Case. Why: Every unknown address lands on the 404 page. How: This measures an address the site doesn't have.
+	{ ideStr : 'menu',           menBoo : true,  patStr : '/'                }  // What: Menu Case. Why: The open menu holds paragraphs of its own, such as its tagline. How: This measures the home page with the menu open.
 
 
 ];

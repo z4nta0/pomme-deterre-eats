@@ -659,6 +659,20 @@
 
 
 }
+.navAddAnc--place { /* What: Navigation Add Anchor Place. Why: On a place's own page the bar's button calls the place, so it wears the place's second accent like the page's main buttons. How: This fills it in the second accent's text shade. */
+
+
+	background : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.navAddAnc--place:hover { /* What: Hovered Navigation Add Anchor Place. Why: The button should respond to the pointer. How: This deepens its fill to the place's main color, the lift still applying. */
+
+
+	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
 @media ( max-width : 960px ) { /* What: Narrow Navigation Add Anchor. Why: In the panel the button sits below the links rather than beside them. How: This applies 960px wide and below. */
 
 

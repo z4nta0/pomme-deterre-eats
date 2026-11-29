@@ -95,9 +95,10 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: 254 Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '20254 MO-254, Wheatland, MO 65779',
-		cheStr : 'medium',
+		addStr : '20254 Highway 254, Wheatland, MO 65779',
+		cheStr : 'high',
 		namStr : '254 Cafe',
+		phoStr : '417-282-1520',
 		sluStr : '254-cafe',
 		tagArr : [ 'Diner', 'Breakfast' ],
 		towStr : 'Wheatland',

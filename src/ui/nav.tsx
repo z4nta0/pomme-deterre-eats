@@ -6,13 +6,17 @@
 import cssModObj from './nav.module.css'; // What: CSS Module Object. Why: The bar is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
-import { BraMarCom   } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The brand opens with the site's mark. How: This draws it beside the name.
-import { Link        } from 'react-router';      // What: Link. Why: The "Add your place" button moves to the Contact page without a full page load. How: This renders it as a router link.
-import { NavLink     } from 'react-router';      // What: Navigation Link. Why: The bar's links move between routes without a full page load, and the one for the current page is marked. How: This renders each link and sets aria-current on it while its route matches.
-import { TOW_NAM_ARR } from '../core/places.ts'; // What: Town Name Array. Why: The phone menu offers a chip for each town with places in the guide. How: This lists the towns.
-import { useEffect   } from 'react';             // What: Use Effect. Why: The open menu locks the page behind it and listens for Escape and resizing. How: This applies those while the menu is open and removes them after.
-import { useRef      } from 'react';             // What: Use Ref. Why: The menu's effect needs the bar, the scrim, and the toggle themselves. How: This attaches a reference to each.
-import { useState    } from 'react';             // What: Use State. Why: The phone menu opens and closes from the toggle. How: This holds whether it's open.
+import { BraMarCom    } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The brand opens with the site's mark. How: This draws it beside the name.
+import { Link         } from 'react-router';      // What: Link. Why: The "Add your place" button moves to the Contact page without a full page load. How: This renders it as a router link.
+import { modCliFun    } from './section-link.ts'; // What: Modified Click Function. Why: A Ctrl, Cmd, Shift, or Alt click on the skip link belongs to the browser. How: The skip link's handler asks it before acting.
+import { NavLink      } from 'react-router';      // What: Navigation Link. Why: The bar's links move between routes without a full page load, and the one for the current page is marked. How: This renders each page link, marking the current one with aria-current.
+import { secCliFun    } from './section-link.ts'; // What: Section Click Function. Why: On a place's page the bar's links lead to that page's sections. How: Each section link's click goes through it.
+import { telHreFun    } from '../utils/links.ts'; // What: Telephone Hypertext-Reference Function. Why: On a place's page the bar's button calls the place. How: This builds the tel: address from its phone number.
+import { TOW_NAM_ARR  } from '../core/places.ts'; // What: Town Name Array. Why: The phone menu offers a chip for each town with places in the guide. How: This lists the towns.
+import { useEffect    } from 'react';             // What: Use Effect. Why: The open menu locks the page behind it and listens for Escape and resizing. How: This applies those while the menu is open.
+import { usePlaDetFun } from './place-theme.ts';  // What: Use Place Detail Function. Why: The bar changes its links and button on a place's own page. How: This says which place's page is showing, if any.
+import { useRef       } from 'react';             // What: Use Ref. Why: The menu's effect needs the bar, the scrim, and the toggle themselves. How: This attaches a reference to each.
+import { useState     } from 'react';             // What: Use State. Why: The phone menu opens and closes from the toggle. How: This holds whether it's open.
 
 // #endregion Imports
 
@@ -25,15 +29,15 @@ import { useState    } from 'react';             // What: Use State. Why: The ph
  * The site's top bar: the brand, which returns to the home page, a link to
  * each page, and an "Add your place" button for owners, with a toggle that
  * opens those links as a menu over a dimmed page at 960px wide and below,
- * where the menu also offers a chip for each town, the guide's email, and
- * the name's note.
- * The link for the current page is marked. It's led by a skip link, the
- * page's first stop, that jumps a keyboard user past the bar to the main
- * content.
+ * where the menu also offers a chip for each town, the guide's email, and the
+ * name's note. The link for the current page is marked. On a place's own page
+ * the links lead to that page's sections instead, the button calls the place
+ * when it has a phone number, and the brand wears the place's colors with the
+ * rest of the bar. It's led by a skip link, the page's first stop, that jumps
+ * a keyboard user past the bar to the main content.
  *
  * Sections:
  *  - Constants
- *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -56,59 +60,17 @@ const NAV_LIN_ARR = [ // What: Navigation Link Array. Why: The bar links to the 
 
 ];
 
+const SEC_LIN_ARR = [ // What: Section Link Array. Why: On a place's own page the bar links to that page's sections, in the order they sit. How: Each row names a section's ID and the link's label.
+
+
+	{ ideStr : 'menu',  labStr : 'Menu'  }, // What: Menu Link Row. Why: The menu is what most visitors come for. How: This links to the section with the ID menu.
+	{ ideStr : 'visit', labStr : 'Visit' }, // What: Visit Link Row. Why: A visitor needs the place's address and hours. How: This links to the section with the ID visit.
+	{ ideStr : 'about', labStr : 'About' }  // What: About Link Row. Why: The links end with the place's story. How: This links to the section with the ID about.
+
+
+];
+
 // #endregion Constants
-
-
-
-// #region Helpers
-
-// #region modCliFun
-
-/**
- * modCliFun = Modified Click Function
- *
- * @summary
- * Whether a click on the skip link should be left to the browser: one made
- * with a modifier key held (Ctrl or Cmd to open a new tab, Shift for a new
- * window, Alt to download) or with any button but the main one. The skip
- * link's handler returns early when this is true, so the link's own address
- * opens the browser's own way.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param cliEveObj - Click Event Object: The skip link's click event.
- *
- * @returns Whether the browser should handle the click itself.
- * @see {@link modCliBoo}
- *
- * @example
- * ```ts
- * modCliFun(cliEveObj) // => false for a plain click
- * ```
- *
-*/
-
-function modCliFun ( cliEveObj : React.MouseEvent< HTMLAnchorElement > ) : boolean {
-
-
-	const altKeyBoo = cliEveObj.altKey;       // What: Alt Key Boolean. Why: An Alt click is one the browser handles its own way. How: This reads whether Alt was held.
-	const conKeyBoo = cliEveObj.ctrlKey;      // What: Control Key Boolean. Why: Ctrl-click opens a new tab elsewhere. How: This reads whether Ctrl was held.
-	const metKeyBoo = cliEveObj.metaKey;      // What: Meta Key Boolean. Why: Cmd-click opens a new tab on a Mac. How: This reads whether Cmd was held.
-	const othButBoo = cliEveObj.button !== 0; // What: Other Button Boolean. Why: A middle click opens a new tab. How: This checks the click wasn't made with the main button.
-	const shiKeyBoo = cliEveObj.shiftKey;     // What: Shift Key Boolean. Why: Shift-click opens a new window. How: This reads whether Shift was held.
-
-	const modCliBoo = metKeyBoo || conKeyBoo || shiKeyBoo || altKeyBoo || othButBoo; // What: Modified Click Boolean. Why: Any one of these means the visitor asked the browser to open the link its own way. How: This combines them.
-
-
-
-	return modCliBoo; // What: Modified Click Return. Why: The link's handler decides from this whether to step aside. How: This hands back the combined answer.
-
-
-}
-
-// #endregion modCliFun
-
-// #endregion Helpers
 
 
 
@@ -160,6 +122,10 @@ function NavBarCom () : React.JSX.Element {
 	const navBarRef = useRef< HTMLElement >( null );       // What: Navigation Bar Reference. Why: The open menu leaves the bar usable while it makes the rest of the page inert. How: This attaches to the header element.
 	const scrDivRef = useRef< HTMLDivElement >( null );    // What: Scrim Div Reference. Why: The scrim has to stay tappable while the page behind it is inert. How: This attaches to the scrim.
 	const togButRef = useRef< HTMLButtonElement >( null ); // What: Toggle Button Reference. Why: Escape puts focus back on the toggle, and a hidden toggle means the menu no longer applies. How: This attaches to the toggle.
+
+	const { plaRecObj } = usePlaDetFun(); // What: Place Record Object. Why: On a place's own page the bar links to that page's sections and calls the place. How: This reads the place whose page is showing, or undefined on the guide's own pages, under its own name.
+
+	const linCouNum = plaRecObj ? SEC_LIN_ARR.length : NAV_LIN_ARR.length;         // What: Link Count Number. Why: The phone menu's rows fade in one after another, and the button and the panel follow the links. How: This counts the links showing, the section links on a place's page and the page links elsewhere.
 
 
 
@@ -330,7 +296,36 @@ function NavBarCom () : React.JSX.Element {
 					>{ /* What: Navigation Links Nav Element. Why: The page links sit in a row above 960px wide and drop down as the menu at 960px and below, and the bar's navigation landmark needs a label to tell it from the footer's. How: This holds a link to each page and the owners' button, labelled "Main", shown at 960px wide and below only while it carries data-mobile-menu-open. */ }
 
 
-						{ NAV_LIN_ARR.map( ( linRecObj, linIndNum ) => ( // What: Page Link Map. Why: Each page gets a link. How: This renders one link per row, with its place in the list.
+						{ plaRecObj && SEC_LIN_ARR.map( ( secRecObj, secIndNum ) => ( // What: Section Link Map. Why: On a place's own page each of its sections gets a link. How: This renders one link per row, with its place in the list, only while a place's page is showing.
+
+
+							<a
+								key={ secRecObj.ideStr }
+
+								className={ cssModObj.navLinAnc }
+
+								style={ { '--nav-ite-ind' : secIndNum } as React.CSSProperties } // What: Navigation Item Index. Why: The phone menu's rows fade in one after another. How: This hands each row its place in the list as a custom property. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The key is a custom property's name, which React sets as written.
+
+								href={ `/places/${ plaRecObj.sluStr }#${ secRecObj.ideStr }` } // What: Section Address. Why: The link keeps a real address, so a new tab opens the place's page at that section. How: This names the page's path and the section's ID.
+
+								onAuxClick={ auxCloFun }
+								onClick={ ( cliEveObj ) => { // What: Section Click Handler. Why: A plain click should reach the section without leaving its hash in the address, and any click should close the phone menu. How: This hands the click to the shared section handler, then closes the menu.
+
+
+									secCliFun( cliEveObj, secRecObj.ideStr ); // What: Section Click Call. Why: The shared handler scrolls to the section, or leaves a modified click to the browser. How: This passes it the click and the section's ID.
+
+									cloMenFun(); // What: Menu Close Call. Why: The menu should get out of the way once a link is chosen. How: This closes it.
+
+
+								} }
+							>{ secRecObj.labStr }<span className={ cssModObj.linArrSpa } aria-hidden='true'>→</span></a> // What: Navigation Link Anchor Element. Why: Each link takes the visitor to one of the page's sections. How: This shows the section's name, with the arrow the phone menu's rows carry.
+
+
+						))}
+
+
+
+						{ !plaRecObj && NAV_LIN_ARR.map( ( linRecObj, linIndNum ) => ( // What: Page Link Map. Why: Each of the guide's pages gets a link. How: This renders one link per row, with its place in the list, on every page but a place's own.
 
 
 							<NavLink
@@ -352,23 +347,48 @@ function NavBarCom () : React.JSX.Element {
 
 
 
-						<Link
-							className={ cssModObj.navAddAnc }
+						{ plaRecObj?.phoStr && ( // What: Call Button Check. Why: On a place's own page the bar's button calls the place, which only a place with a phone number allows. How: This renders the call button when the place showing has a number.
 
-							style={ { '--nav-ite-ind' : NAV_LIN_ARR.length } as React.CSSProperties } // What: Navigation Item Index. Why: The button fades in after the last link. How: This hands it the next place in the stagger. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The stylesheet reads this one by name.
 
-							to='/contact?reason=add' // What: Add Reason Address. Why: An owner choosing this wants to add a place, so the form should already say so. How: The Contact page reads the reason from the query and picks it in the form.
+							<a
+								className={` ${ cssModObj.navAddAnc }   ${ cssModObj.navAddAncPlace } `}
 
-							onAuxClick={ auxCloFun }
-							onClick={ cloMenFun }
-						>Add your place</Link>{ /* What: Navigation Add Anchor Link. Why: Owners are the guide's other audience, and the way in for them should always be in view. How: This routes to the Contact page with adding a place chosen, set as the bar's one filled button, and closes the phone menu on any click. */ }
+								style={ { '--nav-ite-ind' : linCouNum } as React.CSSProperties } // What: Navigation Item Index. Why: The button fades in after the last link. How: This hands it the next place in the list. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The key is a custom property's name, which React sets as written.
+
+								href={ telHreFun( plaRecObj.phoStr ) }
+
+								onAuxClick={ auxCloFun }
+								onClick={ cloMenFun }
+							>Call { plaRecObj.phoStr }</a> // What: Navigation Add Anchor Place Element. Why: Calling is the main thing a visitor on a place's page may want to do. How: This links the number to a tel: address and closes the phone menu on any click.
+
+
+						) }
+
+
+
+						{ !plaRecObj?.phoStr && ( // What: Add Button Check. Why: The guide's own pages, and a place's page with no phone number, keep the owners' button. How: This renders it whenever the call button doesn't show.
+
+
+							<Link
+								className={ cssModObj.navAddAnc }
+
+								style={ { '--nav-ite-ind' : linCouNum } as React.CSSProperties } // What: Navigation Item Index. Why: The button fades in after the last link. How: This hands it the next place in the stagger. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The stylesheet reads this one by name.
+
+								to='/contact?reason=add' // What: Add Reason Address. Why: An owner choosing this wants to add a place, so the form should already say so. How: The Contact page reads the reason from the query and picks it in the form.
+
+								onAuxClick={ auxCloFun }
+								onClick={ cloMenFun }
+							>Add your place</Link> // What: Navigation Add Anchor Link. Why: Owners are the guide's other audience, and the way in for them should always be in view. How: This routes to the Contact page with adding a place chosen, set as the bar's one filled button, and closes the phone menu on any click.
+
+
+						) }
 
 
 
 						<div
 							className={ cssModObj.menConDiv }
 
-							style={ { '--nav-ite-ind' : NAV_LIN_ARR.length + 1 } as React.CSSProperties } // What: Navigation Item Index. Why: The block fades in after the button. How: This hands it the next place in the stagger. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The stylesheet reads this one by name.
+							style={ { '--nav-ite-ind' : linCouNum + 1 } as React.CSSProperties } // What: Navigation Item Index. Why: The block fades in after the button. How: This hands it the next place in the stagger. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The stylesheet reads this one by name.
 						>{ /* What: Menu Contents Div Element. Why: A few links and a button alone leave the phone menu bare, and a visitor on the go often wants the places in one town. How: This holds the towns, the guide's email, and the name's note on a pale panel under the button, shown only in the phone menu. */ }
 
 

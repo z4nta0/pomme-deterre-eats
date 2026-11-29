@@ -1,0 +1,798 @@
+{
+	"aboArr": [
+		"254 Cafe is a family-style diner on Highway 254 in Wheatland, on the way to Lake Pomme de Terre. It opened in 2024 and serves breakfast all day, with lunch and dinner plates from 10 am.",
+		"The menu is comfort food in generous portions: hand-breaded pork tenderloins, which the cafe calls the biggest in the area, burgers that run to bison and elk, catfish, chicken-fried steak, and homemade pie by the slice."
+	],
+	"adrObj": {
+		"locStr": "Wheatland",
+		"posStr": "65779",
+		"regStr": "MO",
+		"strStr": "20254 Highway 254"
+	},
+	"cheStr": "November 2026",
+	"facStr": "https://www.facebook.com/people/254-Cafe/100090630271972/",
+	"froStr": "The front of 254 Cafe: a pale blue block building with the cafe's welcome sign between its windows.",
+	"houArr": [
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Thursday",
+				"Friday",
+				"Saturday",
+				"Sunday",
+				"Monday"
+			],
+			"labStr": "Thursday to Monday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 3 pm"
+		}
+	],
+	"menArr": [
+		{
+			"namStr": "Breakfast",
+			"notStr": "Served all day.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "2 eggs, hashbrowns or country potatoes, 2 pieces of bacon or sausage (patties or links), and toast.",
+							"extArr": [
+								{
+									"namStr": "Substitute bacon or sausage for ham",
+									"priStr": "add $2.99"
+								},
+								{
+									"namStr": "Substitute toast for 1/4 order biscuits & gravy",
+									"priStr": "add $3.19"
+								},
+								{
+									"namStr": "Substitute toast for 1/2 order biscuits & gravy",
+									"priStr": "add $4.19"
+								}
+							],
+							"namStr": "Breakfast Special",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "3 eggs, 2 bacon strips, 2 sausage patties or links, toast, hashbrowns, and 1/2 order biscuits and gravy or pancake.",
+							"extArr": [
+								{
+									"namStr": "Substitute bacon & sausage for ham",
+									"priStr": "add $1.99"
+								}
+							],
+							"namStr": "254 Jumbo Breakfast",
+							"priStr": "$16.99"
+						},
+						{
+							"desStr": "Hashbrowns topped with green peppers, mushrooms, onions, tomatoes, and gravy or cheese. Served with 2 eggs, 2 pieces of bacon or sausage, and toast.",
+							"namStr": "Sunrise Special",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "2 eggs on grilled sourdough with ham, bacon or sausage, and hashbrowns.",
+							"namStr": "254 Breakfast Sandwich",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "1/2 biscuit topped with one sausage patty, 1 egg and covered with gravy. Served with hashbrowns.",
+							"namStr": "Country Benedict",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "Hashbrowns with mushrooms, onions, tomatoes, peppers, ham, bacon or sausage, and cheese or gravy. Served with toast.",
+							"namStr": "Western Hashbrowns",
+							"priStr": "$12.99"
+						}
+					],
+					"namStr": "Breakfast Specials"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "2 Eggs & Country Fried Steak",
+							"priStr": "$16.19"
+						},
+						{
+							"namStr": "2 Eggs & Regular Tenderloin",
+							"priStr": "$15.95"
+						},
+						{
+							"namStr": "2 Eggs & Jumbo Tenderloin",
+							"priStr": "$20.19"
+						}
+					],
+					"namStr": "Eggs"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cheese",
+							"priStr": "$10.29"
+						},
+						{
+							"namStr": "Veggie",
+							"priStr": "$13.29"
+						},
+						{
+							"desStr": "Ham, bacon & sausage.",
+							"namStr": "Meat Lovers",
+							"priStr": "$14.29"
+						},
+						{
+							"namStr": "Ham",
+							"priStr": "$12.29"
+						},
+						{
+							"namStr": "Bacon",
+							"priStr": "$12.29"
+						},
+						{
+							"namStr": "Sausage",
+							"priStr": "$12.29"
+						},
+						{
+							"desStr": "Ham, tomatoes, onions, mushrooms, and peppers.",
+							"namStr": "Western",
+							"priStr": "$13.29"
+						},
+						{
+							"desStr": "Onions, peppers, and ham.",
+							"namStr": "Denver",
+							"priStr": "$13.29"
+						}
+					],
+					"namStr": "Omelets",
+					"notStr": "3 egg omelets served with hashbrowns or country potatoes and toast."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "2 large biscuits.",
+							"namStr": "Jumbo Order",
+							"priStr": "$9.79"
+						},
+						{
+							"desStr": "1 large biscuit.",
+							"namStr": "1/2 Order",
+							"priStr": "$6.49"
+						},
+						{
+							"desStr": "1/2 large biscuit.",
+							"namStr": "1/4 Order",
+							"priStr": "$5.39"
+						}
+					],
+					"namStr": "Biscuits & Gravy"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "2 eggs, 2 pancakes or French toast, 2 bacon or sausage.",
+							"namStr": "Pancake Special",
+							"priStr": "$12.39"
+						},
+						{
+							"desStr": "1 egg, 1 pancake or French toast, 1 bacon or sausage.",
+							"namStr": "1/2 Pancake Special",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Silver Dollar Cakes",
+							"priStr": "$7.09"
+						},
+						{
+							"namStr": "Short Stack",
+							"priStr": "$7.39"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "With blueberries, pecans or chocolate chips",
+									"priStr": "add $1.00"
+								}
+							],
+							"namStr": "Pancake",
+							"priStr": "$4.09"
+						},
+						{
+							"namStr": "Jumbo Pancake",
+							"priStr": "$4.99"
+						},
+						{
+							"desStr": "Grilled or deep fried.",
+							"extArr": [
+								{
+									"namStr": "1 slice",
+									"priStr": "$4.59"
+								},
+								{
+									"namStr": "2 slices",
+									"priStr": "$5.89"
+								},
+								{
+									"namStr": "3 slices",
+									"priStr": "$7.19"
+								}
+							],
+							"namStr": "French Toast"
+						},
+						{
+							"namStr": "Jumbo Cinnamon Roll",
+							"priStr": "$4.19"
+						}
+					],
+					"namStr": "On the Sweet Side"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "3 Slices of Bacon",
+							"priStr": "$4.69"
+						},
+						{
+							"namStr": "3 Sausage Links",
+							"priStr": "$4.69"
+						},
+						{
+							"namStr": "2 Sausage Patties",
+							"priStr": "$4.69"
+						},
+						{
+							"namStr": "Ham",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Egg",
+							"priStr": "$1.60"
+						},
+						{
+							"namStr": "Hashbrowns",
+							"priStr": "$3.19"
+						},
+						{
+							"namStr": "English Muffin",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Biscuit",
+							"priStr": "$4.59"
+						},
+						{
+							"namStr": "Toast",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Grits",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Oatmeal",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Gravy",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Raisins",
+							"priStr": "60¢"
+						},
+						{
+							"namStr": "Add Milk",
+							"priStr": "60¢"
+						}
+					],
+					"namStr": "Side Orders"
+				}
+			]
+		},
+		{
+			"namStr": "Lunch and Dinner",
+			"notStr": "Starts at 10 am.",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Make any burger a double",
+							"priStr": "add $3.49"
+						},
+						{
+							"namStr": "Substitute chips for French fries",
+							"priStr": "add $1.85"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Hamburger",
+							"priStr": "$9.79"
+						},
+						{
+							"namStr": "Bacon Burger",
+							"priStr": "$11.79"
+						},
+						{
+							"namStr": "Cheeseburger",
+							"priStr": "$10.49"
+						},
+						{
+							"namStr": "Bacon Cheeseburger",
+							"priStr": "$12.29"
+						},
+						{
+							"namStr": "Bison Cheeseburger",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Elk Cheeseburger",
+							"priStr": "$15.99"
+						},
+						{
+							"desStr": "Burger topped with Swiss cheese and sliced mushrooms. Served on grilled sourdough. Grilled onions optional.",
+							"namStr": "Mushroom and Swiss Burger",
+							"priStr": "$12.29"
+						},
+						{
+							"desStr": "Burger topped with bacon, pepper jack cheese and jalapenos.",
+							"namStr": "The Hot \"Dam\" Burger",
+							"priStr": "$12.29"
+						},
+						{
+							"desStr": "Burger topped with Swiss cheese, sautéed peppers, onions, and mushrooms. Served on grilled sourdough.",
+							"namStr": "Philly Cheese Burger",
+							"priStr": "$12.79"
+						},
+						{
+							"desStr": "Burger topped with bacon, cheese, onion stackers, and sweet hickory BBQ sauce. Served on Texas toast.",
+							"namStr": "254 Burger",
+							"priStr": "$13.29"
+						}
+					],
+					"namStr": "Burgers",
+					"notStr": "All burgers are half-pound and served with chips."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Hand-breaded pork tenderloin, biggest in the area, topped with pickles, lettuce, onion, and tomato. Served on a bun.",
+							"extArr": [
+								{
+									"namStr": "Add extra bun, chips, and pickles, lettuce, onion, and tomato",
+									"priStr": "$3.70"
+								}
+							],
+							"namStr": "Jumbo Tenderloin Sandwich",
+							"priStr": "$17.49"
+						},
+						{
+							"desStr": "Hand-breaded pork tenderloin topped with pickles, lettuce, onion, and tomato. Served on a bun.",
+							"namStr": "Regular Tenderloin Sandwich",
+							"priStr": "$14.59"
+						},
+						{
+							"desStr": "Pork tenderloin grilled and smothered with green peppers, tomatoes, onions, mushrooms, and cheddar cheese. Served on a bun.",
+							"namStr": "Smothered Grilled Tenderloin",
+							"priStr": "$15.99"
+						},
+						{
+							"desStr": "Hand-breaded pork tenderloin served with dinner salad, roll, and choice of potato and vegetable.",
+							"namStr": "Tenderloin Dinner",
+							"priStr": "$16.99"
+						},
+						{
+							"desStr": "Hand-breaded pork tenderloin served with dinner salad, roll, and choice of potato and vegetable.",
+							"namStr": "Jumbo Tenderloin Dinner",
+							"priStr": "$21.19"
+						},
+						{
+							"desStr": "Hand-breaded pork tenderloin served on grilled Texas toast, topped with mashed potatoes, gravy, and fried onion stackers.",
+							"extArr": [
+								{
+									"namStr": "1/2 order (regular size)",
+									"priStr": "$17.59"
+								}
+							],
+							"namStr": "Jumbo Southern-Style Hot Sandwich",
+							"priStr": "$19.99"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "1/2 order",
+									"priStr": "$14.99"
+								}
+							],
+							"namStr": "Hot Tenderloin",
+							"priStr": "$17.99"
+						}
+					],
+					"namStr": "Tenderloins",
+					"notStr": "Sold by weight, not size. All sandwiches served with chips."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Popcorn Shrimp",
+							"priStr": "$14.39"
+						},
+						{
+							"namStr": "Chicken-Fried Steak",
+							"priStr": "$16.39"
+						},
+						{
+							"namStr": "Chicken-Fried Chicken",
+							"priStr": "$16.19"
+						},
+						{
+							"desStr": "Hand breaded or grilled.",
+							"namStr": "Chicken Strips",
+							"priStr": "$15.39"
+						},
+						{
+							"namStr": "Hamburger Steak",
+							"priStr": "$16.99"
+						},
+						{
+							"namStr": "Hand Breaded Catfish Fillet",
+							"priStr": "$15.79"
+						},
+						{
+							"namStr": "Hand Breaded Chicken Livers",
+							"priStr": "$15.29"
+						}
+					],
+					"namStr": "Dinners",
+					"notStr": "Served with dinner salad, roll and choice of potato and vegetable."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Served with Texas toast.",
+							"namStr": "Hand Breaded Catfish Fillet",
+							"priStr": "$12.79"
+						},
+						{
+							"desStr": "Served with Texas toast.",
+							"namStr": "Hand Breaded Chicken Strips (3)",
+							"priStr": "$12.59"
+						},
+						{
+							"desStr": "Served with Texas toast.",
+							"namStr": "Popcorn Shrimp",
+							"priStr": "$11.29"
+						},
+						{
+							"desStr": "Served on a bun.",
+							"namStr": "Hand Breaded Tenderloin Sliders (2)",
+							"priStr": "$14.49"
+						},
+						{
+							"desStr": "2 double cheeseburgers with pickle and onion.",
+							"namStr": "Double Double Basket",
+							"priStr": "$11.79"
+						},
+						{
+							"desStr": "Served with Texas toast.",
+							"namStr": "Hand Breaded Chicken Livers",
+							"priStr": "$12.79"
+						},
+						{
+							"desStr": "Your choice of Buffalo, Garlic Parmesan, Teriyaki or BBQ.",
+							"namStr": "Chicken Wing Basket",
+							"priStr": "$13.89"
+						}
+					],
+					"namStr": "Baskets",
+					"notStr": "All baskets served with fries."
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Substitute chips for French fries",
+							"priStr": "add $1.85"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Grilled Ham-n-Cheese",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "BLT",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Patty Melt",
+							"priStr": "$11.09"
+						},
+						{
+							"namStr": "Fish Sandwich",
+							"priStr": "$9.79"
+						},
+						{
+							"namStr": "Chicken Fried Steak Sandwich",
+							"priStr": "$12.49"
+						},
+						{
+							"namStr": "Crispy Chicken Sandwich",
+							"priStr": "$10.69"
+						},
+						{
+							"desStr": "Hand breaded or grilled.",
+							"namStr": "Chicken Bacon Ranch Wrap",
+							"priStr": "$10.49"
+						},
+						{
+							"desStr": "Fried chicken tossed in buffalo sauce.",
+							"namStr": "Crispy Buffalo Chicken Sandwich",
+							"priStr": "$11.09"
+						}
+					],
+					"namStr": "Sandwiches",
+					"notStr": "Served with chips."
+				}
+			]
+		},
+		{
+			"namStr": "Sides, Salads, and More",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Cheese Balls",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Fried Okra",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Fried Mushrooms",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Corn Nuggets",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Fried Pickles",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Fried Spicy Pickles",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Mozzarella Sticks",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Jalapeno Poppers",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Mac & Cheese Bites",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Spicy Cheese Curds",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Onion Rings",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Sweet Potato Fries",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Seasoned Curly Fries",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Sour Cream Fries",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Tator Tots",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "French Fries",
+							"priStr": "$2.99"
+						}
+					],
+					"namStr": "Appetizers & Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Dinner Salad",
+							"priStr": "$5.89"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "1/2 order",
+									"priStr": "$10.79"
+								}
+							],
+							"namStr": "Chicken Strip Salad",
+							"priStr": "$13.29"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "1/2 order",
+									"priStr": "$10.79"
+								}
+							],
+							"namStr": "Chef Salad",
+							"priStr": "$13.29"
+						}
+					],
+					"namStr": "Salads"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "See the board for the selection.",
+							"namStr": "Homemade Pie by the Slice",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Whole Pie",
+							"priStr": "$22.50"
+						}
+					],
+					"namStr": "Desserts"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Coke, Diet Coke, Coke Zero, Root Beer, Dr. Pepper, Diet Dr. Pepper, Sprite, Sweet & Unsweet Tea, Lemonade.",
+							"namStr": "Soft Drinks",
+							"priStr": "$2.25"
+						},
+						{
+							"desStr": "Monster Nitro Super Dry, Java Monster Mean Bean.",
+							"namStr": "Energy Drinks",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Apple Juice",
+							"priStr": "$2.25"
+						},
+						{
+							"namStr": "Orange Juice",
+							"priStr": "$2.25"
+						},
+						{
+							"namStr": "Tomato Juice",
+							"priStr": "$2.25"
+						},
+						{
+							"namStr": "Milk",
+							"priStr": "$2.25"
+						},
+						{
+							"namStr": "Chocolate Milk",
+							"priStr": "$2.25"
+						},
+						{
+							"namStr": "Hot Tea",
+							"priStr": "$2.00"
+						},
+						{
+							"namStr": "Hot Chocolate",
+							"priStr": "$2.25"
+						},
+						{
+							"desStr": "Free refills.",
+							"namStr": "Coffee",
+							"priStr": "$1.75"
+						},
+						{
+							"desStr": "French Vanilla.",
+							"namStr": "Cappuccino",
+							"priStr": "$2.75"
+						}
+					],
+					"namStr": "Beverages",
+					"notStr": "Free refills."
+				}
+			]
+		},
+		{
+			"namStr": "Kids Corner",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "1 egg, 1 bacon or sausage, 1/2 hashbrown, 1 toast",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "1 small pancake, 1 egg, 1 bacon or sausage",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "1 small pancake",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "1/8 order biscuits & gravy",
+							"priStr": "$2.99"
+						}
+					],
+					"namStr": "Kids Breakfast"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Tenderloin Slider with Pickle",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Chicken Strips (2)",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Kraft Mac & Cheese",
+							"priStr": "$6.59"
+						},
+						{
+							"namStr": "Cheeseburger with Pickle",
+							"priStr": "$6.59"
+						}
+					],
+					"namStr": "Kids Lunch and Dinner",
+					"notStr": "Served with your choice of one side: French fries, mashed potatoes and gravy, vegetable or applesauce."
+				}
+			]
+		}
+	],
+	"notObj": {
+		"rowArr": [
+			{
+				"labStr": "December 20",
+				"texStr": "Closes at noon"
+			},
+			{
+				"labStr": "December 21 to 31",
+				"texStr": "Closed"
+			},
+			{
+				"labStr": "January 1 to 3",
+				"texStr": "Open 7 am to 2 pm"
+			},
+			{
+				"labStr": "January 4",
+				"texStr": "Closed"
+			},
+			{
+				"labStr": "After January 4",
+				"texStr": "Open Saturday, Sunday, and Monday only, 7 am to 2 pm, until further notice"
+			}
+		],
+		"souStr": "From the cafe's Facebook page, posted November 9, 2026.",
+		"titStr": "Holiday and winter hours"
+	},
+	"seoStr": "254 Cafe in Wheatland, MO: a family-style diner near Lake Pomme de Terre with breakfast all day. Menu, hours, and directions.",
+	"tagStr": "A family-style diner on Highway 254 serving breakfast all day, jumbo pork tenderloins, and homemade pie.",
+	"theObj": {
+		"--acc-hov-col": "#0e0e10",
+		"--acc-lig-col": "#cfcfd4",
+		"--acc-mai-col": "#232326",
+		"--acc-sec-col": "#d7262e",
+		"--acc-tin-col": "#f0f0f2",
+		"--acs-dar-col": "#b0171f",
+		"--acs-lig-col": "#ff5555",
+		"--acs-tin-col": "#fde8e8",
+		"--bac-inr-col": "#34343a",
+		"--bac-inv-col": "#141416",
+		"--tex-inm-col": "#cdcdd2"
+	},
+	"titStr": "254 Cafe in Wheatland, MO | Menu, Hours & Directions"
+}

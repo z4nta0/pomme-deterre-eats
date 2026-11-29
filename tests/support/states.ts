@@ -14,9 +14,8 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Opening a stat
  *
  * @summary
  * The page states the suites visit, and the helper that opens one. A state
- * is a page at a width, sometimes with something opened on it: every route
- * and the 404 page at phone and desktop widths, the listing with a search
- * nothing matches, and the phone menu open.
+ * is a page at a width, sometimes with something opened on it, such as the
+ * phone menu.
  * opeStaFun sizes the viewport, loads the page, waits for the fonts, scrolls
  * through the page so any lazily loaded image loads, waits for every image
  * to decode, runs the state's own action, such as opening the menu, and then
@@ -54,20 +53,44 @@ type StaRecTyp = { // What: State Record Type. Why: Every check reads the same d
 
 // #region Constants
 
+const MEN_STA_OBJ : StaRecTyp = { // What: Menu State Object. Why: The open menu is where the phone shows the bar's links, and each open menu state opens it the same way. How: This loads the home page at 390px and opens the menu through its toggle button.
+
+
+	heiNum : 844,
+	ideStr : 'menu-phone',
+	patStr : '/',
+	widNum : 390,
+
+	actFun : async ( curPagObj ) => { // What: Menu Open Action. Why: The state shows the menu as a visitor sees it once it's open. How: This taps the toggle, then moves the pointer off it.
+
+
+		await curPagObj.getByRole( 'button', { name : 'Toggle menu' } ).click(); // What: Toggle Click Call. Why: The menu opens only through its toggle. How: This clicks the button.
+
+		await curPagObj.mouse.move( 0, 0 ); // What: Pointer Move Call. Why: A finger lifts after a tap, but Playwright's mouse stays put and would hold the toggle's hover color in every check of this state. How: This parks the pointer on the bar's empty top-left corner.
+
+
+	}
+
+
+};
+
+
+
 // #region STA_REC_ARR
 
 /**
  * STA_REC_ARR = State Record Array
  *
  * @summary
- * The states the state-based checks visit: each route (Home, About, Social
- * Links, and Contact) and the 404 page at a phone width (390px) and a desktop
- * width (1,440px), plus the mobile menu open at the phone width, since the
- * menu is only reachable there. Every row shares the {@link StaRecTyp} shape,
- * so its fields carry no comments of their own:
+ * The states the state-based checks visit: the guide's pages, a place's own
+ * page, and the 404 page at a phone width (390px) and a desktop width
+ * (1,440px), plus the phone menu open on the home page and on a place's page,
+ * whose menu holds its own links, at the phone width, since the menu is only
+ * reachable there. Every row shares the {@link StaRecTyp} shape, so its fields
+ * carry no comments of their own:
  *
  * - `actFun` (Function): Action Function, run after the page loads to open
- *   something on it, such as the menu. Only the menu row has one.
+ *   something on it, such as the menu. Only the menu rows have one.
  *
  * - `heiNum` (Number): Height Number, the viewport height in CSS pixels.
  *
@@ -81,41 +104,26 @@ type StaRecTyp = { // What: State Record Type. Why: Every check reads the same d
  *
 */
 
-const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The state-based checks walk the same list of states, so a new state is added in one place. How: Each row names a state, its path, and its viewport, and the menu row adds the action that opens it.
+const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The state-based checks walk the same list of states, so a new state is added in one place. How: Each row names a state, its path, and its viewport, and the menu rows carry the action that opens the menu.
 
 
-	{ heiNum : 900, ideStr : 'home-desktop',         patStr : '/',              widNum : 1440 }, // What: Home Desktop State. Why: The home page opens the site with its hero, steps, picks, and owners band. How: This loads the root path at 1,440px.
-	{ heiNum : 844, ideStr : 'home-phone',           patStr : '/',              widNum : 390  }, // What: Home Phone State. Why: The phone layout stacks the page into one column and hides the bar links behind the menu. How: This loads the root path at 390px.
-	{ heiNum : 900, ideStr : 'places-desktop',       patStr : '/places',        widNum : 1440 }, // What: Places Desktop State. Why: The listing holds the filter panel and every place card. How: This loads the listing at 1,440px.
-	{ heiNum : 844, ideStr : 'places-phone',         patStr : '/places',        widNum : 390  }, // What: Places Phone State. Why: The phone layout stacks the filters and the cards into one column. How: This loads the listing at 390px.
-	{ heiNum : 900, ideStr : 'places-empty-desktop', patStr : '/places?q=zzzz', widNum : 1440 }, // What: Places Empty Desktop State. Why: A search that matches nothing swaps the cards for the empty note. How: This loads the listing with a query no place matches at 1,440px.
-	{ heiNum : 900, ideStr : 'about-desktop',        patStr : '/about',         widNum : 1440 }, // What: About Desktop State. Why: The About page holds the guide's headed prose. How: This loads the About page at 1,440px.
-	{ heiNum : 844, ideStr : 'about-phone',          patStr : '/about',         widNum : 390  }, // What: About Phone State. Why: The phone layout narrows the prose column. How: This loads the About page at 390px.
-	{ heiNum : 900, ideStr : 'contact-desktop',      patStr : '/contact',       widNum : 1440 }, // What: Contact Desktop State. Why: The Contact page holds the form beside its notes. How: This loads the Contact page at 1,440px.
-	{ heiNum : 844, ideStr : 'contact-phone',        patStr : '/contact',       widNum : 390  }, // What: Contact Phone State. Why: The phone layout stacks the notes below the form. How: This loads the Contact page at 390px.
-	{ heiNum : 900, ideStr : 'not-found-desktop',    patStr : '/missing',       widNum : 1440 }, // What: Not Found Desktop State. Why: Every unknown address lands on the 404 page. How: This loads an address the site doesn't have at 1,440px.
-	{ heiNum : 844, ideStr : 'not-found-phone',      patStr : '/missing',       widNum : 390  }, // What: Not Found Phone State. Why: The phone bar hides its links behind the menu on the 404 page too. How: This loads an address the site doesn't have at 390px.
+	{ heiNum : 900, ideStr : 'home-desktop',           patStr : '/',                widNum : 1440 }, // What: Home Desktop State. Why: The home page opens the site with its hero, steps, picks, and owners band. How: This loads the root path at 1,440px.
+	{ heiNum : 844, ideStr : 'home-phone',             patStr : '/',                widNum : 390  }, // What: Home Phone State. Why: The phone layout stacks the page into one column and hides the bar links behind the menu. How: This loads the root path at 390px.
+	{ heiNum : 900, ideStr : 'places-desktop',         patStr : '/places',          widNum : 1440 }, // What: Places Desktop State. Why: The listing holds the filter panel and every place card. How: This loads the listing at 1,440px.
+	{ heiNum : 844, ideStr : 'places-phone',           patStr : '/places',          widNum : 390  }, // What: Places Phone State. Why: The phone layout stacks the filters and the cards into one column. How: This loads the listing at 390px.
+	{ heiNum : 900, ideStr : 'places-empty-desktop',   patStr : '/places?q=zzzz',   widNum : 1440 }, // What: Places Empty Desktop State. Why: A search that matches nothing swaps the cards for the empty note. How: This loads the listing with a query no place matches at 1,440px.
+	{ heiNum : 900, ideStr : 'place-254-cafe-desktop', patStr : '/places/254-cafe', widNum : 1440 }, // What: Place 254 Cafe Desktop State. Why: A place's own page wears the place's colors and holds its hero, menu, hours, and story. How: This loads 254 Cafe's page at 1,440px.
+	{ heiNum : 844, ideStr : 'place-254-cafe-phone',   patStr : '/places/254-cafe', widNum : 390  }, // What: Place 254 Cafe Phone State. Why: The phone layout stacks a place's page into one column and hides its section links behind the menu. How: This loads 254 Cafe's page at 390px.
+	{ heiNum : 900, ideStr : 'about-desktop',          patStr : '/about',           widNum : 1440 }, // What: About Desktop State. Why: The About page holds the guide's headed prose. How: This loads the About page at 1,440px.
+	{ heiNum : 844, ideStr : 'about-phone',            patStr : '/about',           widNum : 390  }, // What: About Phone State. Why: The phone layout narrows the prose column. How: This loads the About page at 390px.
+	{ heiNum : 900, ideStr : 'contact-desktop',        patStr : '/contact',         widNum : 1440 }, // What: Contact Desktop State. Why: The Contact page holds the form beside its notes. How: This loads the Contact page at 1,440px.
+	{ heiNum : 844, ideStr : 'contact-phone',          patStr : '/contact',         widNum : 390  }, // What: Contact Phone State. Why: The phone layout stacks the notes below the form. How: This loads the Contact page at 390px.
+	{ heiNum : 900, ideStr : 'not-found-desktop',      patStr : '/missing',         widNum : 1440 }, // What: Not Found Desktop State. Why: Every unknown address lands on the 404 page. How: This loads an address the site doesn't have at 1,440px.
+	{ heiNum : 844, ideStr : 'not-found-phone',        patStr : '/missing',         widNum : 390  }, // What: Not Found Phone State. Why: The phone bar hides its links behind the menu on the 404 page too. How: This loads an address the site doesn't have at 390px.
 
-	{ // What: Menu Phone State. Why: The open menu is where the phone shows the bar's page links. How: This loads the home page at 390px and opens the menu through its toggle button.
+	MEN_STA_OBJ, // What: Menu Phone State. Why: The open menu is where the phone shows the bar's page links. How: This is the home page's open menu state.
 
-
-		heiNum : 844,
-		ideStr : 'menu-phone',
-		patStr : '/',
-		widNum : 390,
-
-		actFun : async ( curPagObj ) => { // What: Menu Open Action. Why: The state shows the menu as a visitor sees it once it's open. How: This taps the toggle, then moves the pointer off it.
-
-
-			await curPagObj.getByRole( 'button', { name : 'Toggle menu' } ).click(); // What: Toggle Click Call. Why: The menu opens only through its toggle. How: This clicks the button.
-
-			await curPagObj.mouse.move( 0, 0 ); // What: Pointer Move Call. Why: A finger lifts after a tap, but Playwright's mouse stays put and would hold the toggle's hover color in every check of this state. How: This parks the pointer on the bar's empty top-left corner.
-
-
-		}
-
-
-	}
+	{ ...MEN_STA_OBJ, ideStr : 'place-254-cafe-menu-phone', patStr : '/places/254-cafe' } // What: Place 254 Cafe Menu Phone State. Why: On a place's page the open menu holds the place's section links and its call button, in the place's colors. How: This copies the open menu state onto 254 Cafe's page.
 
 
 ];
@@ -282,13 +290,15 @@ async function opeStaFun ( curPagObj : Page, staRecObj : StaRecTyp ) : Promise< 
 
 	await curPagObj.setViewportSize( { height : staRecObj.heiNum, width : staRecObj.widNum } ); // What: Viewport Size Call. Why: The state's layout depends on its width. How: This sizes the page before it loads, so breakpoints apply from the first paint.
 
+	await curPagObj.route( 'https://www.google.com/**', ( rouCurObj ) => rouCurObj.fulfill( { body : "<!doctype html><html lang='en'><title>Map</title><body></body></html>", contentType : 'text/html' } ) ); // What: Map Stub Route. Why: A place's page frames a Google map, whose tiles change and need a connection, so a check of it couldn't repeat. How: This answers every request to Google's origin with an empty titled page.
+
 	await curPagObj.goto( staRecObj.patStr ); // What: Page Load Call. Why: Each state starts from a fresh load of its route. How: This opens the path on the suite's server.
 
 	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text measured before its web font loads would have the wrong size and wrapping. How: This waits until the fonts the page uses have loaded.
 
 	await revPagFun( curPagObj ); // What: Page Reveal Call. Why: Lazy images stay blank until scrolled near. How: This scrolls through the page and back to the top.
 
-	await curPagObj.evaluate( () => Promise.all( Array.from( document.images, ( imaCurEle ) => imaCurEle.decode() ) ) ); // What: Images Decoded Wait. Why: A check shouldn't measure or capture the page before its images are drawn. How: This waits until every image on the page has finished decoding.
+	await curPagObj.evaluate( () => Promise.all( Array.from( document.images ).filter( ( imaCurEle ) => imaCurEle.getClientRects().length > 0 ).map( ( imaCurEle ) => imaCurEle.decode() ) ) ); // What: Images Decoded Wait. Why: A check shouldn't measure or capture the page before its images are drawn, while a lazy image inside a hidden part never loads, so waiting on it would never end. How: This waits until every image the page draws has finished decoding.
 
 
 

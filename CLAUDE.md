@@ -43,6 +43,91 @@ Decided by the user 2026-11-25.
     once its look is reconciled with the business's styling.
   - **Its footer is the main site's**, styled after the business.
 
+## Place pages
+Decided by the user 2026-11-29, with 254 Cafe as the first. A place's page
+(`pages/place-detail/`, at `/places/<slug>`) is built from two records: its
+listing row in `core/places.ts` and its detail, one JSON file per place in
+`core/details/`, named for its slug, which `core/place-details.ts` types and
+looks up. A slug with no detail shows the 404 page.
+- **Structure**, in this order (redesigned with the user 2026-11-29): a
+  hero whose band is filled by a photo of the place's front under a shade of
+  the place's main color, solid under the words and thinning toward the
+  right (an even shade at 960px wide and below, and the photo as a strip
+  above the words at 640px and below), holding the round logo as a badge,
+  the place's kinds and town, name, tagline, address, hours in a line, phone,
+  Facebook page, website, and a call and a directions button; the Menu;
+  Visit, two panels with titled bands in the main color, "Find it" (a map,
+  the address, and directions and call buttons) and "Hours" (every day of
+  the week, today's row marked, then any dated notice), side by side above
+  960px, each band also naming the place at the title's size; and About, a
+  pale band across the page with the logo beside the text, the pair
+  centered and the text left-aligned. The logo shows in both the hero and
+  About, by the user's choice.
+- **Buttons wear the second accent** (decided by the user 2026-11-29): the
+  hero's and a Visit panel's main button is filled in the accent's text
+  shade and turns white with an accent outline on hover, the one hover that
+  shows on both the band and a white panel. The second button has an accent
+  outline, with text in the light shade on the band and the text shade on a
+  panel, and fills in on hover. The bar's call button is filled the same
+  way and deepens to the main color on hover.
+- **The light shade for text on the bands** (`--acs-lig-col`) is chosen as
+  close to the place's own accent as still reads at 4.5:1 on its main
+  color (254 Cafe's `#ff5555`), and the user checks each page with WAVE.
+- **Content lives in JSON** (decided by the user 2026-11-29): the menu, hours,
+  address parts, text, title, description, and colors, in the JSON format
+  (alphabetical keys, no comments), so a menu stays compact and a price is
+  easy to change. `places.ts` stays TypeScript.
+- **Nothing is invented, and unread prices are left off**: a price the menu
+  photo doesn't show clearly has no `priStr`, and the page shows the item
+  without one. The page says which month its menu was read.
+- **Hours**: the regular hours, plus a dated notice (`notObj`) for temporary
+  ones, with a line on where it came from. A notice is removed or updated by
+  hand once its dates pass. A personal reason a place gives for a change is
+  left out.
+- **Colors**: a detail's `theObj` maps the color tokens the place overrides
+  to its values. The app root sets them on its wrapper on the place's page,
+  so the bar, the page, and the footer all wear them, the guide's logo and
+  wordmark included. Decided by the user 2026-11-29: this is the default
+  for every place's page, and the user will say if a place's colors don't
+  work out.
+- **A place's card** (decided by the user 2026-11-29): a place with a page
+  gets a card like a small copy of it, `plaCarArt--themed`: its logo, town,
+  kinds, and name on a band in its main color over a stripe of its second
+  accent, a border in the main color, its text and filled buttons in its
+  colors, and the whole card opening its page. The "Menu and hours" link's
+  click area covers the card, with the card's other links a layer above
+  it, so that button shifts color and dims on press rather than lifting or
+  scaling, since a transform would shrink its click area to the button. A
+  place without a page keeps the plain card.
+- **The bar**: its links become the page's section links ("Menu", "Visit",
+  "About"), and its button calls the place when it has a phone number. A
+  place with no number keeps the owners' button until one comes up, when a
+  directions button takes its place. The brand still returns to the guide's
+  home page, and the phone menu keeps the guide's town chips and email.
+- **Section links** go through `ui/section-link.ts`, adapted from
+  reese-roofing's: a section link only shows on the page that holds its
+  section, so a plain click always scrolls in place and never navigates,
+  and its helpers are plain functions, not hooks. The page clears a hash it
+  arrives with, flagged with `cleBoo` for the scroll hook.
+- **Photos**: each place's originals (logo, front, menu pictures) sit in
+  `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
+  them. `npm run photos` renders the ones the site shows into
+  `src/assets/places/` as WebP, each row of the script naming its size and
+  how far down the original its crop sits: a front photo at 2,386x1,193,
+  the original's full width, since the hero spans the screen, with a
+  1,280x640 copy for narrow screens, and a logo at 726x726 with a 178x178
+  copy for the card, three times their largest shown sizes.
+  `ui/place-images.ts` maps a slug to its copies. The originals so far are
+  JPEGs, logos included, so they're encoded lossy at 0.85; an SVG logo
+  would be better where a place has one.
+- **A photo shows no people** unless the place's owner has agreed to it:
+  254 Cafe's front photo is its Facebook banner with the people removed.
+- **An embedded Google map** (decided by the user 2026-11-29): the Visit
+  section frames Google's map of the place, so the security policy's
+  `frame-src` names `https://www.google.com`, the one other origin in it,
+  and the security suite allows that source there alone. The suites answer
+  every request to Google with an empty page, so their checks repeat.
+
 ## Listings
 Decided by the user 2026-11-25: the first listings come from research of
 public sources (each place's own site or page, official listings), drafted
@@ -217,25 +302,33 @@ lake finds the guide.
 ## Directory structure
 The-bernie-bears' layout for a site with routes:
 ```
-design/                  icons/ and og-image/, the scripts and sources that
-                         render the favicon set and the preview card
+design/                  icons/, og-image/, and photos/, the scripts and
+                         sources that render the favicon set, the preview
+                         card, and each place's photos
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
-                         arrow, shared by two pages)
-  core/                  places.ts, the listings table and its filter lists
-  pages/                 home/, places/, about/, contact/, not-found/
+                         arrow, shared by two pages), places/ (each place's
+                         rendered photos)
+  core/                  places.ts, the listings table and its filter lists;
+                         place-details.ts and details/, each place's page
+                         content
+  pages/                 home/, places/, place-detail/, about/, contact/,
+                         not-found/
   ui/                    the bar, the footer, the page header band, the
                          mark, the map pin, the apple, the place card,
-                         and the page description and scroll hooks
+                         the page description and scroll hooks, the section
+                         link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
+  utils/                 links.ts (map and phone addresses), motion.ts
 ```
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
-- **Each place's own page**, one branch per place after a first branch that
-  builds what they share (the route, the bar's own links, the themed footer,
-  and each page's local SEO).
+- **The other places' pages**, in the listing's order, one branch each,
+  each verified by the user first.
+- **254 Cafe's page is confirmed**: the user checked every price and that
+  its burgers are half-pound ones on 2026-11-29.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,

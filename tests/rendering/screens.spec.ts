@@ -23,7 +23,9 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each sta
  * it's always caught at rest, and with the page's clock fixed to one date,
  * since the footer's copyright year comes from the current year and would
  * otherwise fail the baselines every January, and with Math.random fixed,
- * since Home picks its "Worth the drive" places at random. Baselines live in
+ * since Home picks its "Worth the drive" places at random, and after a fresh
+ * layout pass, since Firefox lays a place's menu columns out a fraction of a
+ * pixel differently from run to run otherwise. Baselines live in
  * tests/rendering/baselines, one per state and engine, captured on Linux;
  * another system's font rendering would differ, so baselines are refreshed on
  * the machine that runs the suite. When a change is meant to alter how a page
@@ -66,6 +68,26 @@ for ( const staRecObj of STA_REC_ARR ) { // What: State Test Loop. Why: Every pa
 		await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: Entrance animations would otherwise be caught partway. How: This makes the page match prefers-reduced-motion, which turns them off.
 
 		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The state is captured settled. How: This loads and settles it.
+
+		await curPagObj.evaluate( () => { // What: Fresh Layout Pass. Why: Firefox, laying a page out in steps as its fonts arrive, ends up balancing a place's menu columns to heights that differ by a fraction of a pixel from run to run, which moved rows of the menu by a pixel between captures. How: This hides the root element and shows it again, measuring it after each change, so the page is laid out afresh in one pass.
+
+
+			const docRooEle = document.documentElement; // What: Document Root Element. Why: Hiding the root drops the whole page's layout. How: This reads it.
+
+
+			for ( const disValStr of [ 'none', '' ] ) { // What: Display Flip Loop. Why: The layout is rebuilt only once the page has been hidden and shown again. How: This sets the root's display to none, then clears it.
+
+
+				docRooEle.style.display = disValStr; // What: Display Set. Why: Each pass hides the root or shows it again. How: This writes the pass's value to the root's inline display.
+
+
+				docRooEle.getBoundingClientRect(); // What: Layout Flush Call. Why: A style change alone waits for the next frame, and two changes in one frame would cancel out. How: This measures the root, which makes the browser apply the change at once.
+
+
+			}
+
+
+		} );
 
 		await expect( curPagObj ).toHaveScreenshot( `${ staRecObj.ideStr }.png`, { // What: Baseline Comparison Assertion. Why: The state should look exactly as approved. How: This captures the whole page with animations stopped and compares it with the state's baseline pixel for pixel, color for color.
 
