@@ -7,7 +7,6 @@ import cssModObj from './nav.module.css'; // What: CSS Module Object. Why: The b
 
 
 import { BraMarCom    } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The brand opens with the site's mark. How: This draws it beside the name.
-import { guiStyFun    } from './place-theme.ts';  // What: Guide Style Function. Why: The brand keeps the guide's own colors on a place's page. How: This builds the style that sets them back.
 import { Link         } from 'react-router';      // What: Link. Why: The "Add your place" button moves to the Contact page without a full page load. How: This renders it as a router link.
 import { modCliFun    } from './section-link.ts'; // What: Modified Click Function. Why: A Ctrl, Cmd, Shift, or Alt click on the skip link belongs to the browser. How: The skip link's handler asks it before acting.
 import { NavLink      } from 'react-router';      // What: Navigation Link. Why: The bar's links move between routes without a full page load, and the one for the current page is marked. How: This renders each page link, marking the current one with aria-current.
@@ -30,12 +29,12 @@ import { useState     } from 'react';             // What: Use State. Why: The p
  * The site's top bar: the brand, which returns to the home page, a link to
  * each page, and an "Add your place" button for owners, with a toggle that
  * opens those links as a menu over a dimmed page at 960px wide and below,
- * where the menu also offers a chip for each town, the guide's email, and
- * the name's note. The link for the current page is marked. On a place's own
- * page the links lead to that page's sections instead, the button calls the
- * place when it has a phone number, and the brand keeps the guide's colors
- * inside the place's. It's led by a skip link, the page's first stop, that
- * jumps a keyboard user past the bar to the main content.
+ * where the menu also offers a chip for each town, the guide's email, and the
+ * name's note. The link for the current page is marked. On a place's own page
+ * the links lead to that page's sections instead, the button calls the place
+ * when it has a phone number, and the brand wears the place's colors with the
+ * rest of the bar. It's led by a skip link, the page's first stop, that jumps
+ * a keyboard user past the bar to the main content.
  *
  * Sections:
  *  - Constants
@@ -126,7 +125,6 @@ function NavBarCom () : React.JSX.Element {
 
 	const { plaRecObj } = usePlaDetFun(); // What: Place Record Object. Why: On a place's own page the bar links to that page's sections and calls the place. How: This reads the place whose page is showing, or undefined on the guide's own pages, under its own name.
 
-	const braStyObj = plaRecObj ? guiStyFun() : undefined;                         // What: Brand Style Object. Why: The brand is the guide's, so it keeps the guide's colors inside a place's. How: This holds the style that sets the guide's colors back on a place's page, and nothing elsewhere.
 	const linCouNum = plaRecObj ? SEC_LIN_ARR.length : NAV_LIN_ARR.length;         // What: Link Count Number. Why: The phone menu's rows fade in one after another, and the button and the panel follow the links. How: This counts the links showing, the section links on a place's page and the page links elsewhere.
 
 
@@ -247,8 +245,6 @@ function NavBarCom () : React.JSX.Element {
 
 					<NavLink
 						className={ cssModObj.navBraAnc }
-
-						style={ braStyObj }
 
 						to='/'
 

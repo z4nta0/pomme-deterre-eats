@@ -11,6 +11,7 @@ import { Link      } from 'react-router';             // What: Link. Why: The ca
 import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Reference Function. Why: The card's directions link opens a map search. How: This builds that search's address from the place's street address.
 import { MapPinCom } from './map-pin.tsx';            // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
 import { telHreFun } from '../utils/links.ts';        // What: Telephone Hypertext-Reference Function. Why: A tap on the card's number should call it. How: This builds the tel: address from the place's phone number.
+import { theStyFun } from './place-theme.ts';         // What: Theme Style Function. Why: A place with a page of its own wears its colors on its card too. How: This builds the style that applies them.
 
 
 import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. Why: The card shows one place's record. How: This types the card's one prop.
@@ -26,10 +27,10 @@ import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. 
  * The card that shows one place to eat, on the home page's picks and in the
  * listing: its town and kinds, its name, a sentence about it, a note when it
  * opens only in the warm months, its address, and the ways to reach it (its
- * phone, directions, and its own site or page), led by a link to its page
- * in the guide where it has one, with a quiet link for its
- * owner to send changes. A detail the place's record doesn't have is left
- * off the card rather than shown empty.
+ * phone, directions, and its own site or page), led by a link to its page in
+ * the guide where it has one, with a quiet link for its owner to send changes.
+ * A place with a page wears its own colors on its card. A detail the place's
+ * record doesn't have is left off the card rather than shown empty.
  *
  * Sections:
  *  - Helpers
@@ -89,6 +90,10 @@ type PccProTyp = { heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Ca
 function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element {
 
 
+	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or holds undefined.
+
+	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined; // What: Theme Style Object. Why: The card of a place with its own colors should hint at its page. How: This builds the style from the place's theme, or holds undefined.
+
 	const CarNamTag = heaLevNum === 2 ? 'h2' : 'h3'; // What: Card Name Tag. Why: The card's name has to follow the page's own heading order. How: This picks the h2 or h3 tag the name renders as.
 
 
@@ -96,7 +101,11 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 	return (
 
 
-		<article className={ cssModObj.plaCarArt }>{ /* What: Place Card Article Element. Why: Each place reads as a card of its own. How: This stacks the card's parts on a white panel that lifts on hover. */ }
+		<article
+			className={ cssModObj.plaCarArt }
+
+			style={ theStyObj }
+		>{ /* What: Place Card Article Element. Why: Each place reads as a card of its own. How: This stacks the card's parts on a white panel that lifts on hover. A place with colors of its own wears them here. */ }
 
 
 			<p className={ cssModObj.carMetPar }>{ /* What: Card Meta Paragraph Element. Why: A visitor scans first for where a place is and what it serves. How: This sets the pin, the town, and the kinds in one line above the name. */ }
@@ -125,7 +134,7 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 			<ul className={ cssModObj.carActUno }>{ /* What: Card Actions Unordered Element. Why: The ways to reach a place are a short list of links. How: This sets them in a row that wraps, showing only the ones the record has details for. */ }
 
 
-				{ detLooFun( plaRecObj.sluStr ) && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place's slug has a detail.
+				{ plaDetObj && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place has a detail.
 
 
 					<li>{ /* What: Card Page Item Element. Why: The page link is one item of the list. How: This holds it. */ }

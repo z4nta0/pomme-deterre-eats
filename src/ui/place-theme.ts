@@ -20,13 +20,10 @@ import type { PlaRecTyp } from '../core/places.ts';        // What: Place Record
  *
  * @summary
  * What the shared parts of the site need to dress themselves for a place's
- * own page: a hook that says which place's page is showing, if any, a helper
- * that turns a place's colors into the style that applies them, and a helper
- * that reads the guide's own colors back, for a part that should keep them
- * inside a place's colors.
+ * own page: a hook that says which place's page is showing, if any, and a
+ * helper that turns a place's colors into the style that applies them.
  *
  * Sections:
- *  - Constants
  *  - Helpers
  *  - Hooks
  *  - Exports
@@ -37,58 +34,7 @@ import type { PlaRecTyp } from '../core/places.ts';        // What: Place Record
 
 
 
-// #region Constants
-
-const GUI_TOK_ARR = [ '--acc-lea-col', '--acc-lig-col', '--acc-mai-col', '--acc-sec-col', '--acs-dar-col', '--acs-lig-col' ]; // What: Guide Token Array. Why: The guide's brand is drawn in a handful of color tokens a place's colors would otherwise replace. How: Each entry names one token the brand's mark or name reads.
-
-// #endregion Constants
-
-
-
 // #region Helpers
-
-// #region guiStyFun
-
-/**
- * guiStyFun = Guide Style Function
- *
- * @summary
- * Builds the style that gives an element the guide's own colors back while it
- * sits inside a place's colors. It reads each token in GUI_TOK_ARR from the
- * root element, where the stylesheet defines the guide's values, so they're
- * written in one place.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns The style object, one custom property per token.
- * @see {@link guiStyObj}
- *
- * @example
- * ```ts
- * guiStyFun() // => { '--acc-mai-col' : '#12355b', ... }
- * ```
- *
-*/
-
-function guiStyFun () : React.CSSProperties {
-
-
-	const rooStyObj = getComputedStyle( document.documentElement ); // What: Root Style Object. Why: The guide's colors are defined on the root element. How: This reads its computed style.
-
-	const guiStyObj = Object.fromEntries( GUI_TOK_ARR.map( ( tokNamStr ) => [ tokNamStr, rooStyObj.getPropertyValue( tokNamStr ).trim() ] ) ) as React.CSSProperties; // What: Guide Style Object. Why: The element needs each token set back to the guide's value. How: This pairs each token's name with the value the root gives it. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: Every key here is a custom property's name, which React sets as written.
-
-
-
-	return guiStyObj; // What: Guide Style Return. Why: The caller sets these on its element. How: This hands back the style object.
-
-
-}
-
-// #endregion guiStyFun
-
-
 
 // #region theStyFun
 
@@ -193,7 +139,7 @@ function usePlaDetFun () : { plaDetObj : PlaDetTyp | undefined, plaRecObj : PlaR
 
 // #region Exports
 
-export { guiStyFun, theStyFun, usePlaDetFun }; // What: Named Exports. Why: The app root, the bar, the footer, and a place's page dress themselves with these. How: This exports the two helpers and the hook.
+export { theStyFun, usePlaDetFun }; // What: Named Exports. Why: The shared parts of the site dress themselves for a place's page with these. How: This exports the helper and the hook.
 
 // #endregion Exports
 
