@@ -593,7 +593,7 @@
 
 
 }
-.navLinAnc:hover .linArrSpa { /* What: Hovered Link Arrow Span. Why: The arrow nudges toward where the row goes. How: This moves it 3px to the right while the row is hovered. */
+.navLinAnc:not( [aria-current='page'] ):hover .linArrSpa { /* What: Hovered Link Arrow Span. Why: The arrow nudges toward where the row goes, and the current page's row goes nowhere new, so it stays still. How: This moves it 3px to the right while a row other than the current page's is hovered. */
 
 
 	transform : translateX( var( --spa-hor-m05 ) ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
