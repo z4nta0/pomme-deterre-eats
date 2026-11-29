@@ -182,9 +182,43 @@ sites do.
 - **Main content and skip link**: the main content is everything between
   the bar and the footer, the one `<main id='main'>` in `app.tsx`.
 
+## SEO
+Decided by the user 2026-11-28: the whole site is tailored for local search,
+each place's own page most of all, so a search for somewhere to eat near the
+lake finds the guide.
+- **Live address**: https://pommedeterreeats.com/. Home, Places, About, and
+  Contact are indexed, each with its own title, description, and canonical
+  link rendered by its page; the 404 page carries `noindex`. `index.html`
+  carries the home page's title and description for readers that never run
+  the script.
+- **The region is named where it reads naturally**: the home description
+  says Missouri, and the footer's tagline, on every page, places the lake in
+  southwest Missouri, beside the towns the copy already names.
+- **Structured data describes the guide, not a business**: `index.html`'s
+  JSON-LD is a `WebSite` about Lake Pomme de Terre (a `LakeBodyOfWater` in
+  MO), published by an `Organization` with the email the Contact page shows.
+  It names no place to eat: the listings are unverified, and the shared page
+  shows none. Each place's `Restaurant` data (name, address, phone, hours,
+  menu), matching exactly what its page shows, comes with its own page.
+- **Social preview**: one card for every route (`public/og-image.png`, the
+  ringed mark over contour lines on navy, the name, and "Where to eat around
+  the lake"), rendered by `npm run og-image` from `design/og-image/`. The
+  guide has no X account, so there's no `twitter:site`. A changed card gets
+  a new filename.
+- **Icons**: `npm run icons` renders the raster set from the mark, the plain
+  disc (`public/favicon.svg`) at 16, 32, and 48px and the ringed mark
+  (`design/icons/mark-ringed.svg`) at 180, 192, and 512px.
+- **For the user, off-site, after launch**: add the site to Google Search
+  Console and Bing Webmaster Tools and submit the sitemap, and check the
+  preview card through opengraph.xyz. A Google Business Profile belongs to
+  each place, not to the guide, though an owner linking to their page here
+  from their own profile helps both.
+
 ## Directory structure
 The-bernie-bears' layout for a site with routes:
 ```
+design/                  icons/ and og-image/, the scripts and sources that
+                         render the favicon set and the preview card
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
@@ -198,14 +232,30 @@ src/
 ```
 
 ## Next steps
-- **SEO and social previews**: structured data, the social preview card
-  and its tags, and the raster favicon set, each rendered by a script under
-  `design/`.
-- **The rest of the test suites** (interaction, rendering, responsive,
-  security, SEO, and the scripted accessibility checks), copied from the
-  siblings and adapted. Only the axe scan and the scripted check of form
-  fields' labels and placeholder text exist so far.
 - **The user's curation of the listings**, before launch.
+- **Each place's own page**, one branch per place after a first branch that
+  builds what they share (the route, the bar's own links, the themed footer,
+  and each page's local SEO).
+
+## Test suites
+Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
+the scripted checks, and the form's announcement), interaction, rendering,
+responsive, security, and SEO, each in Chromium, Firefox, and WebKit, at six
+workers. `npm test` runs all of them, and `npm run test:<suite>` one.
+- **Shared states** live in `tests/support/`: every page at phone and
+  desktop widths and the open phone menu (`states.ts`), a filtered listing
+  (`places.ts`), and the Contact form's sent, failed, and refused results
+  (`contact.ts`), the server's answer faked.
+- **The feedback probe samples**: the listing repeats the same few kinds of
+  control across its cards, so the probe reads the first two of each kind
+  and the first two cards, while toggled states are flipped on every match.
+- **The rendering baselines** fix the page's clock and `Math.random`, since
+  the footer shows the year and Home picks its places at random.
+- **A new place page** adds its rows to the shared states, the SEO suite's
+  page table, and the sitemap in the same change.
+- **For the user to check by hand**: axe can't judge the contrast of text
+  over the hero's map, the page header band's contours, or a select's arrow
+  image, and lists those as needing review in the accessibility run's log.
 
 ## Test server
 The suites' dev server runs on port 5207 (the siblings use 5190 through
