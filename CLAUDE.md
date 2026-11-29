@@ -49,10 +49,18 @@ Decided by the user 2026-11-29, with 254 Cafe as the first. A place's page
 listing row in `core/places.ts` and its detail, one JSON file per place in
 `core/details/`, named for its slug, which `core/place-details.ts` types and
 looks up. A slug with no detail shows the 404 page.
-- **Structure**, in this order: a hero (the place's kinds and town, name,
-  tagline, address, phone, Facebook page, website, a call button and a
-  directions button, with its logo set over a photo of its front), the Menu,
-  Visit (address, directions, hours, and any dated notice), and About.
+- **Structure**, in this order (redesigned with the user 2026-11-29): a
+  hero whose band is filled by a photo of the place's front under a shade of
+  the place's main color, solid under the words and thinning toward the
+  right (an even shade at 960px wide and below, and the photo as a strip
+  above the words at 640px and below), holding the round logo as a badge,
+  the place's kinds and town, name, tagline, address, hours in a line, phone,
+  Facebook page, website, and a call and a directions button; the Menu;
+  Visit, two panels with titled bands in the main color, "Find it" (a map,
+  the address, and directions and call buttons) and "Hours" (every day of
+  the week, today's row marked, then any dated notice), side by side above
+  960px; and About, a pale band across the page with the logo beside the
+  text. The logo shows in both the hero and About, by the user's choice.
 - **Content lives in JSON** (decided by the user 2026-11-29): the menu, hours,
   address parts, text, title, description, and colors, in the JSON format
   (alphabetical keys, no comments), so a menu stays compact and a price is
@@ -67,9 +75,18 @@ looks up. A slug with no detail shows the 404 page.
 - **Colors**: a detail's `theObj` maps the color tokens the place overrides
   to its values. The app root sets them on its wrapper on the place's page,
   so the bar, the page, and the footer all wear them, the guide's logo and
-  wordmark included (decided by the user 2026-11-29, in a commit of its own,
-  `677915c`, so it can be reverted), and the place's card wears them
-  wherever it shows.
+  wordmark included. Decided by the user 2026-11-29: this is the default
+  for every place's page, and the user will say if a place's colors don't
+  work out.
+- **A place's card** (decided by the user 2026-11-29): a place with a page
+  gets a card like a small copy of it, `plaCarArt--themed`: its logo, town,
+  kinds, and name on a band in its main color over a stripe of its second
+  accent, a border in the main color, its text and filled buttons in its
+  colors, and the whole card opening its page. The "Menu and hours" link's
+  click area covers the card, with the card's other links a layer above
+  it, so that button shifts color and dims on press rather than lifting or
+  scaling, since a transform would shrink its click area to the button. A
+  place without a page keeps the plain card.
 - **The bar**: its links become the page's section links ("Menu", "Visit",
   "About"), and its button calls the place when it has a phone number. A
   place with no number keeps the owners' button until one comes up, when a
@@ -82,15 +99,22 @@ looks up. A slug with no detail shows the 404 page.
   arrives with, flagged with `cleBoo` for the scroll hook.
 - **Photos**: each place's originals (logo, front, menu pictures) sit in
   `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
-  them. `npm run photos` renders the ones the page shows into
-  `src/assets/places/` as WebP: a front photo at 1,276x957 and a logo at
-  414x414, three times their largest shown sizes. The originals so far are
+  them. `npm run photos` renders the ones the site shows into
+  `src/assets/places/` as WebP, each row of the script naming its size and
+  how far down the original its crop sits: a front photo at 2,386x1,193,
+  the original's full width, since the hero spans the screen, with a
+  1,280x640 copy for narrow screens, and a logo at 726x726 with a 178x178
+  copy for the card, three times their largest shown sizes.
+  `ui/place-images.ts` maps a slug to its copies. The originals so far are
   JPEGs, logos included, so they're encoded lossy at 0.85; an SVG logo
   would be better where a place has one.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
-- **No embedded map**: the security policy allows no frames, so the Visit
-  section links to a map search instead.
+- **An embedded Google map** (decided by the user 2026-11-29): the Visit
+  section frames Google's map of the place, so the security policy's
+  `frame-src` names `https://www.google.com`, the one other origin in it,
+  and the security suite allows that source there alone. The suites answer
+  every request to Google with an empty page, so their checks repeat.
 
 ## Listings
 Decided by the user 2026-11-25: the first listings come from research of
@@ -282,7 +306,7 @@ src/
   ui/                    the bar, the footer, the page header band, the
                          mark, the map pin, the apple, the place card,
                          the page description and scroll hooks, the section
-                         link handler, and the place theme helpers
+                         link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
   utils/                 links.ts (map and phone addresses), motion.ts
 ```
@@ -291,10 +315,10 @@ src/
 - **The user's curation of the listings**, before launch.
 - **The other places' pages**, in the listing's order, one branch each,
   each verified by the user first.
-- **For the user to confirm on 254 Cafe's page**: the nine prices its menu
-  photo hid (the salads, the pie, soft drinks, and energy drinks), the side
-  orders' prices, read off a curled page, and whether its burgers are still
-  half-pound ones, since the menu's heading looks struck through.
+- **For the user to confirm on 254 Cafe's page**: the side orders' prices,
+  read off a curled page, and whether its burgers are still half-pound
+  ones, since the menu's heading looks struck through. The user gave the
+  prices the menu photo hid on 2026-11-29.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,

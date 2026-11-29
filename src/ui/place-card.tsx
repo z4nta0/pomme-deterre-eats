@@ -7,6 +7,7 @@ import cssModObj from './place-card.module.css'; // What: CSS Module Object. Why
 
 
 import { detLooFun } from '../core/place-details.ts'; // What: Detail Lookup Function. Why: A place with a page of its own gets a link to it. How: The card looks the place's slug up to see whether it has one.
+import { imaLooFun } from './place-images.ts';        // What: Images Lookup Function. Why: A place with a page of its own shows its logo on its card. How: This finds the logo by the place's slug.
 import { Link      } from 'react-router';             // What: Link. Why: The card's links to the guide's own pages move without a full page load. How: This renders each as a router link.
 import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Reference Function. Why: The card's directions link opens a map search. How: This builds that search's address from the place's street address.
 import { MapPinCom } from './map-pin.tsx';            // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
@@ -29,8 +30,10 @@ import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. 
  * opens only in the warm months, its address, and the ways to reach it (its
  * phone, directions, and its own site or page), led by a link to its page in
  * the guide where it has one, with a quiet link for its owner to send changes.
- * A place with a page wears its own colors on its card. A detail the place's
- * record doesn't have is left off the card rather than shown empty.
+ * A place with a page gets a card like a small copy of it: its logo, name,
+ * town, and kinds on a band in its main color, its text and buttons in its
+ * colors, and the whole card opening its page. A detail the place's record
+ * doesn't have is left off the card rather than shown empty.
  *
  * Sections:
  *  - Helpers
@@ -90,9 +93,10 @@ type PccProTyp = { heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Ca
 function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element {
 
 
-	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or holds undefined.
+	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or is undefined.
+	const plaImaObj = imaLooFun( plaRecObj.sluStr ); // What: Place Images Object. Why: A place with a page of its own shows its logo on its card. How: This looks the place's images up by its slug, or is undefined.
 
-	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined; // What: Theme Style Object. Why: The card of a place with its own colors should hint at its page. How: This builds the style from the place's theme, or holds undefined.
+	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined; // What: Theme Style Object. Why: The card of a place with a page should look like a small copy of it. How: This builds the style from the place's colors, or is undefined for a place without a page.
 
 	const CarNamTag = heaLevNum === 2 ? 'h2' : 'h3'; // What: Card Name Tag. Why: The card's name has to follow the page's own heading order. How: This picks the h2 or h3 tag the name renders as.
 
@@ -102,128 +106,166 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 
 
 		<article
-			className={ cssModObj.plaCarArt }
+			className={` ${ cssModObj.plaCarArt }   ${ plaDetObj ? cssModObj.plaCarArtThemed : '' } `}
 
 			style={ theStyObj }
-		>{ /* What: Place Card Article Element. Why: Each place reads as a card of its own. How: This stacks the card's parts on a white panel that lifts on hover. A place with colors of its own wears them here. */ }
+		>{ /* What: Place Card Article Element. Why: Each place reads as a card of its own. How: This stacks the card's top and body on a white panel that lifts on hover. A place with a page of its own wears its colors here, like a small copy of that page, and the whole card opens the page. */ }
 
 
-			<p className={ cssModObj.carMetPar }>{ /* What: Card Meta Paragraph Element. Why: A visitor scans first for where a place is and what it serves. How: This sets the pin, the town, and the kinds in one line above the name. */ }
+			<div className={ cssModObj.carTopDiv }>{ /* What: Card Top Div Element. Why: The card opens with what the place is called and where it is. How: This holds the place's logo, where it has one, beside its town, kinds, and name, on a band in the place's main color when the place has a page. */ }
 
 
-				<MapPinCom sizStr='small' />{ /* What: Map Pin Component. Why: The town is marked with a pin, as on a map. How: This draws the small pin with its coral dot. */ }
+				{ plaDetObj && plaImaObj && ( // What: Logo Check. Why: Only a place with a page and a logo shows one. How: This renders the logo when the guide holds one for the place.
 
 
+					<img
+						className={ cssModObj.carLogIma }
 
-				<span>{ [ plaRecObj.towStr, ...plaRecObj.tagArr ].join( ' · ' ) }</span>{ /* What: Card Meta Span Element. Why: The town and the kinds read as one line. How: This joins the town and the place's tags with middle dots. */ }
+						height={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
+						loading='lazy'
+						src={ plaImaObj.losUrlStr }
+						width={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
 
-
-			</p>
-
-
-
-			<CarNamTag className={ cssModObj.carNamHea }>{ plaRecObj.namStr }</CarNamTag>{ /* What: Card Name Heading Element. Why: The place's name is what the card is about. How: This shows it as the card's heading, at the level its props name. */ }
-
-			<p className={ cssModObj.carDesPar }>{ plaRecObj.desStr }</p>{ /* What: Card Description Paragraph Element. Why: A sentence says what the place is like. How: This shows the record's description. */ }
-
-			{ plaRecObj.seaBoo && <p className={ cssModObj.carSeaPar }>Open in the warm months</p> }{ /* What: Card Seasonal Paragraph Element. Why: A visitor shouldn't drive out to a place closed for the season. How: This shows a small note only when the record says the place is seasonal. */ }
-
-			{ plaRecObj.addStr && <p className={ cssModObj.carAddPar }>{ plaRecObj.addStr }</p> }{ /* What: Card Address Paragraph Element. Why: A visitor needs to know where the place is. How: This shows the street address only when the record has one. */ }
-
-
-			<ul className={ cssModObj.carActUno }>{ /* What: Card Actions Unordered Element. Why: The ways to reach a place are a short list of links. How: This sets them in a row that wraps, showing only the ones the record has details for. */ }
-
-
-				{ plaDetObj && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place has a detail.
-
-
-					<li>{ /* What: Card Page Item Element. Why: The page link is one item of the list. How: This holds it. */ }
-
-
-						<Link
-							className={ cssModObj.carActAnc }
-
-							to={ `/places/${ plaRecObj.sluStr }` }
-						>Menu and hours<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr }</span></Link>{ /* What: Card Action Anchor Link. Why: A place's own page holds its menu, hours, and more. How: This routes to the page, naming the place to screen readers so the link reads apart from the other cards'. */ }
-
-
-					</li>
-
-
-				) }
-
-				{ plaRecObj.phoStr && ( // What: Phone Item Check. Why: Only a place with a phone number can be called. How: This renders the call link when the record has a number.
-
-
-					<li>{ /* What: Card Phone Item Element. Why: The call link is one item of the list. How: This holds it. */ }
-
-
-						<a
-							className={ cssModObj.carActAnc }
-
-							href={ telHreFun( plaRecObj.phoStr ) }
-
-							aria-label={ `Call ${ plaRecObj.namStr } at ${ plaRecObj.phoStr }` } // What: Call Label. Why: The visible number alone doesn't say which place it calls. How: This names the place and the number for screen readers.
-						>{ plaRecObj.phoStr }</a>{ /* What: Card Action Anchor Element. Why: A tap on the number should call the place. How: This links the number to a tel: address. */ }
-
-
-					</li>
+						alt='' // What: Empty Alternative Text. Why: The logo only repeats the name beside it. How: This hides it from screen readers as decoration.
+					/> // What: Card Logo Image Element. Why: The place's logo brands its card as it brands its page. How: This shows the small copy as a round badge, loaded only as it nears the screen.
 
 
 				) }
 
 
-				{ plaRecObj.addStr && ( // What: Directions Item Check. Why: Only a place with an address can be mapped. How: This renders the directions link when the record has an address.
+				<div className={ cssModObj.carTitDiv }>{ /* What: Card Title Div Element. Why: The town and kinds read with the name they set up. How: This stacks them above the name. */ }
 
 
-					<li>{ /* What: Card Directions Item Element. Why: The directions link is one item of the list. How: This holds it. */ }
+					<p className={ cssModObj.carMetPar }>{ /* What: Card Meta Paragraph Element. Why: A visitor scans first for where a place is and what it serves. How: This sets the pin, the town, and the kinds in one line above the name. */ }
 
 
-						<a
-							className={ cssModObj.carActAnc }
-
-							href={ mapHreFun( plaRecObj.addStr ) }
-							rel='noopener noreferrer'
-							target='_blank'
-						>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A visitor should get from the card to the road. How: This opens the address in Google Maps in a new tab, its hidden note naming the place and the new tab for screen readers. */ }
-
-
-					</li>
-
-
-				) }
-
-
-				{ plaRecObj.webStr && ( // What: Website Item Check. Why: Only a place with a site or page can link to it. How: This renders the link when the record has an address for one.
-
-
-					<li>{ /* What: Card Website Item Element. Why: The website link is one item of the list. How: This holds it. */ }
-
-
-						<a
-							className={ cssModObj.carActAnc }
-
-							href={ plaRecObj.webStr }
-							rel='noopener noreferrer'
-							target='_blank'
-						>{ webLabFun( plaRecObj.webStr ) }<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A place's own site or page has its latest news. How: This opens it in a new tab, labelled a website or a Facebook page, its hidden note naming the place and the new tab for screen readers. */ }
-
-
-					</li>
-
-
-				) }
-
-
-			</ul>
+						{ !plaDetObj && <MapPinCom sizStr='small' /> }{ /* What: Map Pin Component. Why: The town is marked with a pin, as on a map, except on a card whose logo already leads it. How: This draws the small pin with its coral dot for a place without a page. */ }
 
 
 
-			<Link
-				className={ cssModObj.carOwnAnc }
+						<span>{ [ plaRecObj.towStr, ...plaRecObj.tagArr ].join( ' · ' ) }</span>{ /* What: Card Meta Span Element. Why: The town and the kinds read as one line. How: This joins the town and the place's tags with middle dots. */ }
 
-				to={ `/contact?reason=update&place=${ encodeURIComponent( plaRecObj.namStr ) }` } // What: Owner Update Address. Why: An owner who spots a mistake should land on a form that already knows the place. How: This names the update reason and the place's name in the query, which the Contact page reads.
-			>Own this place? Update its listing<span className={ cssModObj.visHidSpa }>: { plaRecObj.namStr }</span></Link>{ /* What: Card Owner Anchor Link. Why: Owners are the guide's other audience, and each card is where they'd notice a change to make. How: This routes to the Contact page with the update chosen, its hidden note naming the place so every card's link reads apart. */ }
+
+					</p>
+
+
+
+					<CarNamTag className={ cssModObj.carNamHea }>{ plaRecObj.namStr }</CarNamTag>{ /* What: Card Name Heading Element. Why: The place's name is what the card is about. How: This shows it as the card's heading, at the level its props name. */ }
+
+
+				</div>
+
+
+			</div>
+
+
+
+			<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The rest of what the card says sits under its top. How: This stacks the description, any seasonal note, the address, the links, and the owner link. */ }
+
+
+				<p className={ cssModObj.carDesPar }>{ plaRecObj.desStr }</p>{ /* What: Card Description Paragraph Element. Why: A sentence says what the place is like. How: This shows the record's description. */ }
+
+				{ plaRecObj.seaBoo && <p className={ cssModObj.carSeaPar }>Open in the warm months</p> }{ /* What: Card Seasonal Paragraph Element. Why: A visitor shouldn't drive out to a place closed for the season. How: This shows a small note only when the record says the place is seasonal. */ }
+
+				{ plaRecObj.addStr && <p className={ cssModObj.carAddPar }>{ plaRecObj.addStr }</p> }{ /* What: Card Address Paragraph Element. Why: A visitor needs to know where the place is. How: This shows the street address only when the record has one. */ }
+
+
+				<ul className={ cssModObj.carActUno }>{ /* What: Card Actions Unordered Element. Why: The ways to reach a place are a short list of links. How: This sets them in a row that wraps, showing only the ones the record has details for. */ }
+
+
+					{ plaDetObj && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place has a detail.
+
+
+						<li>{ /* What: Card Page Item Element. Why: The page link is one item of the list. How: This holds it. */ }
+
+
+							<Link
+								className={` ${ cssModObj.carActAnc }   ${ cssModObj.carActAncPage } `}
+
+								to={ `/places/${ plaRecObj.sluStr }` }
+							>Menu and hours<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr }</span></Link>{ /* What: Card Action Anchor Page Link. Why: A place's own page holds its menu, hours, and more, and the whole card should open it. How: Its click area covers the card, under the card's other links. This routes to the page, naming the place to screen readers so the link reads apart from the other cards'. */ }
+
+
+						</li>
+
+
+					) }
+
+					{ plaRecObj.phoStr && ( // What: Phone Item Check. Why: Only a place with a phone number can be called. How: This renders the call link when the record has a number.
+
+
+						<li>{ /* What: Card Phone Item Element. Why: The call link is one item of the list. How: This holds it. */ }
+
+
+							<a
+								className={ cssModObj.carActAnc }
+
+								href={ telHreFun( plaRecObj.phoStr ) }
+
+								aria-label={ `Call ${ plaRecObj.namStr } at ${ plaRecObj.phoStr }` } // What: Call Label. Why: The visible number alone doesn't say which place it calls. How: This names the place and the number for screen readers.
+							>{ plaRecObj.phoStr }</a>{ /* What: Card Action Anchor Element. Why: A tap on the number should call the place. How: This links the number to a tel: address. */ }
+
+
+						</li>
+
+
+					) }
+
+
+					{ plaRecObj.addStr && ( // What: Directions Item Check. Why: Only a place with an address can be mapped. How: This renders the directions link when the record has an address.
+
+
+						<li>{ /* What: Card Directions Item Element. Why: The directions link is one item of the list. How: This holds it. */ }
+
+
+							<a
+								className={ cssModObj.carActAnc }
+
+								href={ mapHreFun( plaRecObj.addStr ) }
+								rel='noopener noreferrer'
+								target='_blank'
+							>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A visitor should get from the card to the road. How: This opens the address in Google Maps in a new tab, its hidden note naming the place and the new tab for screen readers. */ }
+
+
+						</li>
+
+
+					) }
+
+
+					{ plaRecObj.webStr && ( // What: Website Item Check. Why: Only a place with a site or page can link to it. How: This renders the link when the record has an address for one.
+
+
+						<li>{ /* What: Card Website Item Element. Why: The website link is one item of the list. How: This holds it. */ }
+
+
+							<a
+								className={ cssModObj.carActAnc }
+
+								href={ plaRecObj.webStr }
+								rel='noopener noreferrer'
+								target='_blank'
+							>{ webLabFun( plaRecObj.webStr ) }<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A place's own site or page has its latest news. How: This opens it in a new tab, labelled a website or a Facebook page, its hidden note naming the place and the new tab for screen readers. */ }
+
+
+						</li>
+
+
+					) }
+
+
+				</ul>
+
+
+
+				<Link
+					className={ cssModObj.carOwnAnc }
+
+					to={ `/contact?reason=update&place=${ encodeURIComponent( plaRecObj.namStr ) }` } // What: Owner Update Address. Why: An owner who spots a mistake should land on a form that already knows the place. How: This names the update reason and the place's name in the query, which the Contact page reads.
+				>Own this place? Update its listing<span className={ cssModObj.visHidSpa }>: { plaRecObj.namStr }</span></Link>{ /* What: Card Owner Anchor Link. Why: Owners are the guide's other audience, and each card is where they'd notice a change to make. How: This routes to the Contact page with the update chosen, its hidden note naming the place so every card's link reads apart. */ }
+
+
+			</div>
 
 
 		</article>

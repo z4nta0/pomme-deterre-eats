@@ -5,12 +5,15 @@
  * place-card.module.css = Place Card Module
  *
  * @summary
- * Styles for PlaCarCom: a white card with a soft border that lifts on hover,
- * a shadow fading in beneath it, holding the town and kinds in small coral
- * letters, the name in the navy heading style, the description in slate,
- * a pale coral note for a seasonal place, the address, a wrapping row of
- * small outlined links for calling, directions, and the place's own site,
- * and a quiet owner link at its foot.
+ * Styles for PlaCarCom, whose card for a place with a page of its own takes
+ * that place's colors: its top becomes a band in the main color holding its
+ * logo, its text and buttons wear its colors, and its page link's click area
+ * covers the card. Otherwise: a white card with a soft border that lifts on
+ * hover, a shadow fading in beneath it, holding the town and kinds in small
+ * coral letters, the name in the navy heading style, the description in slate,
+ * a pale coral note for a seasonal place, the address, a wrapping row of small
+ * outlined links for calling, directions, and the place's own site, and a
+ * quiet owner link at its foot.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -20,7 +23,7 @@
 
 /* #region plaCarArt */
 
-.plaCarArt { /* What: Place Card Article. Why: Each place reads as a card of its own, the same size as its row's neighbors. How: This stacks the card's parts on a white panel with a soft border and rounded corners, the owner link pushed to the foot, easing its hover lift on the decelerating curve both ways. */
+.plaCarArt { /* What: Place Card Article. Why: Each place reads as a card of its own, the same size as its row's neighbors. How: This stacks the card's top over its body, which takes the rest of the card's height, on a white panel with a soft border and rounded corners, easing its hover lift on the decelerating curve both ways. */
 
 
 	align-content      : start;
@@ -28,12 +31,17 @@
 	border             : var( --bor-wid-bas ) solid var( --bor-mai-col );     /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
 	border-radius      : var( --rad-bor-med );                                /* Radius Border Medium = 11px */
 	display            : grid;
-	grid-template-rows : auto auto auto auto auto auto 1fr;
-	padding            : var( --tie-ver-004 ) var( --tie-hor-004 );           /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	grid-template-rows : auto 1fr;
 	isolation          : isolate;                                             /* What: Card Stacking Context. Why: The shadow layer sits behind the card at a negative layer, which has to stay inside the card. How: This makes the card its own stacking context. */
 	position           : relative;
-	row-gap            : var( --tie-ver-005 );                                /* Tier Vertical 5 = 11px */
 	transition         : transform var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.plaCarArt--themed { /* What: Place Card Article Themed. Why: The card of a place with a page of its own should stand out as that place's, like a small copy of its page. How: This draws the card's border thicker, in the place's main color. */
+
+
+	border : var( --bor-wid-lar ) solid var( --acc-mai-col ); /* Border Width Large ~= 2.035px, Accent Main Color = #12355b */
 
 
 }
@@ -84,6 +92,54 @@
 }
 
 
+/* #region carTopDiv */
+
+.carTopDiv { /* What: Card Top Div. Why: The card opens with the place's town, kinds, and name. How: This holds them in one column, padded like the rest of the card, with no padding below, where the body's own follows. */
+
+
+	display : grid;
+	padding : var( --tie-ver-004 ) var( --tie-hor-004 ) 0; /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+
+
+}
+.plaCarArt--themed .carTopDiv { /* What: Card Top Div In Themed Card. Why: A place with a page of its own opens its card the way its page opens, on a band in its main color. How: This fills the top in the main accent with a stripe of the second accent under it, sets the logo beside the words a part's tier apart, their middles level, and rounds its top corners to sit inside the card's. */
+
+
+	align-items           : center;
+	background            : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
+	border-bottom         : var( --bor-wid-xla ) solid var( --acc-sec-col ); /* Border Width Extra Large ~= 3.572px, Accent Secondary Color = #f26a4b */
+	border-radius         : var( --rad-bor-sma ) var( --rad-bor-sma ) 0 0;   /* Radius Border Small ~= 8.304px */
+	column-gap            : var( --tie-hor-004 );                            /* Tier Horizontal 4, about 11px - 19.304px */
+	grid-template-columns : auto 1fr;
+	padding               : var( --tie-ver-004 ) var( --tie-hor-004 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+
+
+}
+
+.carLogIma { /* What: Card Logo Image. Why: The place's logo brands its card like a badge. How: This sets it round at a rhythm step, ringed in white so it stands off the band. */
+
+
+	border        : var( --bor-wid-lar ) solid var( --tex-inv-col ); /* Border Width Large ~= 2.035px, Text Inverse Color = #ffffff */
+	border-radius : 50%;
+	display       : block;
+	height        : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+	width         : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+
+
+}
+
+
+/* #region carTitDiv */
+
+.carTitDiv { /* What: Card Title Div. Why: The town and kinds read with the name they set up. How: This stacks them above the name a part's tier apart. */
+
+
+	display : grid;
+	row-gap : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
 .carMetPar { /* What: Card Meta Paragraph. Why: The town and kinds read as a small label above the name. How: This sets the pin beside the text in a row, small, bold, and uppercase in the coral's text shade. */
 
 
@@ -99,6 +155,13 @@
 
 
 }
+.plaCarArt--themed .carMetPar { /* What: Card Meta Paragraph In Themed Card. Why: The coral's text shade would sink into the band. How: This sets the label in the second accent's light shade, which reads on the main accent. */
+
+
+	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+}
 
 .carNamHea { /* What: Card Name Heading. Why: The place's name is the card's heading. How: This sets it at Base Plus 3 with lines a little apart, since a long name wraps. */
 
@@ -108,12 +171,52 @@
 
 
 }
+.plaCarArt--themed .carNamHea { /* What: Card Name Heading In Themed Card. Why: The name has to read on the band. How: This sets it in white. */
+
+
+	color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+
+
+}
+
+/* #endregion carTitDiv */
+
+/* #endregion carTopDiv */
+
+
+
+/* #region carBodDiv */
+
+.carBodDiv { /* What: Card Body Div. Why: The rest of the card stacks under its top, with the owner link at the card's foot however many parts a place has, which grid can't do without knowing the count. How: This stacks the parts in a column a part's tier apart, padded like the card's top. */
+
+
+	display        : flex;
+	flex-direction : column;
+	padding        : var( --tie-ver-005 ) var( --tie-hor-004 ) var( --tie-ver-004 ); /* Tier Vertical 5 = 11px, Tier Horizontal 4, about 11px - 19.304px, Tier Vertical 4 ~= 19.304px */
+	row-gap        : var( --tie-ver-005 );                                           /* Tier Vertical 5 = 11px */
+
+
+}
+.plaCarArt--themed .carBodDiv { /* What: Card Body Div In Themed Card. Why: Under a filled band the body needs as much room above it as beside it. How: This pads it an item's tier on every side. */
+
+
+	padding : var( --tie-ver-004 ) var( --tie-hor-004 ); /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+
+
+}
 
 .carDesPar { /* What: Card Description Paragraph. Why: The sentence about the place reads quieter than its name. How: This sets it in slate gray, its lines capped at the base text width. */
 
 
 	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
 	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+.plaCarArt--themed .carDesPar { /* What: Card Description Paragraph In Themed Card. Why: The card's text should wear the place's colors. How: This sets the sentence in the place's main color. */
+
+
+	color : var( --acc-mai-col ); /* Accent Main Color = #12355b */
 
 
 }
@@ -137,6 +240,13 @@
 
 	color     : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
 	font-size : var( --fon-siz-bas ); /* Font Size Base = 1rem */
+
+
+}
+.plaCarArt--themed .carAddPar { /* What: Card Address Paragraph In Themed Card. Why: The card's text should wear the place's colors. How: This sets the address in the second accent's text shade. */
+
+
+	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
 
 
 }
@@ -190,10 +300,66 @@
 
 
 }
+.plaCarArt--themed .carActAnc { /* What: Card Action Anchor In Themed Card. Why: The buttons on a place's own card should wear its colors, and sit above the page link's click area, which covers the card. How: This fills each in the place's main color with white text, one layer above the card. */
+
+
+	background   : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	border-color : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color        : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+	position     : relative;
+	z-index      : 1;                    /* What: Link Layer. Why: The page link's click area covers the whole card. How: This lifts the card's other links one layer above it, so each still takes its own clicks. */
+
+
+}
+.plaCarArt--themed .carActAnc:hover { /* What: Hovered Card Action Anchor In Themed Card. Why: A filled button should still respond to the pointer. How: This shifts its fill to the second accent's text shade. */
+
+
+	background   : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	border-color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.plaCarArt--themed .carActAnc--page { /* What: Card Action Anchor Page. Why: Opening the place's page is the card's main action, so its button stands out from the rest. How: This fills it in the second accent's text shade, back in the page's flow so its click area can measure from the card, and eases its fill, press dim, and focus ring. */
+
+
+	background   : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	border-color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	position     : static;
+	transition   : background var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.plaCarArt--themed .carActAnc--page::after { /* What: Card Action Anchor Page Click Area. Why: The whole card should open the place's page, without wrapping the card's other links inside a link. How: This stretches an empty layer of the link over the whole card, which the card's other links sit above. */
+
+
+	content  : '';
+	inset    : 0;
+	position : absolute;
+
+
+}
+.plaCarArt--themed .carActAnc--page:hover { /* What: Hovered Card Action Anchor Page. Why: The button should respond wherever the pointer is on the card, and a lift would shrink its click area to the button, since a moved element measures its own layers. How: This deepens its fill to the main color and stays in place. */
+
+
+	background   : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	border-color : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	transform    : none;
+
+
+}
+.plaCarArt--themed .carActAnc--page:active { /* What: Pressed Card Action Anchor Page. Why: A press should register before the page opens, and a press scale would shrink the click area as a lift would. How: This dims the button slightly while it's held. */
+
+
+	opacity   : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	transform : none;
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Action Anchor. Why: Someone who asked for less motion should see the button's looks switch at once. How: This applies only when the reduced-motion preference is set. */
 
 
-	.carActAnc { /* What: Motionless Card Action Anchor. Why: The hover, press, and focus looks should simply switch, the lift and press still applying at once. How: This turns the transition off. */
+	.carActAnc,
+	.plaCarArt--themed .carActAnc--page { /* What: Motionless Card Action Anchor. Why: The hover, press, and focus looks should simply switch, the lift and press still applying at once. How: This turns the transition off, the page button's included, since its rule outranks the base. */
 
 
 		transition : none;
@@ -225,13 +391,13 @@
 
 /* #region carOwnAnc */
 
-.carOwnAnc { /* What: Card Owner Anchor. Why: The owner link is for the few who own the place, so it sits quiet at the card's foot. How: This sets it small in the muted gray with an underline, at the bottom of the card, easing its hover color, press dim, and focus ring. */
+.carOwnAnc { /* What: Card Owner Anchor. Why: The owner link is for the few who own the place, so it sits quiet at the card's foot. How: This sets it small in the muted gray with an underline, as wide as its words, pushed to the bottom of the card by the free space above it, easing its hover color, press dim, and focus ring. */
 
 
-	align-self            : end;
+	align-self            : start;
 	color                 : var( --tex-mut-col );                   /* Text Muted Color = #5b6778 */
 	font-size             : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
-	justify-self          : start;
+	margin-top            : auto;
 	padding-top           : var( --spa-ver-m03 );                   /* Spacing Vertical Base Minus 3 ~= 6.268px */
 	text-decoration       : underline;
 	text-underline-offset : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
@@ -253,6 +419,22 @@
 
 
 }
+.plaCarArt--themed .carOwnAnc { /* What: Card Owner Anchor In Themed Card. Why: The owner link should wear the place's colors and stay clickable over the page link's click area. How: This sets it in the place's main color, one layer above the card. */
+
+
+	color    : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	position : relative;
+	z-index  : 1;                    /* What: Link Layer. Why: The page link's click area covers the whole card. How: This lifts the owner link one layer above it, so it still takes its own clicks. */
+
+
+}
+.plaCarArt--themed .carOwnAnc:hover { /* What: Hovered Card Owner Anchor In Themed Card. Why: A link should respond to the pointer. How: This shifts it to the second accent's text shade. */
+
+
+	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Owner Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -270,6 +452,8 @@
 /* What: Visually Hidden Span Pointer. Why: The owner link's hidden note shares the action links' class. How: Its rule sits in the carActAnc region above. */
 
 /* #endregion carOwnAnc */
+
+/* #endregion carBodDiv */
 
 /* #endregion plaCarArt */
 
