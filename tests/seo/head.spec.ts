@@ -156,7 +156,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/bobbies-cafe',
+		patStr : '/places/hickamo-country-store-cafe',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 
