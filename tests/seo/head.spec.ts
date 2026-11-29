@@ -17,25 +17,28 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The head helpe
  * head.spec.ts = Head Spec
  *
  * @summary
- * Checks the site's SEO setup in whichever engine the project runs. Home,
- * Places, About, and Contact are all indexed: each has its own title, a
- * description of 120 to 125 characters, and one canonical address on this
- * domain, while the 404 page carries noindex and no canonical link. Every page
- * has exactly one description, index.html's, which Places, About, and Contact
- * swap for their own, names techgeek.dev as its author, and has one h1, and
- * moving between pages swaps the tags rather than piling them up, giving Home
- * back index.html's own. The raw page, read from the build without running
- * the site's script the way link checkers read it, carries the home page's
- * full title and description. The structured data describes the guide as a
- * WebSite about Lake Pomme de Terre in Missouri, published by an Organization
- * with the email the Contact page offers, and names no place to eat. The raw
- * page's required social preview tags all carry content, name a website and
- * the large image card, use absolute addresses, and match the home page's
- * title and description, and the theme color tag carries the lake navy; the
- * card they point at is a 1,200x630 PNG under 300 KB; and every icon the head
- * links to is served, the PNGs at the size their links promise. robots.txt
- * lets every crawler in and names the sitemap, which lists the four indexed
- * pages. Adapted from tech-geek-dev.
+ * Checks the site's SEO setup in whichever engine the project runs.
+ * Home, Places, About, Contact, and a place's own page are all indexed: each
+ * has its own title, a description of 120 to 125 characters, and one canonical
+ * address on this domain, while the 404 page, which also answers a place's
+ * address with no page behind it, carries noindex and no canonical link. Every
+ * page has exactly one description, index.html's, which each indexed page but
+ * Home swaps for its own, names techgeek.dev as its author, and has one h1,
+ * and moving between pages swaps the tags rather than piling them up, giving
+ * Home back index.html's own. The raw page, read from the build without
+ * running the site's script the way link checkers read it, carries the home
+ * page's full title and description. The structured data describes the guide
+ * as a WebSite about Lake Pomme de Terre in Missouri, published by an
+ * Organization with the email the Contact page offers, and names no place to
+ * eat, while a place's own page adds Restaurant data that matches the name,
+ * address, phone number, hours, and Facebook page it shows. The raw page's
+ * required social preview tags all carry content, name a website and the large
+ * image card, use absolute addresses, and match the home page's title and
+ * description, and the theme color tag carries the lake navy; the card they
+ * point at is a 1,200x630 PNG under 300 KB; and every icon the head links to
+ * is served, the PNGs at the size their links promise. robots.txt lets every
+ * crawler in and names the sitemap, which lists the indexed pages. Adapted
+ * from tech-geek-dev.
  *
  * Sections:
  *  - Constants
@@ -104,6 +107,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place 254 Cafe Head Row. Why: A place's own page is indexed on its own. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/254-cafe`,
+		linStr : null,
+		patStr : '/places/254-cafe',
+		titStr : '254 Cafe in Wheatland, MO | Menu, Hours & Directions'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -132,6 +146,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : null,
 		linStr : null,
 		patStr : '/no-such-page',
+		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
+
+
+	},
+
+	{ // What: Pageless Place Head Row. Why: A listed place with no page of its own shows the 404 page at its address, which stays out of search. How: This pairs such a place's address with the 404 page's title, no footer link, and no canonical address.
+
+
+		canStr : null,
+		linStr : null,
+		patStr : '/places/bobbies-cafe',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 
@@ -297,10 +322,10 @@ test( 'moving between pages swaps their head tags', async ( { page : curPagObj }
 	const desTexArr : string[] = []; // What: Description Text Array. Why: The pages' own descriptions are compared once the walk ends. How: This starts empty and gains each page's description.
 
 
-	for ( const heaRowObj of PAG_HEA_ARR.slice( 1, 4 ) ) { // What: Footer Walk Loop. Why: Each page should take over the head from the one before. How: This follows the footer's link to Places, About, and Contact in turn.
+	for ( const heaRowObj of PAG_HEA_ARR.filter( ( heaFilObj ) => heaFilObj.linStr !== null ).slice( 1 ) ) { // What: Footer Walk Loop. Why: Each page should take over the head from the one before. How: This follows the footer's link to each page after Home whose row names one, Places, About, and Contact, in turn.
 
 
-		await curPagObj.getByRole( 'navigation', { name : 'Footer' } ).getByRole( 'link', { exact : true, name : heaRowObj.linStr! } ).click(); // What: Footer Link Click. Why: Visitors move between pages without reloading. How: This clicks the footer link the page's row names. // What: Non-Null Note. Why: The 404 page's row has no footer link. How: The loop walks the Places, About, and Contact rows, which each name one.
+		await curPagObj.getByRole( 'navigation', { name : 'Footer' } ).getByRole( 'link', { exact : true, name : heaRowObj.linStr! } ).click(); // What: Footer Link Click. Why: Visitors move between pages without reloading. How: This clicks the footer link the page's row names. // What: Non-Null Note. Why: A row can carry null for a page the footer doesn't link to. How: The loop walks only the rows that name a footer link.
 
 		await expect( curPagObj ).toHaveURL( heaRowObj.patStr ); // What: Destination Assertion. Why: The head is only checked once the new page shows. How: This waits for the address to change.
 
@@ -364,6 +389,79 @@ test( 'the structured data describes the guide and matches the pages', async ( {
 
 
 
+test( "a place's page takes over the head from the listing and hands it back to Home", async ( { page : curPagObj } ) => { // What: Place Navigation Head Test. Why: A place's page is reached by its card's link rather than the footer, and a leftover title, description, or canonical link would mislabel it or the page after it. How: This opens 254 Cafe's page from its card on the listing, checks its head, then follows the bar's brand link home and checks Home's head is back.
+
+
+	await curPagObj.goto( '/places' ); // What: Listing Open Call. Why: The walk starts where a place's card links to its page. How: This loads the listing.
+
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: A click can miss a link that a late web font moves. How: This waits until the fonts the page uses have loaded.
+
+	await curPagObj.getByRole( 'link', { exact : true, name : 'Menu and hours for 254 Cafe' } ).click(); // What: Card Link Click. Why: Visitors reach a place's page from its card without reloading. How: This clicks the card's "Menu and hours" link.
+
+	await expect( curPagObj ).toHaveURL( '/places/254-cafe' ); // What: Place Destination Assertion. Why: The head is only checked once the place's page shows. How: This waits for the address to change.
+
+	await heaCheFun( curPagObj, PAG_HEA_ARR[ 2 ] ); // What: Place Head Check. Why: The listing's tags must be gone and the place's in place. How: This checks the head against 254 Cafe's row.
+
+	await curPagObj.getByRole( 'banner' ).getByRole( 'link', { exact : true, name : 'Lake Pomme de Terre Eats' } ).click(); // What: Brand Link Click. Why: Leaving a place's page has to put index.html's title and description back. How: This clicks the bar's brand link, which leads home.
+
+	await expect( curPagObj ).toHaveURL( '/' ); // What: Home Destination Assertion. Why: The head is only checked once Home shows. How: This waits for the address to change.
+
+	await heaCheFun( curPagObj, PAG_HEA_ARR[ 0 ] ); // What: Home Head Check. Why: A page that failed to restore index.html's tags would leave Home labelled as the place. How: This checks Home's head.
+
+	await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', HOM_DES_STR );  // What: Home Description Assertion. Why: Home's description is index.html's own, which the place's swap has to hand back. How: This checks the description is the home page's again.
+	await expect( curPagObj.locator( 'script[type="application/ld+json"]' ) ).toHaveCount( 1 );                 // What: Single Data Script Assertion. Why: The place's Restaurant data mustn't follow the visitor onto another page. How: This checks only index.html's data script is left.
+
+
+} );
+
+
+
+test( "a place's structured data describes it as a restaurant and matches its page", async ( { page : curPagObj } ) => { // What: Place Structured Data Test. Why: Search engines may show a place's name, address, phone number, and hours from its JSON-LD, so each has to match what its page shows. How: This reads the Restaurant data on 254 Cafe's page and finds its name, address, phone number, hours, and Facebook page on the page.
+
+
+	await curPagObj.goto( '/places/254-cafe' ); // What: Place Open Call. Why: A place's data ships with its own page. How: This loads 254 Cafe's page.
+
+	await expect( curPagObj.locator( 'script[type="application/ld+json"]' ) ).toHaveCount( 2 ); // What: Data Scripts Assertion. Why: The place's page carries index.html's data about the guide and its own about the place. How: This waits for both scripts.
+
+
+	type HouSpeTyp = { closes : string, dayOfWeek : string[], opens : string }; // What: Hours Specification Type. Why: The check reads each run of opening hours. How: This types a run's days and its opening and closing times.
+	type ResNodTyp = { '@type'? : string, address? : { addressLocality : string, addressRegion : string, postalCode : string, streetAddress : string }, hasMenu? : string, name? : string, openingHoursSpecification? : HouSpeTyp[], sameAs? : string[], telephone? : string, url? : string }; // What: Restaurant Node Type. Why: The checks read a handful of the place's fields. How: This types the fields they use.
+
+	const ldjTexArr = await curPagObj.locator( 'script[type="application/ld+json"]' ).allTextContents();                                                          // What: Linked-Data-JSON Text Array. Why: The page holds two data scripts, and the place's has to be told from the guide's. How: This reads every data script's text.
+	const resNodObj = ldjTexArr.map( ( ldjTexStr ) : ResNodTyp => JSON.parse( ldjTexStr ) ).find( ( ldjNodObj ) => ldjNodObj[ '@type' ] === 'Restaurant' ) ?? {}; // What: Restaurant Node Object. Why: The place's details are checked together. How: This parses each script and finds the one whose type is Restaurant, or an empty object.
+
+
+
+	const timLabFun = ( timValStr : string ) => `${ Number( timValStr.slice( 0, 2 ) ) % 12 || 12 }${ timValStr.endsWith( ':00' ) ? '' : timValStr.slice( 2 ) } ${ Number( timValStr.slice( 0, 2 ) ) < 12 ? 'am' : 'pm' }`; // What: Time Label Function. Why: The data gives its times on the 24-hour clock, while the page shows them on the 12-hour one. How: This turns a time such as 15:00 into "3 pm", keeping any minutes.
+
+
+	const houRowArr = ( resNodObj.openingHoursSpecification ?? [] ).map( ( houSpeObj ) => [ [ ...new Set( [ houSpeObj.dayOfWeek[ 0 ], houSpeObj.dayOfWeek[ houSpeObj.dayOfWeek.length - 1 ] ] ) ].join( ' to ' ), `${ timLabFun( houSpeObj.opens ) } to ${ timLabFun( houSpeObj.closes ) }` ] ); // What: Hours Row Array. Why: The page shows each run of hours as its first and last day beside its opening and closing times. How: This words each run of the data the way the page does.
+	const adrNodObj = resNodObj.address; // What: Address Node Object. Why: The address's parts are checked against the line the page shows. How: This reads the data's postal address.
+
+
+	expect( [ resNodObj.url, resNodObj.hasMenu ] ).toEqual( [ PAG_HEA_ARR[ 2 ].canStr, `${ PAG_HEA_ARR[ 2 ].canStr }#menu` ] ); // What: Address And Menu Assertion. Why: The data should name the page's canonical address and the menu on it. How: This checks its URL against 254 Cafe's row and its menu against that page's Menu section.
+	expect( houRowArr.length ).toBeGreaterThan( 0 );                                                                            // What: Hours Present Assertion. Why: Data with no hours would pass the row checks below without checking anything. How: This checks the data holds at least one run of hours.
+
+	await expect( curPagObj.getByRole( 'heading', { level : 1 } ) ).toHaveText( resNodObj.name ?? '' );                                                                                        // What: Name Shown Assertion. Why: The data's name has to be the one the page shows. How: This checks the page's h1 against it.
+	await expect( curPagObj.getByRole( 'main' ) ).toContainText( `${ adrNodObj?.streetAddress }, ${ adrNodObj?.addressLocality }, ${ adrNodObj?.addressRegion } ${ adrNodObj?.postalCode }` ); // What: Address Shown Assertion. Why: The data's street address, town, state, and ZIP code have to be the ones the page shows. How: This finds the address line built from the four in the page's content.
+	await expect( curPagObj.locator( `main a[href="tel:${ resNodObj.telephone?.replace( /-/g, '' ) }"]` ).first() ).toContainText( resNodObj.telephone?.replace( '+1-', '' ) ?? '' );          // What: Telephone Shown Assertion. Why: The data's phone number has to be the one the page shows and calls. How: This finds the page's first link that calls the number and checks its words show the number without the country code.
+	await expect( curPagObj.locator( `main a[href="${ resNodObj.sameAs?.[ 0 ] }"]` ).first() ).toBeVisible();                                                                                  // What: Facebook Shown Assertion. Why: The data's sameAs has to be a page the place's page links to. How: This finds a link in the page's content that leads to its first entry.
+
+
+	for ( const [ dayLabStr, timLabStr ] of houRowArr ) { // What: Hours Row Loop. Why: Each run of hours in the data has to be on the page. How: This looks for each run's days and times on the page.
+
+
+		await expect( curPagObj.getByRole( 'main' ) ).toContainText( dayLabStr ); // What: Days Shown Assertion. Why: The data's days have to be ones the page shows. How: This finds the run's days in the page's content.
+		await expect( curPagObj.getByRole( 'main' ) ).toContainText( timLabStr ); // What: Times Shown Assertion. Why: The data's times have to be ones the page shows. How: This finds the run's times in the page's content.
+
+
+	}
+
+
+} );
+
+
+
 test( 'the raw page carries the home title and description for script-free readers', async ( { request : reqConObj } ) => { // What: Raw Head Test. Why: Link checkers and many crawlers read the page without running the site's script, so the title and description have to be in index.html itself. How: This fetches the built root as raw HTML and checks both.
 
 
@@ -394,7 +492,7 @@ test( 'robots.txt welcomes crawlers and names the sitemap', async ( { request : 
 
 
 
-test( 'the sitemap lists the four indexed pages', async ( { request : reqConObj } ) => { // What: Sitemap Test. Why: The sitemap should list exactly the indexed pages, by their canonical addresses. How: This fetches it and compares its addresses with the indexed rows.
+test( 'the sitemap lists every indexed page', async ( { request : reqConObj } ) => { // What: Sitemap Test. Why: The sitemap should list exactly the indexed pages, by their canonical addresses. How: This fetches it and compares its addresses with the indexed rows.
 
 
 	const sitXmlStr = await ( await reqConObj.get( '/sitemap.xml' ) ).text(); // What: Sitemap XML String. Why: The file's addresses are checked as served. How: This fetches and reads it.

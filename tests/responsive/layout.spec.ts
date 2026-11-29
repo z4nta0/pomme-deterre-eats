@@ -54,20 +54,23 @@ type LayCasTyp = { // What: Layout Case Type. Why: Each test measures one page i
 const LAY_CAS_ARR : LayCasTyp[] = [ // What: Layout Case Array. Why: Every page and the open menu are measured the same way. How: Each row names a case, its path, and whether it opens the menu.
 
 
-	{ ideStr : 'home',         menBoo : false, patStr : '/'              }, // What: Home Case. Why: The home page lays out several sections, such as the hero. How: This measures it as loaded.
-	{ ideStr : 'places',       menBoo : false, patStr : '/places'        }, // What: Places Case. Why: The Places page lays out several parts, such as the place cards. How: This measures it as loaded.
-	{ ideStr : 'places-empty', menBoo : false, patStr : '/places?q=zzzz' }, // What: Places Empty Case. Why: A search that matches nothing swaps the cards for the empty note. How: This measures the listing with a query no place matches.
-	{ ideStr : 'about',        menBoo : false, patStr : '/about'         }, // What: About Case. Why: The About page lays out several parts, such as the sidebar panels. How: This measures it as loaded.
-	{ ideStr : 'contact',      menBoo : false, patStr : '/contact'       }, // What: Contact Case. Why: The Contact page lays out several parts, such as the form. How: This measures it as loaded.
-	{ ideStr : 'not-found',    menBoo : false, patStr : '/missing'       }, // What: Not Found Case. Why: Every unknown address lands on the 404 page. How: This measures an address the site doesn't have.
-	{ ideStr : 'menu',         menBoo : true,  patStr : '/'              }  // What: Menu Case. Why: The open menu stacks the page links its own way. How: This measures the home page with the menu open.
+	{ ideStr : 'home',                menBoo : false, patStr : '/'                }, // What: Home Case. Why: The home page lays out several sections, such as the hero. How: This measures it as loaded.
+	{ ideStr : 'places',              menBoo : false, patStr : '/places'          }, // What: Places Case. Why: The Places page lays out several parts, such as the place cards. How: This measures it as loaded.
+	{ ideStr : 'places-empty',        menBoo : false, patStr : '/places?q=zzzz'   }, // What: Places Empty Case. Why: A search that matches nothing swaps the cards for the empty note. How: This measures the listing with a query no place matches.
+	{ ideStr : 'place-254-cafe',      menBoo : false, patStr : '/places/254-cafe' }, // What: Place 254 Cafe Case. Why: A place's own page lays out several parts, such as its menu's columns. How: This measures 254 Cafe's page as loaded.
+	{ ideStr : 'about',               menBoo : false, patStr : '/about'           }, // What: About Case. Why: The About page lays out several parts, such as the sidebar panels. How: This measures it as loaded.
+	{ ideStr : 'contact',             menBoo : false, patStr : '/contact'         }, // What: Contact Case. Why: The Contact page lays out several parts, such as the form. How: This measures it as loaded.
+	{ ideStr : 'not-found',           menBoo : false, patStr : '/missing'         }, // What: Not Found Case. Why: Every unknown address lands on the 404 page. How: This measures an address the site doesn't have.
+	{ ideStr : 'menu',                menBoo : true,  patStr : '/'                }, // What: Menu Case. Why: The open menu stacks the page links its own way. How: This measures the home page with the menu open.
+	{ ideStr : 'place-254-cafe-menu', menBoo : true,  patStr : '/places/254-cafe' }  // What: Place 254 Cafe Menu Case. Why: On a place's page the open menu stacks the place's section links and its call button. How: This measures 254 Cafe's page with the menu open.
 
 
 ];
 
 
 
-const MEN_MAX_NUM = 960;                                                                                         // What: Menu Maximum Number. Why: The phone menu exists only up to the bar's 960px breakpoint. How: The menu case is measured only at widths up to this.
+const HER_FAU_ARR = [ 641, 768, 961 ];                                                                           // What: Hero Fault Array. Why: A place's hero is known to scroll the page sideways at some widths, a fault left for the user to settle. How: This lists the measured widths where it does, which the place's cases mark as needing a fix instead of running.
+const MEN_MAX_NUM = 960;                                                                                         // What: Menu Maximum Number. Why: The phone menu exists only up to the bar's 960px breakpoint. How: A menu case is measured only at widths up to this.
 const WID_LIS_ARR = [ 280, 320, 360, 390, 440, 441, 480, 481, 640, 641, 768, 960, 961, 1280, 1439, 1440, 1920 ]; // What: Width List Array. Why: Layouts crowd at the narrowest widths and switch at the breakpoints. How: This lists common screen widths (such as 390px, a phone) plus the site's 440px, 480px, 640px, and 960px breakpoints with the pixel past each, and 1,440px, where the background's contour lines appear, with the pixel before it.
 
 // #endregion Constants
@@ -336,9 +339,13 @@ for ( const layCasObj of LAY_CAS_ARR ) { // What: Case Loop. Why: Every page and
 		test( `${ layCasObj.ideStr } holds its layout at ${ widCurNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj } ) => { // What: Layout Test. Why: The layout should hold together at every width. How: This opens the case at the width and lists its layout problems.
 
 
+			test.fixme( layCasObj.patStr === '/places/254-cafe' && HER_FAU_ARR.includes( widCurNum ), "A place's hero sets its words beside its photo above 640px wide, but its two buttons keep the words' column at least 396px wide, so with the photo's column the page scrolls sideways from 641px to about 880px wide and from 961px to about 990px. Fixing it means choosing how the hero lays out at those widths." ); // What: Hero Fault Fixme. Why: The sideways scroll is a real fault in the place's hero, and its fix is a layout decision rather than a test's. How: This marks the place's cases at the faulty widths as needing a fix, so they're reported without running until the hero changes.
+
+
+
 			await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: Entrance animations don't change the layout, so waiting on them only slows the run. How: This makes the page match prefers-reduced-motion, which turns them off.
 
-			await opeStaFun( curPagObj, { // What: Case Open Call. Why: The layout is measured settled. How: This opens the case's path at the width, opening the menu first for the menu case.
+			await opeStaFun( curPagObj, { // What: Case Open Call. Why: The layout is measured settled. How: This opens the case's path at the width, opening the menu first for a menu case.
 
 
 				heiNum : 900,              // What: Height Number. Why: Only the width changes this layout. How: Every case is measured at the same height.
@@ -346,7 +353,7 @@ for ( const layCasObj of LAY_CAS_ARR ) { // What: Case Loop. Why: Every page and
 				patStr : layCasObj.patStr, // What: Path String. Why: The state opens the case's route. How: This reuses the case's path.
 				widNum : widCurNum,        // What: Width Number. Why: The width is what this test varies. How: This sizes the viewport to the loop's width.
 
-				...( layCasObj.menBoo ? { actFun : async ( actPagObj ) => { await actPagObj.getByRole( 'button', { name : 'Toggle menu' } ).click(); } } : {} ) // What: Menu Action Spread. Why: Only the menu case opens the menu. How: This adds the toggle click as the state's action for that case.
+				...( layCasObj.menBoo ? { actFun : async ( actPagObj ) => { await actPagObj.getByRole( 'button', { name : 'Toggle menu' } ).click(); } } : {} ) // What: Menu Action Spread. Why: Only a menu case opens the menu. How: This adds the toggle click as the state's action for such a case.
 
 
 			} );

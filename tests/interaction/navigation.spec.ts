@@ -3,8 +3,9 @@
 
 // #region Imports
 
-import { expect } from '@playwright/test'; // What: Expect. Why: Each check passes only when the page lands where it should. How: This asserts on what each check reads.
-import { test   } from '@playwright/test'; // What: Test. Why: Each navigation case is its own test. How: This declares them.
+import { expect    } from '@playwright/test';    // What: Expect. Why: Each check passes only when the page lands where it should. How: This asserts on what each check reads.
+import { hasCouFun } from '../support/links.ts'; // What: Hash Count Function. Why: A skip link's plain click must never let the browser jump to a hash. How: This readies a page to count its hashchange events.
+import { test      } from '@playwright/test';    // What: Test. Why: Each navigation case is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameters.
@@ -28,7 +29,9 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * change still jumps to the new page's top before it's drawn. Every page also
  * opens with a skip link that moves focus to the main content. The bar's "Add
  * your place" link and the 404 page's two buttons move on without reloading
- * the site, and a nested unknown path shows the 404 page too.
+ * the site, and a nested unknown path shows the 404 page too. A place's own
+ * page is reached from its card's link, at its top and without a reload, and
+ * left the same way by the bar's brand link and its own link to the listing.
  *
  * Sections:
  *  - Constants
@@ -125,55 +128,6 @@ async function botScrFun ( curPagObj : Page ) : Promise< number > {
 }
 
 // #endregion botScrFun
-
-
-
-// #region hasCouFun
-
-/**
- * hasCouFun = Hash Count Function
- *
- * @summary
- * Readies a page to count hashchange events, before any of its own script
- * runs, on the window's __hasChaNum, where a check reads it back. A plain
- * click on the skip link should never let the browser jump to #main, which
- * would fire one, even if the address were cleared again afterwards.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to ready.
- *
- * @returns A promise that settles once the counter is in place, with no
- *          value.
- *
- * @example
- * ```ts
- * hasCouFun(page) // => Promise<void>
- * ```
- *
-*/
-
-async function hasCouFun ( curPagObj : Page ) : Promise< void > {
-
-
-	await curPagObj.addInitScript( () => { // What: Hash Counter Script. Why: The count has to start before the page could change its hash. How: This sets the count to 0 and adds 1 on every hashchange.
-
-
-		const winCouObj = window as unknown as { __hasChaNum : number }; // What: Window Count Object. Why: The count is kept where the test can read it back. How: This views the window with its count. // What: Type Assertion Note. Why: The window has no such field in its type. How: The as names the one this script adds.
-
-
-		winCouObj.__hasChaNum = 0; // What: Count Reset. Why: Each page starts with no hash changes. How: This sets the count to 0.
-
-
-		window.addEventListener( 'hashchange', () => { winCouObj.__hasChaNum += 1; } ); // What: Hash Change Listener. Why: A jump to a hash fires hashchange. How: This adds 1 to the count each time.
-
-
-	} );
-
-
-}
-
-// #endregion hasCouFun
 
 
 
@@ -561,6 +515,71 @@ test( `the bar's "Add your place" link opens Contact without reloading the site`
 
 
 
+test( `a place card's "Menu and hours" link opens the place's page at its top without reloading the site`, async ( { page : curPagObj } ) => { // What: Card Link Test. Why: A place's page is reached from its card, and it should open at its top like any other page, within the same document. How: This scrolls the listing down to 254 Cafe's card, marks the document, clicks the card's link, and checks the address, the scroll position, and that the mark survived.
+
+
+	const carLinLoc = curPagObj.getByRole( 'link', { exact : true, name : 'Menu and hours for 254 Cafe' } ); // What: Card Link Locator. Why: The card's link is scrolled to and then clicked. How: This finds it by its accessible name, which ends in the place's name.
+
+
+	await curPagObj.setViewportSize( { height : 844, width : 390 } ); // What: Phone Viewport Call. Why: On a phone the first card sits well below the top of the listing, so the page has room to scroll. How: This sizes the page before it loads.
+
+	await curPagObj.goto( '/places' ); // What: Listing Navigation. Why: The cards live on the listing. How: This loads it.
+
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: A click can miss a link that a late web font moves. How: This waits until the fonts the page uses have loaded.
+
+	await carLinLoc.evaluate( ( carLinEle ) => window.scrollTo( { behavior : 'instant', top : window.scrollY + carLinEle.getBoundingClientRect().top - 200 } ) ); // What: Card Scroll Call. Why: The check is only meaningful when the listing is left scrolled down. How: This jumps the page until the link sits 200px below the top of the screen.
+
+	await curPagObj.evaluate( () => new Promise( ( resProFun ) => requestAnimationFrame( () => requestAnimationFrame( resProFun ) ) ) ); // What: Frame Wait Call. Why: The scroll event that records the position fires on a later frame. How: This waits two animation frames.
+	await curPagObj.evaluate( () => document.documentElement.setAttribute( 'data-test-reload-marker', '' ) );                            // What: Reload Marker Call. Why: A reload would build a fresh document without the mark. How: This sets a presence-only attribute on the root element.
+
+	expect( await curPagObj.evaluate( () => window.scrollY ) ).toBeGreaterThan( 0 ); // What: Scrolled Assertion. Why: A listing that never scrolled would open the next page at the top by default. How: This checks the page is scrolled down.
+
+	await carLinLoc.click(); // What: Card Link Click. Why: This is the navigation under test. How: This clicks the card's "Menu and hours" link.
+
+	await expect( curPagObj ).toHaveURL( '/places/254-cafe' );                       // What: Destination Assertion. Why: The link has to reach the place's page. How: This waits for the address to change.
+	await expect.poll( () => curPagObj.evaluate( () => window.scrollY ) ).toBe( 0 ); // What: Top Position Assertion. Why: The place's page has to open at its top, not where the listing was left. How: This retries until the scroll position reads 0.
+
+	expect( await curPagObj.evaluate( () => document.documentElement.hasAttribute( 'data-test-reload-marker' ) ) ).toBe( true ); // What: No Reload Assertion. Why: The router should switch pages within the same document. How: This checks the mark is still on the root element.
+
+
+} );
+
+
+
+for ( const [ linSpoStr, linNamStr, linPatStr ] of [ [ 'banner', 'Lake Pomme de Terre Eats', '/' ], [ 'main', 'Every place to eat', '/places' ] ] ) { // What: Place Exit Loop. Why: A place's page leads back into the guide by the bar's brand and by its own link to the listing. How: This declares one test per link, naming the landmark that holds it, its accessible name, and the path it should reach.
+
+
+	test( `the "${ linNamStr }" link from the bottom of a place's page opens ${ linPatStr } at the top without reloading the site`, async ( { page : curPagObj } ) => { // What: Place Exit Test. Why: Leaving a place's page should open the guide's page at its top, within the same document, with the guide's own bar back. How: This scrolls 254 Cafe's page to its bottom, marks the document, clicks the link, and checks the address, the scroll position, the mark, and the bar's button.
+
+
+		await curPagObj.setViewportSize( { height : 900, width : 1440 } ); // What: Desktop Viewport Call. Why: The bar shows its button in the bar itself at desktop width. How: This sizes the page before it loads.
+
+		await curPagObj.goto( '/places/254-cafe' ); // What: Place Navigation. Why: The check starts on a place's page. How: This loads 254 Cafe's.
+
+
+		const botTopNum = await botScrFun( curPagObj ); // What: Bottom Top Number. Why: The check is only meaningful when the page is left scrolled down. How: This scrolls to the bottom and reads the scroll position.
+
+
+		expect( botTopNum ).toBeGreaterThan( 0 ); // What: Scrolled Assertion. Why: A page that never scrolled would open the next page at the top by default. How: This checks the page is scrolled down.
+
+		await curPagObj.evaluate( () => document.documentElement.setAttribute( 'data-test-reload-marker', '' ) ); // What: Reload Marker Call. Why: A reload would build a fresh document without the mark. How: This sets a presence-only attribute on the root element.
+
+		await curPagObj.getByRole( linSpoStr as 'banner' | 'main' ).getByRole( 'link', { exact : true, name : linNamStr } ).click(); // What: Exit Link Click. Why: This is the navigation under test. How: This clicks the row's link in the landmark that holds it. // What: Type Assertion Note. Why: The row's landmark types as a plain string, wider than the role names getByRole takes. How: Each row names the banner or the main landmark.
+
+		await expect( curPagObj ).toHaveURL( linPatStr );                                                                             // What: Destination Assertion. Why: The link has to reach its page. How: This waits for the address to change.
+		await expect.poll( () => curPagObj.evaluate( () => window.scrollY ) ).toBe( 0 );                                              // What: Top Position Assertion. Why: The guide's page has to open at its top, not where the place's page was left. How: This retries until the scroll position reads 0.
+		await expect( curPagObj.getByRole( 'banner' ).getByRole( 'link', { exact : true, name : 'Add your place' } ) ).toBeVisible(); // What: Guide Bar Assertion. Why: Off a place's page the bar is the guide's again. How: This checks the bar shows the guide's "Add your place" button.
+
+		expect( await curPagObj.evaluate( () => document.documentElement.hasAttribute( 'data-test-reload-marker' ) ) ).toBe( true ); // What: No Reload Assertion. Why: The router should switch pages within the same document. How: This checks the mark is still on the root element.
+
+
+	} );
+
+
+}
+
+
+
 for ( const [ butNamStr, butPatStr ] of [ [ 'Back to home', '/' ], [ 'Browse every place', '/places' ] ] ) { // What: Not Found Button Loop. Why: Both of the 404 page's ways onward have to work. How: This declares one test per button, pairing its words with the path it should reach.
 
 
@@ -598,7 +617,7 @@ test( 'a nested unknown path shows the 404 page', async ( { page : curPagObj } )
 
 
 
-for ( const { namStr : pagNamStr, patStr : rouPatStr } of [ ...PAG_LIN_ARR, { namStr : '404', patStr : '/missing' } ] ) { // What: Skip Link Loop. Why: Every page opens with the skip link. How: This declares one check per page, the 404 page included.
+for ( const { namStr : pagNamStr, patStr : rouPatStr } of [ ...PAG_LIN_ARR, { namStr : '254 Cafe', patStr : '/places/254-cafe' }, { namStr : '404', patStr : '/missing' } ] ) { // What: Skip Link Loop. Why: Every page opens with the skip link. How: This declares one check per page, a place's own page and the 404 page included.
 
 
 	test( `the first Tab on the ${ pagNamStr } page reaches the skip link, which moves focus to the main content`, async ( { browserName : broNamStr, page : curPagObj } ) => { // What: Skip Link Test. Why: A keyboard user has to be able to jump past the bar. How: This presses Tab once, clicks the skip link it lands on, and checks focus ends up on the main element without the address changing.

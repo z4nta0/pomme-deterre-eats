@@ -43,6 +43,55 @@ Decided by the user 2026-11-25.
     once its look is reconciled with the business's styling.
   - **Its footer is the main site's**, styled after the business.
 
+## Place pages
+Decided by the user 2026-11-29, with 254 Cafe as the first. A place's page
+(`pages/place-detail/`, at `/places/<slug>`) is built from two records: its
+listing row in `core/places.ts` and its detail, one JSON file per place in
+`core/details/`, named for its slug, which `core/place-details.ts` types and
+looks up. A slug with no detail shows the 404 page.
+- **Structure**, in this order: a hero (the place's kinds and town, name,
+  tagline, address, phone, Facebook page, website, a call button and a
+  directions button, with its logo set over a photo of its front), the Menu,
+  Visit (address, directions, hours, and any dated notice), and About.
+- **Content lives in JSON** (decided by the user 2026-11-29): the menu, hours,
+  address parts, text, title, description, and colors, in the JSON format
+  (alphabetical keys, no comments), so a menu stays compact and a price is
+  easy to change. `places.ts` stays TypeScript.
+- **Nothing is invented, and unread prices are left off**: a price the menu
+  photo doesn't show clearly has no `priStr`, and the page shows the item
+  without one. The page says which month its menu was read.
+- **Hours**: the regular hours, plus a dated notice (`notObj`) for temporary
+  ones, with a line on where it came from. A notice is removed or updated by
+  hand once its dates pass. A personal reason a place gives for a change is
+  left out.
+- **Colors**: a detail's `theObj` maps the color tokens the place overrides
+  to its values. The app root sets them on its wrapper on the place's page,
+  so the bar, the page, and the footer all wear them, the guide's logo and
+  wordmark included (decided by the user 2026-11-29, in a commit of its own,
+  `677915c`, so it can be reverted), and the place's card wears them
+  wherever it shows.
+- **The bar**: its links become the page's section links ("Menu", "Visit",
+  "About"), and its button calls the place when it has a phone number. A
+  place with no number keeps the owners' button until one comes up, when a
+  directions button takes its place. The brand still returns to the guide's
+  home page, and the phone menu keeps the guide's town chips and email.
+- **Section links** go through `ui/section-link.ts`, adapted from
+  reese-roofing's: a section link only shows on the page that holds its
+  section, so a plain click always scrolls in place and never navigates,
+  and its helpers are plain functions, not hooks. The page clears a hash it
+  arrives with, flagged with `cleBoo` for the scroll hook.
+- **Photos**: each place's originals (logo, front, menu pictures) sit in
+  `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
+  them. `npm run photos` renders the ones the page shows into
+  `src/assets/places/` as WebP: a front photo at 1,276x957 and a logo at
+  414x414, three times their largest shown sizes. The originals so far are
+  JPEGs, logos included, so they're encoded lossy at 0.85; an SVG logo
+  would be better where a place has one.
+- **A photo shows no people** unless the place's owner has agreed to it:
+  254 Cafe's front photo is its Facebook banner with the people removed.
+- **No embedded map**: the security policy allows no frames, so the Visit
+  section links to a map search instead.
+
 ## Listings
 Decided by the user 2026-11-25: the first listings come from research of
 public sources (each place's own site or page, official listings), drafted
@@ -217,25 +266,35 @@ lake finds the guide.
 ## Directory structure
 The-bernie-bears' layout for a site with routes:
 ```
-design/                  icons/ and og-image/, the scripts and sources that
-                         render the favicon set and the preview card
+design/                  icons/, og-image/, and photos/, the scripts and
+                         sources that render the favicon set, the preview
+                         card, and each place's photos
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
-                         arrow, shared by two pages)
-  core/                  places.ts, the listings table and its filter lists
-  pages/                 home/, places/, about/, contact/, not-found/
+                         arrow, shared by two pages), places/ (each place's
+                         rendered photos)
+  core/                  places.ts, the listings table and its filter lists;
+                         place-details.ts and details/, each place's page
+                         content
+  pages/                 home/, places/, place-detail/, about/, contact/,
+                         not-found/
   ui/                    the bar, the footer, the page header band, the
                          mark, the map pin, the apple, the place card,
-                         and the page description and scroll hooks
+                         the page description and scroll hooks, the section
+                         link handler, and the place theme helpers
   styles/                fonts.css, styles.css
+  utils/                 links.ts (map and phone addresses), motion.ts
 ```
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
-- **Each place's own page**, one branch per place after a first branch that
-  builds what they share (the route, the bar's own links, the themed footer,
-  and each page's local SEO).
+- **The other places' pages**, in the listing's order, one branch each,
+  each verified by the user first.
+- **For the user to confirm on 254 Cafe's page**: the nine prices its menu
+  photo hid (the salads, the pie, soft drinks, and energy drinks), the side
+  orders' prices, read off a curled page, and whether its burgers are still
+  half-pound ones, since the menu's heading looks struck through.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
