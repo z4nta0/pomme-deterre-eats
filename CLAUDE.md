@@ -59,8 +59,20 @@ looks up. A slug with no detail shows the 404 page.
   Visit, two panels with titled bands in the main color, "Find it" (a map,
   the address, and directions and call buttons) and "Hours" (every day of
   the week, today's row marked, then any dated notice), side by side above
-  960px; and About, a pale band across the page with the logo beside the
-  text. The logo shows in both the hero and About, by the user's choice.
+  960px, each band also naming the place at the title's size; and About, a
+  pale band across the page with the logo beside the text, the pair
+  centered and the text left-aligned. The logo shows in both the hero and
+  About, by the user's choice.
+- **Buttons wear the second accent** (decided by the user 2026-11-29): the
+  hero's and a Visit panel's main button is filled in the accent's text
+  shade and turns white with an accent outline on hover, the one hover that
+  shows on both the band and a white panel. The second button has an accent
+  outline, with text in the light shade on the band and the text shade on a
+  panel, and fills in on hover. The bar's call button is filled the same
+  way and deepens to the main color on hover.
+- **The light shade for text on the bands** (`--acs-lig-col`) is chosen as
+  close to the place's own accent as still reads at 4.5:1 on its main
+  color (254 Cafe's `#ff5555`), and the user checks each page with WAVE.
 - **Content lives in JSON** (decided by the user 2026-11-29): the menu, hours,
   address parts, text, title, description, and colors, in the JSON format
   (alphabetical keys, no comments), so a menu stays compact and a price is

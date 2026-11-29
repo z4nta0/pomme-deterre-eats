@@ -400,66 +400,46 @@
 
 
 }
-.butBasAnc--light { /* What: Button Base Anchor Light. Why: Calling is the hero's main action, so it takes the brightest fill on the band. How: This fills it white with text in the main accent. */
+.butBasAnc--solid { /* What: Button Base Anchor Solid. Why: The main action in the hero and in a Visit panel takes the place's second accent, the color that stands out most on the page. How: This fills it in the second accent's text shade with white text. */
 
 
-	background : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
-	color      : var( --acc-mai-col ); /* Accent Main Color = #12355b */
-
-
-}
-.butBasAnc--light:hover { /* What: Hovered Button Base Anchor Light. Why: The white button should respond to the pointer. How: This tints its fill to the light accent. */
-
-
-	background : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
-
-
-}
-.butBasAnc--outline { /* What: Button Base Anchor Outline. Why: Directions are the hero's other action, so the button reads quieter than the white one. How: This draws a white outline with white text on the band. */
-
-
-	border-color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
-	color        : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
-
-
-}
-.butBasAnc--outline:hover { /* What: Hovered Button Base Anchor Outline. Why: The outlined button should fill in under the pointer. How: This fills it white with text in the main accent. */
-
-
-	background : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
-	color      : var( --acc-mai-col ); /* Accent Main Color = #12355b */
-
-
-}
-.butBasAnc--solid { /* What: Button Base Anchor Solid. Why: On a white panel the main action takes the page's main color. How: This fills it in the main accent with white text, as wide as its words. */
-
-
-	background   : var( --acc-mai-col ); /* Accent Main Color = #12355b */
-	color        : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
-	justify-self : start;
-
-
-}
-.butBasAnc--solid:hover { /* What: Hovered Button Base Anchor Solid. Why: The filled button should respond to the pointer. How: This deepens its fill to the accent's hover shade. */
-
-
-	background : var( --acc-hov-col ); /* Accent Hover Color = #0b2340 */
-
-
-}
-.butBasAnc--ghost { /* What: Button Base Anchor Ghost. Why: On a white panel the second action reads quieter than the filled one. How: This draws an outline and text in the main accent. */
-
-
-	border-color : var( --acc-mai-col ); /* Accent Main Color = #12355b */
-	color        : var( --acc-mai-col ); /* Accent Main Color = #12355b */
-
-
-}
-.butBasAnc--ghost:hover { /* What: Hovered Button Base Anchor Ghost. Why: The outlined button should fill in under the pointer. How: This fills it in the main accent with white text. */
-
-
-	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	background : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
 	color      : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+
+
+}
+.butBasAnc--solid:hover { /* What: Hovered Button Base Anchor Solid. Why: The filled button should respond to the pointer the same way on the dark band and on a white panel, where a darker fill would sink into one and a plain white one into the other. How: This turns its fill white, with an outline in the second accent and text in its text shade. */
+
+
+	background   : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	border-color : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+	color        : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.butBasAnc--outline { /* What: Button Base Anchor Outline. Why: Directions are the hero's other action, so the button reads quieter than the filled one while still wearing the place's second accent. How: This draws an outline in the second accent with text in its light shade, which reads on the band. */
+
+
+	border-color : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+	color        : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+}
+.butBasAnc--ghost { /* What: Button Base Anchor Ghost. Why: On a white panel the second action reads quieter than the filled one while still wearing the place's second accent. How: This draws an outline in the second accent with text in its text shade. */
+
+
+	border-color : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+	color        : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.butBasAnc--outline:hover,
+.butBasAnc--ghost:hover { /* What: Hovered Outlined Buttons. Why: An outlined button should fill in under the pointer, the same way on the band and on a panel. How: This fills each, border included, in the second accent's text shade with white text. */
+
+
+	background   : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	border-color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	color        : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
 
 
 }
@@ -1142,16 +1122,17 @@
 
 /* #region aboInnDiv */
 
-.aboInnDiv { /* What: About Inner Div. Why: The logo sits beside the place's story in the page's centered column. How: This sets the logo in a column as wide as it needs and the text in the rest, a section's tier apart, their middles level, within the capped column and its side padding, with the page frame's tier below it, before the footer. */
+.aboInnDiv { /* What: About Inner Div. Why: The logo sits beside the place's story in the page's centered column. How: This sets the logo and the text in columns as wide as each needs, a section's tier apart, their middles level, the pair centered in the capped column and its side padding, with the page frame's tier below it, before the footer. */
 
 
 	align-items           : center;
-	column-gap            : var( --tie-hor-002 );                      /* Tier Horizontal 2, about 33.876px - 59.447px */
+	column-gap            : var( --tie-hor-002 );                                           /* Tier Horizontal 2, about 33.876px - 59.447px */
 	display               : grid;
 	grid-template-areas   : 'aboLogIma aboTexDiv';
-	grid-template-columns : auto 1fr;
+	grid-template-columns : auto auto;
+	justify-content       : center;
 	margin                : 0 auto;
-	max-width             : var( --con-max-wid );                      /* Container Maximum Width ~= 1,094.093px */
+	max-width             : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
 	padding               : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
 	row-gap               : var( --tie-ver-003 );                                           /* Tier Vertical 3 ~= 33.876px */
 
@@ -1160,11 +1141,11 @@
 @media ( max-width : 640px ) { /* What: Phone About Inner Div. Why: The logo and the text don't fit side by side on a phone. How: This applies at 640px wide and below. */
 
 
-	.aboInnDiv { /* What: Stacked About Inner Div. Why: The text reads best under the logo on a narrow screen. How: This stacks the logo over the text in one column. */
+	.aboInnDiv { /* What: Stacked About Inner Div. Why: The text reads best under the logo on a narrow screen. How: This stacks the logo over the text in one column as wide as the text, still centered. */
 
 
 		grid-template-areas   : 'aboLogIma' 'aboTexDiv';
-		grid-template-columns : 1fr;
+		grid-template-columns : auto;
 
 
 	}
@@ -1201,25 +1182,18 @@
 
 /* #region aboTexDiv */
 
-.aboTexDiv { /* What: About Text Div. Why: The heading, the story, and the links read as one block. How: This stacks them an item's tier apart in the text's area. */
+.aboTexDiv { /* What: About Text Div. Why: The heading, the story, and the links read as one block at a comfortable line length, which also sets how wide the centered pair is. How: This stacks them an item's tier apart in the text's area, capped at the base text width. */
 
 
 	display   : grid;
 	grid-area : aboTexDiv;
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
 	row-gap   : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
 
 
 }
 
 /* What: Section Title Heading Pointer. Why: The section's heading shares the menu's heading size. How: Its rule sits in the detMenSec region. */
-
-.aboTexPar { /* What: About Text Paragraph. Why: The place's story should read at a comfortable line length. How: This caps each paragraph at the base text width. */
-
-
-	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
-
-
-}
 
 
 /* #region aboLinDiv */

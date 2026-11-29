@@ -351,7 +351,7 @@ function NavBarCom () : React.JSX.Element {
 
 
 							<a
-								className={ cssModObj.navAddAnc }
+								className={` ${ cssModObj.navAddAnc }   ${ cssModObj.navAddAncPlace } `}
 
 								style={ { '--nav-ite-ind' : linCouNum } as React.CSSProperties } // What: Navigation Item Index. Why: The button fades in after the last link. How: This hands it the next place in the list. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The key is a custom property's name, which React sets as written.
 
@@ -359,7 +359,7 @@ function NavBarCom () : React.JSX.Element {
 
 								onAuxClick={ auxCloFun }
 								onClick={ cloMenFun }
-							>Call { plaRecObj.phoStr }</a> // What: Navigation Add Anchor Element. Why: Calling is the main thing a visitor on a place's page may want to do. How: This links the number to a tel: address and closes the phone menu on any click.
+							>Call { plaRecObj.phoStr }</a> // What: Navigation Add Anchor Place Element. Why: Calling is the main thing a visitor on a place's page may want to do. How: This links the number to a tel: address and closes the phone menu on any click.
 
 
 						) }

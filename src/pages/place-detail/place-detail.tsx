@@ -527,10 +527,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 								<a
-									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncLight } `}
+									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncSolid } `}
 
 									href={ telHreFun( plaRecObj.phoStr ) }
-								>Call { plaRecObj.phoStr }</a> // What: Button Base Anchor Light Element. Why: Calling ahead is the hero's main action. How: This links to the number's tel: address, set as a filled white button.
+								>Call { plaRecObj.phoStr }</a> // What: Button Base Anchor Solid Element. Why: Calling ahead is the hero's main action. How: This links to the number's tel: address, set as a button filled in the place's second accent.
 
 
 							) }
@@ -858,7 +858,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 							className={ cssModObj.secTitHea }
 						>About { plaRecObj.namStr }</h2>{ /* What: Section Title Heading Element. Why: The section names itself and the place. How: This shows "About" and the place's name, naming the section through its ID. */ }
 
-						{ plaDetObj.aboArr.map( ( aboTexStr ) => <p key={ aboTexStr } className={ cssModObj.aboTexPar }>{ aboTexStr }</p> ) }{ /* What: About Text Paragraph Element. Why: The place's story reads as a few short paragraphs. How: This renders one paragraph per entry of the place's About text. */ }
+						{ plaDetObj.aboArr.map( ( aboTexStr ) => <p key={ aboTexStr }>{ aboTexStr }</p> ) }{ /* What: About Text Paragraph Element. Why: The place's story reads as a few short paragraphs. How: This renders one paragraph per entry of the place's About text. */ }
 
 
 
