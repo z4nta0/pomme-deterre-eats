@@ -635,30 +635,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 							Find it
 
-							<span className={ cssModObj.panNamSpa }>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals, with its logo after it where the guide holds one. */ }
-
-
-								{ plaRecObj.namStr }
-
-								{ plaImaObj && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the small logo when the place has one.
-
-
-									<img
-										className={ cssModObj.panLogIma }
-
-										height={ 178 } // What: Intrinsic Size. Why: The band shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
-										loading='lazy'
-										src={ plaImaObj.losUrlStr }
-										width={ 178 } // What: Intrinsic Size. Why: The band shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
-
-										alt='' // What: Empty Alternative Text. Why: The logo only repeats the name beside it. How: This hides it from screen readers as decoration.
-									/> // What: Panel Logo Image Element. Why: A small logo marks the panel as the place's own, like a tab's icon. How: This shows the small copy as a round badge, loaded only as it nears the screen.
-
-
-								) }
-
-
-							</span>
+							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals. */ }
 
 
 						</h3>
@@ -740,30 +717,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 							Hours
 
-							<span className={ cssModObj.panNamSpa }>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals, with its logo after it where the guide holds one. */ }
-
-
-								{ plaRecObj.namStr }
-
-								{ plaImaObj && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the small logo when the place has one.
-
-
-									<img
-										className={ cssModObj.panLogIma }
-
-										height={ 178 } // What: Intrinsic Size. Why: The band shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
-										loading='lazy'
-										src={ plaImaObj.losUrlStr }
-										width={ 178 } // What: Intrinsic Size. Why: The band shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
-
-										alt='' // What: Empty Alternative Text. Why: The logo only repeats the name beside it. How: This hides it from screen readers as decoration.
-									/> // What: Panel Logo Image Element. Why: A small logo marks the panel as the place's own, like a tab's icon. How: This shows the small copy as a round badge, loaded only as it nears the screen.
-
-
-								) }
-
-
-							</span>
+							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals. */ }
 
 
 						</h3>

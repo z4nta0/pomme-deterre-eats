@@ -872,36 +872,16 @@
 
 }
 
-/* #region panNamSpa */
-
-.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is without competing with the title. How: This sets it small, bold, and uppercase in the second accent's light shade, with its letters spaced out, and its logo after it in a row laid out by flow, since a bare run of text can't take a named area. */
+.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is without competing with the title. How: This sets it small, bold, and uppercase in the second accent's light shade, with its letters spaced out. */
 
 
-	align-items    : center;
 	color          : var( --acs-lig-col );                   /* Accent-Secondary Light Color = #ffb29e */
-	column-gap     : var( --tie-hor-005 );                   /* Tier Horizontal 5, about 6.268px - 11px */
-	display        : grid;
 	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
-	grid-auto-flow : column;
 	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
 	text-transform : uppercase;
 
 
 }
-
-.panLogIma { /* What: Panel Logo Image. Why: A small logo marks the panel as the place's own, at about the size of a tab's icon. How: This sets it round at a rhythm step, ringed thinly in white so it stands off the band. */
-
-
-	border        : var( --bor-wid-bas ) solid var( --tex-inv-col ); /* Border Width Base ~= 1.160px, Text Inverse Color = #ffffff */
-	border-radius : 50%;
-	display       : block;
-	height        : calc( var( --ver-rhy-p03 ) * 1rem );             /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-	width         : calc( var( --ver-rhy-p03 ) * 1rem );             /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-
-
-}
-
-/* #endregion panNamSpa */
 
 /* #endregion panTitHea */
 
