@@ -1,0 +1,276 @@
+
+
+
+// #region Imports
+
+import { expect } from '@playwright/test'; // What: Expect. Why: Each check passes only when the listing shows what its choices ask for. How: This asserts on what each check reads, such as the cards and the address.
+import { test   } from '@playwright/test'; // What: Test. Why: Each way of narrowing the listing is its own test. How: This declares them.
+
+// #endregion Imports
+
+
+
+/**
+ * filter.spec.ts = Filter Spec
+ *
+ * @summary
+ * Checks the Places page's search and its town and kind filters in whichever
+ * engine the project runs. Each choice narrows the cards to the places that
+ * match it, updates the count, and is kept in the address, and an address
+ * that already carries choices opens the listing with them applied. The home
+ * page's hero search opens the listing searched. "Clear" resets every choice
+ * and stays disabled while there's nothing to clear, and a search nothing
+ * matches swaps the cards for a note whose button brings every place back.
+ * The checks read their search words, towns, and kinds from the page, so
+ * they hold as the listings change.
+ *
+ * Sections:
+ *  - Constants
+ *  - Helpers
+ *  - Module Init
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Constants
+
+const CAR_SEL_STR = '[class*="plaCarArt"]'; // What: Card Selector String. Why: The checks count and read the place cards. How: This matches a card by its CSS module class, whose name Vite keeps inside the hashed class.
+const MET_SEL_STR = '[class*="carMetPar"]'; // What: Meta Selector String. Why: A card names its town and its kinds on its meta line. How: This matches that line by its CSS module class, whose name Vite keeps inside the hashed class.
+const NAM_SEL_STR = '[class*="carNamHea"]'; // What: Name Selector String. Why: A search is made from a card's own name. How: This matches a card's heading by its CSS module class, whose name Vite keeps inside the hashed class.
+
+// #endregion Constants
+
+
+
+// #region Helpers
+
+const norTexFun = ( rawTexStr : string ) : string => rawTexStr.normalize( 'NFD' ).replace( /\p{Diacritic}/gu, '' ).toLowerCase(); // What: Normalize Text Function. Why: The listing's search ignores case and accents, so a card is compared with a search word the same way. How: This splits accents from their letters, drops them, and lowercases the rest.
+
+// #endregion Helpers
+
+
+
+// #region Module Init
+
+test.use( { reducedMotion : 'reduce' } ); // What: Reduced Motion Use. Why: The page's entrance fade would otherwise still be running as the first checks read it. How: This makes every page in this file match prefers-reduced-motion: reduce.
+
+
+
+test( 'a search narrows the cards to the ones holding its words and is kept in the address', async ( { page : curPagObj } ) => { // What: Search Test. Why: A visitor looking for one place should see only what matches, at an address they can share. How: This searches for the first card's name and checks the address, the count, and that every card left holds every word.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The search lives on the Places page. How: This loads it.
+
+
+	const carLocObj = curPagObj.locator( CAR_SEL_STR );  // What: Card Locator Object. Why: The checks count and read the cards. How: This finds every place card.
+	const staLocObj = curPagObj.getByRole( 'status' );   // What: Status Locator Object. Why: The count is told through the page's status region. How: This finds it by its role.
+
+
+	await expect( carLocObj.first() ).toBeVisible(); // What: Cards Shown Assertion. Why: The cards are counted only once the page has drawn them. How: This waits for the first card.
+
+
+	const allCouNum = await carLocObj.count();                                                           // What: All Count Number. Why: The narrowed listing is compared with the whole. How: This counts the cards with nothing chosen.
+	const queTexStr = ( await carLocObj.first().locator( NAM_SEL_STR ).textContent() ?? '' ).trim();     // What: Query Text String. Why: A search made from a real place's name is sure to match something. How: This reads the first card's name.
+	const queWorArr = norTexFun( queTexStr ).split( /\s+/ );                                             // What: Query Word Array. Why: The search matches a place that holds every word, wherever each sits. How: This splits the name into its words, normalized.
+
+
+	await expect( staLocObj ).toHaveText( `Showing all ${ allCouNum } places` ); // What: Whole Count Assertion. Why: With nothing chosen the count names every place. How: This checks the status region's words.
+
+	await curPagObj.getByRole( 'searchbox', { name : 'Search' } ).fill( queTexStr ); // What: Search Fill Call. Why: This is the action under test. How: This types the name into the search field.
+
+	await expect( curPagObj ).toHaveURL( ( curUrlObj ) => curUrlObj.pathname === '/places' && curUrlObj.searchParams.get( 'q' ) === queTexStr ); // What: Searched Address Assertion. Why: The search should be kept in the address. How: This waits until the address carries the name as its q.
+	await expect( staLocObj ).toHaveText( /^Showing [0-9]+ of [0-9]+ places$/ );                                                                 // What: Narrowed Status Assertion. Why: The cards are read only once the search has applied. How: This waits until the status region gives a count out of the whole.
+
+
+	const matTexArr = await carLocObj.allTextContents(); // What: Matched Text Array. Why: Every card left has to match the search. How: This reads each remaining card's text.
+
+
+	expect( matTexArr.length ).toBeGreaterThan( 0 );                                                                                                // What: Some Match Assertion. Why: The place the name came from has to be found. How: This checks at least one card is left.
+	expect( matTexArr.length ).toBeLessThan( allCouNum );                                                                                           // What: Narrowed Assertion. Why: A search that left every card wouldn't show any narrowing. How: This checks fewer cards are left than the whole.
+	expect( matTexArr.filter( ( matTexStr ) => !queWorArr.every( ( queWorStr ) => norTexFun( matTexStr ).includes( queWorStr ) ) ) ).toEqual( [] ); // What: Every Card Matches Assertion. Why: A card missing one of the words shouldn't be shown. How: This lists the cards whose text lacks a word and checks there are none.
+
+	await expect( staLocObj ).toHaveText( `Showing ${ matTexArr.length } of ${ allCouNum } places` ); // What: Narrowed Count Assertion. Why: The count has to follow the cards. How: This checks the status region names the cards left out of the whole.
+
+
+} );
+
+
+
+for ( const [ filLabStr, filParStr ] of [ [ 'Town', 'town' ], [ 'Kind of food or place', 'kind' ] ] ) { // What: Filter Loop. Why: The town filter and the kind filter each narrow the listing their own way. How: This declares one test per filter, pairing its label with its name in the address.
+
+
+	test( `the "${ filLabStr }" filter narrows the cards to its choice and is kept in the address`, async ( { page : curPagObj } ) => { // What: Filter Test. Why: A visitor staying in one town, or hungry for one thing, should see only what fits, at an address they can share. How: This chooses the filter's first real option and checks the address, the count, and that every card left names the choice on its meta line.
+
+
+		await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The filters live on the Places page. How: This loads it.
+
+
+		const carLocObj = curPagObj.locator( CAR_SEL_STR );                    // What: Card Locator Object. Why: The checks count and read the cards. How: This finds every place card.
+		const filSelObj = curPagObj.getByLabel( filLabStr, { exact : true } ); // What: Filter Select Object. Why: The choice is made in the filter's own menu. How: This finds it by its exact label, since the footer's "Towns" list holds the word "Town" too.
+
+
+		await expect( carLocObj.first() ).toBeVisible(); // What: Cards Shown Assertion. Why: The cards are counted only once the page has drawn them. How: This waits for the first card.
+
+
+		const allCouNum = await carLocObj.count();                                        // What: All Count Number. Why: The narrowed listing is compared with the whole. How: This counts the cards with nothing chosen.
+		const optNamStr = ( await filSelObj.locator( 'option' ).allTextContents() )[ 1 ]; // What: Option Name String. Why: The check chooses something the filter really offers. How: This reads the words of the option after the first, which chooses nothing.
+
+
+		await filSelObj.selectOption( { label : optNamStr } ); // What: Option Select Call. Why: This is the action under test. How: This chooses the option by its words.
+
+		await expect( curPagObj ).toHaveURL( ( curUrlObj ) => curUrlObj.pathname === '/places' && curUrlObj.searchParams.get( filParStr ) === optNamStr ); // What: Filtered Address Assertion. Why: The choice should be kept in the address. How: This waits until the address carries the option under the filter's name.
+		await expect( curPagObj.getByRole( 'status' ) ).toHaveText( /^Showing [0-9]+ of [0-9]+ places$/ );                                                 // What: Narrowed Status Assertion. Why: The cards are read only once the choice has applied. How: This waits until the status region gives a count out of the whole.
+
+
+		const metTexArr = await carLocObj.locator( MET_SEL_STR ).allTextContents(); // What: Meta Text Array. Why: Every card left has to carry the choice. How: This reads each remaining card's meta line, its town and kinds joined by dots.
+
+
+		expect( metTexArr.length ).toBeGreaterThan( 0 );                                                                         // What: Some Match Assertion. Why: The filter only offers choices some place carries. How: This checks at least one card is left.
+		expect( metTexArr.length ).toBeLessThan( allCouNum );                                                                    // What: Narrowed Assertion. Why: A choice that left every card wouldn't show any narrowing. How: This checks fewer cards are left than the whole.
+		expect( metTexArr.filter( ( metTexStr ) => !metTexStr.trim().split( ' · ' ).includes( optNamStr ) ) ).toEqual( [] );     // What: Every Card Matches Assertion. Why: A card from another town, or without the kind, shouldn't be shown. How: This lists the meta lines that don't name the choice among their parts and checks there are none.
+
+		await expect( curPagObj.getByRole( 'status' ) ).toHaveText( `Showing ${ metTexArr.length } of ${ allCouNum } places` ); // What: Narrowed Count Assertion. Why: The count has to follow the cards. How: This checks the status region names the cards left out of the whole.
+
+
+	} );
+
+
+}
+
+
+
+test( 'an address that carries a search, a town, and a kind opens the listing with all three applied', async ( { page : curPagObj } ) => { // What: Address Choices Test. Why: A shared or bookmarked address, or a town link elsewhere on the site, should open the listing as it was narrowed. How: This reads a real place's name, town, and first kind, loads the listing with all three in its address, and checks the fields hold them and the place is among the cards.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The choices are read from a real card first. How: This loads the whole listing.
+
+
+	const firCarObj = curPagObj.locator( CAR_SEL_STR ).first(); // What: First Card Object. Why: Its place is one the three choices together are sure to match. How: This finds the listing's first card.
+
+
+	const metParArr = ( await firCarObj.locator( MET_SEL_STR ).textContent() ?? '' ).trim().split( ' · ' ); // What: Meta Part Array. Why: The card's town and kinds become the address's choices. How: This splits its meta line at the dots, the town first, then each kind.
+	const plaNamStr = ( await firCarObj.locator( NAM_SEL_STR ).textContent() ?? '' ).trim();                // What: Place Name String. Why: The card's name becomes the address's search. How: This reads the card's heading.
+
+
+	expect( metParArr.length ).toBeGreaterThan( 1 ); // What: Kind Found Assertion. Why: The address needs a kind as well as a town. How: This checks the meta line holds at least one part after the town.
+
+	await curPagObj.goto( `/places?${ new URLSearchParams( { kind : metParArr[ 1 ], q : plaNamStr, town : metParArr[ 0 ] } ).toString() }` ); // What: Narrowed Address Navigation. Why: This is the navigation under test. How: This loads the listing afresh with the three choices encoded in its address.
+
+	await expect( curPagObj.getByRole( 'searchbox', { name : 'Search' } ) ).toHaveValue( plaNamStr );         // What: Search Filled Assertion. Why: The search field should show the address's search. How: This checks its value.
+	await expect( curPagObj.getByLabel( 'Town', { exact : true } ) ).toHaveValue( metParArr[ 0 ] );           // What: Town Chosen Assertion. Why: The town menu should show the address's town. How: This checks its value.
+	await expect( curPagObj.getByLabel( 'Kind of food or place' ) ).toHaveValue( metParArr[ 1 ] );            // What: Kind Chosen Assertion. Why: The kind menu should show the address's kind. How: This checks its value.
+	await expect( curPagObj.locator( NAM_SEL_STR ).filter( { hasText : plaNamStr } ).first() ).toBeVisible(); // What: Place Shown Assertion. Why: The place the choices came from matches all three. How: This checks a card with its name shows.
+	await expect( curPagObj.getByRole( 'status' ) ).toHaveText( /^Showing [0-9]+ of [0-9]+ places$/ );        // What: Narrowed Status Assertion. Why: The count should say the listing is narrowed. How: This checks the status region gives a count out of the whole.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Clear' } ) ).toBeEnabled();          // What: Clear Ready Assertion. Why: Choices from the address can be cleared like any others. How: This checks the "Clear" button is enabled.
+
+
+} );
+
+
+
+for ( const [ queTexStr, desPatStr ] of [ [ 'pizza', '/places?q=pizza' ], [ 'ice cream', '/places?q=ice%20cream' ], [ '', '/places' ] ] ) { // What: Hero Search Loop. Why: The home page's search hands its words to the listing, and an empty one just opens the listing. How: This declares one test per search, pairing the words typed with the address they should open.
+
+
+	test( `the home hero's search for "${ queTexStr }" opens ${ desPatStr }`, async ( { page : curPagObj } ) => { // What: Hero Search Test. Why: A visitor who searches from the home page should land on the listing already searched. How: This types the words into the hero's search, submits it, and checks the address and the listing's own search field.
+
+
+		await curPagObj.goto( '/' ); // What: Home Page Navigation. Why: The hero's search lives on the home page. How: This loads it.
+
+		await curPagObj.getByRole( 'searchbox', { name : 'Search places' } ).fill( queTexStr ); // What: Hero Search Fill Call. Why: The words are what the listing should open with. How: This types them into the hero's search field.
+
+		await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font takes different room, so a web font arriving just as the button is pressed could move it from under the pointer, and one WebKit run's press of "Search" did nothing. How: This waits until the fonts the drawn page uses have loaded.
+
+		await curPagObj.getByRole( 'button', { exact : true, name : 'Search' } ).click(); // What: Hero Search Submit Call. Why: This is the action under test. How: This presses the hero's "Search" button.
+
+		await expect( curPagObj ).toHaveURL( desPatStr );                                                 // What: Destination Assertion. Why: The search should open the listing with its words in the address. How: This waits for the address to change.
+		await expect( curPagObj.getByRole( 'searchbox', { name : 'Search' } ) ).toHaveValue( queTexStr ); // What: Search Carried Assertion. Why: The listing should show the search it opened with. How: This checks the listing's search field holds the words.
+
+
+	} );
+
+
+}
+
+
+
+test( '"Clear" resets the search and both filters, and stays disabled with nothing to clear', async ( { page : curPagObj } ) => { // What: Clear Test. Why: A visitor should get back to the whole listing in one press, and the button shouldn't offer itself when there's nothing to reset. How: This checks "Clear" starts disabled, makes a search and both choices, presses it, and checks the address, the fields, the count, the cards, and focus.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The filters live on the Places page. How: This loads it.
+
+
+	const carLocObj = curPagObj.locator( CAR_SEL_STR );                                    // What: Card Locator Object. Why: The checks count the cards. How: This finds every place card.
+	const cleButObj = curPagObj.getByRole( 'button', { exact : true, name : 'Clear' } );   // What: Clear Button Object. Why: The button is read before and after it's pressed. How: This finds it by its exact words.
+	const kinSelObj = curPagObj.getByLabel( 'Kind of food or place' );                     // What: Kind Select Object. Why: A kind is chosen and later checked reset. How: This finds the kind menu by its label.
+	const seaInpObj = curPagObj.getByRole( 'searchbox', { name : 'Search' } );             // What: Search Input Object. Why: A search is typed and later checked reset. How: This finds the search field by its role and label.
+	const towSelObj = curPagObj.getByLabel( 'Town', { exact : true } );                    // What: Town Select Object. Why: A town is chosen and later checked reset. How: This finds the town menu by its exact label.
+
+
+	await expect( carLocObj.first() ).toBeVisible(); // What: Cards Shown Assertion. Why: The cards are counted only once the page has drawn them. How: This waits for the first card.
+
+
+	const allCouNum = await carLocObj.count(); // What: All Count Number. Why: Clearing should bring every card back. How: This counts the cards with nothing chosen.
+
+
+	await expect( cleButObj ).toBeDisabled(); // What: Idle Clear Assertion. Why: With nothing chosen there's nothing to clear. How: This checks the button starts disabled.
+
+	await seaInpObj.fill( 'a' ); // What: Search Fill Call. Why: A search is one of the choices to clear. How: This types a letter into the search field.
+
+	await towSelObj.selectOption( { index : 1 } ); // What: Town Select Call. Why: A town is one of the choices to clear. How: This chooses the option after "Every town".
+	await kinSelObj.selectOption( { index : 1 } ); // What: Kind Select Call. Why: A kind is one of the choices to clear. How: This chooses the option after "Every kind".
+
+	await expect( curPagObj ).toHaveURL( ( curUrlObj ) => [ 'kind', 'q', 'town' ].every( ( parNamStr ) => curUrlObj.searchParams.has( parNamStr ) ) ); // What: Chosen Address Assertion. Why: All three choices have to be in place before they're cleared. How: This waits until the address carries each of them.
+	await expect( cleButObj ).toBeEnabled(); // What: Clear Ready Assertion. Why: With choices made, the button offers to clear them. How: This checks it's enabled.
+
+	await cleButObj.click(); // What: Clear Click Call. Why: This is the action under test. How: This presses "Clear".
+
+	await expect( curPagObj ).toHaveURL( '/places' );                                                         // What: Clean Address Assertion. Why: Clearing should take every choice out of the address. How: This waits until the address is the listing's plain path.
+	await expect( seaInpObj ).toHaveValue( '' );                                                              // What: Search Reset Assertion. Why: The search should be emptied. How: This checks the search field's value.
+	await expect( towSelObj ).toHaveValue( '' );                                                              // What: Town Reset Assertion. Why: The town menu should return to "Every town". How: This checks its value is empty.
+	await expect( kinSelObj ).toHaveValue( '' );                                                              // What: Kind Reset Assertion. Why: The kind menu should return to "Every kind". How: This checks its value is empty.
+	await expect( curPagObj.getByRole( 'status' ) ).toHaveText( `Showing all ${ allCouNum } places` );        // What: Whole Count Assertion. Why: The count should name every place again. How: This checks the status region's words.
+	await expect( carLocObj ).toHaveCount( allCouNum );                                                       // What: Cards Back Assertion. Why: Every card should be back. How: This counts the cards again.
+	await expect( seaInpObj ).toBeFocused();                                                                  // What: Search Focus Assertion. Why: The button disables itself as it clears, so focus has to move to a control that's still there. How: This checks the search field holds focus.
+	await expect( cleButObj ).toBeDisabled();                                                                 // What: Idle Again Assertion. Why: With everything cleared there's nothing left to clear. How: This checks the button is disabled again.
+
+
+} );
+
+
+
+test( 'a search nothing matches shows the empty note, whose button brings every place back', async ( { page : curPagObj } ) => { // What: Empty Result Test. Why: A visitor whose search finds nothing should be told so and offered a way back, not left with a blank page. How: This searches for letters no place holds and checks the note and the count, then presses "Show every place" and checks the listing is whole again.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The search lives on the Places page. How: This loads it.
+
+
+	const carLocObj = curPagObj.locator( CAR_SEL_STR ); // What: Card Locator Object. Why: The checks count the cards. How: This finds every place card.
+
+
+	await expect( carLocObj.first() ).toBeVisible(); // What: Cards Shown Assertion. Why: The cards are counted only once the page has drawn them. How: This waits for the first card.
+
+
+	const allCouNum = await carLocObj.count(); // What: All Count Number. Why: The button should bring every card back. How: This counts the cards with nothing chosen.
+
+
+	await curPagObj.getByRole( 'searchbox', { name : 'Search' } ).fill( 'zzzz' ); // What: Search Fill Call. Why: The search has to match nothing. How: This types four letters no place holds in a row.
+
+	await expect( curPagObj.getByText( 'No places match those choices. Try fewer words, or another town or kind.' ) ).toBeVisible(); // What: Empty Note Assertion. Why: The visitor should learn nothing matched and what to try. How: This checks the note shows.
+	await expect( curPagObj.getByRole( 'status' ) ).toHaveText( `Showing 0 of ${ allCouNum } places` );                              // What: Zero Count Assertion. Why: The count should say nothing matched. How: This checks the status region's words.
+	await expect( carLocObj ).toHaveCount( 0 );                                                                                      // What: No Cards Assertion. Why: The note takes the cards' place. How: This checks no card is left.
+
+	await curPagObj.getByRole( 'button', { name : 'Show every place' } ).click(); // What: Show All Click Call. Why: This is the way back the note offers. How: This presses "Show every place".
+
+	await expect( curPagObj ).toHaveURL( '/places' );                                             // What: Clean Address Assertion. Why: The search should leave the address. How: This waits until the address is the listing's plain path.
+	await expect( carLocObj ).toHaveCount( allCouNum );                                           // What: Cards Back Assertion. Why: Every card should be back. How: This counts the cards again.
+	await expect( curPagObj.getByRole( 'searchbox', { name : 'Search' } ) ).toBeFocused();        // What: Search Focus Assertion. Why: The button left with the note, so focus has to move to a control that's still there. How: This checks the search field holds focus.
+
+
+} );
+
+// #endregion Module Init
+
+

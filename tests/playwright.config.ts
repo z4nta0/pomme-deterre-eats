@@ -20,12 +20,12 @@ import { fileURLToPath } from 'node:url';         // What: File URL To Path. Why
  * nothing about the others. Each suite lives in its own folder under tests/,
  * such as accessibility, which the pre-commit check runs. Playwright starts
  * the Vite dev server on port 5207 for the run, and a production build served
- * by vite preview on 5208 for the security suite, and stops both afterwards,
- * so a dev server already running on the usual 5173, or a sibling project's
- * suites on their own ports, are never touched. Reports and failure
- * screenshots land in tests/output, which git ignores, while the rendering
- * suite's approved screenshots live in tests/rendering/baselines and are
- * committed.
+ * by vite preview on 5208 for the security suite and the SEO suite's raw page
+ * checks, and stops both afterwards, so a dev server already running on the
+ * usual 5173, or a sibling project's suites on their own ports, are never
+ * touched. Reports and failure screenshots land in tests/output, which git
+ * ignores, while the rendering suite's approved screenshots live in
+ * tests/rendering/baselines and are committed.
  *
  * Sections:
  *  - Constants
@@ -69,11 +69,11 @@ const SUI_NAM_ARR = [ // What: Suite Name Array. Why: Each suite lives in its ow
 const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playwright reads its whole setup from this file's default export. How: This holds the run's settings, such as one project per suite and engine.
 
 
-	fullyParallel        : false,                                              // What: Fully Parallel. Why: Each spec file walks its states in order. How: This keeps a file's tests running in sequence, while separate files may still run in parallel.
+	fullyParallel        : false,                                              // What: Fully Parallel. Why: Each spec file walks its states in order. How: This keeps a file's tests running in sequence unless the file asks to run in parallel, while separate files may still run in parallel.
 	outputDir            : 'output/results',                                   // What: Output Directory. Why: Failure screenshots and traces need a home git ignores. How: This writes them under tests/output/results.
 	snapshotPathTemplate : '{testFileDir}/baselines/{arg}-{projectName}{ext}', // What: Snapshot Path Template. Why: The rendering suite's approved screenshots belong in the repo beside their spec, one per state and engine. How: This writes each to tests/rendering/baselines, named after its state and project.
 	testDir              : '.',                                                // What: Test Directory. Why: Each project picks its own folder below. How: This roots test discovery at tests/.
-	workers              : 3,                                                  // What: Workers. Why: The engines are independent, but each worker drives a full browser. How: This runs up to three spec files at once.
+	workers              : 6,                                                  // What: Workers. Why: The engines are independent, but each worker drives a full browser. How: This runs up to six spec files, or tests of a parallel file, at once.
 
 	projects : SUI_NAM_ARR.flatMap( ( suiNamStr ) => ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Projects. Why: Each suite runs on its own in each engine. How: This crosses every suite with every engine into a project named after both, runnable alone with --project.
 
@@ -128,7 +128,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 		},
 
-		{ // What: Preview Server. Why: The security suite reads what ships, and the dev server's inline scripts would break a strict policy. How: This builds the site and serves the build on 5208.
+		{ // What: Preview Server. Why: The security suite and the SEO suite's raw page checks read what ships, and the dev server's inline scripts would break a strict policy. How: This builds the site and serves the build on 5208.
 
 
 			command             : 'npm run build && npx vite preview --port 5208 --strictPort', // What: Command. Why: The preview serves only a fresh build, and a strict port fails loudly. How: This type checks and builds the site, then serves dist/ on 5208.

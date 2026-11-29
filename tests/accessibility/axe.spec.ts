@@ -3,16 +3,13 @@
 
 // #region Imports
 
-import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast. How: This runs its scan against a Playwright page.
-
-
-import { expect      } from '@playwright/test';     // What: Expect. Why: A state passes only with no violations. How: This asserts the violation list is empty.
-import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: Each state has to be opened and settled before it's scanned. How: This loads it and waits for it.
-import { STA_REC_ARR } from '../support/states.ts'; // What: State Record Array. Why: Every page state is scanned. How: This lists them.
-import { test        } from '@playwright/test';     // What: Test. Why: Each state is its own test. How: This declares them.
-
-
-import type { Page } from '@playwright/test'; // What: Page. Why: The scan helper drives a Playwright page. How: This types its page parameter.
+import { cheAxeFun   } from '../support/axe.ts';     // What: Check Axe Function. Why: Every state is scanned with the shared axe check. How: This scans the page, reports anything needing review, and returns the violations.
+import { expect      } from '@playwright/test';      // What: Expect. Why: A state passes only with no violations. How: This asserts the violation list is empty.
+import { FIL_STA_ARR } from '../support/places.ts';  // What: Filtered State Array. Why: A chosen town narrows the listing's cards and their count, a state a visitor reaches. How: This lists the Places states with a town chosen, one per width.
+import { INV_STA_ARR } from '../support/contact.ts'; // What: Invalid State Array. Why: The Contact form after a refused empty send is a state a visitor reaches. How: This lists the Contact states after that send, one per width.
+import { opeStaFun   } from '../support/states.ts';  // What: Open State Function. Why: Each state has to be opened and settled before it's scanned. How: This loads it and waits for it.
+import { STA_REC_ARR } from '../support/states.ts';  // What: State Record Array. Why: Every page state is scanned. How: This lists them.
+import { test        } from '@playwright/test';      // What: Test. Why: Each state is its own test. How: This declares them.
 
 // #endregion Imports
 
@@ -22,18 +19,14 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The scan helpe
  * axe.spec.ts = Axe Spec
  *
  * @summary
- * Scans every page state with axe-core against WCAG 2.2 A and AA plus axe's
+ * Scans every page state, a listing narrowed to one town and a refused
+ * Contact send included, with axe-core against WCAG 2.2 A and AA plus axe's
  * best-practice rules, in whichever engine the project runs. A state passes
- * only with zero violations, and each failure names its rule, its impact,
- * and the elements it found. Anything axe can't decide on its own (its
- * "incomplete" results, such as text over an image) can't fail the run, so
- * it's printed and attached to the test as needing review by hand.
- *
- * Sections:
- *  - Types
- *  - Constants
- *  - Helpers
- *  - Module Init
+ * only with zero violations, and each failure names its rule, its impact, and
+ * the elements it found. Anything axe can't decide on its own (its
+ * "incomplete" results, such as text over an image), apart from a bypass
+ * result, can't fail the run, so it's printed and attached to the test as
+ * needing review by hand.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -41,102 +34,11 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The scan helpe
 
 
 
-// #region Types
-
-type AxeResTyp = Awaited< ReturnType< AxeBuiCla[ 'analyze' ] > >; // What: Axe Results Type. Why: The scan's findings are summarized for the report, and axe-core itself is only a dependency of the Playwright integration. How: This reads the type from what AxeBuiCla's analyze resolves to.
-
-// #endregion Types
+test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own state in its own page, so none depends on another. How: This lets the file's tests spread across the workers.
 
 
 
-// #region Constants
-
-const AXE_TAG_ARR = [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice' ]; // What: Axe Tag Array. Why: The site targets WCAG 2.2 AA, which builds on the earlier A and AA rules, and axe's best practices catch common problems WCAG doesn't name. How: This limits the scan to those rule sets.
-
-// #endregion Constants
-
-
-
-// #region Helpers
-
-// #region scaStaFun
-
-/**
- * scaStaFun = Scan State Function
- *
- * @summary
- * Runs axe-core on the page as it stands, limited to the WCAG and
- * best-practice rule sets, and returns its full results. It expects the state
- * already open and settled, so the scan sees the page loaded and its entrance
- * animations done.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to scan.
- *
- * @returns The scan's results.
- *
- * @example
- * ```ts
- * scaStaFun(page) // => { violations, incomplete, passes, ... }
- * ```
- *
-*/
-
-async function scaStaFun ( curPagObj : Page ) : Promise< AxeResTyp > {
-
-
-	return new AxeBuiCla( { page : curPagObj } ).withTags( AXE_TAG_ARR ).analyze(); // What: Axe Scan Return. Why: The scan's results decide the test. How: This builds an axe run for the page, limits it to the chosen rule sets, and runs it.
-
-
-}
-
-// #endregion scaStaFun
-
-
-
-// #region sumResFun
-
-/**
- * sumResFun = Summarize Results Function
- *
- * @summary
- * Turns one list of axe results into one readable line per rule: the rule's
- * ID, its impact where axe gives one, its help text, and the selectors of the
- * elements it flagged. It reads the violations and the incomplete results
- * alike.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param resLisArr - Result List Array: Either the violations or the
- *                    incomplete results of one scan.
- *
- * @returns One line per rule.
- *
- * @example
- * ```ts
- * sumResFun(axeResObj.violations) // => [ 'color-contrast (serious): ...' ]
- * ```
- *
-*/
-
-function sumResFun ( resLisArr : AxeResTyp[ 'violations' ] ) : string[] {
-
-
-	return resLisArr.map( ( resCurObj ) => `${ resCurObj.id } (${ resCurObj.impact || 'no impact' }): ${ resCurObj.help } at ${ resCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Result Lines Return. Why: A failure should say what broke and where without opening the report. How: This joins each rule's ID, impact, help, and flagged selectors into one line.
-
-
-}
-
-// #endregion sumResFun
-
-// #endregion Helpers
-
-
-
-// #region Module Init
-
-for ( const staRecObj of STA_REC_ARR ) { // What: State Test Loop. Why: Every page state must pass the scan. How: This declares one axe test per state.
+for ( const staRecObj of [ ...STA_REC_ARR, ...FIL_STA_ARR, ...INV_STA_ARR ] ) { // What: State Test Loop. Why: Every page state must pass the scan, a chosen filter and a refused send included. How: This declares one axe test per state, the shared states first, then the filtered and invalid states.
 
 
 	test( `${ staRecObj.ideStr } has no axe violations`, async ( { page : curPagObj }, tesInfObj ) => { // What: Axe Test. Why: A state passes only with zero axe violations. How: This opens the state, scans it, reports anything needing review, and fails on any violation.
@@ -144,27 +46,12 @@ for ( const staRecObj of STA_REC_ARR ) { // What: State Test Loop. Why: Every pa
 
 		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The scan should see the state settled. How: This loads and settles it.
 
-
-		const axeResObj = await scaStaFun( curPagObj );      // What: Axe Result Object. Why: Both the violations and the incomplete results come from one scan. How: This scans the page.
-		const revLinArr = sumResFun( axeResObj.incomplete ); // What: Review Line Array. Why: Results axe couldn't decide need a person's look. How: This summarizes them.
-
-
-		for ( const revLinStr of revLinArr ) tesInfObj.annotations.push( { description : revLinStr, type : 'needs review' } ); // What: Review Annotations Loop. Why: The report should list each result needing review beside its test. How: This attaches each line as an annotation.
-
-
-
-		if ( revLinArr.length ) console.log( `[${ tesInfObj.project.name }] ${ staRecObj.ideStr } needs review:\n  ${ revLinArr.join( '\n  ' ) }` ); // What: Review Log Call. Why: The terminal run should show what needs a look without opening the report. How: This prints the state's review lines under its project and name.
-
-
-
-		expect( sumResFun( axeResObj.violations ) ).toEqual( [] ); // What: No Violations Assertion. Why: The state passes only with zero violations. How: This compares the summarized violations with an empty list, so a failure prints each one.
+		expect( await cheAxeFun( curPagObj, tesInfObj, staRecObj.ideStr ) ).toEqual( [] ); // What: No Violations Assertion. Why: The state passes only with zero violations. How: This scans the page and compares its summarized violations with an empty list, so a failure prints each one.
 
 
 	} );
 
 
 }
-
-// #endregion Module Init
 
 

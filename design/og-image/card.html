@@ -1,0 +1,275 @@
+
+
+
+<!doctype html><!-- What: Document Type Declaration. Why: Browsers render the page in standards mode only with a doctype. How: This declares HTML5. -->
+
+
+
+<html lang='en'><!-- What: Root HTML Element. Why: The card is set in English text. How: This marks the document as English. -->
+
+
+	<head><!-- What: Document Head Element. Why: The card's fonts and layout load before it's captured. How: This holds them in the sections below. -->
+
+
+		<!-- #region Document -->
+
+		<meta charset='UTF-8' />                                    <!-- What: Character Set Meta. Why: The card's text has to decode as UTF-8. How: This sits first in the head. -->
+		<title>Lake Pomme de Terre Eats Social Preview Card</title> <!-- What: Page Title Element. Why: The file should say what it is when opened in a browser. How: This names the card. -->
+
+		<!-- #endregion Document -->
+
+
+		<!-- #region Card Styles -->
+
+		<style>/* What: Card Style Element. Why: The card is one fixed-size image, styled here from the site's own fonts and tokens. How: This imports the site's font faces and global stylesheet, then lays out the card. */
+
+
+			@import url( '../../src/styles/fonts.css' );  /* What: Site Fonts Import. Why: The card should be set in the site's own typeface. How: This loads the site's font faces, whose file paths resolve from that stylesheet's own folder. */
+			@import url( '../../src/styles/styles.css' ); /* What: Site Styles Import. Why: The card should read the site's colors and scale rather than copies of them. How: This loads the global tokens and base styles, including the 11px root the rem steps assume. */
+
+
+
+			/* #region carBodBod */
+
+			.carBodBod { /* What: Card Body Body. Why: The card fills the whole 1,200x630 capture on the navy the site's page headers open with. How: This sizes it in literal pixels, the image's own fixed size, paints the navy, and centers its column both ways. */
+
+
+				background    : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+				display       : grid;
+				height        : 630px;
+				overflow      : hidden;
+				place-content : center;
+				position      : relative;
+				width         : 1200px;
+
+
+			}
+
+
+			.carMapSvg { /* What: Card Map SVG. Why: The card sits on the contour lines the site's page headers carry. How: This covers the card with the drawing, behind its column, its rings stroked in the raised navy with no fill. */
+
+
+				fill         : none;
+				height       : 100%;
+				inset        : 0;
+				position     : absolute;
+				stroke       : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
+				stroke-width : 2;
+				width        : 100%;
+
+
+			}
+
+			.carWavSvg { /* What: Card Wave SVG. Why: The card ends in the two-layer wave the site's page headers and footer share. How: This pins the wave across the card's bottom edge, behind its column. */
+
+
+				bottom   : 0;
+				height   : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+				left     : 0;
+				position : absolute;
+				width    : 100%;
+
+
+			}
+
+			.wavBacPat { /* What: Wave Back Path. Why: The wave's back layer gives it depth. How: This fills it in the raised navy. */
+
+
+				fill : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
+
+
+			}
+
+			.wavFroPat { /* What: Wave Front Path. Why: The wave's front layer reads as the lake's water. How: This fills it in the pale lake blue. */
+
+
+				fill : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
+
+
+			}
+
+
+			/* #region carColDiv */
+
+			.carColDiv { /* What: Card Column Div. Why: Some apps crop the card to its center square, so everything that matters sits inside the middle 630px. How: This stacks the mark, the name, and the tagline in one centered column above the drawings, lifted a little to clear the wave. */
+
+
+				display       : grid;
+				justify-items : center;
+				margin-bottom : var( --spa-ver-p04 ); /* Spacing Vertical Base Plus 4 ~= 44.876px */
+				position      : relative;
+				text-align    : center;
+
+
+			}
+
+			.carMarIma { /* What: Card Mark Image. Why: The guide's mark makes the card recognizable at a glance. How: This sizes the ringed mark at a rhythm step, square. */
+
+
+				display : block;
+				height  : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.469px */
+				width   : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.469px */
+
+
+			}
+
+
+			/* #region carNamPar */
+
+			.carNamPar { /* What: Card Name Paragraph. Why: The card names the guide in the wordmark's own style. How: This sets it extra bold in white, tight, a section's tier below the mark. */
+
+
+				color          : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+				font-size      : var( --fon-siz-p05 ); /* Font Size Base Plus 5 ~= 44.876px */
+				font-weight    : 800;
+				letter-spacing : -0.02em;
+				line-height    : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
+				margin-top     : var( --tie-ver-003 ); /* Tier Vertical 3 ~= 33.876px */
+
+
+			}
+
+			.carEatSpa { /* What: Card Eats Span. Why: The wordmark sets "Eats" in coral. How: This colors it in the pale coral that reads on navy. */
+
+
+				color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+			}
+
+			/* #endregion carNamPar */
+
+
+			.carTagPar { /* What: Card Tagline Paragraph. Why: The card's one line says what the site is for, large enough to read at thumbnail size. How: This sets it at a literal 40px, the smallest size a card's text may take, which no font size step sits within 10% of, in the quiet text color for navy. */
+
+
+				color       : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+				font-size   : 40px;
+				font-weight : 600;
+				line-height : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
+				margin-top  : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+			}
+
+			/* #endregion carColDiv */
+
+			/* #endregion carBodBod */
+
+
+		</style>
+
+		<!-- #endregion Card Styles -->
+
+
+	</head>
+
+
+
+	<body class='carBodBod'><!-- What: Card Body Body Element. Why: This is the card itself. How: Its drawings sit behind the single column that holds everything the image says. -->
+
+
+		<svg
+			class='carMapSvg'
+
+			viewBox='0 0 1200 630'
+
+			aria-hidden='true'
+		><!-- What: Card Map SVG Element. Why: Contour lines read as a map at a glance. How: This rings the card's center, where the mark sits, hidden from screen readers as decoration. -->
+
+
+			<ellipse
+				cx='600'
+				cy='250'
+				rx='264'
+				ry='170'
+				transform='rotate( -9 600 250 )'
+			/><!-- What: Map Contour Ellipse Element. Why: The contours ring a rise of ground. How: This draws the innermost ring around the mark, tipped a little. -->
+
+			<ellipse
+				cx='600'
+				cy='250'
+				rx='388'
+				ry='250'
+				transform='rotate( -9 600 250 )'
+			/><!-- What: Map Contour Ellipse Element. Why: The contours ring a rise of ground. How: This draws the second ring, tipped a little. -->
+
+			<ellipse
+				cx='600'
+				cy='250'
+				rx='527'
+				ry='340'
+				transform='rotate( -9 600 250 )'
+			/><!-- What: Map Contour Ellipse Element. Why: The contours ring a rise of ground. How: This draws the third ring, tipped a little. -->
+
+			<ellipse
+				cx='600'
+				cy='250'
+				rx='688'
+				ry='444'
+				transform='rotate( -9 600 250 )'
+			/><!-- What: Map Contour Ellipse Element. Why: The contours ring a rise of ground. How: This draws the fourth ring, tipped a little. -->
+
+			<ellipse
+				cx='600'
+				cy='250'
+				rx='874'
+				ry='564'
+				transform='rotate( -9 600 250 )'
+			/><!-- What: Map Contour Ellipse Element. Why: The contours ring a rise of ground. How: This draws the outermost ring, tipped a little. -->
+
+
+		</svg>
+
+		<svg
+			class='carWavSvg'
+
+			preserveAspectRatio='none'
+			viewBox='0 0 1440 48'
+
+			aria-hidden='true'
+		><!-- What: Card Wave SVG Element. Why: The card ends in the site's wave. How: This stretches the two layers across the card's bottom edge, hidden from screen readers as decoration. -->
+
+
+			<path
+				class='wavBacPat'
+
+				d='M0 22C240 0 480 0 720 22S1200 46 1440 18V48H0z'
+			/><!-- What: Wave Back Path Element. Why: The back layer gives the wave depth. How: This draws the taller swell. -->
+
+			<path
+				class='wavFroPat'
+
+				d='M0 34C300 14 560 14 820 32S1240 48 1440 30V48H0z'
+			/><!-- What: Wave Front Path Element. Why: The front layer reads as water. How: This draws the lower swell over the back one. -->
+
+
+		</svg>
+
+
+
+		<div class='carColDiv'><!-- What: Card Column Div Element. Why: The card's content sits in one centered column. How: This stacks the mark, the name, and the tagline. -->
+
+
+			<img
+				class='carMarIma'
+
+				src='../icons/mark-ringed.svg'
+
+				alt='The Lake Pomme de Terre Eats mark, a bitten apple over a lake'
+			/><!-- What: Card Mark Image Element. Why: The mark makes the card recognizable at a glance. How: This loads the ringed mark the larger icons are drawn from. -->
+
+			<p class='carNamPar'>Lake Pomme de Terre <span class='carEatSpa'>Eats</span></p><!-- What: Card Name Paragraph Element. Why: The card names the guide. How: This shows the wordmark, "Eats" in coral. -->
+
+			<p class='carTagPar'>Where to eat around the lake</p><!-- What: Card Tagline Paragraph Element. Why: The line says what the site is for. How: This shows it under the name. -->
+
+
+		</div>
+
+
+	</body>
+
+
+</html>
+
+

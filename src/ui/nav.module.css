@@ -8,15 +8,14 @@
  * Styles for NavBarCom: the white bar across the top of the page, with the
  * brand (the mark and the name, its last word in coral) on the left and the
  * page links as navy words on the right, the current page's in coral over a
- * navy underline, ending in the navy "Add your place" button. At 960px wide and below the links become
- * roomy rows with arrows and, with the button and a pale panel of town
- * chips, the guide's email, and the name's note, move into a panel below
- * the bar, which fades in over a scrim that
- * dims the page while the three-bar toggle has it open, its rows arriving one
- * after another, and the toggle's bars turn into a cross. The bar's states
- * are attributes rather than classes: aria-expanded on the toggle,
- * data-mobile-menu-open on the links and the scrim, and aria-current on the
- * current page's link.
+ * navy underline, ending in the navy "Add your place" button. At 960px wide
+ * and below the links become roomy rows with arrows and, with the button and a
+ * pale panel of town chips, the guide's email, and the name's note, move into
+ * a panel below the bar, which fades in over a scrim that dims the page while
+ * the three-bar toggle has it open, its rows arriving one after another, and
+ * the toggle's bars turn into a cross. The bar's states are attributes rather
+ * than classes: aria-expanded on the toggle, data-mobile-menu-open on the
+ * links and the scrim, and aria-current on the current page's link.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -60,7 +59,7 @@
 
 
 }
-.navSkiAnc:active { /* What: Pressed Navigation Skip Anchor. Why: A press should register before focus moves. How: This presses the button in slightly, which also undoes its hover lift. */
+.navSkiAnc:focus:active { /* What: Pressed Navigation Skip Anchor. Why: A press should register before focus moves. How: This presses the button in slightly, which also undoes its hover lift, matching the focused hover rule's weight so it still wins. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, which also undoes its hover lift, a literal since no scale step lands within 10%. */
@@ -594,7 +593,7 @@
 
 
 }
-.navLinAnc:hover .linArrSpa { /* What: Hovered Link Arrow Span. Why: The arrow nudges toward where the row goes. How: This moves it 3px to the right while the row is hovered. */
+.navLinAnc:not( [aria-current='page'] ):hover .linArrSpa { /* What: Hovered Link Arrow Span. Why: The arrow nudges toward where the row goes, and the current page's row goes nowhere new, so it stays still. How: This moves it 3px to the right while a row other than the current page's is hovered. */
 
 
 	transform : translateX( var( --spa-hor-m05 ) ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
@@ -789,6 +788,7 @@
 }
 
 /* #endregion menTowUno */
+
 
 
 /* #region menEmaPar */
