@@ -1,0 +1,1077 @@
+
+
+
+/**
+ * place-detail.module.css = Place Detail Page Styles
+ *
+ * @summary
+ * Styles for a place's own page: the hero band in the place's main color with
+ * its words, facts, buttons, photo, and logo; the menu, whose sections flow
+ * down columns like a printed menu's; the Visit section's two white panels;
+ * and the About section's text and links. Every color reads a token, so the
+ * page wears whichever place's colors the app root sets, and the space between
+ * its parts reads the spacing tiers.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region detPagDiv */
+
+.detPagDiv { /* What: Detail Page Div. Why: The page arrives gently, its sections stacked. How: This plays the shared page entrance fade and stacks the sections in a grid. */
+
+
+	animation : global( pageEnterFadeIn ) var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	display   : grid;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Detail Page Div. Why: Someone who asked for less motion should see the page appear at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.detPagDiv { /* What: Still Detail Page Div. Why: The page should simply be there. How: This turns the entrance off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+
+
+/* #region detHerSec */
+
+.detHerSec { /* What: Detail Hero Section. Why: The hero opens the page on a band in the place's main color. How: This fills the band in the main accent with white text, and hands the links inside it a focus ring that shows on it. */
+
+
+	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Band Focus Ring Color. Why: The main accent's focus ring would sink into the band. How: This hands every link inside the band the light accent for its ring. */
+
+	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color      : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+
+
+}
+
+
+
+/* #region herInnDiv */
+
+.herInnDiv { /* What: Hero Inner Div. Why: The hero's words sit beside the place's pictures in the page's centered column. How: This sets the words in a wide column and the pictures in one as wide as they need, a section's tier apart, within the capped column and its side padding. */
+
+
+	align-items           : center;
+	column-gap            : var( --tie-hor-002 );                     /* Tier Horizontal 2, about 33.876px - 59.447px */
+	display               : grid;
+	grid-template-areas   : 'herTexDiv herMedDiv';
+	grid-template-columns : 1fr auto;
+	margin                : 0 auto;
+	max-width             : var( --con-max-wid );                     /* Container Maximum Width ~= 1,094.093px */
+	padding               : var( --tie-ver-002 ) var( --gut-sid-pad ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px */
+	row-gap               : var( --tie-ver-003 );                     /* Tier Vertical 3 ~= 33.876px */
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Inner Div. Why: The words and the pictures don't fit side by side on a phone. How: This applies at 640px wide and below. */
+
+
+	.herInnDiv { /* What: Stacked Hero Inner Div. Why: The pictures read best above the words on a narrow screen. How: This stacks the pictures over the words in one column. */
+
+
+		grid-template-areas   : 'herMedDiv' 'herTexDiv';
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
+
+
+/* #region herTexDiv */
+
+.herTexDiv { /* What: Hero Text Div. Why: The hero's words read as one block. How: This stacks them an item's tier apart in the words' area. */
+
+
+	display   : grid;
+	grid-area : herTexDiv;
+	row-gap   : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+
+.herKinPar { /* What: Hero Kinds Paragraph. Why: The place's kinds and town set up its name without competing with it. How: This sets them small, bold, and uppercase in the light accent that reads on the band. */
+
+
+	color          : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+	font-size      : var( --fon-siz-bas ); /* Font Size Base = 11px */
+	font-weight    : 800;
+	letter-spacing : 0.08em;
+	text-transform : uppercase;
+
+
+}
+
+.herTitHea { /* What: Hero Title Heading. Why: The place's name should be the page's largest text, growing with the screen. How: This sets it in white between Base Plus 5 and Base Plus 6, scaling with the viewport between them. */
+
+
+	color     : var( --tex-inv-col );                                     /* Text Inverse Color = #ffffff */
+	font-size : clamp( var( --fon-siz-p05 ), 6vw, var( --fon-siz-p06 ) ); /* Font Size Base Plus 5 ~= 44.876px, Font Size Base Plus 6 ~= 59.447px */
+
+
+}
+
+.herTagPar { /* What: Hero Tagline Paragraph. Why: The tagline reads a step larger than body text but quieter than the name. How: This sets it at Base Plus 2 in the quiet text color for a dark surface, capped at the base text width. */
+
+
+	color     : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+/* #region herFacUno */
+
+.herFacUno { /* What: Hero Facts Unordered. Why: The address and the ways to reach the place are a short list. How: This drops the bullets and stacks the facts a part's tier apart in the quiet text color for a dark surface. */
+
+
+	color      : var( --tex-inm-col ); /* Text Inverse-Muted Color = #c7d3e0 */
+	display    : grid;
+	list-style : none;
+	row-gap    : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+.herFacAnc { /* What: Hero Fact Anchor. Why: The phone number and the place's own pages should read as links on the band and respond to the pointer without moving their lines. How: This sets them bold, white, and underlined, easing their hover color, press dim, and focus ring. */
+
+
+	color                 : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	font-weight           : 700;
+	text-decoration       : underline;
+	text-underline-offset : 0.2em;
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.herFacAnc:hover { /* What: Hovered Hero Fact Anchor. Why: A link should respond to the pointer. How: This shifts it to the light accent that reads on the band. */
+
+
+	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+}
+.herFacAnc:active { /* What: Pressed Hero Fact Anchor. Why: A press should register before the link opens. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Hero Fact Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.herFacAnc { /* What: Motionless Hero Fact Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.visHidSpa { /* What: Visually Hidden Span. Why: A link's new tab note and the place it names are for screen reader users only. How: This shrinks the span to a clipped single pixel, out of view but still read aloud. */
+
+
+	clip-path   : inset( 50% );
+	height      : 1px;
+	overflow    : hidden;
+	position    : absolute;
+	white-space : nowrap;
+	width       : 1px;
+
+
+}
+
+/* #endregion herFacUno */
+
+
+
+/* #region herActDiv */
+
+.herActDiv { /* What: Hero Actions Div. Why: The two buttons sit together in a row, each as wide as its words. How: This sets them in columns as wide as their content, a part's tier apart, at the row's start. */
+
+
+	column-gap        : var( --tie-hor-004 ); /* Tier Horizontal 4, about 11px - 19.304px */
+	display           : grid;
+	grid-auto-columns : max-content;
+	grid-auto-flow    : column;
+	justify-content   : start;
+	row-gap           : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+@media ( max-width : 480px ) { /* What: Narrowest Hero Actions Div. Why: The two buttons stop fitting side by side on a small phone. How: This applies at 480px wide and below. */
+
+
+	.herActDiv { /* What: Stacked Hero Actions Div. Why: Stacked buttons read best at one width. How: This sets them one above the other in a single column across the hero. */
+
+
+		grid-auto-columns : 1fr;
+		grid-auto-flow    : row;
+		justify-content   : stretch;
+
+
+	}
+
+
+}
+
+.butBasAnc { /* What: Button Base Anchor. Why: The page's main links read as buttons. How: This sets them bold with centered words, rounded corners, and padding, easing their hover fill and lift, their press, and their focus ring. */
+
+
+	border        : var( --bor-wid-lar ) solid transparent;    /* Border Width Large ~= 2.035px */
+	border-radius : var( --rad-bor-sma );                      /* Radius Border Small ~= 8.304px */
+	display       : inline-grid;
+	font-size     : var( --fon-siz-p02 );                      /* Font Size Base Plus 2 ~= 19.304px */
+	font-weight   : 800;
+	padding       : var( --spa-ver-bas ) var( --spa-hor-p02 ); /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 2 ~= 25.572px */
+	text-align    : center;
+	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.butBasAnc:hover { /* What: Hovered Button Base Anchor. Why: A button should respond to the pointer. How: This lifts it 2px, its variant changing its colors. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.butBasAnc:active { /* What: Pressed Button Base Anchor. Why: A press should register before the link opens. How: This presses the button in slightly, which also undoes its hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, which also undoes its hover lift, a literal since no scale step lands within 10%. */
+
+
+}
+.butBasAnc--light { /* What: Button Base Anchor Light. Why: Calling is the hero's main action, so it takes the brightest fill on the band. How: This fills it white with text in the main accent. */
+
+
+	background : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	color      : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+.butBasAnc--light:hover { /* What: Hovered Button Base Anchor Light. Why: The white button should respond to the pointer. How: This tints its fill to the light accent. */
+
+
+	background : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
+
+
+}
+.butBasAnc--outline { /* What: Button Base Anchor Outline. Why: Directions are the hero's other action, so the button reads quieter than the white one. How: This draws a white outline with white text on the band. */
+
+
+	border-color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	color        : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+
+
+}
+.butBasAnc--outline:hover { /* What: Hovered Button Base Anchor Outline. Why: The outlined button should fill in under the pointer. How: This fills it white with text in the main accent. */
+
+
+	background : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	color      : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+.butBasAnc--solid { /* What: Button Base Anchor Solid. Why: On a white panel the main action takes the page's main color. How: This fills it in the main accent with white text, as wide as its words. */
+
+
+	background   : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color        : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+	justify-self : start;
+
+
+}
+.butBasAnc--solid:hover { /* What: Hovered Button Base Anchor Solid. Why: The filled button should respond to the pointer. How: This deepens its fill to the accent's hover shade. */
+
+
+	background : var( --acc-hov-col ); /* Accent Hover Color = #0b2340 */
+
+
+}
+@media ( max-width : 440px ) { /* What: Narrowest Button Base Anchor. Why: On the narrowest phones a button's words stop fitting on one line. How: This applies at 440px wide and below. */
+
+
+	.butBasAnc { /* What: Fitted Button Base Anchor. Why: A button's words should stay on one line. How: This trims the button's side padding and shrinks its words with the screen, never under Base Plus 1. */
+
+
+		font-size : clamp( var( --fon-siz-p01 ), 5.2vw, var( --fon-siz-p02 ) ); /* Font Size Base Plus 1 ~= 14.572px, Font Size Base Plus 2 ~= 19.304px */
+		padding   : var( --spa-ver-bas ) var( --spa-hor-bas );                  /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Button Base Anchor. Why: Someone who asked for less motion should see the buttons' looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.butBasAnc { /* What: Motionless Button Base Anchor. Why: The hover, press, and focus looks should simply switch, the lift and press still applying at once. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion herActDiv */
+
+/* #endregion herTexDiv */
+
+
+
+/* #region herMedDiv */
+
+.herMedDiv { /* What: Hero Media Div. Why: The photo and the logo read as one picture, the logo set over the photo's lower corner. How: This places them in the pictures' area, as wide as the photo's frame, leaving room below and beside the photo for the part of the logo that hangs past it. */
+
+
+	grid-area     : herMedDiv;
+	margin-bottom : calc( var( --ver-rhy-p08 ) * 1rem / 3 ); /* Vertical Rhythm Base Plus 8 ~= 46.066px */
+	margin-left   : calc( var( --ver-rhy-p08 ) * 1rem / 3 ); /* Vertical Rhythm Base Plus 8 ~= 46.066px */
+	position      : relative;
+	width         : calc( var( --ver-rhy-p12 ) * 1rem );     /* Vertical Rhythm Base Plus 12 ~= 425.596px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Hero Media Div. Why: Beside the words the full-size photo would squeeze them on a mid-width screen. How: This applies at 960px wide and below. */
+
+
+	.herMedDiv { /* What: Smaller Hero Media Div. Why: The words need the room. How: This narrows the photo's frame a rhythm step. */
+
+
+		width : calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.273px */
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Media Div. Why: Once the hero stacks, the photo can use the column. How: This applies at 640px wide and below. */
+
+
+	.herMedDiv { /* What: Wide Hero Media Div. Why: The photo reads best as wide as the phone allows, never wider than its full size. How: This fills the column past the logo's overhang, capped at the photo's full frame. */
+
+
+		max-width : calc( var( --ver-rhy-p12 ) * 1rem );                  /* Vertical Rhythm Base Plus 12 ~= 425.596px */
+		width     : calc( 100% - var( --ver-rhy-p08 ) * 1rem / 3 );       /* Vertical Rhythm Base Plus 8 ~= 46.066px */
+
+
+	}
+
+
+}
+
+.herFroIma { /* What: Hero Front Image. Why: The photo of the place's front sits in a frame with the site's rounded corners. How: This fills the frame's width at the photo's own shape, with rounded corners and a soft shadow. */
+
+
+	border-radius : var( --rad-bor-med ); /* Radius Border Medium = 11px */
+	box-shadow    : var( --ele-med-sha ); /* Elevation Medium Shadow ~= 0 8.304px 25.572px plus 0 3.572px 8.304px -2.035px */
+	display       : block;
+	height        : auto;
+	width         : 100%;
+
+
+}
+
+.herLogIma { /* What: Hero Logo Image. Why: The place's round logo marks the photo like a badge. How: This sets it round over the photo's lower left corner, a third of it hanging past the photo, ringed in the band's color so it stands off the photo. */
+
+
+	border        : var( --bor-wid-xla ) solid var( --acc-mai-col );  /* Border Width Extra Large ~= 3.572px, Accent Main Color = #12355b */
+	border-radius : 50%;
+	bottom        : calc( var( --ver-rhy-p08 ) * -1rem / 3 );         /* Vertical Rhythm Base Plus 8 ~= -46.066px */
+	height        : calc( var( --ver-rhy-p08 ) * 1rem );              /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	left          : calc( var( --ver-rhy-p08 ) * -1rem / 3 );         /* Vertical Rhythm Base Plus 8 ~= -46.066px */
+	position      : absolute;
+	width         : calc( var( --ver-rhy-p08 ) * 1rem );              /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Hero Logo Image. Why: On the smaller photo the full-size badge would cover too much of it. How: This applies at 960px wide and below. */
+
+
+	.herLogIma { /* What: Smaller Hero Logo Image. Why: The badge should stay in proportion to the photo. How: This shrinks it a rhythm step, still hanging past the photo by the same room. */
+
+
+		height : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+		width  : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+
+
+	}
+
+
+}
+
+/* #endregion herMedDiv */
+
+/* #endregion herInnDiv */
+
+/* #endregion detHerSec */
+
+
+
+/* #region detMenSec */
+
+.detMenSec { /* What: Detail Menu Section. Why: The menu sits in the page's centered column, a section's tier below the hero. How: This stacks the heading, the note, and each part of the menu a heading's tier apart, within the capped column and its side padding. */
+
+
+	display   : grid;
+	margin    : 0 auto;
+	max-width : var( --con-max-wid );                        /* Container Maximum Width ~= 1,094.093px */
+	padding   : var( --tie-ver-002 ) var( --gut-sid-pad ) 0; /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px */
+	row-gap   : var( --tie-ver-003 );                        /* Tier Vertical 3 ~= 33.876px */
+	width     : 100%;
+
+
+}
+
+.secTitHea { /* What: Section Title Heading. Why: Each section of the page names itself in one size. How: This sets the heading at Base Plus 4. */
+
+
+	font-size : var( --fon-siz-p04 ); /* Font Size Base Plus 4 ~= 33.876px */
+
+
+}
+
+.menChePar { /* What: Menu Checked Paragraph. Why: The date the menu was read should be there without drawing the eye. How: This sets it in the muted text color, pulled up close under the heading and capped at the base text width. */
+
+
+	color      : var( --tex-mut-col );                     /* Text Muted Color = #5b6778 */
+	margin-top : calc( var( --tie-ver-004 ) * -1 );        /* Tier Vertical 4 ~= -19.304px */
+	max-width  : var( --tex-wid-bas );                     /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+
+/* #region menGroDiv */
+
+.menGroDiv { /* What: Menu Group Div. Why: Each part of the menu reads as a block of its own. How: This stacks the part's name, note, and sections an item's tier apart. */
+
+
+	display : grid;
+	row-gap : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+
+.groTitHea { /* What: Group Title Heading. Why: A part's name should stand out from the section names under it. How: This sets it at Base Plus 3 in the accent's text shade. */
+
+
+	color     : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	font-size : var( --fon-siz-p03 ); /* Font Size Base Plus 3 ~= 25.572px */
+
+
+}
+
+.groNotPar { /* What: Group Note Paragraph. Why: A part's note reads quieter than its name. How: This sets it in the secondary text color, pulled up close under the name. */
+
+
+	color      : var( --tex-sec-col );              /* Text Secondary Color = #4a5668 */
+	margin-top : calc( var( --tie-ver-005 ) * -1 ); /* Tier Vertical 5 = -11px */
+
+
+}
+
+
+/* #region groSecDiv */
+
+.groSecDiv { /* What: Group Sections Div. Why: A menu's sections read like a printed menu's columns, each section whole and the columns even, which a grid's rows can't do for blocks of unequal height. How: This flows the sections down two columns a section's tier apart. */
+
+
+	column-gap : var( --tie-hor-002 ); /* Tier Horizontal 2, about 33.876px - 59.447px */
+	columns    : 2;
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Group Sections Div. Why: Two columns get too narrow for an item's name beside its price. How: This applies at 960px wide and below. */
+
+
+	.groSecDiv { /* What: Single Group Sections Div. Why: The sections read best one above another. How: This flows them down one column. */
+
+
+		columns : 1;
+
+
+	}
+
+
+}
+
+
+/* #region menSecDiv */
+
+.menSecDiv { /* What: Menu Section Div. Why: A section's heading, note, items, and add-ons stay together. How: This stacks them a part's tier apart, keeps the block from splitting across columns, and leaves a heading's tier under it. */
+
+
+	break-inside  : avoid;
+	display       : grid;
+	margin-bottom : var( --tie-ver-003 ); /* Tier Vertical 3 ~= 33.876px */
+	row-gap       : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+.secNamHea { /* What: Section Name Heading. Why: Each section names itself over a rule, like a printed menu's headings. How: This sets it at Base Plus 2 over a rule in the main accent. */
+
+
+	border-bottom  : var( --bor-wid-lar ) solid var( --acc-mai-col ); /* Border Width Large ~= 2.035px, Accent Main Color = #12355b */
+	font-size      : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
+	padding-bottom : var( --spa-ver-m03 );                            /* Spacing Vertical Base Minus 3 ~= 6.268px */
+
+
+}
+
+.secNotPar { /* What: Section Note Paragraph. Why: A section's note reads quieter than its items. How: This sets it in italics in the secondary text color, capped at the base text width. */
+
+
+	color      : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	font-style : italic;
+	max-width  : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+/* #region secIteUno */
+
+.secIteUno { /* What: Section Items Unordered. Why: A section's items are a list with no bullets. How: This drops the bullets and stacks the items a part's tier apart. */
+
+
+	display    : grid;
+	list-style : none;
+	row-gap    : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+
+/* #region menIteIte */
+
+.menIteIte { /* What: Menu Item Item. Why: An item's row, description, and extras read as one entry. How: This stacks them a hair apart. */
+
+
+	display : grid;
+	row-gap : var( --spa-ver-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px */
+
+
+}
+
+
+/* #region iteRowDiv */
+
+.iteRowDiv { /* What: Item Row Div. Why: An item's name and price read as one line, the price always at the row's end. How: This sets the name in a column that takes the room and the price in one as wide as it needs, their first lines level. */
+
+
+	align-items           : baseline;
+	column-gap            : var( --tie-hor-004 ); /* Tier Horizontal 4, about 11px - 19.304px */
+	display               : grid;
+	grid-template-areas   : 'iteNamSpa itePriSpa';
+	grid-template-columns : 1fr auto;
+
+
+}
+
+.iteNamSpa { /* What: Item Name Span. Why: An item's name leads its row. How: This sets it bold in the name's area. */
+
+
+	font-weight : 700;
+	grid-area   : iteNamSpa;
+
+
+}
+
+.itePriSpa { /* What: Item Price Span. Why: A price should be easy to pick out down a column of them. How: This sets it bold in the accent's text shade, in the price's area, with figures of one width. */
+
+
+	color                : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	font-variant-numeric : tabular-nums;
+	font-weight          : 700;
+	grid-area            : itePriSpa;
+
+
+}
+
+/* #endregion iteRowDiv */
+
+
+.iteDesPar { /* What: Item Description Paragraph. Why: An item's description reads quieter than its name. How: This sets it in the secondary text color, capped at the base text width. */
+
+
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+/* #region iteExtUno */
+
+.iteExtUno { /* What: Item Extras Unordered. Why: An item's sizes and add-ons sit under it, set in from its name. How: This drops the bullets, stacks the extras a hair apart, and indents them an item's tier. */
+
+
+	display      : grid;
+	list-style   : none;
+	padding-left : var( --tie-hor-004 ); /* Tier Horizontal 4, about 11px - 19.304px */
+	row-gap      : var( --spa-ver-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px */
+
+
+}
+
+
+/* #region iteExtIte */
+
+.iteExtIte,
+.secAddIte { /* What: Extra And Add-On Items. Why: An extra's name and price read as one line, like an item's, only quieter. How: This sets the name in a column that takes the room and the price in one as wide as it needs, their first lines level, in the secondary text color. */
+
+
+	align-items           : baseline;
+	color                 : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	column-gap            : var( --tie-hor-004 ); /* Tier Horizontal 4, about 11px - 19.304px */
+	display               : grid;
+	grid-template-areas   : 'extNamSpa extPriSpa';
+	grid-template-columns : 1fr auto;
+
+
+}
+
+.extNamSpa { /* What: Extra Name Span. Why: An extra's name leads its line. How: This places it in the name's area. */
+
+
+	grid-area : extNamSpa;
+
+
+}
+
+.extPriSpa { /* What: Extra Price Span. Why: An extra's price sits at its line's end. How: This sets it bold in the price's area, with figures of one width. */
+
+
+	font-variant-numeric : tabular-nums;
+	font-weight          : 700;
+	grid-area            : extPriSpa;
+
+
+}
+
+/* #endregion iteExtIte */
+
+/* #endregion iteExtUno */
+
+/* #endregion menIteIte */
+
+/* #endregion secIteUno */
+
+
+
+/* #region secAddUno */
+
+.secAddUno { /* What: Section Add-Ons Unordered. Why: A section's add-ons apply to every item, so they sit apart under the list. How: This drops the bullets and stacks the add-ons a hair apart above a faint rule. */
+
+
+	border-top  : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
+	display     : grid;
+	list-style  : none;
+	padding-top : var( --tie-ver-005 );                            /* Tier Vertical 5 = 11px */
+	row-gap     : var( --spa-ver-m05 );                            /* Spacing Vertical Base Minus 5 ~= 3.572px */
+
+
+}
+
+/* What: Section Add-On Item Pointer. Why: An add-on's line is laid out like an extra's. How: Its rule sits with the extra's, in the iteExtIte region, along with the name and price spans it holds. */
+
+/* #endregion secAddUno */
+
+/* #endregion menSecDiv */
+
+/* #endregion groSecDiv */
+
+/* #endregion menGroDiv */
+
+/* #endregion detMenSec */
+
+
+
+/* #region detVisSec */
+
+.detVisSec { /* What: Detail Visit Section. Why: The Visit section sits in the page's centered column, a section's tier below the menu. How: This stacks the heading above the panels a heading's tier apart, within the capped column and its side padding. */
+
+
+	display   : grid;
+	margin    : 0 auto;
+	max-width : var( --con-max-wid );                        /* Container Maximum Width ~= 1,094.093px */
+	padding   : var( --tie-ver-002 ) var( --gut-sid-pad ) 0; /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px */
+	row-gap   : var( --tie-ver-003 );                        /* Tier Vertical 3 ~= 33.876px */
+	width     : 100%;
+
+
+}
+
+/* What: Section Title Heading Pointer. Why: The section's heading shares the menu's heading size. How: Its rule sits in the detMenSec region. */
+
+
+
+/* #region visGriDiv */
+
+.visGriDiv { /* What: Visit Grid Div. Why: Where the place is and when it's open read side by side. How: This sets the two panels in equal columns a heading's tier apart, each as tall as it needs. */
+
+
+	align-items           : start;
+	display               : grid;
+	gap                   : var( --tie-ver-003 ) var( --tie-hor-003 ); /* Tier Vertical 3 ~= 33.876px, Tier Horizontal 3, about 19.304px - 33.876px */
+	grid-template-columns : 1fr 1fr;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Visit Grid Div. Why: Two panels across get too narrow on a phone. How: This applies at 640px wide and below. */
+
+
+	.visGriDiv { /* What: Stacked Visit Grid Div. Why: The panels read best one above another. How: This sets them in one column. */
+
+
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
+
+/* #region visPanDiv */
+
+.visPanDiv { /* What: Visit Panel Div. Why: Each panel holds one kind of fact on the site's white surface. How: This stacks its parts an item's tier apart on a white panel with a faint border and rounded corners. */
+
+
+	background    : var( --bac-sur-col );                         /* Background Surface Color = #ffffff */
+	border        : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
+	border-radius : var( --rad-bor-med );                         /* Radius Border Medium = 11px */
+	display       : grid;
+	padding       : var( --tie-ver-003 ) var( --tie-hor-003 );    /* Tier Vertical 3 ~= 33.876px, Tier Horizontal 3, about 19.304px - 33.876px */
+	row-gap       : var( --tie-ver-004 );                         /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+
+.panTitHea { /* What: Panel Title Heading. Why: Each panel names itself. How: This sets the title at Base Plus 2. */
+
+
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+
+
+}
+
+.visAdrAdd { /* What: Visit Address Address. Why: The address should read as plain text, not in the italics a browser gives an address. How: This sets it upright, a step larger than body text. */
+
+
+	font-size  : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	font-style : normal;
+
+
+}
+
+/* What: Button Base Anchor Pointer. Why: The directions button shares the hero's button looks. How: Its rules sit in the herActDiv region. */
+
+
+/* #region visPhoPar */
+
+.visPhoPar { /* What: Visit Phone Paragraph. Why: The phone line reads quieter than the address. How: This sets it in the secondary text color. */
+
+
+	color : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+
+
+}
+
+.visPhoAnc { /* What: Visit Phone Anchor. Why: The number should read as a link and respond to the pointer without moving its line. How: This sets it bold and underlined in the main accent, easing its hover color, press dim, and focus ring. */
+
+
+	color                 : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	font-weight           : 700;
+	text-decoration       : underline;
+	text-underline-offset : 0.2em;
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.visPhoAnc:hover { /* What: Hovered Visit Phone Anchor. Why: A link should respond to the pointer. How: This shifts it to the accent's text shade. */
+
+
+	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.visPhoAnc:active { /* What: Pressed Visit Phone Anchor. Why: A press should register before the call starts. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Visit Phone Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.visPhoAnc { /* What: Motionless Visit Phone Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion visPhoPar */
+
+
+
+/* #region houLisDes */
+
+.houLisDes { /* What: Hours List Description. Why: Hours pair days with times, one pair to a line. How: This stacks the rows a part's tier apart. */
+
+
+	display : grid;
+	row-gap : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+
+/* #region houRowDiv */
+
+.houRowDiv { /* What: Hours Row Div. Why: A row's days and times read as one line, their starts lined up down the list. How: This sets the days in a column a rhythm step wide and the times in the rest, a part's tier apart, their first lines level. */
+
+
+	align-items           : baseline;
+	column-gap            : var( --tie-hor-004 );                         /* Tier Horizontal 4, about 11px - 19.304px */
+	display               : grid;
+	grid-template-areas   : 'houDayTer houTimDet';
+	grid-template-columns : calc( var( --ver-rhy-p08 ) * 1rem ) 1fr;       /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
+@media ( max-width : 440px ) { /* What: Narrowest Hours Row Div. Why: On the narrowest phones the two columns squeeze the times. How: This applies at 440px wide and below. */
+
+
+	.houRowDiv { /* What: Stacked Hours Row Div. Why: The times read best under their days on a narrow screen. How: This stacks the two in one column. */
+
+
+		grid-template-areas   : 'houDayTer' 'houTimDet';
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
+.houDayTer { /* What: Hours Day Term. Why: The days lead their row. How: This sets them bold in the days' area. */
+
+
+	font-weight : 700;
+	grid-area   : houDayTer;
+
+
+}
+
+.houTimDet { /* What: Hours Time Details. Why: The times follow their days. How: This places them in the times' area. */
+
+
+	grid-area : houTimDet;
+
+
+}
+
+/* #endregion houRowDiv */
+
+/* #endregion houLisDes */
+
+
+
+/* #region houNotDiv */
+
+.houNotDiv { /* What: Hours Notice Div. Why: Temporary hours have to stand out beside the regular ones. How: This stacks the notice's parts a part's tier apart on the accent's pale tint, with rounded corners and an edge in the accent's text shade. */
+
+
+	background    : var( --acs-tin-col );                            /* Accent-Secondary Tint Color = #fde5de */
+	border-left   : var( --bor-wid-xla ) solid var( --acs-dar-col ); /* Border Width Extra Large ~= 3.572px, Accent-Secondary Dark Color = #b13d22 */
+	border-radius : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
+	display       : grid;
+	padding       : var( --tie-ver-004 ) var( --tie-hor-004 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	row-gap       : var( --tie-ver-005 );                            /* Tier Vertical 5 = 11px */
+
+
+}
+
+.notTitHea { /* What: Notice Title Heading. Why: The notice names itself. How: This sets the title at the body size in the accent's text shade. */
+
+
+	color     : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+
+
+}
+
+/* What: Hours List Description Pointer. Why: The notice's dated rows are laid out like the regular hours. How: Their rules sit in the houLisDes region. */
+
+.notSouPar { /* What: Notice Source Paragraph. Why: Where the notice came from should be there without drawing the eye. How: This sets it small in the secondary text color. */
+
+
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	font-size : var( --fon-siz-bas ); /* Font Size Base = 11px */
+
+
+}
+
+/* #endregion houNotDiv */
+
+/* #endregion visPanDiv */
+
+/* #endregion visGriDiv */
+
+/* #endregion detVisSec */
+
+
+
+/* #region detAboSec */
+
+.detAboSec { /* What: Detail About Section. Why: The About section closes the page in its centered column, a section's tier below the Visit section and a frame's tier above the footer. How: This stacks the heading, the paragraphs, and the links an item's tier apart, within the capped column and its side padding. */
+
+
+	display   : grid;
+	margin    : 0 auto;
+	max-width : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
+	padding   : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
+	row-gap   : var( --tie-ver-004 );                                           /* Tier Vertical 4 ~= 19.304px */
+	width     : 100%;
+
+
+}
+
+/* What: Section Title Heading Pointer. Why: The section's heading shares the menu's heading size. How: Its rule sits in the detMenSec region. */
+
+.aboTexPar { /* What: About Text Paragraph. Why: The place's story should read at a comfortable line length. How: This caps each paragraph at the base text width. */
+
+
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+/* #region aboLinDiv */
+
+.aboLinDiv { /* What: About Links Div. Why: The two links sit together, each keeping its own width and wrapping onto a new line when they don't both fit, which grid can't do without fixed tracks. How: This sets them in a row that wraps, a heading's tier apart across and a part's tier apart down. */
+
+
+	display   : flex;
+	flex-wrap : wrap;
+	gap       : var( --tie-ver-005 ) var( --tie-hor-003 ); /* Tier Vertical 5 = 11px, Tier Horizontal 3, about 19.304px - 33.876px */
+
+
+}
+
+
+/* #region aboLinAnc */
+
+.aboLinAnc { /* What: About Link Anchor. Why: The ways onward should read as links and respond to the pointer without moving their line. How: This sets them bold in the main accent, easing their hover color, press dim, and focus ring. */
+
+
+	color       : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	font-weight : 700;
+	transition  : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.aboLinAnc:hover { /* What: Hovered About Link Anchor. Why: A link should respond to the pointer. How: This shifts it to the accent's text shade. */
+
+
+	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.aboLinAnc:active { /* What: Pressed About Link Anchor. Why: A press should register before the page changes. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion About Link Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.aboLinAnc { /* What: Motionless About Link Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.linArrSpa { /* What: Link Arrow Span. Why: The arrow invites the click, nudging toward where the link goes on hover. How: This sets it as a block that can move, a hair after the words, easing its nudge on the decelerating curve. */
+
+
+	display     : inline-block;
+	margin-left : var( --spa-hor-m03 );                                 /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	transition  : transform var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.aboLinAnc:hover .linArrSpa { /* What: Hovered Link Arrow Span. Why: The arrow nudges toward where the link goes. How: This moves it 3px to the right while the link is hovered. */
+
+
+	transform : translateX( 3px ); /* What: Nudge Distance. Why: The nudge should be small enough not to jostle the line. How: This moves the arrow 3px, a literal since no spacing step lands within 10%. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Link Arrow Span. Why: Someone who asked for less motion should see the arrow's nudge apply at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.linArrSpa { /* What: Motionless Link Arrow Span. Why: The nudge should simply apply. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion aboLinAnc */
+
+/* #endregion aboLinDiv */
+
+/* #endregion detAboSec */
+
+/* #endregion detPagDiv */
+
+

@@ -6,8 +6,11 @@
 import cssModObj from './place-card.module.css'; // What: CSS Module Object. Why: The card is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
-import { Link      } from 'react-router';  // What: Link. Why: The card's owner link moves to the Contact page without a full page load. How: This renders it as a router link.
-import { MapPinCom } from './map-pin.tsx'; // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
+import { detLooFun } from '../core/place-details.ts'; // What: Detail Lookup Function. Why: A place with a page of its own gets a link to it. How: The card looks the place's slug up to see whether it has one.
+import { Link      } from 'react-router';             // What: Link. Why: The card's links to the guide's own pages move without a full page load. How: This renders each as a router link.
+import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Reference Function. Why: The card's directions link opens a map search. How: This builds that search's address from the place's street address.
+import { MapPinCom } from './map-pin.tsx';            // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
+import { telHreFun } from '../utils/links.ts';        // What: Telephone Hypertext-Reference Function. Why: A tap on the card's number should call it. How: This builds the tel: address from the place's phone number.
 
 
 import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. Why: The card shows one place's record. How: This types the card's one prop.
@@ -23,7 +26,8 @@ import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. 
  * The card that shows one place to eat, on the home page's picks and in the
  * listing: its town and kinds, its name, a sentence about it, a note when it
  * opens only in the warm months, its address, and the ways to reach it (its
- * phone, directions, and its own site or page), with a quiet link for its
+ * phone, directions, and its own site or page), led by a link to its page
+ * in the guide where it has one, with a quiet link for its
  * owner to send changes. A detail the place's record doesn't have is left
  * off the card rather than shown empty.
  *
@@ -40,9 +44,7 @@ import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. 
 
 // #region Helpers
 
-const mapHreFun = ( addTexStr : string ) => `https://www.google.com/maps/search/?api=1&query=${ encodeURIComponent( addTexStr ) }`; // What: Map Hypertext-Reference Function. Why: Directions should open in the visitor's maps. How: This builds a Google Maps search address for the street address.
-const telHreFun = ( phoNumStr : string ) => `tel:+1${ phoNumStr.replace( /\D/g, '' ) }`;                                            // What: Telephone Hypertext-Reference Function. Why: A tap on the number should place the call. How: This strips the dashes and adds the country code to build a tel: address.
-const webLabFun = ( webUrlStr : string ) => webUrlStr.includes( 'facebook.com' ) ? 'Facebook page' : 'Website';                     // What: Website Label Function. Why: Many places have only a Facebook page, and the link should say where it goes. How: This names a facebook.com address as a Facebook page and anything else as a website.
+const webLabFun = ( webUrlStr : string ) => webUrlStr.includes( 'facebook.com' ) ? 'Facebook page' : 'Website'; // What: Website Label Function. Why: Many places have only a Facebook page, and the link should say where it goes. How: This names a facebook.com address as a Facebook page and anything else as a website.
 
 // #endregion Helpers
 
@@ -122,6 +124,24 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 
 			<ul className={ cssModObj.carActUno }>{ /* What: Card Actions Unordered Element. Why: The ways to reach a place are a short list of links. How: This sets them in a row that wraps, showing only the ones the record has details for. */ }
 
+
+				{ detLooFun( plaRecObj.sluStr ) && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place's slug has a detail.
+
+
+					<li>{ /* What: Card Page Item Element. Why: The page link is one item of the list. How: This holds it. */ }
+
+
+						<Link
+							className={ cssModObj.carActAnc }
+
+							to={ `/places/${ plaRecObj.sluStr }` }
+						>Menu and hours<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr }</span></Link>{ /* What: Card Action Anchor Link. Why: A place's own page holds its menu, hours, and more. How: This routes to the page, naming the place to screen readers so the link reads apart from the other cards'. */ }
+
+
+					</li>
+
+
+				) }
 
 				{ plaRecObj.phoStr && ( // What: Phone Item Check. Why: Only a place with a phone number can be called. How: This renders the call link when the record has a number.
 

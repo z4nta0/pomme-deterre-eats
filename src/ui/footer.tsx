@@ -6,10 +6,12 @@
 import cssModObj from './footer.module.css'; // What: CSS Module Object. Why: The footer is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
-import { AppShaCom   } from './apple-shape.tsx'; // What: Apple Shape Component. Why: The footer map's pin carries the site's apple. How: This draws it inside the pin's own group, which places and sizes it.
-import { BraMarCom   } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The footer's brand opens with the site's mark. How: This draws it beside the name.
-import { Link        } from 'react-router';      // What: Link. Why: The footer's links move between routes without a full page load. How: This renders each one as a router link.
-import { TOW_NAM_ARR } from '../core/places.ts'; // What: Town Name Array. Why: The footer links to the listing for each town with places in the guide. How: This lists the towns.
+import { AppShaCom    } from './apple-shape.tsx'; // What: Apple Shape Component. Why: The footer map's pin carries the site's apple. How: This draws it inside the pin's own group, which places and sizes it.
+import { BraMarCom    } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The footer's brand opens with the site's mark. How: This draws it beside the name.
+import { guiStyFun    } from './place-theme.ts';  // What: Guide Style Function. Why: The brand keeps the guide's own colors on a place's page. How: This builds the style that sets them back.
+import { Link         } from 'react-router';      // What: Link. Why: The footer's links move between routes without a full page load. How: This renders each one as a router link.
+import { TOW_NAM_ARR  } from '../core/places.ts'; // What: Town Name Array. Why: The footer links to the listing for each town with places in the guide. How: This lists the towns.
+import { usePlaDetFun } from './place-theme.ts';  // What: Use Place Detail Function. Why: The footer has to know when a place's page is showing. How: This says which place's page it is, if any.
 
 // #endregion Imports
 
@@ -287,7 +289,10 @@ function FooMapCom () : React.JSX.Element {
 function SitFooCom () : React.JSX.Element {
 
 
-	const curYeaNum = new Date().getFullYear(); // What: Current Year Number. Why: The copyright names the current year. How: This reads it from the visitor's clock.
+	const { plaRecObj } = usePlaDetFun(); // What: Place Record Object. Why: On a place's own page the footer wears that place's colors, all but its brand. How: This reads the place whose page is showing, or undefined on the guide's own pages.
+
+	const braStyObj = plaRecObj ? guiStyFun() : undefined; // What: Brand Style Object. Why: The brand is the guide's, so it keeps the guide's colors inside a place's. How: This holds the style that sets the guide's colors back on a place's page, and nothing elsewhere.
+	const curYeaNum = new Date().getFullYear();            // What: Current Year Number. Why: The copyright names the current year. How: This reads it from the visitor's clock.
 
 
 
@@ -312,6 +317,8 @@ function SitFooCom () : React.JSX.Element {
 
 						<Link
 							className={ cssModObj.fooBraAnc }
+
+							style={ braStyObj }
 
 							to='/'
 						>{ /* What: Footer Brand Anchor Link. Why: The brand is the way back to the home page. How: This links to the root path. */ }

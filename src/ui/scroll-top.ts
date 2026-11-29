@@ -163,7 +163,9 @@ function savPosFun () : void {
  * and again once its fonts have loaded, or are handled like any other
  * navigation when none was recorded, such as on a first visit. A navigation
  * whose address carries a hash scrolls that section into view instead, when
- * an element with that ID exists, following the stylesheet's scroll-behavior.
+ * an element with that ID exists, following the stylesheet's scroll-behavior,
+ * and the replace a page makes only to clear that hash afterwards, which it
+ * marks with a cleBoo flag in its router state, is left where it is.
  * The jumps to a saved position or the top are instant whatever the
  * stylesheet's scroll-behavior says, since a smooth scroll down a whole page
  * reads as motion rather than as arriving on a new page. Call it once, in a
@@ -234,6 +236,13 @@ function useScrTopFun () : void {
 
 
 
+		const cleHasBoo = ( locCurObj.state as { cleBoo? : boolean } | null )?.cleBoo === true; // What: Clear Hash Boolean. Why: A place's page clears a section's hash with a replace of its own, which must keep the visitor on the section it just jumped to. How: This reads the flag that page puts in that navigation's state. // What: Type Assertion Note. Why: The router types a location's state as unknown. How: This effect reads only the cleBoo flag, so it reads the state as an object that may carry it, or null.
+
+
+		if ( cleHasBoo ) return; // What: Cleared Hash Guard. Why: The visitor is already on the section the hash named. How: This leaves the scroll alone.
+
+
+
 		const ancTarEle = hasNonBoo ? null : document.getElementById( decodeURIComponent( locCurObj.hash.slice( 1 ) ) ); // What: Anchor Target Element. Why: A link whose address carries a hash should land on the section it names, not the top. How: This finds the element the hash names, or holds null when there's no hash or no such element.
 
 
@@ -244,7 +253,7 @@ function useScrTopFun () : void {
 		window.scrollTo( { behavior : 'instant', left : 0, top : 0 } ); // What: Window Top Scroll Call. Why: Every other navigation should open the new page at its top. How: This jumps there at once, overriding the stylesheet's smooth scroll-behavior.
 
 
-	}, [ locCurObj.key, locCurObj.hash, navTypStr ] ); // What: Effect Dependency Array. Why: The scroll must run once per navigation. How: locCurObj.key changes on every navigation, even to the same address, locCurObj.hash changes which section is the target, and navTypStr says whether a recorded position should be restored.
+	}, [ locCurObj.key, locCurObj.hash, locCurObj.state, navTypStr ] ); // What: Effect Dependency Array. Why: The scroll must run once per navigation. How: locCurObj.key changes on every navigation, even to the same address, locCurObj.hash changes which section is the target, locCurObj.state says whether a page only cleared its hash, and navTypStr says whether a recorded position should be restored.
 
 
 }

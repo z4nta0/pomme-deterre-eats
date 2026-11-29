@@ -1,0 +1,139 @@
+
+
+
+// #region Imports
+
+import tffDetObj from './details/254-cafe.json'; // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
+
+// #endregion Imports
+
+
+
+/**
+ * place-details.ts = Place Details
+ *
+ * @summary
+ * The content of each place's own page, beyond what its listing record holds:
+ * its menu, hours, address parts, text, and the colors its page wears. Each
+ * place with a page has one JSON file in details/, named for its slug, and
+ * this file types that content and looks a place's up by slug. A place
+ * without a file has no page yet.
+ *
+ * Sections:
+ *  - Types
+ *  - Constants
+ *  - Helpers
+ *  - Exports
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Types
+
+type HouRowTyp = { cloStr : string, dayArr : string[], labStr : string, opeStr : string, timStr : string }; // What: Hours Row Type. Why: A place's regular hours are one or more runs of days that share opening times. How: This types one run: its days by name, its opening and closing times on a 24-hour clock, and the day and time labels the page shows.
+type MenExtTyp = { namStr : string, priStr? : string };                                                     // What: Menu Extra Type. Why: An item or a section can carry extras, such as a half order or an add-on. How: This types one extra's name and its price, left out where the menu's price couldn't be read.
+type NotRowTyp = { labStr : string, texStr : string };                                                      // What: Notice Row Type. Why: A notice lists dated changes to a place's hours. How: This types one row: the date or dates and what happens then.
+type PlaAdrTyp = { locStr : string, posStr : string, regStr : string, strStr : string };                    // What: Place Address Type. Why: Search engines read an address in parts, and the page shows the same parts. How: This types the town, the ZIP code, the state, and the street address.
+
+type MenIteTyp = { // What: Menu Item Type. Why: A menu is a list of items, each with what the menu says about it. How: This types one item, whose optional parts are left out where the menu has none.
+
+
+	desStr? : string,      // What: Description String. Why: Some items say what they come with. How: This holds the menu's line about the item.
+	extArr? : MenExtTyp[], // What: Extra Array. Why: Some items list sizes or add-ons under them. How: This holds each as a name and a price.
+	namStr  : string,      // What: Name String. Why: Every item is listed by its name. How: This holds the name as the menu writes it.
+	priStr? : string       // What: Price String. Why: A visitor wants to know what an item costs. How: This holds the price as the menu shows it, left out where it couldn't be read.
+
+
+};
+
+type MenSecTyp = { addArr? : MenExtTyp[], iteArr : MenIteTyp[], namStr : string, notStr? : string }; // What: Menu Section Type. Why: A menu groups its items under headings. How: This types one section: its name, its items, an optional note, and optional add-ons that apply to the whole section.
+
+type MenGroTyp = { namStr : string, notStr? : string, secArr : MenSecTyp[] }; // What: Menu Group Type. Why: A menu's sections fall under a few larger parts, such as breakfast. How: This types one part: its name, an optional note, and its sections.
+
+type PlaNotTyp = { rowArr : NotRowTyp[], souStr : string, titStr : string }; // What: Place Notice Type. Why: A place may post temporary changes to its hours. How: This types the notice: its title, its rows, and a line on where it came from.
+
+type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everything beyond its listing record from one object. How: This types that object, whose optional parts are left out where a place has none.
+
+
+	aboArr  : string[],                 // What: About Array. Why: The page's About section tells the place's story. How: This holds its paragraphs, written for the guide.
+	adrObj  : PlaAdrTyp,                // What: Address Object. Why: The page and its structured data give the address in parts. How: This holds them.
+	cheStr  : string,                   // What: Checked String. Why: Menus and prices change, so the page says when its copy was read. How: This holds the month and year.
+	facStr? : string,                   // What: Facebook String. Why: Many places keep a Facebook page. How: This holds its address.
+	froStr? : string,                   // What: Front String. Why: A place's hero may show a photo of its front, which needs describing for anyone who can't see it. How: This holds the photo's alt text.
+	houArr  : HouRowTyp[],              // What: Hours Array. Why: A visitor needs to know when the place is open. How: This holds its regular hours.
+	menArr  : MenGroTyp[],              // What: Menu Array. Why: The menu is the heart of the page. How: This holds its parts in the order the menu gives them.
+	notObj? : PlaNotTyp,                // What: Notice Object. Why: Temporary hours have to show beside the regular ones. How: This holds the notice.
+	seoStr  : string,                   // What: SEO String. Why: The page has its own search description. How: This holds it, 120 to 125 characters long.
+	tagStr  : string,                   // What: Tagline String. Why: The hero says in a sentence what the place is. How: This holds that sentence, written for the guide.
+	theObj  : Record< string, string >, // What: Theme Object. Why: The page wears the place's own colors. How: This maps each color token the page overrides to its value.
+	titStr  : string,                   // What: Title String. Why: The page has its own title. How: This holds it, 60 characters at most.
+	webStr? : string                    // What: Website String. Why: Some places have a site of their own. How: This holds its address.
+
+
+};
+
+// #endregion Types
+
+
+
+// #region Constants
+
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+
+// #endregion Constants
+
+
+
+// #region Helpers
+
+// #region detLooFun
+
+/**
+ * detLooFun = Detail Lookup Function
+ *
+ * @summary
+ * Finds the detail for a place's slug. A slug with no page yet, or no slug at
+ * all, gives undefined, which callers read as "this place has no page".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param sluKeyStr - Slug Key String: The place's slug, or undefined where
+ *                    the address names none.
+ *
+ * @returns The place's detail, or undefined.
+ *
+ * @example
+ * ```ts
+ * detLooFun('254-cafe') // => 254 Cafe's detail
+ * ```
+ *
+*/
+
+function detLooFun ( sluKeyStr : string | undefined ) : PlaDetTyp | undefined {
+
+
+	const hasOwnBoo = sluKeyStr !== undefined && Object.hasOwn( PLA_DET_OBJ, sluKeyStr ); // What: Has Own Boolean. Why: A slug such as "constructor" would otherwise find something on every object. How: This checks the slug is one of the table's own keys.
+
+
+
+	return hasOwnBoo ? PLA_DET_OBJ[ sluKeyStr ] : undefined; // What: Detail Return. Why: A caller needs the detail or to know there's none. How: This hands back the slug's detail, or undefined.
+
+
+}
+
+// #endregion detLooFun
+
+// #endregion Helpers
+
+
+
+// #region Exports
+
+export { detLooFun, type MenGroTyp, type PlaDetTyp }; // What: Named Exports. Why: The pages and the bar look a place's detail up and read its parts. How: This exports the lookup and the types they use.
+
+// #endregion Exports
+
+
