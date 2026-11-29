@@ -89,6 +89,8 @@ async function forOpeFun ( curPagObj : Page ) : Promise< string[] > {
 
 	await curPagObj.goto( '/contact' ); // What: Contact Page Navigation. Why: The form lives on the Contact page. How: This loads it.
 
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
+
 
 
 	return senBodArr; // What: Sent Body Return. Why: Each test reads what was sent. How: This hands back the list the handler fills.
@@ -116,6 +118,8 @@ for ( const reaIdeStr of [ 'add', 'update', 'tip', 'question' ] ) { // What: Rea
 
 		await curPagObj.goto( `/contact?reason=${ reaIdeStr }&place=${ encodeURIComponent( 'Test Diner & Grill' ) }` ); // What: Contact Page Navigation. Why: The address is what fills the form. How: This loads Contact with the reason and an encoded place name.
 
+		await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
+
 		await expect( curPagObj.getByLabel( "What's this about?" ) ).toHaveValue( reaIdeStr );           // What: Reason Chosen Assertion. Why: The reason in the address should be the one chosen. How: This checks the menu's value.
 		await expect( curPagObj.getByLabel( 'Place name' ) ).toHaveValue( 'Test Diner & Grill' );        // What: Place Filled Assertion. Why: The place in the address should be typed in already. How: This checks the place field's value, decoded.
 		await expect( curPagObj.getByPlaceholder( 'John' ) ).toHaveValue( '' );                          // What: Name Empty Assertion. Why: The address fills only the reason and the place. How: This checks the name field is still empty.
@@ -132,6 +136,8 @@ test( "a reason the form doesn't offer leaves the menu unchosen", async ( { page
 
 
 	await curPagObj.goto( '/contact?reason=nonsense' ); // What: Contact Page Navigation. Why: The address carries a reason the form doesn't offer. How: This loads Contact with it.
+
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
 
 	await expect( curPagObj.getByLabel( "What's this about?" ) ).toHaveValue( '' ); // What: Reason Unchosen Assertion. Why: The menu should fall back to its first option. How: This checks its value is empty, the value of "Choose one".
 	await expect( curPagObj.getByLabel( 'Place name' ) ).toHaveValue( '' );         // What: Place Empty Assertion. Why: No place was named. How: This checks the place field is empty.
@@ -221,6 +227,8 @@ test( 'a failed send shows the error and keeps the form as it was filled', async
 
 	await curPagObj.goto( '/contact' ); // What: Contact Page Navigation. Why: The form lives on the Contact page. How: This loads it.
 
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
+
 	await senForFun( curPagObj, 500 ); // What: Failed Send Call. Why: The check starts from a send the server failed. How: This fills the form, sends it with the POST answered by a 500, and waits for the error.
 
 	await expect( curPagObj.getByRole( 'alert' ) ).toHaveText( ERR_MES_STR );                                 // What: Error Shown Assertion. Why: The visitor should learn the message didn't send and how else to reach the guide. How: This checks the alert region holds the error.
@@ -238,6 +246,8 @@ test( 'the "Send another message" button brings back an empty form with focus on
 
 
 	await curPagObj.goto( '/contact?reason=add' ); // What: Contact Page Navigation. Why: The form should come back empty even when the address chose a reason the first time. How: This loads Contact with a reason in its address.
+
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
 
 	await senForFun( curPagObj, 200 ); // What: Sent Form Call. Why: The check starts from the thank-you. How: This fills the form, sends it with the POST answered by a 200, and waits for the thank-you.
 

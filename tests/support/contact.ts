@@ -139,6 +139,8 @@ async function senForFun ( curPagObj : Page, staCodNum : number ) : Promise< voi
 	} );
 
 
+	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
+
 	await curPagObj.getByPlaceholder( 'John' ).fill( 'Test Visitor' );                   // What: Name Fill Call. Why: Every required field is filled. How: This fills in a name.
 	await curPagObj.getByPlaceholder( 'you@example.com' ).fill( 'visitor@example.com' ); // What: Email Fill Call. Why: Every required field is filled. How: This fills in a reserved example address.
 
