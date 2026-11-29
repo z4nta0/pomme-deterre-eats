@@ -635,7 +635,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 							Find it
 
-							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals. */ }
+							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, at the title's size. */ }
 
 
 						</h3>
@@ -717,7 +717,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 							Hours
 
-							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, small and in capitals. */ }
+							<span className={ cssModObj.panNamSpa }>{ plaRecObj.namStr }</span>{ /* What: Panel Name Span Element. Why: The band should say whose panel it is, the way a sign does. How: This shows the place's name at the band's end, at the title's size. */ }
 
 
 						</h3>

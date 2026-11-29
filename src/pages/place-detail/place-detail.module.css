@@ -872,13 +872,10 @@
 
 }
 
-.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is without competing with the title. How: This sets it small, bold, and uppercase in the second accent's light shade, with its letters spaced out. */
+.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is, as clearly as the title says what it holds. How: This sets it at the title's own size in the second accent's light shade, which tells it apart from the title's white. */
 
 
-	color          : var( --acs-lig-col );                   /* Accent-Secondary Light Color = #ffb29e */
-	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
-	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
-	text-transform : uppercase;
+	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
 
 
 }
