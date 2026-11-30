@@ -132,7 +132,13 @@ looks up. A slug with no detail shows the 404 page.
   colors are drawn from its room when it has no brand of its own:
   Hermitage's are navy (its wainscot) with gold (its wood counter) as the
   accent, decided by the user 2026-11-30 after trying maroon (its stools)
-  for the buttons, which stays in reserve as a third color. Its photos came
+  for the buttons, which stays in reserve as a third color. Its badge isn't
+  the cafe's own logo: the user generated it, and an SVG of it sits in
+  `src/assets/places/` as drawn, its margin cropped and its title dropped.
+  Decided by the user 2026-11-30: it's shown as an illustration made for
+  the guide, its alt text (the detail's `logStr`) saying so rather than
+  calling it the cafe's logo, and the user will offer it to the owners
+  when contacting them. Its photos came
   from visitors' reviews, which the user accepted on 2026-11-29, and the
   hero uses the user's upscaled copy.
 - **A photo shows no people** unless the place's owner has agreed to it:

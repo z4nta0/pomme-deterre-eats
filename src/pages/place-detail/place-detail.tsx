@@ -423,11 +423,11 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						<img
 							className={ cssModObj.herLogIma }
 
-							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
+							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 							src={ plaImaObj.logUrlStr }
-							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
+							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 
-							alt={ `${ plaRecObj.namStr } logo` }
+							alt={ plaDetObj.logStr ?? `${ plaRecObj.namStr } logo` } // What: Logo Image Alt. Why: A logo made for the guide mustn't be announced as the place's own. How: This reads the place's own description of its logo where it has one, and otherwise names the place's logo.
 						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo as a round badge beside the words.
 
 
@@ -838,10 +838,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						<img
 							className={ cssModObj.aboLogIma }
 
-							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
+							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 							loading='lazy'
 							src={ plaImaObj.logUrlStr }
-							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
+							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 
 							alt='' // What: Logo Image Alt. Why: The hero's logo already names itself, and the heading beside this one names the place. How: This leaves the second logo unannounced, as decoration.
 						/> // What: About Logo Image Element. Why: The place's logo fills out its story. How: This shows the logo large and round beside the text, loaded only as it nears the screen.

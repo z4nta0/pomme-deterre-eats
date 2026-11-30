@@ -5,6 +5,7 @@
 
 import hcsFroUrl from '../assets/places/hermitage-coffee-shop-front.webp';       // What: Hermitage-Coffee-Shop Front URL. Why: Hermitage Coffee Shop's hero shows a photo of its dining room. How: Vite resolves this to the photo's hashed address.
 import hcsFrsUrl from '../assets/places/hermitage-coffee-shop-front-small.webp'; // What: Hermitage-Coffee-Shop Front-Small URL. Why: A narrow screen gets a smaller copy of Hermitage Coffee Shop's photo. How: Vite resolves this to the smaller copy's hashed address.
+import hcsLogUrl from '../assets/places/hermitage-coffee-shop-logo.svg';         // What: Hermitage-Coffee-Shop Logo URL. Why: Hermitage Coffee Shop's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                    // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';              // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.webp';                     // What: Two-Five-Four Logo URL. Why: 254 Cafe's page shows its logo. How: Vite resolves this to the logo's hashed address.
@@ -73,14 +74,16 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'hermitage-coffee-shop' : { // What: Hermitage Coffee Shop Images. Why: Hermitage Coffee Shop has a photo of its dining room and no logo. How: This holds the photo in two sizes, held to its middle, where the tables sit.
+	'hermitage-coffee-shop' : { // What: Hermitage Coffee Shop Images. Why: Hermitage Coffee Shop has a photo of its dining room and a badge made for the guide in place of a logo. How: This holds the photo in two sizes, held to its middle, where the tables sit, and the badge as one drawing at every size.
 
 
 		froHeiNum : 1142,
 		froPosStr : 'center',
 		froUrlStr : hcsFroUrl,
 		froWidNum : 1632,
-		frsUrlStr : hcsFrsUrl
+		frsUrlStr : hcsFrsUrl,
+		logUrlStr : hcsLogUrl,
+		losUrlStr : hcsLogUrl
 
 
 	}

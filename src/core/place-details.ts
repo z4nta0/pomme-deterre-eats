@@ -65,6 +65,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 	facStr? : string,                   // What: Facebook String. Why: Many places keep a Facebook page. How: This holds its address.
 	froStr? : string,                   // What: Front String. Why: A place's hero may show a photo of the place, which needs describing for anyone who can't see it. How: This holds the photo's alt text.
 	houArr  : HouRowTyp[],              // What: Hours Array. Why: A visitor needs to know when the place is open. How: This holds its regular hours.
+	logStr? : string,                   // What: Logo String. Why: A place's logo may be one made for the guide rather than the place's own, which its description has to say. How: This holds the logo's alt text, used in place of the usual name and the word logo.
 	menArr  : MenGroTyp[],              // What: Menu Array. Why: The menu is the heart of the page. How: This holds its parts in the order the menu gives them.
 	menStr? : string,                   // What: Menu String. Why: A place that posts no menu needs its own line on where the page's list came from. How: This holds that line, which replaces the usual note on when the menu was read.
 	notObj? : PlaNotTyp,                // What: Notice Object. Why: Temporary hours have to show beside the regular ones. How: This holds the notice.

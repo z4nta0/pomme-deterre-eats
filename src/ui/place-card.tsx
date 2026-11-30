@@ -121,10 +121,10 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 					<img
 						className={ cssModObj.carLogIma }
 
-						height={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
+						height={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives a rendered small copy's pixel size, which keeps the logo's square shape whether it's that copy or a drawing.
 						loading='lazy'
 						src={ plaImaObj.losUrlStr }
-						width={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the copy's real pixel size.
+						width={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives a rendered small copy's pixel size, which keeps the logo's square shape whether it's that copy or a drawing.
 
 						alt='' // What: Empty Alternative Text. Why: The logo only repeats the name beside it. How: This hides it from screen readers as decoration.
 					/> // What: Card Logo Image Element. Why: The place's logo brands its card as it brands its page. How: This shows the small copy as a round badge, loaded only as it nears the screen.
