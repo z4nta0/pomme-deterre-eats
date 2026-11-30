@@ -3,9 +3,10 @@
 
 // #region Imports
 
-import hcsDetObj from './details/hermitage-coffee-shop.json';      // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
-import hicDetObj from './details/hickamo-country-store-cafe.json'; // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import tffDetObj from './details/254-cafe.json';                   // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
+import hcsDetObj from './details/hermitage-coffee-shop.json';                  // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
+import hicDetObj from './details/hickamo-country-store-cafe.json';             // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
+import hirDetObj from './details/hickory-ridge-hwy-83-resort-and-marina.json'; // What: Hickory-Ridge Detail Object. Why: Hickory Ridge Hwy 83 Resort and Marina's page content lives in its own data file. How: This reads its menus, hours, season, text, and colors.
+import tffDetObj from './details/254-cafe.json';                               // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 
 // #endregion Imports
 
@@ -35,10 +36,10 @@ import tffDetObj from './details/254-cafe.json';                   // What: Two-
 
 // #region Types
 
-type HouRowTyp = { cloStr : string, dayArr : string[], labStr : string, opeStr : string, timStr : string }; // What: Hours Row Type. Why: A place's regular hours are one or more runs of days that share opening times. How: This types one run: its days by name, its opening and closing times on a 24-hour clock, and the day and time labels the page shows.
-type MenExtTyp = { namStr : string, priStr? : string };                                                     // What: Menu Extra Type. Why: An item or a section can carry extras, such as a half order or an add-on. How: This types one extra's name and its price, left out where the menu's price couldn't be read.
-type NotRowTyp = { labStr : string, texStr : string };                                                      // What: Notice Row Type. Why: A notice lists dated changes to a place's hours. How: This types one row: the date or dates and what happens then.
-type PlaAdrTyp = { locStr : string, posStr : string, regStr : string, strStr : string };                    // What: Place Address Type. Why: Search engines read an address in parts, and the page shows the same parts. How: This types the town, the ZIP code, the state, and the street address.
+type HouRowTyp = { cloStr : string, dayArr : string[], labStr : string, opeStr? : string, timStr : string }; // What: Hours Row Type. Why: A place's regular hours are one or more runs of days that share opening times. How: This types one run: its days by name, its opening time where it's known and its closing time on a 24-hour clock, and the day and time labels the page shows.
+type MenExtTyp = { namStr : string, priStr? : string };                                                      // What: Menu Extra Type. Why: An item or a section can carry extras, such as a half order or an add-on. How: This types one extra's name and its price, left out where the menu's price couldn't be read.
+type NotRowTyp = { labStr : string, texStr : string };                                                       // What: Notice Row Type. Why: A notice lists dated changes to a place's hours. How: This types one row: the date or dates and what happens then.
+type PlaAdrTyp = { locStr : string, posStr : string, regStr : string, strStr : string };                     // What: Place Address Type. Why: Search engines read an address in parts, and the page shows the same parts. How: This types the town, the ZIP code, the state, and the street address.
 
 type MenIteTyp = { // What: Menu Item Type. Why: A menu is a list of items, each with what the menu says about it. How: This types one item, whose optional parts are left out where the menu has none.
 
@@ -87,7 +88,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
 
 // #endregion Constants
 

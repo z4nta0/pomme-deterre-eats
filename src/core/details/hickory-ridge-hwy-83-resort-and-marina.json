@@ -1,0 +1,286 @@
+{
+	"aboArr": [
+		"Hickory Ridge is a campground, resort, and marina on Lake Pomme de Terre's Lightfoot arm, off Highway 83 near Flemington, with cabins, RV sites, boat rentals, and a gas dock.",
+		"Its cafe sits on the dock and opens for the season, from spring into early October, serving breakfast on weekend mornings and 16-inch pizzas into the evening, with frozen cocktails to go with them."
+	],
+	"adrObj": {
+		"locStr": "Flemington",
+		"posStr": "65650",
+		"regStr": "MO",
+		"strStr": "26933 Lightfoot Park"
+	},
+	"cheStr": "November 2026",
+	"facStr": "https://www.facebook.com/p/Hickory-Ridge-Hwy-83-Resort-and-Marina-Pomme-De-Terre-Lake-100063746612109/",
+	"froStr": "An aerial view of Hickory Ridge: its campground and cabins among trees on a point of the lake",
+	"houArr": [
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Friday"
+			],
+			"labStr": "Friday",
+			"timStr": "afternoon to about 8 pm"
+		},
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Saturday"
+			],
+			"labStr": "Saturday",
+			"opeStr": "07:30",
+			"timStr": "7:30 am to about 8 pm"
+		},
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "07:30",
+			"timStr": "7:30 am to about 3 pm"
+		}
+	],
+	"houStr": "In season, from spring to early October. Breakfast runs 7:30 to 11 am, from the cafe's menu, and the later hours are approximate, from its Facebook posts, so call ahead to check.",
+	"menArr": [
+		{
+			"namStr": "Breakfast",
+			"notStr": "Saturdays and Sundays, 7:30 to 11 am.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "With hash browns and toast.",
+							"namStr": "One Egg Any Style",
+							"priStr": "$6.49"
+						},
+						{
+							"desStr": "With hash browns and toast.",
+							"namStr": "Two Eggs Any Style",
+							"priStr": "$7.49"
+						},
+						{
+							"desStr": "With hash browns and toast.",
+							"namStr": "Two Eggs Any Style with Bacon or Sausage",
+							"priStr": "$8.99"
+						}
+					],
+					"namStr": "Eggs from the griddle"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Hash browns covered with gravy, topped with sausage, peppers, onions, and two eggs any style.",
+							"namStr": "Skillet Breakfast",
+							"priStr": "$9.50"
+						}
+					],
+					"namStr": "House special"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cheese Omelette",
+							"priStr": "$6.99"
+						},
+						{
+							"desStr": "Peppers, onions, mushrooms, and tomatoes.",
+							"namStr": "Veggie and Cheese Omelette",
+							"priStr": "$8.49"
+						},
+						{
+							"namStr": "Bacon or Sausage Omelette with Cheese",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "Bacon, sausage, peppers, onions, mushrooms, and tomatoes.",
+							"namStr": "Loaded Omelette",
+							"priStr": "$10.99"
+						}
+					],
+					"namStr": "Omelettes",
+					"notStr": "Served with hash browns and toast."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Half Order (One Biscuit)",
+							"priStr": "$2.95"
+						},
+						{
+							"namStr": "Full Order (Two Biscuits)",
+							"priStr": "$4.95"
+						}
+					],
+					"namStr": "Biscuits and gravy"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Bacon (2 Strips)",
+							"priStr": "$3.50"
+						},
+						{
+							"namStr": "Sausage (2 Patties)",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Toast",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Biscuit",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Hash Browns",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Side of Gravy",
+							"priStr": "$1.99"
+						}
+					],
+					"namStr": "Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Eggo Waffles (2)",
+							"priStr": "$3.50"
+						}
+					],
+					"namStr": "Kids",
+					"notStr": "Add sausage or bacon for $3.00."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Coffee (Free Refills)",
+							"priStr": "$2.00"
+						},
+						{
+							"namStr": "Milk",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "Orange Juice",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "Bloody Mary",
+							"priStr": "$6.00"
+						}
+					],
+					"namStr": "Drinks"
+				}
+			]
+		},
+		{
+			"namStr": "Pizza",
+			"notStr": "Every pizza is 16 inches, with an original or thin crust.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Mustard sauce base, andouille sausage, sauerkraut, onions, and cheese.",
+							"namStr": "Surfin' Sausage",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Buffalo sauce, chicken, ranch, and cheese.",
+							"namStr": "Wake and Wing",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Chicken, bacon, ranch, and cheese.",
+							"namStr": "Fisherman's Favorite",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Canadian bacon, bacon, onion, pineapple, and cheese.",
+							"namStr": "Island on the Lake",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Pepperoni and cheese, topped with hot honey.",
+							"namStr": "Sunset Sweet Heat",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Slow roasted pork, onions, and cheese, topped with hickory barbecue sauce.",
+							"namStr": "Hickory Campfire",
+							"priStr": "$23.99"
+						}
+					],
+					"namStr": "Specialty pizzas"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Pepperoni, sausage, beef, bacon, Canadian bacon, and cheese.",
+							"namStr": "Meatlovers",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Pepperoni, sausage, beef, bacon, Canadian bacon, mushrooms, olives, onions, peppers, banana peppers, jalapeños, and cheese.",
+							"namStr": "Supreme",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "Mushrooms, olives, onions, peppers, banana peppers, jalapeños, and cheese.",
+							"namStr": "Veggie Deluxe",
+							"priStr": "$20.99"
+						}
+					],
+					"namStr": "The classics"
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Each additional topping",
+							"priStr": "$1.50"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "Meats: pepperoni, sausage, beef, bacon, or Canadian bacon. Veggies: mushrooms, black olives, onions, peppers, banana peppers, or jalapeños.",
+							"namStr": "One Topping Pizza",
+							"priStr": "$18.99"
+						}
+					],
+					"namStr": "Build your own"
+				}
+			]
+		}
+	],
+	"notObj": {
+		"rowArr": [
+			{
+				"labStr": "Through October 4",
+				"texStr": "Open on the dock"
+			},
+			{
+				"labStr": "October 5 to spring",
+				"texStr": "Closed for the season"
+			}
+		],
+		"souStr": "From the marina's Facebook page, posted September 2026.",
+		"titStr": "The 2026 season"
+	},
+	"seoStr": "Hickory Ridge Hwy 83 Resort and Marina near Flemington, MO: its dock cafe's breakfast and pizza menus, hours, and directions.",
+	"tagStr": "A dockside cafe at a lakeside resort and marina off Highway 83, with weekend breakfasts and pizza in the warm months.",
+	"theObj": {
+		"--acc-hov-col": "#1e2b20",
+		"--acc-lig-col": "#cfdccf",
+		"--acc-mai-col": "#2d3f30",
+		"--acc-sec-col": "#a86946",
+		"--acc-tin-col": "#eef2ea",
+		"--acs-dar-col": "#8c4f2c",
+		"--acs-lig-col": "#dd9866",
+		"--acs-tin-col": "#f8ece4",
+		"--bac-inr-col": "#3d5441",
+		"--bac-inv-col": "#172019",
+		"--tex-inm-col": "#cfd9cf"
+	},
+	"titStr": "Hickory Ridge Hwy 83 Resort and Marina, Flemington, MO"
+}

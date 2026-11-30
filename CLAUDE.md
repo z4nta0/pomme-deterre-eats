@@ -172,6 +172,16 @@ looks up. A slug with no detail shows the 404 page.
   and thinning only to half, since the usual shade washes out the words
   over a pale photo. Narrower screens already use an even shade or a
   strip.
+- **A seasonal place** (decided by the user 2026-11-30, with Hickory Ridge
+  Hwy 83 Resort and Marina, whose dock cafe opens from spring to early
+  October): its hours are its in-season hours, with a source line
+  (`houStr`) saying they apply in season and which come from its menu and
+  which only from its posts, and a dated notice (`notObj`) gives the
+  current season's last day and the closed months. A time no source gives
+  (Hickory Ridge's Friday opening) is written in words ("afternoon to
+  about 8 pm") with no `opeStr`, and the structured data leaves that day
+  out. Each listing uses the place's own spelling of its name, so the
+  slug follows it.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit

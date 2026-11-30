@@ -142,33 +142,19 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Hickory House Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+	{ // What: Hickory Ridge Hwy 83 Resort And Marina Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		cheStr : 'maybe-closed',
-		namStr : 'Hickory House Bar & Grill',
-		sluStr : 'hickory-house-bar-and-grill',
-		tagArr : [ 'Bar & Grill' ],
-		towStr : 'Hermitage',
-
-		desStr : 'A bar and grill in Hermitage.'
-
-
-	},
-
-	{ // What: Hickory Ridge Hwy 83 Marina And Resort Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '26933 Lightfoot Park, Flemington, MO',
-		cheStr : 'low',
-		namStr : 'Hickory Ridge Hwy 83 Marina & Resort',
+		addStr : '26933 Lightfoot Park, Flemington, MO 65650',
+		cheStr : 'high',
+		namStr : 'Hickory Ridge Hwy 83 Resort and Marina',
 		phoStr : '417-282-6341',
 		seaBoo : true,
-		sluStr : 'hickory-ridge-hwy-83-marina-and-resort',
-		tagArr : [ 'Marina' ],
+		sluStr : 'hickory-ridge-hwy-83-resort-and-marina',
+		tagArr : [ 'Marina', 'Breakfast', 'Pizza' ],
 		towStr : 'Flemington',
 
-		desStr : "A marina and resort on the lake's Lightfoot arm, off Highway 83, with a covered restaurant."
+		desStr : 'A resort and marina off Highway 83 whose dock cafe serves weekend breakfasts and 16-inch pizzas in the warm months.'
 
 
 	},
