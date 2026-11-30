@@ -31,7 +31,7 @@ import type { PlaRecTyp } from '../../core/places.ts';        // What: Place Rec
  *
  * @summary
  * A place's own page, at /places/ and its slug: a hero with its name, kinds,
- * address, phone, hours, links, and logo over a photo of its front, then its
+ * address, phone, hours, links, and logo over a photo of the place, then its
  * menu, a Visit section with a map, its address, directions, and hours for
  * each day, and an About section beside its logo. The page wears the place's
  * colors, which the app root sets, and carries its own title, description,
@@ -255,7 +255,7 @@ type DbcProTyp = { plaDetObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Deta
  *
  * @summary
  * Renders a place's page from its detail and its listing record. The hero
- * sets the place's words over a photo of its front, the photo filling the
+ * sets the place's words over a photo of the place, the photo filling the
  * band behind them above 640px wide and sitting above them at 640px and
  * below, with the logo beside the words above 960px and over them at 960px
  * and below. The Visit section's two panels sit side by side above 960px
@@ -389,7 +389,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 				className={ cssModObj.detHerSec }
 
 				aria-labelledby='detHerHea'
-			>{ /* What: Detail Hero Section Element. Why: The page opens by saying which place this is and how to reach it. How: This sets the place's words and logo over a photo of its front on a band in its main color, named by its heading. */ }
+			>{ /* What: Detail Hero Section Element. Why: The page opens by saying which place this is and how to reach it. How: This sets the place's words and logo over a photo of the place on a band in its main color, named by its heading. */ }
 
 
 				{ plaImaObj && ( // What: Front Photo Check. Why: Only some places have a photo of their front. How: This renders the photo when the place has one.
@@ -398,14 +398,16 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 					<img
 						className={ cssModObj.herFroIma }
 
-						height={ 1193 } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the height the photo script cuts every front photo to.
+						style={ plaImaObj.froPosStr ? { objectPosition : plaImaObj.froPosStr } : undefined } // What: Front Image Position. Why: What matters in a photo isn't always where the page's own crop holds it. How: This sets the place's own object position where it has one.
+
+						height={ plaImaObj.froHeiNum } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real height.
 						sizes='100vw'
 						src={ plaImaObj.froUrlStr }
-						srcSet={ `${ plaImaObj.frsUrlStr } 1280w, ${ plaImaObj.froUrlStr } 2386w` } // What: Front Image Sources. Why: A narrow screen shouldn't download the full-width photo. How: This offers the smaller copy beside the full one, each with its width, and the browser picks by the screen.
-						width={ 2386 } // What: Front Image Width. Why: The page shouldn't shift while the photo loads. How: This gives the width the photo script cuts every front photo to.
+						srcSet={ plaImaObj.frsUrlStr ? `${ plaImaObj.frsUrlStr } 1280w, ${ plaImaObj.froUrlStr } ${ plaImaObj.froWidNum }w` : undefined } // What: Front Image Sources. Why: A narrow screen shouldn't download a large photo. How: This offers the smaller copy beside the full one by their widths, where the place has one.
+						width={ plaImaObj.froWidNum } // What: Front Image Width. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real width.
 
-						alt={ plaDetObj.froStr ?? '' } // What: Front Image Alt. Why: Anyone who can't see the photo should hear what it shows. How: This reads the place's description of it, or leaves the photo unannounced where there's none.
-					/> // What: Hero Front Image Element. Why: A photo of the place's front helps a visitor spot it from the road. How: This fills the band behind the words above 640px wide, and sits as a strip above them at 640px and below.
+						alt={ plaDetObj.froStr ?? '' } // What: Front Image Alt. Why: Anyone who can't see the photo should hear what it shows. How: This reads the place's description of it, or leaves the photo unannounced when it has none.
+					/> // What: Hero Front Image Element. Why: A photo of the place shows a visitor what to look for. How: This fills the band behind the words above 640px wide, and sits as a strip above them at 640px and below.
 
 
 				) }
@@ -415,17 +417,17 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's content sits in the page's centered column, over the photo. How: This sets the logo beside the words above 960px wide and over them at 960px and below. */ }
 
 
-					{ plaImaObj && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the logo when the place has one.
+					{ plaImaObj?.logUrlStr && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the logo when the place has one.
 
 
 						<img
 							className={ cssModObj.herLogIma }
 
-							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
+							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 							src={ plaImaObj.logUrlStr }
-							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
+							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 
-							alt={ `${ plaRecObj.namStr } logo` }
+							alt={ plaDetObj.logStr ?? `${ plaRecObj.namStr } logo` } // What: Logo Image Alt. Why: A logo made for the guide mustn't be announced as the place's own. How: This reads the place's own description of its logo where it has one, and otherwise names the place's logo.
 						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo as a round badge beside the words.
 
 
@@ -572,7 +574,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 					className={ cssModObj.secTitHea }
 				>Menu</h2>{ /* What: Section Title Heading Element. Why: The section names itself. How: This shows "Menu", naming the section through its ID. */ }
 
-				<p className={ cssModObj.menChePar }>Menu and prices as of { plaDetObj.cheStr }. They change, so check with { plaRecObj.namStr } before you go.</p>{ /* What: Menu Checked Paragraph Element. Why: Menus and prices change, and the page should say when its copy was read. How: This gives the month and year in quiet text. */ }
+				<p className={ cssModObj.menChePar }>{ plaDetObj.menStr ?? `Menu and prices as of ${ plaDetObj.cheStr }. They change, so check with ${ plaRecObj.namStr } before you go.` }</p>{ /* What: Menu Checked Paragraph Element. Why: Menus and prices change, and the page should say when its copy was read and where it came from. How: This gives the place's own line where it has one, and otherwise the month and year, in quiet text. */ }
 
 
 
@@ -830,16 +832,16 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 				<div className={ cssModObj.aboInnDiv }>{ /* What: About Inner Div Element. Why: The band's content sits in the page's centered column. How: This sets the logo beside the text above 640px wide and over it at 640px and below. */ }
 
 
-					{ plaImaObj && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the logo when the place has one.
+					{ plaImaObj?.logUrlStr && ( // What: Logo Check. Why: Only some places have a logo. How: This renders the logo when the place has one.
 
 
 						<img
 							className={ cssModObj.aboLogIma }
 
-							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height the photo script cuts every logo to.
+							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 							loading='lazy'
 							src={ plaImaObj.logUrlStr }
-							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width the photo script cuts every logo to.
+							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
 
 							alt='' // What: Logo Image Alt. Why: The hero's logo already names itself, and the heading beside this one names the place. How: This leaves the second logo unannounced, as decoration.
 						/> // What: About Logo Image Element. Why: The place's logo fills out its story. How: This shows the logo large and round beside the text, loaded only as it nears the screen.

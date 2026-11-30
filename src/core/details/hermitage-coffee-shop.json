@@ -1,0 +1,177 @@
+{
+	"aboArr": [
+		"Hermitage Coffee Shop is a small-town cafe on South Spring Street in Hermitage, near Lake Pomme de Terre. It opens early on weekdays for breakfast and serves lunch until 2 pm.",
+		"Inside, it's a counter-and-stools cafe: red stools along a wood counter, navy wainscoting, and a letter board menu on the wall. Visitors' reviews mention the biscuits and sausage gravy most, along with the tacos it runs as a special."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "208 S Spring St"
+	},
+	"cheStr": "November 2026",
+	"froStr": "Inside Hermitage Coffee Shop: red stools along a wood counter, with tables beyond",
+	"houArr": [
+		{
+			"cloStr": "14:00",
+			"dayArr": [
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday"
+			],
+			"labStr": "Monday to Friday",
+			"opeStr": "06:00",
+			"timStr": "6 am to 2 pm"
+		}
+	],
+	"logStr": "A breakfast badge made for this guide, ringed by the cafe's name",
+	"menArr": [
+		{
+			"namStr": "What it's known for",
+			"notStr": "From visitors' reviews.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "The dish reviews mention most.",
+							"namStr": "Biscuits and sausage gravy"
+						},
+						{
+							"desStr": "Run as a special on some days.",
+							"namStr": "Tacos"
+						},
+						{
+							"desStr": "Named in lunch reviews.",
+							"namStr": "Burgers"
+						}
+					],
+					"namStr": "Reviewers mention"
+				}
+			]
+		},
+		{
+			"namStr": "From the menu board",
+			"notStr": "Read from a photo of the letter board on the cafe's wall. The photo isn't dated, so prices are left off and the board may have changed.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Hamburger"
+						},
+						{
+							"namStr": "Cheeseburger"
+						},
+						{
+							"namStr": "Bacon Cheeseburger"
+						},
+						{
+							"namStr": "Grilled Cheese"
+						},
+						{
+							"namStr": "Ham and Cheese, Hot or Cold"
+						},
+						{
+							"namStr": "BLT"
+						},
+						{
+							"namStr": "Tenderloin"
+						},
+						{
+							"namStr": "Grilled Chicken"
+						},
+						{
+							"namStr": "Fish"
+						},
+						{
+							"namStr": "Hot Dog"
+						}
+					],
+					"namStr": "Sandwiches and Burgers"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Chicken Strips and Fries"
+						},
+						{
+							"namStr": "Fries"
+						},
+						{
+							"namStr": "Tater Tots"
+						},
+						{
+							"namStr": "Onion Rings"
+						},
+						{
+							"namStr": "Suzy Q's"
+						},
+						{
+							"namStr": "Mushrooms"
+						}
+					],
+					"namStr": "Baskets and Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Combo"
+						},
+						{
+							"namStr": "Taco"
+						},
+						{
+							"namStr": "Chef"
+						},
+						{
+							"namStr": "Chicken"
+						}
+					],
+					"namStr": "Salads",
+					"notStr": "Small or large."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Coffee"
+						},
+						{
+							"namStr": "Hot Tea"
+						},
+						{
+							"namStr": "Cold Tea"
+						},
+						{
+							"namStr": "Hot Chocolate"
+						},
+						{
+							"namStr": "Juice or Milk"
+						},
+						{
+							"namStr": "Soda Pop"
+						}
+					],
+					"namStr": "Drinks"
+				}
+			]
+		}
+	],
+	"menStr": "Hermitage Coffee Shop doesn't post its menu online. This is what its visitors mention and what a photo of its menu board shows, read in November 2026. Call to check before you go.",
+	"seoStr": "Hermitage Coffee Shop in Hermitage, MO: a weekday breakfast and lunch cafe near Lake Pomme de Terre. Hours, phone, and a map.",
+	"tagStr": "A small-town cafe serving breakfast and lunch on weekdays, known for its biscuits and gravy.",
+	"theObj": {
+		"--acc-hov-col": "#141e2b",
+		"--acc-lig-col": "#c7d2df",
+		"--acc-mai-col": "#1f2d3f",
+		"--acc-sec-col": "#c8892a",
+		"--acc-tin-col": "#f4eee2",
+		"--acs-dar-col": "#94620f",
+		"--acs-lig-col": "#e8b56a",
+		"--acs-tin-col": "#fbf1de",
+		"--bac-inr-col": "#2c3d54",
+		"--bac-inv-col": "#141d29",
+		"--tex-inm-col": "#c9d1dc"
+	},
+	"titStr": "Hermitage Coffee Shop in Hermitage, MO | Hours & Directions"
+}

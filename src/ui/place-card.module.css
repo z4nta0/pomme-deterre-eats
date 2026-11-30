@@ -97,19 +97,20 @@
 .carTopDiv { /* What: Card Top Div. Why: The card opens with the place's town, kinds, and name. How: This holds them in one column, padded like the rest of the card, with no padding below, where the body's own follows. */
 
 
-	display : grid;
-	padding : var( --tie-ver-004 ) var( --tie-hor-004 ) 0; /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	display             : grid;
+	grid-template-areas : 'carTitDiv';
+	padding             : var( --tie-ver-004 ) var( --tie-hor-004 ) 0; /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
 
 
 }
-.plaCarArt--themed .carTopDiv { /* What: Card Top Div In Themed Card. Why: A place with a page of its own opens its card the way its page opens, on a band in its main color. How: This fills the top in the main accent with a stripe of the second accent under it, sets the logo beside the words a part's tier apart, their middles level, and rounds its top corners to sit inside the card's. */
+.plaCarArt--themed .carTopDiv { /* What: Card Top Div In Themed Card. Why: A place with a page of its own opens its card the way its page opens, on a band in its main color. How: This fills the top in the main accent with a stripe of the second accent under it, sets the logo beside the words, their middles level, the logo carrying the space after it so a place with no logo leaves no gap, and rounds its top corners to sit inside the card's. */
 
 
 	align-items           : center;
 	background            : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
 	border-bottom         : var( --bor-wid-xla ) solid var( --acc-sec-col ); /* Border Width Extra Large ~= 3.572px, Accent Secondary Color = #f26a4b */
 	border-radius         : var( --rad-bor-sma ) var( --rad-bor-sma ) 0 0;   /* Radius Border Small ~= 8.304px */
-	column-gap            : var( --tie-hor-004 );                            /* Tier Horizontal 4, about 11px - 19.304px */
+	grid-template-areas   : 'carLogIma carTitDiv';
 	grid-template-columns : auto 1fr;
 	padding               : var( --tie-ver-004 ) var( --tie-hor-004 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
 
@@ -122,7 +123,9 @@
 	border        : var( --bor-wid-lar ) solid var( --tex-inv-col ); /* Border Width Large ~= 2.035px, Text Inverse Color = #ffffff */
 	border-radius : 50%;
 	display       : block;
+	grid-area     : carLogIma;
 	height        : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+	margin-right  : var( --tie-hor-004 );                            /* Tier Horizontal 4, about 11px - 19.304px */
 	width         : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
 
 
@@ -134,8 +137,9 @@
 .carTitDiv { /* What: Card Title Div. Why: The town and kinds read with the name they set up. How: This stacks them above the name a part's tier apart. */
 
 
-	display : grid;
-	row-gap : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+	display   : grid;
+	grid-area : carTitDiv;
+	row-gap   : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
 
 
 }

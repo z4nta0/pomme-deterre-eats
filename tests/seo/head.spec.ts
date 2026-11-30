@@ -118,6 +118,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Hermitage Coffee Shop Head Row. Why: Each place's own page is indexed on its own. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hermitage-coffee-shop`,
+		linStr : null,
+		patStr : '/places/hermitage-coffee-shop',
+		titStr : 'Hermitage Coffee Shop in Hermitage, MO | Hours & Directions'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -156,7 +167,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/bobbies-cafe',
+		patStr : '/places/hickamo-country-store-cafe',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

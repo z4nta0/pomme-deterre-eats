@@ -109,73 +109,18 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Bobbies Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : "Bobbie's Cafe",
-		sluStr : 'bobbies-cafe',
-		tagArr : [ 'Cafe' ],
-		towStr : 'Wheatland',
-
-		desStr : 'A cafe in the Wheatland area.'
-
-
-	},
-
-	{ // What: Chicken Shack Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Chicken Shack',
-		sluStr : 'chicken-shack',
-		tagArr : [ 'Fried Chicken' ],
-		towStr : 'Hermitage',
-
-		desStr : 'A fried chicken spot in Hermitage.'
-
-
-	},
-
-	{ // What: Elkton Country Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : 'Route 83 and Route H, Elkton, MO',
-		cheStr : 'low',
-		namStr : 'Elkton Country Cafe',
-		sluStr : 'elkton-country-cafe',
-		tagArr : [ 'Cafe', 'Home Cooking' ],
-		towStr : 'Elkton',
-
-		desStr : 'A village cafe at the Route 83 and Route H crossroads, serving burgers, sandwiches, and supper plates such as steaks and catfish.'
-
-
-	},
-
-	{ // What: Flying 3 Ranch Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Flying 3 Ranch',
-		sluStr : 'flying-3-ranch',
-		tagArr : [],
-		towStr : 'Wheatland',
-
-		desStr : 'A place to eat in the Wheatland area.'
-
-
-	},
-
 	{ // What: Hermitage Coffee Shop Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		cheStr : 'low',
+		addStr : '208 S Spring St, Hermitage, MO 65668',
+		cheStr : 'high',
 		namStr : 'Hermitage Coffee Shop',
+		phoStr : '417-745-6448',
 		sluStr : 'hermitage-coffee-shop',
-		tagArr : [ 'Coffee' ],
+		tagArr : [ 'Cafe', 'Breakfast' ],
 		towStr : 'Hermitage',
 
-		desStr : 'A coffee shop in Hermitage.'
+		desStr : 'A small-town cafe in Hermitage serving breakfast and lunch on weekdays, known for its biscuits and gravy.'
 
 
 	},

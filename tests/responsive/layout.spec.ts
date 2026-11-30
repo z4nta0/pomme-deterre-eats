@@ -62,7 +62,9 @@ const LAY_CAS_ARR : LayCasTyp[] = [ // What: Layout Case Array. Why: Every page 
 	{ ideStr : 'contact',             menBoo : false, patStr : '/contact'         }, // What: Contact Case. Why: The Contact page lays out several parts, such as the form. How: This measures it as loaded.
 	{ ideStr : 'not-found',           menBoo : false, patStr : '/missing'         }, // What: Not Found Case. Why: Every unknown address lands on the 404 page. How: This measures an address the site doesn't have.
 	{ ideStr : 'menu',                menBoo : true,  patStr : '/'                }, // What: Menu Case. Why: The open menu stacks the page links its own way. How: This measures the home page with the menu open.
-	{ ideStr : 'place-254-cafe-menu', menBoo : true,  patStr : '/places/254-cafe' }  // What: Place 254 Cafe Menu Case. Why: On a place's page the open menu stacks the place's section links and its call button. How: This measures 254 Cafe's page with the menu open.
+	{ ideStr : 'place-254-cafe-menu', menBoo : true,  patStr : '/places/254-cafe' }, // What: Place 254 Cafe Menu Case. Why: On a place's page the open menu stacks the place's section links and its call button. How: This measures 254 Cafe's page with the menu open.
+
+	{ ideStr : 'place-hermitage', menBoo : false, patStr : '/places/hermitage-coffee-shop' } // What: Place Hermitage Case. Why: A place with no logo and no posted menu lays its hero and About section out without them. How: This measures Hermitage Coffee Shop's page as loaded.
 
 
 ];
