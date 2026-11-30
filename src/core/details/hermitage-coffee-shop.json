@@ -165,9 +165,9 @@
 		"--acc-mai-col": "#1f2d3f",
 		"--acc-sec-col": "#c8892a",
 		"--acc-tin-col": "#f4eee2",
-		"--acs-dar-col": "#a3283a",
+		"--acs-dar-col": "#94620f",
 		"--acs-lig-col": "#e8b56a",
-		"--acs-tin-col": "#f8ebe6",
+		"--acs-tin-col": "#fbf1de",
 		"--bac-inr-col": "#2c3d54",
 		"--bac-inv-col": "#141d29",
 		"--tex-inm-col": "#c9d1dc"

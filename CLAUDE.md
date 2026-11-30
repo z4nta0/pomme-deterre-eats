@@ -129,8 +129,10 @@ looks up. A slug with no detail shows the 404 page.
   detail's own `menStr` line saying where its list came from, and holds
   what visitors' reviews mention plus anything read from a photo of a menu
   board, with prices left off when the photo isn't dated. The place's
-  colors are drawn from its room (Hermitage's navy wainscot, maroon stools,
-  and wood counter) when it has no brand of its own. Its photos came
+  colors are drawn from its room when it has no brand of its own:
+  Hermitage's are navy (its wainscot) with gold (its wood counter) as the
+  accent, decided by the user 2026-11-30 after trying maroon (its stools)
+  for the buttons, which stays in reserve as a third color. Its photos came
   from visitors' reviews, which the user accepted on 2026-11-29, and the
   hero uses the user's upscaled copy.
 - **A photo shows no people** unless the place's owner has agreed to it:
