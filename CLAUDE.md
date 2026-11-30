@@ -141,6 +141,37 @@ looks up. A slug with no detail shows the 404 page.
   when contacting them. Its photos came
   from visitors' reviews, which the user accepted on 2026-11-29, and the
   hero uses the user's upscaled copy.
+- **A place with a website of its own** (decided by the user 2026-11-30,
+  with Hickamo Country Store Cafe): the guide's page sends visitors to the
+  place's site rather than competing with it, while still being worth a
+  visit here.
+  - **The page**: the hero leads with "Visit their website" (filled) beside
+    an outlined call button, with no directions button, since the Visit
+    section has one. The Menu section keeps its place in the bar but holds
+    only a short list of what the place serves, with no prices, a line
+    (`menStr`) saying the full menu is on their site, and a "See their full
+    menu" button (`menUrlStr`). The hours carry a source line (`houStr`).
+  - **The SEO**: the title and description aim at the guide's own searches
+    (a place to eat near the lake), never at "menu", so a search for the
+    place itself finds their site. The `Restaurant` data's `url` and
+    `hasMenu` name their site, which tells search engines it's the official
+    address. Every link to their site is a normal followed link, and our
+    page keeps its own canonical link and stays indexed.
+  - **Their details as they write them**: the address and the page linked
+    use the place's own spelling and address (`18718 Highway 54`, its
+    `/cafe` page over HTTPS), so the name, address, and phone match across
+    the web.
+  - A place with only a Facebook page keeps the full template, as 254 Cafe
+    does.
+- **Wide logos**: a logo wider than it's tall (Hickamo's sign) is set at
+  its own shape with rounded corners rather than in a round badge, read
+  from the logo's size in `ui/place-images.ts`. A hero with no photo stays
+  a plain band in the place's main color.
+- **Pale photos** (Hickamo's white wall): an image entry marked
+  `froLigBoo` gets a heavier shade above 960px wide, solid further across
+  and thinning only to half, since the usual shade washes out the words
+  over a pale photo. Narrower screens already use an even shade or a
+  strip.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit

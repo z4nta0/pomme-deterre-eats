@@ -3,8 +3,9 @@
 
 // #region Imports
 
-import hcsDetObj from './details/hermitage-coffee-shop.json'; // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
-import tffDetObj from './details/254-cafe.json';              // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
+import hcsDetObj from './details/hermitage-coffee-shop.json';      // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
+import hicDetObj from './details/hickamo-country-store-cafe.json'; // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
+import tffDetObj from './details/254-cafe.json';                   // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 
 // #endregion Imports
 
@@ -59,21 +60,23 @@ type PlaNotTyp = { rowArr : NotRowTyp[], souStr : string, titStr : string }; // 
 type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everything beyond its listing record from one object. How: This types that object, whose optional parts are left out where a place has none.
 
 
-	aboArr  : string[],                 // What: About Array. Why: The page's About section tells the place's story. How: This holds its paragraphs, written for the guide.
-	adrObj  : PlaAdrTyp,                // What: Address Object. Why: The page and its structured data give the address in parts. How: This holds them.
-	cheStr  : string,                   // What: Checked String. Why: Menus and prices change, so the page says when its copy was read. How: This holds the month and year.
-	facStr? : string,                   // What: Facebook String. Why: Many places keep a Facebook page. How: This holds its address.
-	froStr? : string,                   // What: Front String. Why: A place's hero may show a photo of the place, which needs describing for anyone who can't see it. How: This holds the photo's alt text.
-	houArr  : HouRowTyp[],              // What: Hours Array. Why: A visitor needs to know when the place is open. How: This holds its regular hours.
-	logStr? : string,                   // What: Logo String. Why: A place's logo may be one made for the guide rather than the place's own, which its description has to say. How: This holds the logo's alt text, used in place of the usual name and the word logo.
-	menArr  : MenGroTyp[],              // What: Menu Array. Why: The menu is the heart of the page. How: This holds its parts in the order the menu gives them.
-	menStr? : string,                   // What: Menu String. Why: A place that posts no menu needs its own line on where the page's list came from. How: This holds that line, which replaces the usual note on when the menu was read.
-	notObj? : PlaNotTyp,                // What: Notice Object. Why: Temporary hours have to show beside the regular ones. How: This holds the notice.
-	seoStr  : string,                   // What: SEO String. Why: The page has its own search description. How: This holds it, 120 to 125 characters long.
-	tagStr  : string,                   // What: Tagline String. Why: The hero says in a sentence what the place is. How: This holds that sentence, written for the guide.
-	theObj  : Record< string, string >, // What: Theme Object. Why: The page wears the place's own colors. How: This maps each color token the page overrides to its value.
-	titStr  : string,                   // What: Title String. Why: The page has its own title. How: This holds it, 60 characters at most.
-	webStr? : string                    // What: Website String. Why: Some places have a site of their own. How: This holds its address.
+	aboArr     : string[],                 // What: About Array. Why: The page's About section tells the place's story. How: This holds its paragraphs, written for the guide.
+	adrObj     : PlaAdrTyp,                // What: Address Object. Why: The page and its structured data give the address in parts. How: This holds them.
+	cheStr     : string,                   // What: Checked String. Why: Menus and prices change, so the page says when its copy was read. How: This holds the month and year.
+	facStr?    : string,                   // What: Facebook String. Why: Many places keep a Facebook page. How: This holds its address.
+	froStr?    : string,                   // What: Front String. Why: A place's hero may show a photo of the place, which needs describing for anyone who can't see it. How: This holds the photo's alt text.
+	houArr     : HouRowTyp[],              // What: Hours Array. Why: A visitor needs to know when the place is open. How: This holds its regular hours.
+	houStr?    : string,                   // What: Hours String. Why: Hours copied from a place's own site should say where they came from. How: This holds the line shown under the week's hours.
+	logStr?    : string,                   // What: Logo String. Why: A place's logo may be one made for the guide rather than the place's own, which its description has to say. How: This holds the logo's alt text, used in place of the usual name and the word logo.
+	menArr     : MenGroTyp[],              // What: Menu Array. Why: The menu is the heart of the page. How: This holds its parts in the order the menu gives them.
+	menStr?    : string,                   // What: Menu String. Why: A place that posts no menu needs its own line on where the page's list came from. How: This holds that line, which replaces the usual note on when the menu was read.
+	menUrlStr? : string,                   // What: Menu URL String. Why: A place with a site of its own keeps its full menu there, which the page sends visitors to rather than copying. How: This holds that menu page's address.
+	notObj?    : PlaNotTyp,                // What: Notice Object. Why: Temporary hours have to show beside the regular ones. How: This holds the notice.
+	seoStr     : string,                   // What: SEO String. Why: The page has its own search description. How: This holds it, 120 to 125 characters long.
+	tagStr     : string,                   // What: Tagline String. Why: The hero says in a sentence what the place is. How: This holds that sentence, written for the guide.
+	theObj     : Record< string, string >, // What: Theme Object. Why: The page wears the place's own colors. How: This maps each color token the page overrides to its value.
+	titStr     : string,                   // What: Title String. Why: The page has its own title. How: This holds it, 60 characters at most.
+	webStr?    : string                    // What: Website String. Why: Some places have a site of their own. How: This holds its address.
 
 
 };
@@ -84,7 +87,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
 
 // #endregion Constants
 

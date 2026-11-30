@@ -326,6 +326,8 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const kinLinStr = [ ...plaRecObj.tagArr, `${ adrObj.locStr }, ${ adrObj.regStr }` ].join( ' · ' );              // What: Kinds Line String. Why: The hero says what kind of place this is and where. How: This joins the place's kinds and its town and state with dots.
 	const plaImaObj = imaLooFun( plaRecObj.sluStr );                                                                // What: Place Images Object. Why: Only some places have a photo and a logo. How: This looks the place's images up by its slug, or is undefined.
 
+	const widLogBoo = ( plaImaObj?.logWidNum ?? 0 ) > ( plaImaObj?.logHeiNum ?? 0 ); // What: Wide Logo Boolean. Why: A logo wider than it's tall, such as a sign, would be cut off by a round badge. How: This is true when the place's logo is wider than its height.
+
 	const mapUrlStr = `https://www.google.com/maps?q=${ encodeURIComponent( `${ plaRecObj.namStr }, ${ adrLinStr }` ) }&output=embed`; // What: Map URL String. Why: The Visit section shows the place on a map. How: This builds the address of Google's embeddable map, searching for the place's name and address.
 	const todNamStr = DAY_NAM_ARR[ ( new Date().getDay() + 6 ) % 7 ];                                                                // What: Today Name String. Why: The hours list marks today's row. How: This reads the visitor's day of the week, which counts from Sunday, and shifts it to the list's Monday-first order.
 	const weeRowArr = DAY_NAM_ARR.map( ( dayNamStr ) => ( { dayStr : dayNamStr, timStr : plaDetObj.houArr.find( ( houRowObj ) => houRowObj.dayArr.includes( dayNamStr ) )?.timStr ?? 'Closed' } ) ); // What: Week Row Array. Why: The hours list shows every day of the week, closed days included. How: This pairs each day with the times of the run that holds it, or with "Closed".
@@ -351,13 +353,13 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 		},
 
 		description               : plaDetObj.tagStr,
-		hasMenu                   : `${ canUrlStr }#menu`,
+		hasMenu                   : plaDetObj.menUrlStr ?? `${ canUrlStr }#menu`, // What: Has Menu. Why: A place's own menu page is its real menu. How: This names that page where the place has one, and the page's Menu section otherwise.
 		name                      : plaRecObj.namStr,
 		openingHoursSpecification : plaDetObj.houArr.map( ( houRowObj ) => ( { '@type' : 'OpeningHoursSpecification', closes : houRowObj.cloStr, dayOfWeek : houRowObj.dayArr, opens : houRowObj.opeStr } ) ), // What: Opening Hours Specification. Why: The data gives the regular hours the Visit section shows. How: This turns each run of days into one specification.
 		sameAs                    : plaDetObj.facStr ? [ plaDetObj.facStr ] : undefined, // What: Same As. Why: The place's Facebook page is the same business elsewhere. How: This lists it when the place has one, and is left out otherwise.
 		servesCuisine             : plaRecObj.tagArr,
 		telephone                 : plaRecObj.phoStr ? `+1-${ plaRecObj.phoStr }` : undefined,                                                                                                                       // What: Telephone. Why: The data gives the number the page shows. How: This adds the country code when the place has a number, and is left out otherwise.
-		url                       : canUrlStr
+		url                       : plaDetObj.webStr ?? canUrlStr // What: URL. Why: A place's own site is its official address, which this guide shouldn't compete with. How: This names that site where the place has one, and this page otherwise.
 
 
 	};
@@ -386,13 +388,13 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 			<section
-				className={ cssModObj.detHerSec }
+				className={` ${ cssModObj.detHerSec }   ${ plaImaObj?.froUrlStr ? '' : cssModObj.detHerSecBare }   ${ plaImaObj?.froLigBoo ? cssModObj.detHerSecLight : '' } `}
 
 				aria-labelledby='detHerHea'
 			>{ /* What: Detail Hero Section Element. Why: The page opens by saying which place this is and how to reach it. How: This sets the place's words and logo over a photo of the place on a band in its main color, named by its heading. */ }
 
 
-				{ plaImaObj && ( // What: Front Photo Check. Why: Only some places have a photo of their front. How: This renders the photo when the place has one.
+				{ plaImaObj?.froUrlStr && ( // What: Front Photo Check. Why: Only some places have a photo. How: This renders the photo when the guide holds one for the place.
 
 
 					<img
@@ -421,14 +423,14 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 						<img
-							className={ cssModObj.herLogIma }
+							className={` ${ cssModObj.herLogIma }   ${ widLogBoo ? cssModObj.herLogImaWide : '' } `}
 
-							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
+							height={ plaImaObj.logHeiNum } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 							src={ plaImaObj.logUrlStr }
-							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
+							width={ plaImaObj.logWidNum } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 							alt={ plaDetObj.logStr ?? `${ plaRecObj.namStr } logo` } // What: Logo Image Alt. Why: A logo made for the guide mustn't be announced as the place's own. How: This reads the place's own description of its logo where it has one, and otherwise names the place's logo.
-						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo as a round badge beside the words.
+						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo beside the words, as a round badge, or as a sign with rounded corners when it's wider than it's tall.
 
 
 					) }
@@ -522,28 +524,48 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 
-						<div className={ cssModObj.herActDiv }>{ /* What: Hero Actions Div Element. Why: Calling and getting directions are what a visitor most often wants. How: This sets the buttons side by side above 480px wide and one above the other at 480px and below. */ }
+						<div className={ cssModObj.herActDiv }>{ /* What: Hero Actions Div Element. Why: Reaching the place is what a visitor most often wants, through its own site, a call, or directions. How: This sets the buttons side by side above 640px wide and one above the other at 640px and below. */ }
 
 
-							{ plaRecObj.phoStr && ( // What: Call Button Check. Why: Only a place with a phone number can be called. How: This renders the call button when the place has a number.
+							{ plaDetObj.webStr && ( // What: Website Button Check. Why: A place with a site of its own is its fullest source, so the hero sends visitors there first. How: This renders the website button when the place has one.
 
 
 								<a
 									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncSolid } `}
 
-									href={ telHreFun( plaRecObj.phoStr ) }
-								>Call { plaRecObj.phoStr }</a> // What: Button Base Anchor Solid Element. Why: Calling ahead is the hero's main action. How: This links to the number's tel: address, set as a button filled in the place's second accent.
+									href={ plaDetObj.webStr }
+									rel='noopener noreferrer'
+									target='_blank'
+								>Visit their website<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }'s site in a new tab)</span></a> // What: Button Base Anchor Solid Element. Why: The place's own site is where its full menu and news live. How: This opens it in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
 
 
 							) }
 
-							<a
-								className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncOutline } `}
+							{ plaRecObj.phoStr && ( // What: Call Button Check. Why: Only a place with a phone number can be called. How: This renders the call button when the place has a number.
 
-								href={ mapHreFun( adrLinStr ) }
-								rel='noopener noreferrer'
-								target='_blank'
-							>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Button Base Anchor Outline Element. Why: A visitor should get from the page to the road. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers. */ }
+
+								<a
+									className={` ${ cssModObj.butBasAnc }   ${ plaDetObj.webStr ? cssModObj.butBasAncOutline : cssModObj.butBasAncSolid } `} // What: Call Button Class. Why: Calling is the main action only when the place has no site of its own to lead with. How: This outlines the button beside a website button, and fills it otherwise.
+
+									href={ telHreFun( plaRecObj.phoStr ) }
+								>Call { plaRecObj.phoStr }</a> // What: Button Base Anchor Element. Why: Calling ahead is one of the hero's main actions. How: This links to the number's tel: address, filled in the place's second accent, or outlined beside a website button.
+
+
+							) }
+
+							{ !plaDetObj.webStr && ( // What: Directions Button Check. Why: Beside a website and a call button, a third would crowd the hero, and the Visit section gives directions too. How: This renders the directions button only when the place has no site of its own.
+
+
+								<a
+									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncOutline } `}
+
+									href={ mapHreFun( adrLinStr ) }
+									rel='noopener noreferrer'
+									target='_blank'
+								>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a> // What: Button Base Anchor Outline Element. Why: A visitor should get from the page to the road. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
+
+
+							) }
 
 
 						</div>
@@ -575,6 +597,20 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 				>Menu</h2>{ /* What: Section Title Heading Element. Why: The section names itself. How: This shows "Menu", naming the section through its ID. */ }
 
 				<p className={ cssModObj.menChePar }>{ plaDetObj.menStr ?? `Menu and prices as of ${ plaDetObj.cheStr }. They change, so check with ${ plaRecObj.namStr } before you go.` }</p>{ /* What: Menu Checked Paragraph Element. Why: Menus and prices change, and the page should say when its copy was read and where it came from. How: This gives the place's own line where it has one, and otherwise the month and year, in quiet text. */ }
+
+				{ plaDetObj.menUrlStr && ( // What: Full Menu Link Check. Why: A place that keeps its menu on its own site should get the visit, not a copy here. How: This renders the link when the place has a menu page.
+
+
+					<a
+						className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncSolid }   ${ cssModObj.menLinAnc } `}
+
+						href={ plaDetObj.menUrlStr }
+						rel='noopener noreferrer'
+						target='_blank'
+					>See their full menu<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }'s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu, with its prices, lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
+
+
+				) }
 
 
 
@@ -760,6 +796,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 
+							{ plaDetObj.houStr && <p className={ cssModObj.houSouPar }>{ plaDetObj.houStr }</p> }{ /* What: Hours Source Paragraph Element. Why: Hours copied from a place's own site should say where they came from, since the place may change them first. How: This shows the place's source line under the week's hours when it has one. */ }
+
+
+
 							{ plaDetObj.notObj && ( // What: Notice Check. Why: Only some places have posted temporary hours. How: This renders the notice when the place has one.
 
 
@@ -836,12 +876,12 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 						<img
-							className={ cssModObj.aboLogIma }
+							className={` ${ cssModObj.aboLogIma }   ${ widLogBoo ? cssModObj.aboLogImaWide : '' } `}
 
-							height={ 726 } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the height of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
+							height={ plaImaObj.logHeiNum } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 							loading='lazy'
 							src={ plaImaObj.logUrlStr }
-							width={ 726 } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the width of a rendered logo's copy, which keeps the logo's square shape whether it's that copy or a drawing.
+							width={ plaImaObj.logWidNum } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 							alt='' // What: Logo Image Alt. Why: The hero's logo already names itself, and the heading beside this one names the place. How: This leaves the second logo unannounced, as decoration.
 						/> // What: About Logo Image Element. Why: The place's logo fills out its story. How: This shows the logo large and round beside the text, loaded only as it nears the screen.

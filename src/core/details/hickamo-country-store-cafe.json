@@ -1,0 +1,97 @@
+{
+	"aboArr": [
+		"Hickamo is a country store on Highway 54 in Wheatland, in the Lake Pomme de Terre area, selling groceries, hardware, and feed, with a Sinclair station and a cafe inside.",
+		"The cafe is open from 6 am every day, with breakfast until 10:30, then burgers, tacos, fried chicken, pizza, and hand-dipped ice cream into the evening. It posts its specials on Facebook and its full menu, with prices, on its own website."
+	],
+	"adrObj": {
+		"locStr": "Wheatland",
+		"posStr": "65779",
+		"regStr": "MO",
+		"strStr": "18718 Highway 54"
+	},
+	"cheStr": "November 2026",
+	"facStr": "https://www.facebook.com/p/Hickamo-100063656164893/",
+	"froStr": "Inside Hickamo: the store's name painted on a white wall above wooden tables and chairs",
+	"houArr": [
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Sunday to Thursday",
+			"opeStr": "06:00",
+			"timStr": "6 am to 8 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "06:00",
+			"timStr": "6 am to 9 pm"
+		}
+	],
+	"houStr": "Hours from Hickamo's own website, November 2026.",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at the cafe's menu, without its prices, which change.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A daily special, biscuits and gravy, breakfast burritos, and pancakes, served until 10:30 am.",
+							"namStr": "Breakfast"
+						},
+						{
+							"desStr": "Single to triple burgers, specialty burgers, a Philly cheese steak, and pulled pork.",
+							"namStr": "Burgers and sandwiches"
+						},
+						{
+							"desStr": "Tacos, burritos, bowls, nachos, and quesadillas, built to order.",
+							"namStr": "Tacos and burritos"
+						},
+						{
+							"desStr": "Tender boxes with potato wedges and sides.",
+							"namStr": "Fried chicken"
+						},
+						{
+							"desStr": "Whole pizzas with a choice of toppings and crusts.",
+							"namStr": "Pizza"
+						},
+						{
+							"desStr": "Hand-dipped ice cream, shakes, and malts.",
+							"namStr": "Ice cream and shakes"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Hickamo keeps its full cafe menu, with prices, on its own website. This is a short look at what it serves, read in November 2026.",
+	"menUrlStr": "https://www.hickamo.com/cafe",
+	"seoStr": "Hickamo Country Store Cafe in Wheatland, MO, near Lake Pomme de Terre: its hours, directions, and a link to its full menu.",
+	"tagStr": "A country store cafe on Highway 54 in Wheatland, open from early morning into the evening every day.",
+	"theObj": {
+		"--acc-hov-col": "#4a301b",
+		"--acc-lig-col": "#e6d5bd",
+		"--acc-mai-col": "#603f25",
+		"--acc-sec-col": "#b5967d",
+		"--acc-tin-col": "#f4ede2",
+		"--acs-dar-col": "#87613c",
+		"--acs-lig-col": "#f4e5be",
+		"--acs-tin-col": "#f6eedd",
+		"--bac-inr-col": "#74502f",
+		"--bac-inv-col": "#2e1d0f",
+		"--tex-inm-col": "#e3d4bf"
+	},
+	"titStr": "Hickamo Country Store Cafe near Lake Pomme de Terre",
+	"webStr": "https://www.hickamo.com/cafe"
+}

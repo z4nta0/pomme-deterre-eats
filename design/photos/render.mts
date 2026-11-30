@@ -147,6 +147,54 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Hickamo Front Row. Why: Hickamo Country Store Cafe's hero fills its band with the store's painted sign over its tables. How: This keeps the user's upscaled photo whole, at its full width, since its shape is already close to the hero's.
+
+
+		focNum : 0.5,
+		heiNum : 1696,
+		outStr : 'hickamo-country-store-cafe-front.webp',
+		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
+		widNum : 2514
+
+
+	},
+
+	{ // What: Hickamo Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 864,
+		outStr : 'hickamo-country-store-cafe-front-small.webp',
+		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Hickamo Logo Row. Why: Hickamo Country Store Cafe's hero and About section show its wide sign-shaped logo. How: This keeps the logo at its own 430x220 size, smaller than three times its largest shown width, so it's never enlarged.
+
+
+		focNum : 0.5,
+		heiNum : 220,
+		outStr : 'hickamo-country-store-cafe-logo.webp',
+		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Logo.png',
+		widNum : 430
+
+
+	},
+
+	{ // What: Hickamo Logo Small Row. Why: The cafe's card shows its logo at about 59px tall, which shouldn't download the page's copy. How: This cuts the logo at three times that size, keeping its shape.
+
+
+		focNum : 0.5,
+		heiNum : 178,
+		outStr : 'hickamo-country-store-cafe-logo-small.webp',
+		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Logo.png',
+		widNum : 348
+
+
 	}
 
 
