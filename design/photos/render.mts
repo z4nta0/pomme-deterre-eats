@@ -195,6 +195,54 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 348
 
 
+	},
+
+	{ // What: Hickory Ridge Front Row. Why: Hickory Ridge's hero fills its band with an aerial view of the resort on its point. How: This keeps the user's upscaled photo whole at 2,048px wide, since the upscale adds no detail past that and the full width came to 836,742 bytes.
+
+
+		focNum : 0.5,
+		heiNum : 1152,
+		outStr : 'hickory-ridge-hwy-83-resort-and-marina-front.webp',
+		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Hickory Ridge Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 720,
+		outStr : 'hickory-ridge-hwy-83-resort-and-marina-front-small.webp',
+		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Hickory Ridge Logo Row. Why: Hickory Ridge's hero and About section show its round logo. How: This cuts the logo to a square at three times its largest shown width of about 242px.
+
+
+		focNum : 0.5,
+		heiNum : 726,
+		outStr : 'hickory-ridge-hwy-83-resort-and-marina-logo.webp',
+		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Logo.jpg',
+		widNum : 726
+
+
+	},
+
+	{ // What: Hickory Ridge Logo Small Row. Why: The resort's card shows its logo as a small badge, which shouldn't download the page's copy. How: This cuts the logo to a square at three times the badge's width of about 59px.
+
+
+		focNum : 0.5,
+		heiNum : 178,
+		outStr : 'hickory-ridge-hwy-83-resort-and-marina-logo-small.webp',
+		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Logo.jpg',
+		widNum : 178
+
+
 	}
 
 
