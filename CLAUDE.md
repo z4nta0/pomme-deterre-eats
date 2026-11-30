@@ -120,6 +120,19 @@ looks up. A slug with no detail shows the 404 page.
   `ui/place-images.ts` maps a slug to its copies. The originals so far are
   JPEGs, logos included, so they're encoded lossy at 0.85; an SVG logo
   would be better where a place has one.
+- **A place with no logo or posted menu** (decided 2026-11-29, with
+  Hermitage Coffee Shop, which has no site or Facebook page): the logo is
+  simply left out of the hero, About, and the card, each logo carrying its
+  own spacing so nothing shifts. The hero's photo may be the dining room
+  instead of the front, with its own crop position in `ui/place-images.ts`.
+  The Menu section keeps its name and its place in the bar, opens with the
+  detail's own `menStr` line saying where its list came from, and holds
+  what visitors' reviews mention plus anything read from a photo of a menu
+  board, with prices left off when the photo isn't dated. The place's
+  colors are drawn from its room (Hermitage's navy wainscot, maroon stools,
+  and wood counter) when it has no brand of its own. Its photos came
+  from visitors' reviews, which the user accepted on 2026-11-29, and the
+  hero uses the user's upscaled copy.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit

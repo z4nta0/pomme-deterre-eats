@@ -112,13 +112,15 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Hermitage Coffee Shop Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		cheStr : 'low',
+		addStr : '208 S Spring St, Hermitage, MO 65668',
+		cheStr : 'high',
 		namStr : 'Hermitage Coffee Shop',
+		phoStr : '417-745-6448',
 		sluStr : 'hermitage-coffee-shop',
-		tagArr : [ 'Coffee' ],
+		tagArr : [ 'Cafe', 'Breakfast' ],
 		towStr : 'Hermitage',
 
-		desStr : 'A coffee shop in Hermitage.'
+		desStr : 'A small-town cafe in Hermitage serving breakfast and lunch on weekdays, known for its biscuits and gravy.'
 
 
 	},

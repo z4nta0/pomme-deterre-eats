@@ -3,10 +3,12 @@
 
 // #region Imports
 
-import tffFroUrl from '../assets/places/254-cafe-front.webp';       // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of its front. How: Vite resolves this to the photo's hashed address.
-import tffFrsUrl from '../assets/places/254-cafe-front-small.webp'; // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
-import tffLogUrl from '../assets/places/254-cafe-logo.webp';        // What: Two-Five-Four Logo URL. Why: 254 Cafe's page shows its logo. How: Vite resolves this to the logo's hashed address.
-import tffLosUrl from '../assets/places/254-cafe-logo-small.webp';  // What: Two-Five-Four Logo-Small URL. Why: 254 Cafe's card shows its logo far smaller than its page does. How: Vite resolves this to the smaller copy's hashed address.
+import hcsFroUrl from '../assets/places/hermitage-coffee-shop-front.webp';       // What: Hermitage-Coffee-Shop Front URL. Why: Hermitage Coffee Shop's hero shows a photo of its dining room. How: Vite resolves this to the photo's hashed address.
+import hcsFrsUrl from '../assets/places/hermitage-coffee-shop-front-small.webp'; // What: Hermitage-Coffee-Shop Front-Small URL. Why: A narrow screen gets a smaller copy of Hermitage Coffee Shop's photo. How: Vite resolves this to the smaller copy's hashed address.
+import tffFroUrl from '../assets/places/254-cafe-front.webp';                    // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
+import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';              // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
+import tffLogUrl from '../assets/places/254-cafe-logo.webp';                     // What: Two-Five-Four Logo URL. Why: 254 Cafe's page shows its logo. How: Vite resolves this to the logo's hashed address.
+import tffLosUrl from '../assets/places/254-cafe-logo-small.webp';               // What: Two-Five-Four Logo-Small URL. Why: 254 Cafe's card shows its logo far smaller than its page does. How: Vite resolves this to the smaller copy's hashed address.
 
 // #endregion Imports
 
@@ -35,7 +37,19 @@ import tffLosUrl from '../assets/places/254-cafe-logo-small.webp';  // What: Two
 
 // #region Types
 
-type PlaImaTyp = { froUrlStr : string, frsUrlStr : string, logUrlStr : string, losUrlStr : string }; // What: Place Images Type. Why: A place's page shows a photo of its front, in two sizes, and its logo, which its card shows smaller. How: This types the four images' addresses.
+type PlaImaTyp = { // What: Place Images Type. Why: A place's page shows a photo in its hero and, where the place has one, its logo, which its card shows smaller. How: This types the images' addresses and the hero photo's size and focus.
+
+
+	froHeiNum  : number, // What: Front Height Number. Why: The page shouldn't shift while the hero photo loads. How: This holds the photo's height in pixels.
+	froPosStr? : string, // What: Front Position String. Why: What matters in a photo isn't always where the page's own crop holds it. How: This holds a CSS object position for the hero photo, used in place of the page's own.
+	froUrlStr  : string, // What: Front URL String. Why: The hero shows the photo. How: This holds its address.
+	froWidNum  : number, // What: Front Width Number. Why: The page shouldn't shift while the hero photo loads, and a browser choosing between copies needs each one's width. How: This holds the photo's width in pixels.
+	frsUrlStr? : string, // What: Front-Small URL String. Why: A narrow screen shouldn't download a large photo. How: This holds the address of a copy 1,280px wide, where the photo is large enough to need one.
+	logUrlStr? : string, // What: Logo URL String. Why: A place's page shows its logo where it has one. How: This holds the logo's address.
+	losUrlStr? : string  // What: Logo-Small URL String. Why: A place's card shows its logo far smaller than its page does. How: This holds the smaller copy's address.
+
+
+};
 
 // #endregion Types
 
@@ -43,7 +57,36 @@ type PlaImaTyp = { froUrlStr : string, frsUrlStr : string, logUrlStr : string, l
 
 // #region Constants
 
-const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { '254-cafe' : { froUrlStr : tffFroUrl, frsUrlStr : tffFrsUrl, logUrlStr : tffLogUrl, losUrlStr : tffLosUrl } }; // What: Place Images Object. Why: A place's page and card show its photo and logo where the guide has them. How: This maps a place's slug to its images.
+const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object. Why: A place's page and card show its photo and logo where the guide has them. How: This maps a place's slug to its images.
+
+
+	'254-cafe' : { // What: 254 Cafe Images. Why: 254 Cafe has a photo of the place and a logo. How: This holds the photo in two sizes and the logo in two.
+
+
+		froHeiNum : 1193,
+		froUrlStr : tffFroUrl,
+		froWidNum : 2386,
+		frsUrlStr : tffFrsUrl,
+		logUrlStr : tffLogUrl,
+		losUrlStr : tffLosUrl
+
+
+	},
+
+	'hermitage-coffee-shop' : { // What: Hermitage Coffee Shop Images. Why: Hermitage Coffee Shop has a photo of its dining room and no logo. How: This holds the photo in two sizes, held to its middle, where the tables sit.
+
+
+		froHeiNum : 1142,
+		froPosStr : 'center',
+		froUrlStr : hcsFroUrl,
+		froWidNum : 1632,
+		frsUrlStr : hcsFrsUrl
+
+
+	}
+
+
+};
 
 // #endregion Constants
 

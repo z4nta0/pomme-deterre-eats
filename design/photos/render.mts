@@ -123,6 +123,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 178
 
 
+	},
+
+	{ // What: Hermitage Coffee Shop Front Row. Why: Hermitage Coffee Shop has no photo of its front, so its hero shows its dining room. How: This cuts the upright photo to a shape ten wide by seven tall at the upscaled original's full width, set low enough to keep the tables and the counter's stools.
+
+
+		focNum : 0.65,
+		heiNum : 1142,
+		outStr : 'hermitage-coffee-shop-front.webp',
+		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
+		widNum : 1632
+
+
+	},
+
+	{ // What: Hermitage Coffee Shop Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same shape at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.65,
+		heiNum : 896,
+		outStr : 'hermitage-coffee-shop-front-small.webp',
+		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

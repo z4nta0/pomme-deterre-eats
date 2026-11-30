@@ -6,7 +6,7 @@
  *
  * @summary
  * Styles for a place's own page: the hero band in the place's main color with
- * its words, facts, buttons, and logo over a photo of its front; the menu,
+ * its words, facts, buttons, and logo over a photo of the place; the menu,
  * whose sections flow down columns like a printed menu's; the Visit section's
  * two titled panels; and the About section's band, logo, text, and links.
  * Every color reads a token, so the page wears whichever place's colors the
@@ -46,7 +46,7 @@
 
 /* #region detHerSec */
 
-.detHerSec { /* What: Detail Hero Section. Why: The hero opens the page on a band in the place's main color, over a photo of its front. How: This fills the band in the main accent with white text, holds the photo and its shade inside it, and hands the links inside it a focus ring that shows on it. */
+.detHerSec { /* What: Detail Hero Section. Why: The hero opens the page on a band in the place's main color, over a photo of the place. How: This fills the band in the main accent with white text, holds the photo and its shade inside it, and hands the links inside it a focus ring that shows on it. */
 
 
 	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Band Focus Ring Color. Why: The main accent's focus ring would sink into the band. How: This hands every link inside the band the light accent for its ring. */
@@ -58,7 +58,7 @@
 
 
 }
-.detHerSec::after { /* What: Detail Hero Section Shade. Why: The words have to read clearly over the photo's near edge, while the place's front still shows. How: This lays the main accent over the band, solid where there's no photo, thinning across the photo's first third, and light over the rest of it, where the sign shows through. */
+.detHerSec::after { /* What: Detail Hero Section Shade. Why: The words have to read clearly over the photo's near edge, while the place still shows. How: This lays the main accent over the band, solid where there's no photo, thinning across the photo's first third, and light over the rest of it, where the sign shows through. */
 
 
 	background     : linear-gradient( 90deg, var( --acc-mai-col ) 0%, var( --acc-mai-col ) 42%, rgb( from var( --acc-mai-col ) r g b / 0.7 ) 54%, rgb( from var( --acc-mai-col ) r g b / var( --cdn-pow-004-rec ) ) 66%, rgb( from var( --acc-mai-col ) r g b / var( --cdn-pow-007-rec ) ) 100% ); /* Accent Main Color = #12355b, Core-Design-Number to the Power of 4 Reciprocal ~= 0.325, Core-Design-Number to the Power of 7 Reciprocal ~= 0.140 */
@@ -96,7 +96,7 @@
 
 }
 
-.herFroIma { /* What: Hero Front Image. Why: The photo of the place's front should show its sign, the middle of the picture, clear of the words. How: This sets it over the band's right three fifths at the band's full height, cropped to fill, so it's drawn no larger than the band's height needs. */
+.herFroIma { /* What: Hero Front Image. Why: The photo of the place should show its sign, the middle of the picture, clear of the words. How: This sets it over the band's right three fifths at the band's full height, cropped to fill, so it's drawn no larger than the band's height needs. */
 
 
 	height          : 100%;
@@ -142,11 +142,10 @@
 
 /* #region herInnDiv */
 
-.herInnDiv { /* What: Hero Inner Div. Why: The hero's logo and words sit over the photo in the page's centered column. How: This sets the logo in a column as wide as it needs and the words in the rest, a heading's tier apart, within the capped column and its side padding, above the shade. */
+.herInnDiv { /* What: Hero Inner Div. Why: The hero's logo and words sit over the photo in the page's centered column. How: This sets the logo in a column as wide as it needs and the words in the rest, within the capped column and its side padding, above the shade. The logo carries the space after it, so a place with no logo leaves no gap. */
 
 
 	align-items           : start;
-	column-gap            : var( --tie-hor-003 );                      /* Tier Horizontal 3, about 19.304px - 33.876px */
 	display               : grid;
 	grid-template-areas   : 'herLogIma herTexDiv';
 	grid-template-columns : auto 1fr;
@@ -154,7 +153,6 @@
 	max-width             : var( --con-max-wid );                      /* Container Maximum Width ~= 1,094.093px */
 	padding               : var( --tie-ver-002 ) var( --gut-sid-pad ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px */
 	position              : relative;
-	row-gap               : var( --tie-ver-004 );                      /* Tier Vertical 4 ~= 19.304px */
 	z-index               : 1;                                         /* What: Content Layer. Why: The words and the logo have to sit above the shade over the photo. How: This lifts them one layer above the shade, which sits at the band's own level. */
 
 
@@ -195,6 +193,7 @@
 	box-shadow    : var( --ele-med-sha );                            /* Elevation Medium Shadow ~= 0 8.304px 25.572px plus 0 3.572px 8.304px -2.035px */
 	grid-area     : herLogIma;
 	height        : calc( var( --ver-rhy-p08 ) * 1rem );             /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	margin-right  : var( --tie-hor-003 );                            /* Tier Horizontal 3, about 19.304px - 33.876px */
 	width         : calc( var( --ver-rhy-p08 ) * 1rem );             /* Vertical Rhythm Base Plus 8 ~= 138.199px */
 
 
@@ -202,11 +201,13 @@
 @media ( max-width : 960px ) { /* What: Narrow Hero Logo Image. Why: Over the words the full-size badge would push them down the screen. How: This applies at 960px wide and below. */
 
 
-	.herLogIma { /* What: Smaller Hero Logo Image. Why: The badge should lead the words without crowding them. How: This shrinks it a rhythm step. */
+	.herLogIma { /* What: Smaller Hero Logo Image. Why: The badge should lead the words without crowding them. How: This shrinks it a rhythm step and moves its space from beside it to below it. */
 
 
-		height : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
-		width  : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+		height        : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+		margin-bottom : var( --tie-ver-004 );                /* Tier Vertical 4 ~= 19.304px */
+		margin-right  : 0;
+		width         : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
 
 
 	}
@@ -237,6 +238,19 @@
 	display   : grid;
 	grid-area : herTexDiv;
 	row-gap   : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Hero Text Div. Why: On a phone a logo overlaps the photo's strip and leads the words, so the column has no padding above it. How: This applies at 640px wide and below. */
+
+
+	.herTexDiv:first-child { /* What: Leading Hero Text Div. Why: With no logo, the words would touch the photo's strip. How: This pads the words a heading's tier from the strip when they come first in the column. */
+
+
+		padding-top : var( --tie-ver-003 ); /* Tier Vertical 3 ~= 33.876px */
+
+
+	}
 
 
 }
@@ -1122,11 +1136,10 @@
 
 /* #region aboInnDiv */
 
-.aboInnDiv { /* What: About Inner Div. Why: The logo sits beside the place's story in the page's centered column. How: This sets the logo and the text in columns as wide as each needs, a section's tier apart, their middles level, the pair centered in the capped column and its side padding, with the page frame's tier below it, before the footer. */
+.aboInnDiv { /* What: About Inner Div. Why: The logo sits beside the place's story in the page's centered column. How: This sets the logo and the text in columns as wide as each needs, their middles level, the logo carrying the space after it so a place with no logo leaves no gap, the pair centered in the capped column and its side padding, with the page frame's tier below it, before the footer. */
 
 
 	align-items           : center;
-	column-gap            : var( --tie-hor-002 );                                           /* Tier Horizontal 2, about 33.876px - 59.447px */
 	display               : grid;
 	grid-template-areas   : 'aboLogIma aboTexDiv';
 	grid-template-columns : auto auto;
@@ -1134,7 +1147,6 @@
 	margin                : 0 auto;
 	max-width             : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
 	padding               : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
-	row-gap               : var( --tie-ver-003 );                                           /* Tier Vertical 3 ~= 33.876px */
 
 
 }
@@ -1150,6 +1162,14 @@
 
 	}
 
+	.aboLogIma { /* What: Stacked About Logo Image. Why: Above the text the logo's space belongs below it. How: This moves its space from beside it to below it, a heading's tier. */
+
+
+		margin : 0 0 var( --tie-ver-003 ); /* Tier Vertical 3 ~= 33.876px */
+
+
+	}
+
 
 }
 
@@ -1159,6 +1179,7 @@
 	border-radius : 50%;
 	grid-area     : aboLogIma;
 	height        : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+	margin-right  : var( --tie-hor-002 );                /* Tier Horizontal 2, about 33.876px - 59.447px */
 	width         : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
 
 
