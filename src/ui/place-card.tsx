@@ -119,15 +119,15 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 
 
 					<img
-						className={ cssModObj.carLogIma }
+						className={` ${ cssModObj.carLogIma }   ${ ( plaImaObj.logWidNum ?? 0 ) > ( plaImaObj.logHeiNum ?? 0 ) ? cssModObj.carLogImaWide : '' } `} // What: Card Logo Class. Why: A logo wider than it's tall would be cut off by a round badge. How: This adds the sign shape when the logo is wider than its height.
 
-						height={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives a rendered small copy's pixel size, which keeps the logo's square shape whether it's that copy or a drawing.
+						height={ plaImaObj.logHeiNum } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 						loading='lazy'
 						src={ plaImaObj.losUrlStr }
-						width={ 178 } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives a rendered small copy's pixel size, which keeps the logo's square shape whether it's that copy or a drawing.
+						width={ plaImaObj.logWidNum } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 						alt='' // What: Empty Alternative Text. Why: The logo only repeats the name beside it. How: This hides it from screen readers as decoration.
-					/> // What: Card Logo Image Element. Why: The place's logo brands its card as it brands its page. How: This shows the small copy as a round badge, loaded only as it nears the screen.
+					/> // What: Card Logo Image Element. Why: The place's logo brands its card as it brands its page. How: This shows the small copy as a round badge, or a sign with rounded corners when it's wider than it's tall, loaded only as it nears the screen.
 
 
 				) }

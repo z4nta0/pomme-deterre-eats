@@ -129,6 +129,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Hickamo Head Row. Why: A place with a site of its own is still indexed here, as a guide entry rather than its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hickamo-country-store-cafe`,
+		linStr : null,
+		patStr : '/places/hickamo-country-store-cafe',
+		titStr : 'Hickamo Country Store Cafe near Lake Pomme de Terre'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -167,7 +178,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/hickamo-country-store-cafe',
+		patStr : '/places/hickory-house-bar-and-grill',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 
@@ -467,6 +478,31 @@ test( "a place's structured data describes it as a restaurant and matches its pa
 
 
 	}
+
+
+} );
+
+
+
+test( 'a place with a site of its own names that site as its official address and sends visitors there', async ( { page : curPagObj } ) => { // What: Own Site Data Test. Why: The guide shouldn't compete with a place's own site in search, so its data has to point at that site and its page has to send visitors there. How: This reads the place's Restaurant data and checks its address and menu are the place's own pages, which the page's buttons open.
+
+
+	await curPagObj.goto( '/places/hickamo-country-store-cafe' ); // What: Place Open Call. Why: A place's data ships with its own page. How: This loads Hickamo Country Store Cafe's page.
+
+	await expect( curPagObj.locator( 'script[type="application/ld+json"]' ) ).toHaveCount( 2 ); // What: Data Scripts Assertion. Why: The place's data is checked once it's in the page. How: This waits for the guide's script and the place's.
+
+
+	type ResNodTyp = { '@type'? : string, hasMenu? : string, url? : string }; // What: Restaurant Node Type. Why: The check reads the data's address and menu. How: This types those two fields.
+
+	const ldjTexArr = await curPagObj.locator( 'script[type="application/ld+json"]' ).allTextContents();                                                          // What: Linked-Data-JSON Text Array. Why: The place's data is one of two scripts. How: This reads both scripts' text.
+	const resNodObj = ldjTexArr.map( ( ldjTexStr ) : ResNodTyp => JSON.parse( ldjTexStr ) ).find( ( ldjNodObj ) => ldjNodObj[ '@type' ] === 'Restaurant' ) ?? {}; // What: Restaurant Node Object. Why: The place's address and menu are checked together. How: This parses each script and keeps the restaurant.
+
+
+	expect( [ resNodObj.url, resNodObj.hasMenu ] ).toEqual( [ 'https://www.hickamo.com/cafe', 'https://www.hickamo.com/cafe' ] ); // What: Own Site Assertion. Why: The data should send search engines to the place's own cafe page, not to this guide. How: This checks the address and menu both name it.
+
+
+	await expect( curPagObj.getByRole( 'link', { name : /^Visit their website/ } ) ).toHaveAttribute( 'href', resNodObj.url ?? '' );  // What: Website Button Assertion. Why: The hero's main action should open the place's own site. How: This checks the button's address is the data's.
+	await expect( curPagObj.getByRole( 'link', { name : /^See their full menu/ } ) ).toHaveAttribute( 'href', resNodObj.hasMenu ?? '' ); // What: Menu Link Assertion. Why: The page sends visitors to the full menu rather than copying it. How: This checks the link's address is the data's menu.
 
 
 } );

@@ -64,7 +64,9 @@ const LAY_CAS_ARR : LayCasTyp[] = [ // What: Layout Case Array. Why: Every page 
 	{ ideStr : 'menu',                menBoo : true,  patStr : '/'                }, // What: Menu Case. Why: The open menu stacks the page links its own way. How: This measures the home page with the menu open.
 	{ ideStr : 'place-254-cafe-menu', menBoo : true,  patStr : '/places/254-cafe' }, // What: Place 254 Cafe Menu Case. Why: On a place's page the open menu stacks the place's section links and its call button. How: This measures 254 Cafe's page with the menu open.
 
-	{ ideStr : 'place-hermitage', menBoo : false, patStr : '/places/hermitage-coffee-shop' } // What: Place Hermitage Case. Why: A place with no logo and no posted menu lays its hero and About section out without them. How: This measures Hermitage Coffee Shop's page as loaded.
+	{ ideStr : 'place-hermitage', menBoo : false, patStr : '/places/hermitage-coffee-shop' }, // What: Place Hermitage Case. Why: A place with no logo and no posted menu lays its hero and About section out without them. How: This measures Hermitage Coffee Shop's page as loaded.
+
+	{ ideStr : 'place-hickamo', menBoo : false, patStr : '/places/hickamo-country-store-cafe' } // What: Place Hickamo Case. Why: A place with a site of its own lays out a wide logo, its own buttons, and a menu link in place of a full menu. How: This measures Hickamo Country Store Cafe's page as loaded.
 
 
 ];

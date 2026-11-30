@@ -96,6 +96,56 @@
 
 }
 
+.detHerSec--bare { /* What: Detail Hero Section Bare. Why: A place with no photo has nothing for the shade to soften. How: This marks the band so its parts on a phone keep the room a photo strip would otherwise give them. */
+
+
+	isolation : isolate;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Detail Hero Section Bare. Why: With no photo strip above it, the hero's column and logo would touch the bar. How: This applies at 640px wide and below. */
+
+
+	.detHerSec--bare .herInnDiv { /* What: Bare Hero Inner Div. Why: The column needs room above it once no strip sits there. How: This pads its top a heading's tier, the same as its bottom. */
+
+
+		padding-top : var( --tie-ver-003 ); /* Tier Vertical 3 ~= 33.876px */
+
+
+	}
+
+	.detHerSec--bare .herLogIma { /* What: Bare Hero Logo Image. Why: With no strip to overlap, the logo should sit inside the band. How: This drops the pull upward. */
+
+
+		margin-top : 0;
+
+
+	}
+
+
+}
+
+.detHerSec--light { /* What: Detail Hero Section Light. Why: A pale photo, such as a white wall, washes out the words where the usual shade thins over it. How: This marks the band for the heavier shade below. */
+
+
+	isolation : isolate;
+
+
+}
+@media ( min-width : 961px ) { /* What: Wide Detail Hero Section Light. Why: Only beside the words, above 960px wide, does the shade thin over the photo, since narrower screens use an even shade or a strip. How: This applies above 960px wide. */
+
+
+	.detHerSec--light::after { /* What: Heavier Detail Hero Section Shade. Why: The words reach well across a pale photo on a wide screen and still have to read clearly. How: This keeps the main accent solid further across and thins it only to half, literal alphas since no step lands within 10% of 0.85 or 0.5. */
+
+
+		background : linear-gradient( 90deg, var( --acc-mai-col ) 0%, var( --acc-mai-col ) 55%, rgb( from var( --acc-mai-col ) r g b / 0.85 ) 72%, rgb( from var( --acc-mai-col ) r g b / 0.5 ) 100% ); /* Accent Main Color = #12355b */
+
+
+	}
+
+
+}
+
 .herFroIma { /* What: Hero Front Image. Why: The photo of the place should show its sign, the middle of the picture, clear of the words. How: This sets it over the band's right three fifths at the band's full height, cropped to fill, so it's drawn no larger than the band's height needs. */
 
 
@@ -221,6 +271,28 @@
 
 
 		margin-top : calc( var( --ver-rhy-p07 ) * -1rem / 2 ); /* Vertical Rhythm Base Plus 7 ~= -52.162px */
+
+
+	}
+
+
+}
+.herLogIma--wide { /* What: Hero Logo Image Wide. Why: A sign-shaped logo would be cut off by a round badge. How: This sets it at a rhythm step's width at its own shape, with rounded corners. */
+
+
+	border-radius : var( --rad-bor-sma );                /* Radius Border Small ~= 8.304px */
+	height        : auto;
+	width         : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Hero Logo Image Wide. Why: Over the words the full-width sign would push them down the screen. How: This applies at 960px wide and below. */
+
+
+	.herLogIma--wide { /* What: Smaller Hero Logo Image Wide. Why: The sign should lead the words without crowding them. How: This narrows it a rhythm step. */
+
+
+		width : calc( var( --ver-rhy-p09 ) * 1rem ); /* Vertical Rhythm Base Plus 9 ~= 183.074px */
 
 
 	}
@@ -370,7 +442,7 @@
 
 
 }
-@media ( max-width : 480px ) { /* What: Narrowest Hero Actions Div. Why: The two buttons stop fitting side by side on a small phone. How: This applies at 480px wide and below. */
+@media ( max-width : 640px ) { /* What: Phone Hero Actions Div. Why: Two buttons with long words, such as a website button beside a call button, stop fitting side by side on a phone. How: This applies at 640px wide and below. */
 
 
 	.herActDiv { /* What: Stacked Hero Actions Div. Why: Stacked buttons read best at one width. How: This sets them one above the other in a single column across the hero. */
@@ -524,6 +596,14 @@
 	color      : var( --tex-mut-col );                     /* Text Muted Color = #5b6778 */
 	margin-top : calc( var( --tie-ver-004 ) * -1 );        /* Tier Vertical 4 ~= -19.304px */
 	max-width  : var( --tex-wid-bas );                     /* Text Width Base ~= 29.207em */
+
+
+}
+
+.menLinAnc { /* What: Menu Link Anchor. Why: The link to the place's full menu reads as a button as wide as its words. How: This holds it at the column's start rather than stretched across it. */
+
+
+	justify-self : start;
 
 
 }
@@ -840,18 +920,20 @@
 
 /* #region panTitHea */
 
-.panTitHea { /* What: Panel Title Heading. Why: Each panel names itself on a band in the place's main color, like a sign. How: This sets the title in white at Base Plus 2 on the main accent over a stripe of the second accent, its icon, its words, and the place's name in columns laid out by flow, since a bare run of text can't take a named area, the words taking the room between. */
+.panTitHea { /* What: Panel Title Heading. Why: Each panel names itself on a band in the place's main color, like a sign, and on a narrow screen a long place name must wrap or drop below rather than break the title, which grid can't do without fixed tracks. How: This sets the title in white at Base Plus 2 on the main accent over a stripe of the second accent, its icon and words kept to one line, with the place's name in a row that wraps, beside the title while its longest word fits and on a line of its own below it otherwise. */
 
 
-	align-items           : center;
-	background            : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
-	border-bottom         : var( --bor-wid-xla ) solid var( --acc-sec-col ); /* Border Width Extra Large ~= 3.572px, Accent Secondary Color = #f26a4b */
-	color                 : var( --tex-inv-col );                            /* Text Inverse Color = #ffffff */
-	column-gap            : var( --tie-hor-005 );                            /* Tier Horizontal 5, about 6.268px - 11px */
-	display               : grid;
-	font-size             : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
-	grid-template-columns : auto 1fr auto;
-	padding               : var( --tie-ver-004 ) var( --tie-hor-003 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 3, about 19.304px - 33.876px */
+	align-items   : center;
+	background    : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
+	border-bottom : var( --bor-wid-xla ) solid var( --acc-sec-col ); /* Border Width Extra Large ~= 3.572px, Accent Secondary Color = #f26a4b */
+	color         : var( --tex-inv-col );                            /* Text Inverse Color = #ffffff */
+	column-gap    : var( --tie-hor-005 );                            /* Tier Horizontal 5, about 6.268px - 11px */
+	display       : flex;
+	flex-wrap     : wrap;
+	font-size     : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
+	padding       : var( --tie-ver-004 ) var( --tie-hor-003 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 3, about 19.304px - 33.876px */
+	row-gap       : var( --tie-ver-005 );                            /* Tier Vertical 5 = 11px */
+	white-space   : nowrap;
 
 
 }
@@ -866,10 +948,14 @@
 
 }
 
-.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is, as clearly as the title says what it holds. How: This sets it at the title's own size in the second accent's light shade, which tells it apart from the title's white. */
+.panNamSpa { /* What: Panel Name Span. Why: The place's name on the band says whose panel it is, as clearly as the title says what it holds, and a long name has to wrap without pushing the title onto two lines. How: This sets it at the title's own size in the second accent's light shade, taking the room left at the band's end an item's tier from the title, aligned to that end, and wrapping onto more lines where it needs to. */
 
 
-	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+	color       : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+	flex        : 1 1 0;
+	margin-left : var( --tie-hor-004 ); /* Tier Horizontal 4, about 11px - 19.304px */
+	text-align  : end;
+	white-space : normal;
 
 
 }
@@ -1009,6 +1095,15 @@
 /* #endregion houRowDiv */
 
 /* #endregion houLisDes */
+
+.houSouPar { /* What: Hours Source Paragraph. Why: Where the hours came from should be there without drawing the eye. How: This sets it small in the secondary text color. */
+
+
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	font-size : var( --fon-siz-bas ); /* Font Size Base = 11px */
+
+
+}
 
 
 
@@ -1192,6 +1287,28 @@
 
 		height : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
 		width  : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+	}
+
+
+}
+.aboLogIma--wide { /* What: About Logo Image Wide. Why: A sign-shaped logo would be cut off by a round badge. How: This sets it at a rhythm step's width at its own shape, with rounded corners. */
+
+
+	border-radius : var( --rad-bor-sma );                /* Radius Border Small ~= 8.304px */
+	height        : auto;
+	width         : calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.273px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow About Logo Image Wide. Why: The full-width sign squeezes the text on a mid-width screen. How: This applies at 960px wide and below. */
+
+
+	.aboLogIma--wide { /* What: Smaller About Logo Image Wide. Why: The text needs the room. How: This narrows the sign a rhythm step. */
+
+
+		width : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
 
 
 	}

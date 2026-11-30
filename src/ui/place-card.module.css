@@ -130,6 +130,14 @@
 
 
 }
+.carLogIma--wide { /* What: Card Logo Image Wide. Why: A sign-shaped logo would be cut off by a round badge. How: This keeps the badge's height at the logo's own shape, with slightly rounded corners. */
+
+
+	border-radius : var( --rad-bor-xsm ); /* Radius Border Extra Small ~= 3.572px */
+	width         : auto;
+
+
+}
 
 
 /* #region carTitDiv */

@@ -128,16 +128,16 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Hickamo Country Store Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '18718 US-54, Wheatland, MO 65779',
+		addStr : '18718 Highway 54, Wheatland, MO 65779',
 		cheStr : 'high',
 		namStr : 'Hickamo Country Store Cafe',
 		phoStr : '417-282-1271',
 		sluStr : 'hickamo-country-store-cafe',
 		tagArr : [ 'Cafe', 'Breakfast', 'Fried Chicken' ],
 		towStr : 'Wheatland',
-		webStr : 'http://www.hickamo.com/',
+		webStr : 'https://www.hickamo.com/cafe',
 
-		desStr : 'A country store on Highway 54 with a cafe serving breakfast specials, weekday plate lunches, tacos, and fried chicken.'
+		desStr : 'A country store on Highway 54 with a cafe serving breakfast, burgers, tacos, fried chicken, pizza, and ice cream.'
 
 
 	},
