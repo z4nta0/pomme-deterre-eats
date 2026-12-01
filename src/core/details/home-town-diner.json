@@ -519,20 +519,6 @@
 			]
 		}
 	],
-	"notObj": {
-		"rowArr": [
-			{
-				"labStr": "November 25 to December 1",
-				"texStr": "Closed"
-			},
-			{
-				"labStr": "From December 2",
-				"texStr": "Open its regular hours"
-			}
-		],
-		"souStr": "From the diner's Facebook page, posted November 24, 2026.",
-		"titStr": "Thanksgiving break"
-	},
 	"seoStr": "Home Town Diner in Hermitage, MO, near Lake Pomme de Terre: its breakfast and lunch menus and prices, hours, and directions.",
 	"tagStr": "A friendly diner on Highway 54 in Hermitage serving homemade breakfast and lunch, with a fried chicken dinner on Sundays.",
 	"theObj": {
