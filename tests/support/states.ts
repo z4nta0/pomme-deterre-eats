@@ -133,6 +133,8 @@ const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The state-
 	{ heiNum : 844, ideStr : 'place-marva-lous-phone',        patStr : '/places/marva-lous-day-donuts',                  widNum : 390  }, // What: Place Marva-Lous Phone State. Why: The same page stacks its three menus on a phone. How: This opens Marva-Lous Day Donuts' page at the phone size.
 	{ heiNum : 900, ideStr : 'place-memaws-desktop',          patStr : '/places/memaws-shake-shack',                     widNum : 1440 }, // What: Place Memaw's Desktop State. Why: A place whose logo is a square tile sets it with rounded corners. How: This opens Memaw's Shake Shack's page at the desktop size.
 	{ heiNum : 844, ideStr : 'place-memaws-phone',            patStr : '/places/memaws-shake-shack',                     widNum : 390  }, // What: Place Memaw's Phone State. Why: The same page stacks its three long menus on a phone. How: This opens Memaw's Shake Shack's page at the phone size.
+	{ heiNum : 900, ideStr : 'place-mikes-desktop',           patStr : '/places/mikes-pomme-bbq',                        widNum : 1440 }, // What: Place Mike's Desktop State. Why: A place with no set hours says to call ahead in place of its week of hours. How: This opens Mike's Pomme BBQ's page at the desktop size.
+	{ heiNum : 844, ideStr : 'place-mikes-phone',             patStr : '/places/mikes-pomme-bbq',                        widNum : 390  }, // What: Place Mike's Phone State. Why: The same page stacks its menu and Visit panels on a phone. How: This opens Mike's Pomme BBQ's page at the phone size.
 
 	MEN_STA_OBJ, // What: Menu Phone State. Why: The open menu is where the phone shows the bar's page links. How: This is the home page's open menu state.
 

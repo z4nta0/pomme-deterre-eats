@@ -18,6 +18,9 @@ import htdLogUrl from '../assets/places/home-town-diner-logo.svg';              
 import mddFroUrl from '../assets/places/marva-lous-day-donuts-front.webp';                        // What: Marva-Day-Donuts Front URL. Why: Marva-Lous Day Donuts' hero shows its banner of a donut beside its sunflower logo. How: Vite resolves this to the banner's hashed address.
 import mddFrsUrl from '../assets/places/marva-lous-day-donuts-front-small.webp';                  // What: Marva-Day-Donuts Front-Small URL. Why: A narrow screen gets a smaller copy of the banner. How: Vite resolves this to the smaller copy's hashed address.
 import mddLogUrl from '../assets/places/marva-lous-day-donuts-logo.svg';                          // What: Marva-Day-Donuts Logo URL. Why: Marva-Lous Day Donuts' page and card show its sunflower logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import mpbFroUrl from '../assets/places/mikes-pomme-bbq-front.webp';                              // What: Mikes-Pomme-BBQ Front URL. Why: Mike's Pomme BBQ's hero shows its trailer under its awning. How: Vite resolves this to the photo's hashed address.
+import mpbFrsUrl from '../assets/places/mikes-pomme-bbq-front-small.webp';                        // What: Mikes-Pomme-BBQ Front-Small URL. Why: A narrow screen gets a smaller copy of the trailer's photo. How: Vite resolves this to the smaller copy's hashed address.
+import mpbLogUrl from '../assets/places/mikes-pomme-bbq-logo.svg';                                // What: Mikes-Pomme-BBQ Logo URL. Why: Mike's Pomme BBQ's page and card show its round logo of Mike at the grill. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import mssFroUrl from '../assets/places/memaws-shake-shack-front.webp';                           // What: Memaws-Shake-Shack Front URL. Why: Memaw's Shake Shack's hero shows its pink and teal dining room. How: Vite resolves this to the photo's hashed address.
 import mssFrsUrl from '../assets/places/memaws-shake-shack-front-small.webp';                     // What: Memaws-Shake-Shack Front-Small URL. Why: A narrow screen gets a smaller copy of the shack's photo. How: Vite resolves this to the smaller copy's hashed address.
 import mssLogUrl from '../assets/places/memaws-shake-shack-logo.svg';                             // What: Memaws-Shake-Shack Logo URL. Why: Memaw's Shake Shack's page and card show its square tile logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -186,6 +189,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : mssLogUrl,
 		logWidNum : 2048,
 		losUrlStr : mssLogUrl
+
+
+	},
+
+	'mikes-pomme-bbq' : { // What: Mikes-Pomme-BBQ Images. Why: Mike's Pomme BBQ has a photo of its trailer and a round logo of Mike at the grill. How: This holds the photo in two sizes, cut around the trailer, and the logo as a drawing, used at both sizes.
+
+
+		froHeiNum : 717,
+		froUrlStr : mpbFroUrl,
+		froWidNum : 1792,
+		frsUrlStr : mpbFrsUrl,
+		logHeiNum : 2048,
+		logUrlStr : mpbLogUrl,
+		logWidNum : 2048,
+		losUrlStr : mpbLogUrl
 
 
 	}

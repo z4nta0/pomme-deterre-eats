@@ -326,6 +326,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const kinLinStr = [ ...plaRecObj.tagArr, `${ adrObj.locStr }, ${ adrObj.regStr }` ].join( ' · ' );              // What: Kinds Line String. Why: The hero says what kind of place this is and where. How: This joins the place's kinds and its town and state with dots.
 	const plaImaObj = imaLooFun( plaRecObj.sluStr );                                                                // What: Place Images Object. Why: Only some places have a photo and a logo. How: This looks the place's images up by its slug, or is undefined.
 
+	const setHouBoo = plaDetObj.houArr.length > 0;                                   // What: Set Hours Boolean. Why: Some places post no set hours, so their page says to call ahead instead. How: This is true when the place's detail lists any hours.
 	const widLogBoo = ( plaImaObj?.logWidNum ?? 0 ) > ( plaImaObj?.logHeiNum ?? 0 ); // What: Wide Logo Boolean. Why: A logo wider than it's tall, such as a sign, would be cut off by a round badge. How: This is true when the place's logo is wider than its height.
 
 	const mapUrlStr = `https://www.google.com/maps?q=${ encodeURIComponent( `${ plaRecObj.namStr }, ${ adrLinStr }` ) }&output=embed`; // What: Map URL String. Why: The Visit section shows the place on a map. How: This builds the address of Google's embeddable map, searching for the place's name and address.
@@ -355,7 +356,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 		description               : plaDetObj.tagStr,
 		hasMenu                   : plaDetObj.menUrlStr ?? `${ canUrlStr }#menu`, // What: Has Menu. Why: A place's own menu page is its real menu. How: This names that page where the place has one, and the page's Menu section otherwise.
 		name                      : plaRecObj.namStr,
-		openingHoursSpecification : plaDetObj.houArr.filter( ( houRowObj ) => houRowObj.opeStr ).map( ( houRowObj ) => ( { '@type' : 'OpeningHoursSpecification', closes : houRowObj.cloStr, dayOfWeek : houRowObj.dayArr, opens : houRowObj.opeStr } ) ), // What: Opening Hours Specification. Why: The data gives the regular hours the Visit section shows. How: This turns each run of days with a known opening time into one specification, leaving out a run whose opening time isn't known.
+		openingHoursSpecification : setHouBoo ? plaDetObj.houArr.filter( ( houRowObj ) => houRowObj.opeStr ).map( ( houRowObj ) => ( { '@type' : 'OpeningHoursSpecification', closes : houRowObj.cloStr, dayOfWeek : houRowObj.dayArr, opens : houRowObj.opeStr } ) ) : undefined, // What: Opening Hours Specification. Why: The data gives the regular hours the Visit section shows. How: This turns each run of days with a known opening time into one specification, leaving out a run whose opening time isn't known, and leaves the hours out for a place with no set hours.
 		sameAs                    : plaDetObj.facStr ? [ plaDetObj.facStr ] : undefined, // What: Same As. Why: The place's Facebook page is the same business elsewhere. How: This lists it when the place has one, and is left out otherwise.
 		servesCuisine             : plaRecObj.tagArr,
 		telephone                 : plaRecObj.phoStr ? `+1-${ plaRecObj.phoStr }` : undefined,                                                                                                                       // What: Telephone. Why: The data gives the number the page shows. How: This adds the country code when the place has a number, and is left out otherwise.
@@ -457,7 +458,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 							<li>{ adrLinStr }</li>{ /* What: Hero Address Item Element. Why: A visitor needs to know where the place is. How: This shows the address on one line. */ }
 
-							<li>Open { houSumStr }</li>{ /* What: Hero Hours Item Element. Why: A visitor checks when the place is open before anything else. How: This shows each run of days with its times on one line. */ }
+							<li>{ setHouBoo ? `Open ${ houSumStr }` : 'Hours vary, so call ahead' }</li>{ /* What: Hero Hours Item Element. Why: A visitor checks when the place is open before anything else. How: This shows each run of days with its times on one line, or, for a place with no set hours, says to call ahead. */ }
 
 							{ plaRecObj.phoStr && ( // What: Phone Item Check. Why: Only a place with a phone number can be called. How: This renders the number when the place has one.
 
@@ -765,38 +766,44 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						<div className={ cssModObj.panBodDiv }>{ /* What: Panel Body Div Element. Why: The panel's content sits under its band. How: This stacks the week's hours above any notice. */ }
 
 
-							<dl className={ cssModObj.houLisDes }>{ /* What: Hours List Description Element. Why: Hours pair days with times. How: This lists each day of the week beside its times, marking today's. */ }
+							{ setHouBoo && ( // What: Set Hours Check. Why: A place with no set hours has no week to list. How: This renders the week's hours only when the place has some.
 
 
-								{ weeRowArr.map( ( weeRowObj ) => ( // What: Week Row Map. Why: Each day of the week gets a row. How: This renders one row per day, Monday first.
+								<dl className={ cssModObj.houLisDes }>{ /* What: Hours List Description Element. Why: Hours pair days with times. How: This lists each day of the week beside its times, marking today's. */ }
 
 
-									<div
-										key={ weeRowObj.dayStr }
-
-										className={ cssModObj.houRowDiv }
-
-										data-hours-row-closed={ weeRowObj.timStr === 'Closed' || undefined } // What: Hours Row Closed Flag. Why: A closed day reads quieter than an open one. How: This marks the row while the place is closed that day, and is left off otherwise.
-										data-hours-row-today={ weeRowObj.dayStr === todNamStr || undefined } // What: Hours Row Today Flag. Why: Today's hours are the ones a visitor wants first. How: This marks the row for the visitor's own day of the week, and is left off the others.
-									>{ /* What: Hours Row Div Element. Why: A day and its times read as one line. How: This sets the day on the left and the times on the right, tinted on today's row. */ }
+									{ weeRowArr.map( ( weeRowObj ) => ( // What: Week Row Map. Why: Each day of the week gets a row. How: This renders one row per day, Monday first.
 
 
-										<dt className={ cssModObj.houDayTer }>{ weeRowObj.dayStr }{ weeRowObj.dayStr === todNamStr && <span className={ cssModObj.houTodSpa }>Today</span> }</dt>{ /* What: Hours Day Term Element. Why: The row says which day it covers. How: This shows the day in bold, with a small "Today" tag on the visitor's own day. */ }
+										<div
+											key={ weeRowObj.dayStr }
 
-										<dd className={ cssModObj.houTimDet }>{ weeRowObj.timStr }</dd>{ /* What: Hours Time Details Element. Why: The row says when the place is open that day. How: This shows the day's times, or "Closed". */ }
+											className={ cssModObj.houRowDiv }
 
-
-									</div>
-
-
-								))}
-
-
-							</dl>
+											data-hours-row-closed={ weeRowObj.timStr === 'Closed' || undefined } // What: Hours Row Closed Flag. Why: A closed day reads quieter than an open one. How: This marks the row while the place is closed that day, and is left off otherwise.
+											data-hours-row-today={ weeRowObj.dayStr === todNamStr || undefined } // What: Hours Row Today Flag. Why: Today's hours are the ones a visitor wants first. How: This marks the row for the visitor's own day of the week, and is left off the others.
+										>{ /* What: Hours Row Div Element. Why: A day and its times read as one line. How: This sets the day on the left and the times on the right, tinted on today's row. */ }
 
 
+											<dt className={ cssModObj.houDayTer }>{ weeRowObj.dayStr }{ weeRowObj.dayStr === todNamStr && <span className={ cssModObj.houTodSpa }>Today</span> }</dt>{ /* What: Hours Day Term Element. Why: The row says which day it covers. How: This shows the day in bold, with a small "Today" tag on the visitor's own day. */ }
 
-							{ plaDetObj.houStr && <p className={ cssModObj.houSouPar }>{ plaDetObj.houStr }</p> }{ /* What: Hours Source Paragraph Element. Why: Hours copied from a place's own site should say where they came from, since the place may change them first. How: This shows the place's source line under the week's hours when it has one. */ }
+											<dd className={ cssModObj.houTimDet }>{ weeRowObj.timStr }</dd>{ /* What: Hours Time Details Element. Why: The row says when the place is open that day. How: This shows the day's times, or "Closed". */ }
+
+
+										</div>
+
+
+									))}
+
+
+								</dl>
+
+
+							) }
+
+
+
+							{ plaDetObj.houStr && <p className={` ${ cssModObj.houSouPar }   ${ setHouBoo ? '' : cssModObj.houSouParAlone } `}>{ plaDetObj.houStr }</p> }{ /* What: Hours Source Paragraph Element. Why: Hours copied from a place's own site should say where they came from, since the place may change them first. How: This shows the place's source line under the week's hours when it has one, or alone, saying to call ahead, for a place with no set hours. */ }
 
 
 
