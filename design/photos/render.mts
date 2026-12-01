@@ -16,15 +16,16 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
  * render.mts = Place Photo Renderer
  *
  * @summary
- * Rebuilds the photos and logos the places' pages show from the originals in
+ * Rebuilds the photos the places' pages show from the originals in
  * this folder, one folder per place, which git ignores since they're large.
  * Each row of PHO_REC_ARR names an original, where its copy goes under
  * src/assets/places, and the size the copy is cut to: the original is
  * cropped to that shape, across its middle and as far down as the row says,
  * scaled down to that size, three times the largest size the site shows it
  * at and never larger than the original, and encoded as WebP at 0.85
- * quality. The originals are JPEGs,
- * logos included, so each is encoded as a photograph. Run it with npm run
+ * quality. The originals are JPEGs, so each is encoded as a photograph,
+ * while the places' logos are drawings, used as SVG files without this
+ * script. Run it with npm run
  * photos whenever a photo is added or replaced, or a display size changes; a
  * row whose original isn't on this machine is skipped with a message, since
  * its copy is already in the repo.
@@ -101,30 +102,6 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: 254 Cafe Logo Row. Why: 254 Cafe's hero and About section show its round logo. How: This cuts the logo to a square at three times its largest shown width of about 242px.
-
-
-		focNum : 0.5,
-		heiNum : 726,
-		outStr : '254-cafe-logo.webp',
-		souStr : '254-cafe/254 Cafe Logo.jpg',
-		widNum : 726
-
-
-	},
-
-	{ // What: 254 Cafe Logo Small Row. Why: 254 Cafe's card shows its logo as a small badge, which shouldn't download the page's copy. How: This cuts the logo to a square at three times the badge's width of about 59px.
-
-
-		focNum : 0.5,
-		heiNum : 178,
-		outStr : '254-cafe-logo-small.webp',
-		souStr : '254-cafe/254 Cafe Logo.jpg',
-		widNum : 178
-
-
-	},
-
 	{ // What: Hermitage Coffee Shop Front Row. Why: Hermitage Coffee Shop has no photo of its front, so its hero shows its dining room. How: This cuts the upright photo to a shape ten wide by seven tall at the upscaled original's full width, set low enough to keep the tables and the counter's stools.
 
 
@@ -173,30 +150,6 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Hickamo Logo Row. Why: Hickamo Country Store Cafe's hero and About section show its wide sign-shaped logo. How: This keeps the logo at its own 430x220 size, smaller than three times its largest shown width, so it's never enlarged.
-
-
-		focNum : 0.5,
-		heiNum : 220,
-		outStr : 'hickamo-country-store-cafe-logo.webp',
-		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Logo.png',
-		widNum : 430
-
-
-	},
-
-	{ // What: Hickamo Logo Small Row. Why: The cafe's card shows its logo at about 59px tall, which shouldn't download the page's copy. How: This cuts the logo at three times that size, keeping its shape.
-
-
-		focNum : 0.5,
-		heiNum : 178,
-		outStr : 'hickamo-country-store-cafe-logo-small.webp',
-		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Logo.png',
-		widNum : 348
-
-
-	},
-
 	{ // What: Hickory Ridge Front Row. Why: Hickory Ridge's hero fills its band with an aerial view of the resort on its point. How: This keeps the user's upscaled photo whole at 2,048px wide, since the upscale adds no detail past that and the full width came to 836,742 bytes.
 
 
@@ -221,30 +174,6 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Hickory Ridge Logo Row. Why: Hickory Ridge's hero and About section show its round logo. How: This cuts the logo to a square at three times its largest shown width of about 242px.
-
-
-		focNum : 0.5,
-		heiNum : 726,
-		outStr : 'hickory-ridge-hwy-83-resort-and-marina-logo.webp',
-		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Logo.jpg',
-		widNum : 726
-
-
-	},
-
-	{ // What: Hickory Ridge Logo Small Row. Why: The resort's card shows its logo as a small badge, which shouldn't download the page's copy. How: This cuts the logo to a square at three times the badge's width of about 59px.
-
-
-		focNum : 0.5,
-		heiNum : 178,
-		outStr : 'hickory-ridge-hwy-83-resort-and-marina-logo-small.webp',
-		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Logo.jpg',
-		widNum : 178
-
-
-	},
-
 	{ // What: Home Town Diner Front Row. Why: Home Town Diner's hero fills its band with the diner's front and its sign. How: This keeps the user's upscaled photo, whose license plates are made up, at 2,048px wide.
 
 
@@ -264,6 +193,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 956,
 		outStr : 'home-town-diner-front-small.webp',
 		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Marva-Lous Day Donuts Front Row. Why: Marva-Lous Day Donuts' hero fills its band with its Facebook banner, a donut beside its sunflower logo. How: This keeps the user's upscaled copy, mirrored and without its opening notice, whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 779,
+		outStr : 'marva-lous-day-donuts-front.webp',
+		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Banner Flipped Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Marva-Lous Day Donuts Front Small Row. Why: A phone shouldn't download the full-width banner. How: This keeps the whole banner at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 487,
+		outStr : 'marva-lous-day-donuts-front-small.webp',
+		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Banner Flipped Upscaled.jpg',
 		widNum : 1280
 
 

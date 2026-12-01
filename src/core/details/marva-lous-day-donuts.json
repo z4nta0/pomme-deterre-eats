@@ -1,0 +1,499 @@
+{
+	"aboArr": [
+		"Marva-Lous Day Donuts is a locally and veteran-owned donut shop on Highway 54 in Hermitage, open since 2025. It makes its donuts fresh, from classic yeast-raised and cake donuts to bear claws, fritters, and its apple spice Pine Cone, with kolaches and Cajun pies alongside.",
+		"Its drinks run from drip coffee, cold brews, and lattes to smoothies and Lotus energy drinks, made to order, and it takes online and call-in orders."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "23503 US Hwy 54"
+	},
+	"cheStr": "November 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61572518097087",
+	"froStr": "The shop's banner: a glazed donut with chocolate drizzle beside its sunflower logo on sky blue",
+	"houArr": [
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Monday",
+				"Thursday",
+				"Friday"
+			],
+			"labStr": "Monday, Thursday, and Friday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 3 pm"
+		},
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Saturday",
+				"Sunday"
+			],
+			"labStr": "Saturday and Sunday",
+			"opeStr": "08:00",
+			"timStr": "8 am to 3 pm"
+		}
+	],
+	"houStr": "The summer hours from the shop's menu, from April 23. They may change with the season, so call ahead to check.",
+	"menArr": [
+		{
+			"namStr": "Donuts",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Yeast raised, with various toppings or sprinkles.",
+							"namStr": "Classic Donuts",
+							"priStr": "$1.89"
+						},
+						{
+							"desStr": "Glazed or cinnamon sugar, about a dozen per cup. A best seller.",
+							"namStr": "Donut Holes",
+							"priStr": "$3.49"
+						},
+						{
+							"namStr": "Cake Donuts",
+							"priStr": "$1.89"
+						},
+						{
+							"namStr": "Twists",
+							"priStr": "$2.49"
+						},
+						{
+							"desStr": "$5.79 more to fill.",
+							"namStr": "Long John",
+							"priStr": "$2.49"
+						},
+						{
+							"desStr": "Saturdays only.",
+							"namStr": "Maple Bacon Bar",
+							"priStr": "$3.49"
+						},
+						{
+							"namStr": "Cinnamon Roll",
+							"priStr": "$3.49"
+						},
+						{
+							"desStr": "An apple spice cinnamon roll. A best seller.",
+							"namStr": "Pine Cone",
+							"priStr": "$3.99"
+						},
+						{
+							"desStr": "Popular flavors: apple, blueberry cream, and brown sugar pecan.",
+							"namStr": "Bear Claws",
+							"priStr": "$3.49"
+						}
+					],
+					"namStr": "Fresh donuts"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Rotating flavors, so ask about today's. A best seller.",
+							"namStr": "Apple and Blueberry Fritters",
+							"priStr": "$3.49"
+						}
+					],
+					"namStr": "Classic fritters"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Bavarian Cream"
+						},
+						{
+							"namStr": "Chocolate Bavarian Cream"
+						},
+						{
+							"namStr": "Strawberry"
+						},
+						{
+							"namStr": "Lemon"
+						},
+						{
+							"namStr": "Raspberry"
+						},
+						{
+							"namStr": "Key Lime"
+						},
+						{
+							"namStr": "Apple Turnover"
+						},
+						{
+							"namStr": "Cream Cheese"
+						},
+						{
+							"namStr": "Holland White Cream"
+						}
+					],
+					"namStr": "Fillings"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1 Dozen Classics",
+							"priStr": "$20.99"
+						},
+						{
+							"namStr": "1 Dozen Fancies",
+							"priStr": "$37.99"
+						},
+						{
+							"namStr": "1/2 Dozen Classics",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "1/2 Dozen Fancies",
+							"priStr": "$18.99"
+						}
+					],
+					"namStr": "By the box"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Jalapeño and cheddar, or cheddar.",
+							"namStr": "Kolache Sausage Rolls",
+							"priStr": "$3.99"
+						},
+						{
+							"desStr": "Ham and cheese, with or without jalapeño.",
+							"namStr": "Cajun Pies",
+							"priStr": "$3.99"
+						}
+					],
+					"namStr": "Kolaches and Cajun pies"
+				}
+			]
+		},
+		{
+			"namStr": "Lotus Energy",
+			"notStr": "Made with Lotus energy tea, low carb and low sugar. Every drink comes in 16 or 24 ounces.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Strawberry and peach with White Lotus Energy, topped with club soda.",
+							"namStr": "Berry Peachy",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Blackberry and blue raspberry with Pink Lotus Energy and a lemon wedge.",
+							"namStr": "Royal Flush",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Pineapple and vanilla with Purple Lotus Energy, topped with club soda. A best seller.",
+							"namStr": "Honey Bee",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Coconut, lime, and Blue Lotus Energy with club soda and a splash of coconut milk.",
+							"namStr": "The Lime in the Coconut",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Coconut, lime, and Blue Lotus Energy with club soda and a splash of coconut milk.",
+							"namStr": "Sour Gummy",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "White Lotus, strawberry, and rose with creamy coconut milk.",
+							"namStr": "Blushing Rose",
+							"priStr": "$6.75 / $8.50"
+						},
+						{
+							"desStr": "White Lotus with two extra shots, whip, and hints of watermelon and cucumber, with soda water or lemonade. A best seller.",
+							"namStr": "Our Fave",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Sugar-free raspberry and mango with skinny White Lotus.",
+							"namStr": "Skinny Lotus",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Desert pear, lime, and Lotus.",
+							"namStr": "Immunity Boost Lotus",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "White Lotus with two extra shots, whip, and hints of watermelon and cucumber, blended.",
+							"namStr": "Lotus Energy Whips (Blended)",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Lavender, vanilla, and White Lotus with a splash of cream and club soda. A best seller.",
+							"namStr": "Lavender Haze",
+							"priStr": "$6.75 / $7.50"
+						},
+						{
+							"desStr": "Lotus Energy and cherry with Lotus cream.",
+							"namStr": "Cherry Blossom",
+							"priStr": "$6.75 / $7.50"
+						}
+					],
+					"namStr": "Lotus Energy drinks"
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Additional flavor",
+							"priStr": "$1.00"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "Pick a color, from white, pink, purple, blue, gold, or sugar-free, and flavors such as cherry, lavender, mango, or salted caramel.",
+							"namStr": "Your Own Lotus Drink"
+						}
+					],
+					"namStr": "Make it your own"
+				}
+			]
+		},
+		{
+			"namStr": "Coffee and drinks",
+			"notStr": "Happy hour runs 2 to 3 pm every day, with 15% off drinks made to order, not canned or bottled ones.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "House Blend",
+							"priStr": "$2.29 / $3.09"
+						}
+					],
+					"namStr": "Drip coffee",
+					"notStr": "12 or 20 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Original",
+							"priStr": "$5.85 / $7.00"
+						},
+						{
+							"namStr": "French Vanilla",
+							"priStr": "$5.85 / $7.00"
+						},
+						{
+							"namStr": "Caramel",
+							"priStr": "$5.85 / $7.00"
+						},
+						{
+							"namStr": "Mocha",
+							"priStr": "$5.85 / $7.00"
+						}
+					],
+					"namStr": "Cold brews",
+					"notStr": "12 or 20 ounces."
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Hot, 12 or 20 ounces",
+							"priStr": "$5.50 / $6.45"
+						},
+						{
+							"namStr": "Iced, 16 or 24 ounces",
+							"priStr": "$6.25 / $7.25"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Vanilla"
+						},
+						{
+							"namStr": "Mocha"
+						},
+						{
+							"namStr": "Chai"
+						},
+						{
+							"namStr": "Matcha"
+						}
+					],
+					"namStr": "Lattes"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Vanilla",
+							"priStr": "$6.00 / $7.65"
+						},
+						{
+							"namStr": "Caramel",
+							"priStr": "$6.00 / $7.65"
+						},
+						{
+							"namStr": "Mocha",
+							"priStr": "$6.00 / $7.65"
+						},
+						{
+							"namStr": "Mocha Chip",
+							"priStr": "$6.00 / $7.65"
+						}
+					],
+					"namStr": "Frappes",
+					"notStr": "12 or 20 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Traditional",
+							"priStr": "$3.75 / $4.75"
+						},
+						{
+							"namStr": "Peanut Butter Cup",
+							"priStr": "$3.75 / $4.75"
+						},
+						{
+							"namStr": "Mexican",
+							"priStr": "$3.75 / $4.75"
+						}
+					],
+					"namStr": "Hot chocolate",
+					"notStr": "12 or 20 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Strawberry",
+							"priStr": "$6.25 / $7.89"
+						},
+						{
+							"namStr": "Strawberry Banana",
+							"priStr": "$6.25 / $7.89"
+						},
+						{
+							"namStr": "Peach",
+							"priStr": "$6.25 / $7.89"
+						},
+						{
+							"namStr": "Tropical",
+							"priStr": "$6.25 / $7.89"
+						},
+						{
+							"namStr": "Piña Colada",
+							"priStr": "$6.25 / $7.89"
+						}
+					],
+					"namStr": "Smoothies",
+					"notStr": "16 or 24 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Regular",
+							"priStr": "$2.99 / $3.50"
+						},
+						{
+							"namStr": "Fizzy",
+							"priStr": "$2.99 / $3.50"
+						},
+						{
+							"namStr": "Frozen",
+							"priStr": "$2.99 / $3.50"
+						}
+					],
+					"namStr": "Lemonade",
+					"notStr": "16 or 24 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cola",
+							"priStr": "$2.79 / $3.49"
+						},
+						{
+							"namStr": "Grape",
+							"priStr": "$2.79 / $3.49"
+						},
+						{
+							"namStr": "Root Beer",
+							"priStr": "$2.79 / $3.49"
+						}
+					],
+					"namStr": "Old-fashioned sodas",
+					"notStr": "16 or 24 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "16 or 24 ounces.",
+							"namStr": "Horchata",
+							"priStr": "$4.50 / $5.50"
+						},
+						{
+							"desStr": "Black or mango, 16 or 24 ounces.",
+							"namStr": "KC Roasterie Iced Tea",
+							"priStr": "$3.15 / $3.75"
+						},
+						{
+							"desStr": "Orange or apple, 16 ounces.",
+							"namStr": "Juice",
+							"priStr": "$2.99"
+						},
+						{
+							"desStr": "A 16-ounce can, in rotating flavors.",
+							"namStr": "Kombucha",
+							"priStr": "$4.25"
+						},
+						{
+							"desStr": "Coke, Diet Coke, Sprite, Dr Pepper, or Diet Dr Pepper.",
+							"namStr": "20-Ounce Bottles",
+							"priStr": "$2.79"
+						}
+					],
+					"namStr": "More to drink"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Whipped Cream",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Cold Foam",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Chocolate Sauce",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "White Chocolate Sauce",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Oat, Almond, or Coconut Milk",
+							"priStr": "$1.00"
+						},
+						{
+							"namStr": "Half and Half or Heavy Cream",
+							"priStr": "$1.00"
+						}
+					],
+					"namStr": "Extras"
+				}
+			]
+		}
+	],
+	"seoStr": "Marva-Lous Day Donuts in Hermitage, MO, near Lake Pomme de Terre: its donut and coffee menus, prices, hours, and directions.",
+	"tagStr": "A veteran-owned donut shop on Highway 54 in Hermitage, with fresh donuts, kolaches, coffee, and Lotus energy drinks.",
+	"theObj": {
+		"--acc-hov-col": "#132545",
+		"--acc-lig-col": "#cfe3f4",
+		"--acc-mai-col": "#1c3561",
+		"--acc-sec-col": "#d0283a",
+		"--acc-tin-col": "#e8f2fb",
+		"--acs-dar-col": "#b81d30",
+		"--acs-lig-col": "#ff737e",
+		"--acs-tin-col": "#fdeaec",
+		"--bac-inr-col": "#294777",
+		"--bac-inv-col": "#0f1d36",
+		"--tex-inm-col": "#cad6e8"
+	},
+	"titStr": "Marva-Lous Day Donuts in Hermitage, MO | Hours & Menu"
+}

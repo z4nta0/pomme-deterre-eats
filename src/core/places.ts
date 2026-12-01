@@ -176,49 +176,19 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Latte Da Coffee Co Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '19040 4th Ave, Wheatland, MO 65779',
-		cheStr : 'low',
-		namStr : 'Latte-Da Coffee Co',
-		phoStr : '417-912-5717',
-		sluStr : 'latte-da-coffee-co',
-		tagArr : [ 'Coffee' ],
-		towStr : 'Wheatland',
-		webStr : 'https://www.facebook.com/people/Latte-Da-Coffee-Co/61558483534459/',
-
-		desStr : 'A drink shop in Wheatland that also brings its drinks to events.'
-
-
-	},
-
-	{ // What: Luckys Restaurant And Sports Bar Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : 'State Highway 64B, Pittsburg, MO 65724',
-		cheStr : 'maybe-closed',
-		namStr : "Lucky's Restaurant & Sports Bar",
-		phoStr : '417-852-1414',
-		sluStr : 'luckys-restaurant-and-sports-bar',
-		tagArr : [ 'Bar & Grill', 'Sports Bar' ],
-		towStr : 'Pittsburg',
-
-		desStr : 'A restaurant and sports bar on Highway 64B near the state park.'
-
-
-	},
-
 	{ // What: Marva Lous Day Donuts Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		cheStr : 'low',
-		namStr : 'Marva-lous Day Donuts',
+		addStr : '23503 US Hwy 54, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : 'Marva-Lous Day Donuts',
+		phoStr : '417-718-6930',
 		sluStr : 'marva-lous-day-donuts',
-		tagArr : [ 'Donuts' ],
+		tagArr : [ 'Donuts', 'Coffee' ],
 		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/profile.php?id=61572518097087',
 
-		desStr : 'A donut shop in Hermitage.'
+		desStr : 'A veteran-owned donut shop on Highway 54 with fresh donuts, fritters, kolaches, coffee, and Lotus energy drinks.'
 
 
 	},

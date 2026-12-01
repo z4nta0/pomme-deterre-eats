@@ -162,6 +162,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Marva-Lous Head Row. Why: Each place's page is indexed with its own title. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/marva-lous-day-donuts`,
+		linStr : null,
+		patStr : '/places/marva-lous-day-donuts',
+		titStr : 'Marva-Lous Day Donuts in Hermitage, MO | Hours & Menu'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -200,7 +211,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/latte-da-coffee-co',
+		patStr : '/places/memaws-shake-shack',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

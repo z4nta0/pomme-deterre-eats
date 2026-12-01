@@ -8,19 +8,19 @@ import hcsFrsUrl from '../assets/places/hermitage-coffee-shop-front-small.webp';
 import hcsLogUrl from '../assets/places/hermitage-coffee-shop-logo.svg';                          // What: Hermitage-Coffee-Shop Logo URL. Why: Hermitage Coffee Shop's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
 import hicFroUrl from '../assets/places/hickamo-country-store-cafe-front.webp';                   // What: Hickamo Front URL. Why: Hickamo Country Store Cafe's hero shows the store's painted sign over its tables. How: Vite resolves this to the photo's hashed address.
 import hicFrsUrl from '../assets/places/hickamo-country-store-cafe-front-small.webp';             // What: Hickamo Front-Small URL. Why: A narrow screen gets a smaller copy of Hickamo's photo. How: Vite resolves this to the smaller copy's hashed address.
-import hicLogUrl from '../assets/places/hickamo-country-store-cafe-logo.webp';                    // What: Hickamo Logo URL. Why: Hickamo Country Store Cafe's page shows its sign-shaped logo. How: Vite resolves this to the logo's hashed address.
-import hicLosUrl from '../assets/places/hickamo-country-store-cafe-logo-small.webp';              // What: Hickamo Logo-Small URL. Why: The cafe's card shows its logo far smaller than its page does. How: Vite resolves this to the smaller copy's hashed address.
+import hicLogUrl from '../assets/places/hickamo-country-store-cafe-logo.svg';                     // What: Hickamo Logo URL. Why: Hickamo Country Store Cafe's page and card show its sign-shaped logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import hirFroUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front.webp';       // What: Hickory-Ridge Front URL. Why: Hickory Ridge's hero shows the resort from the air. How: Vite resolves this to the photo's hashed address.
 import hirFrsUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front-small.webp'; // What: Hickory-Ridge Front-Small URL. Why: A narrow screen gets a smaller copy of Hickory Ridge's photo. How: Vite resolves this to the smaller copy's hashed address.
-import hirLogUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo.webp';        // What: Hickory-Ridge Logo URL. Why: Hickory Ridge's page shows its round logo. How: Vite resolves this to the logo's hashed address.
-import hirLosUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo-small.webp';  // What: Hickory-Ridge Logo-Small URL. Why: The resort's card shows its logo far smaller than its page does. How: Vite resolves this to the smaller copy's hashed address.
+import hirLogUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo.svg';         // What: Hickory-Ridge Logo URL. Why: Hickory Ridge's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import htdFroUrl from '../assets/places/home-town-diner-front.webp';                              // What: Home-Town-Diner Front URL. Why: Home Town Diner's hero shows the diner's front. How: Vite resolves this to the photo's hashed address.
 import htdFrsUrl from '../assets/places/home-town-diner-front-small.webp';                        // What: Home-Town-Diner Front-Small URL. Why: A narrow screen gets a smaller copy of the diner's photo. How: Vite resolves this to the smaller copy's hashed address.
 import htdLogUrl from '../assets/places/home-town-diner-logo.svg';                                // What: Home-Town-Diner Logo URL. Why: Home Town Diner's page shows the round badge made for the guide. How: Vite resolves this to the badge's hashed address, which the card shows too, since a drawing stays sharp at any size.
+import mddFroUrl from '../assets/places/marva-lous-day-donuts-front.webp';                        // What: Marva-Day-Donuts Front URL. Why: Marva-Lous Day Donuts' hero shows its banner of a donut beside its sunflower logo. How: Vite resolves this to the banner's hashed address.
+import mddFrsUrl from '../assets/places/marva-lous-day-donuts-front-small.webp';                  // What: Marva-Day-Donuts Front-Small URL. Why: A narrow screen gets a smaller copy of the banner. How: Vite resolves this to the smaller copy's hashed address.
+import mddLogUrl from '../assets/places/marva-lous-day-donuts-logo.svg';                          // What: Marva-Day-Donuts Logo URL. Why: Marva-Lous Day Donuts' page and card show its sunflower logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                     // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                               // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
-import tffLogUrl from '../assets/places/254-cafe-logo.webp';                                      // What: Two-Five-Four Logo URL. Why: 254 Cafe's page shows its logo. How: Vite resolves this to the logo's hashed address.
-import tffLosUrl from '../assets/places/254-cafe-logo-small.webp';                                // What: Two-Five-Four Logo-Small URL. Why: 254 Cafe's card shows its logo far smaller than its page does. How: Vite resolves this to the smaller copy's hashed address.
+import tffLogUrl from '../assets/places/254-cafe-logo.svg';                                       // What: Two-Five-Four Logo URL. Why: 254 Cafe's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 
 // #endregion Imports
 
@@ -82,10 +82,10 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		froUrlStr : tffFroUrl,
 		froWidNum : 2386,
 		frsUrlStr : tffFrsUrl,
-		logHeiNum : 726,
+		logHeiNum : 2048,
 		logUrlStr : tffLogUrl,
-		logWidNum : 726,
-		losUrlStr : tffLosUrl
+		logWidNum : 2048,
+		losUrlStr : tffLogUrl
 
 
 	},
@@ -116,10 +116,10 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		froUrlStr : hicFroUrl,
 		froWidNum : 2514,
 		frsUrlStr : hicFrsUrl,
-		logHeiNum : 220,
+		logHeiNum : 1472,
 		logUrlStr : hicLogUrl,
-		logWidNum : 430,
-		losUrlStr : hicLosUrl
+		logWidNum : 2878,
+		losUrlStr : hicLogUrl
 
 
 	},
@@ -131,10 +131,10 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		froUrlStr : hirFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : hirFrsUrl,
-		logHeiNum : 726,
+		logHeiNum : 1946,
 		logUrlStr : hirLogUrl,
-		logWidNum : 726,
-		losUrlStr : hirLosUrl
+		logWidNum : 1946,
+		losUrlStr : hirLogUrl
 
 
 	},
@@ -151,6 +151,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : htdLogUrl,
 		logWidNum : 1750,
 		losUrlStr : htdLogUrl
+
+
+	},
+
+	'marva-lous-day-donuts' : { // What: Marva-Day-Donuts Images. Why: Marva-Lous Day Donuts has a banner of a donut beside its sunflower logo, and the logo itself. How: This holds the banner in two sizes and the logo as a drawing, used at both sizes.
+
+
+		froHeiNum : 779,
+		froUrlStr : mddFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : mddFrsUrl,
+		logHeiNum : 1024,
+		logUrlStr : mddLogUrl,
+		logWidNum : 1024,
+		losUrlStr : mddLogUrl
 
 
 	}
