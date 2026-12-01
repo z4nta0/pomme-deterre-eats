@@ -196,15 +196,16 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Memaws Shake Shack Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '24145 MO-254, Hermitage, MO 65668',
-		cheStr : 'medium',
+		addStr : '24145 State Hwy 254, Hermitage, MO 65668',
+		cheStr : 'high',
 		namStr : "Memaw's Shake Shack",
 		phoStr : '417-745-0053',
 		sluStr : 'memaws-shake-shack',
 		tagArr : [ 'Burgers', 'Ice Cream' ],
 		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/profile.php?id=100057264617282',
 
-		desStr : 'A roadside stop on Highway 254 for burgers, shakes, and ice cream treats.'
+		desStr : 'A retro roadside diner on Highway 254 with burgers, chili dogs, fish baskets, and soft serve shakes and concretes.'
 
 
 	},

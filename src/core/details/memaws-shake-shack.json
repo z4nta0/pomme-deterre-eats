@@ -1,0 +1,598 @@
+{
+	"aboArr": [
+		"Memaw's Shake Shack is a retro roadside diner on Highway 254 in Hermitage, with pink walls lined with records and teal chairs, which calls itself a lifelong dream come true. It serves burgers, hot dogs and chili, baskets of chicken, fish, and shrimp, and its own specials piled high on tater tots and mac and cheese.",
+		"Its soft serve comes in cones, cups, and dipped cones, or as shakes, malts, sundaes, and concretes, alongside snow cones and dirty sodas. It doesn't take bills over $20."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "24145 State Hwy 254"
+	},
+	"cheStr": "November 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=100057264617282",
+	"froStr": "Memaw's dining room: pink walls lined with records, teal stools at the counter, and a checked floor",
+	"houArr": [
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Thursday"
+			],
+			"labStr": "Sunday, Monday, and Thursday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 3 pm"
+		},
+		{
+			"cloStr": "19:00",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 7 pm"
+		}
+	],
+	"houStr": "Hours from the shack's Facebook page, from November 1. The grill closes 15 minutes before closing time.",
+	"menArr": [
+		{
+			"namStr": "Burgers and more",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Make it a double",
+							"priStr": "$3.00"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Hamburger",
+							"priStr": "$7.49"
+						},
+						{
+							"namStr": "Cheeseburger",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Bacon Burger",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Bacon Cheeseburger",
+							"priStr": "$9.59"
+						},
+						{
+							"namStr": "Chili Cheeseburger",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Western Burger",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Patty Melt",
+							"priStr": "$9.99"
+						}
+					],
+					"namStr": "Burgers",
+					"notStr": "With your choice of lettuce, tomato, onion, and pickles."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Reuben Sandwich",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Pork Tenderloin Sandwich",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "BLT",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Hot Ham and Cheese",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Grilled Cheese",
+							"priStr": "$5.49"
+						}
+					],
+					"namStr": "Sandwiches"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Grilled or breaded.",
+							"namStr": "Chicken Sandwich",
+							"priStr": "$8.99"
+						},
+						{
+							"desStr": "Comes with one sauce.",
+							"extArr": [
+								{
+									"namStr": "2 piece",
+									"priStr": "$9.99"
+								},
+								{
+									"namStr": "3 piece",
+									"priStr": "$12.99"
+								}
+							],
+							"namStr": "Chicken Tender Basket"
+						},
+						{
+							"namStr": "Bacon Chicken Ranch Wrap",
+							"priStr": "$9.99"
+						}
+					],
+					"namStr": "Chicken"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Fish Sandwich",
+							"priStr": "$8.49"
+						},
+						{
+							"namStr": "Fish Basket and Fries",
+							"priStr": "$12.49"
+						},
+						{
+							"namStr": "Shrimp Basket (5 Pieces)",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "One piece of fish, three shrimp, three hushpuppies, and French fries.",
+							"namStr": "Fisherman's Platter",
+							"priStr": "$13.99"
+						}
+					],
+					"namStr": "Fish"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Fried Cheese Curds",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Fried Pickles",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Pretzel Bites",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Fried Okra",
+							"priStr": "$7.99"
+						}
+					],
+					"namStr": "Appetizers"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Homemade French Fries",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Tater Tots",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Chips",
+							"priStr": "$1.25"
+						}
+					],
+					"namStr": "Regular sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Homemade Onion Rings",
+							"priStr": "$4.49"
+						},
+						{
+							"namStr": "Homemade Mushrooms",
+							"priStr": "$4.49"
+						},
+						{
+							"namStr": "Cottage Cheese",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Sour Cream Fries",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Mac and Cheese",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Sweet Potato Fries",
+							"priStr": "$3.99"
+						}
+					],
+					"namStr": "Special sides"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A cheeseburger, hamburger, or grilled chicken on a bed of lettuce, with sliced tomato and cottage cheese.",
+							"namStr": "Lite Lunch",
+							"priStr": "$9.99"
+						}
+					],
+					"namStr": "Lite lunch"
+				}
+			]
+		},
+		{
+			"namStr": "Hot dogs, chili, and specials",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Hot Dog",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Footlong",
+							"priStr": "$6.49"
+						},
+						{
+							"namStr": "Chili Hot Dog",
+							"priStr": "$6.49"
+						},
+						{
+							"namStr": "Chili Footlong",
+							"priStr": "$8.99"
+						}
+					],
+					"namStr": "Hot dogs"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Chili Cheese Fries",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Chili Cheese Tater Tots",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Frito Pie",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Bowl of Chili",
+							"priStr": "$4.25"
+						}
+					],
+					"namStr": "Chili"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Tater tots, a chicken tender, and mac and cheese, topped with barbecue sauce.",
+							"namStr": "Zac Special",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "Tater tots, a chicken tender, and mac and cheese, topped with chili.",
+							"namStr": "Merissa Special",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "Tater tots, a chicken tender, and mac and cheese, topped with buffalo sauce.",
+							"namStr": "Buffalo Chicken Mac and Cheese",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "Tater tots, mac and cheese, and diced hot dog, topped with chili.",
+							"namStr": "Kasen Special",
+							"priStr": "$13.99"
+						}
+					],
+					"namStr": "Specials"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Side Salad",
+							"priStr": "$3.49"
+						},
+						{
+							"namStr": "Chef's Salad",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "Grilled or crispy.",
+							"namStr": "Chicken Salad",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "Tenderloin Salad",
+							"priStr": "$13.99"
+						}
+					],
+					"namStr": "Salads"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Fish",
+							"priStr": "$4.49"
+						},
+						{
+							"namStr": "Chicken Tender",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Shrimp",
+							"priStr": "$1.49"
+						},
+						{
+							"namStr": "Bacon (1)",
+							"priStr": "$1.00"
+						},
+						{
+							"namStr": "Dipping Sauce",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Sliced Cheese",
+							"priStr": "$1.00"
+						},
+						{
+							"namStr": "Nacho Cheese",
+							"priStr": "$1.00"
+						}
+					],
+					"namStr": "Extras"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Hamburger",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Cheeseburger",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Chicken Strip (1)",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Hot Dog",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Grilled Cheese",
+							"priStr": "$6.99"
+						}
+					],
+					"namStr": "Kids meals",
+					"notStr": "Served with fries or tater tots and a kids' drink."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Pepsi, Diet Pepsi, Dr Pepper, Diet Dr Pepper, Mountain Dew, Starry, lemonade, Mug root beer, or sweet or unsweet tea.",
+							"extArr": [
+								{
+									"namStr": "20 ounces",
+									"priStr": "$2.99"
+								},
+								{
+									"namStr": "32 ounces",
+									"priStr": "$3.75"
+								},
+								{
+									"namStr": "Add vanilla or cherry flavor",
+									"priStr": "$0.50"
+								}
+							],
+							"namStr": "Fountain Drinks"
+						},
+						{
+							"namStr": "White or Chocolate Milk",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Coffee",
+							"priStr": "$2.00"
+						}
+					],
+					"namStr": "Drinks"
+				}
+			]
+		},
+		{
+			"namStr": "Ice cream",
+			"notStr": "Toppings include caramel, butterscotch, hot fudge, chocolate, vanilla, pecans, and whipped cream, with extra toppings 50 cents each.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Cone",
+									"priStr": "$1.25"
+								}
+							],
+							"namStr": "Kiddy Cone"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Cone",
+									"priStr": "$2.25"
+								},
+								{
+									"namStr": "Cup",
+									"priStr": "$2.25"
+								},
+								{
+									"namStr": "Dipped",
+									"priStr": "$2.75"
+								}
+							],
+							"namStr": "Small"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Cone",
+									"priStr": "$3.25"
+								},
+								{
+									"namStr": "Cup",
+									"priStr": "$4.00"
+								},
+								{
+									"namStr": "Dipped",
+									"priStr": "$4.50"
+								}
+							],
+							"namStr": "Large"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Cone",
+									"priStr": "$3.75"
+								},
+								{
+									"namStr": "Dipped",
+									"priStr": "$4.50"
+								}
+							],
+							"namStr": "Waffle"
+						}
+					],
+					"namStr": "Soft serve"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Shakes",
+							"priStr": "$4.50 / $5.25 / $9.25"
+						},
+						{
+							"namStr": "Malts",
+							"priStr": "$5.00 / $6.00 / $10.25"
+						},
+						{
+							"desStr": "In 20 or 32 ounces, with flavors such as Reese's, Butterfinger, banana, or Fruity Pebbles.",
+							"namStr": "Memaw Special Shakes",
+							"priStr": "$6.25 / $10.25"
+						},
+						{
+							"desStr": "Caramel, hot fudge, and pecans.",
+							"namStr": "Turtle",
+							"priStr": "$6.50"
+						},
+						{
+							"desStr": "Oreo, hot fudge, and coffee.",
+							"namStr": "Mud Pie",
+							"priStr": "$6.50"
+						},
+						{
+							"desStr": "Caramel and coffee.",
+							"namStr": "Latte",
+							"priStr": "$6.50"
+						},
+						{
+							"desStr": "Caramel, brownie, and coffee.",
+							"namStr": "Mad Cow",
+							"priStr": "$6.50"
+						}
+					],
+					"namStr": "Shakes and malts",
+					"notStr": "Shakes and malts come in 16, 20, or 32 ounces."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Sundaes",
+							"priStr": "$4.75"
+						},
+						{
+							"namStr": "Banana Splits",
+							"priStr": "$8.25"
+						},
+						{
+							"namStr": "Nutter Butter Bomb",
+							"priStr": "$8.25"
+						},
+						{
+							"namStr": "Root Beer Floats",
+							"priStr": "$4.25"
+						},
+						{
+							"desStr": "A brownie with hot fudge and caramel, topped with ice cream, whipped cream, and a cherry.",
+							"namStr": "Brownie Delight",
+							"priStr": "$8.25"
+						},
+						{
+							"desStr": "With M&M's, Reese's, Heath bar, Butterfinger, cookie dough, Oreo, or brownie.",
+							"namStr": "Memaw's Concretes",
+							"priStr": "$6.75"
+						},
+						{
+							"desStr": "M&M, chocolate chip, Reese's, Fruity Pebbles, or Oreo.",
+							"namStr": "Ice Cream Sandwich",
+							"priStr": "$3.50"
+						}
+					],
+					"namStr": "Treats"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cup or Regular Cone",
+							"priStr": "$3.75"
+						},
+						{
+							"namStr": "Waffle Cone",
+							"priStr": "$4.25"
+						},
+						{
+							"namStr": "Shake (20 Ounces)",
+							"priStr": "$6.50"
+						}
+					],
+					"namStr": "Astro Server ice cream",
+					"notStr": "Rotating flavors, such as black cherry, birthday cake, or pistachio."
+				}
+			]
+		}
+	],
+	"seoStr": "Memaw's Shake Shack in Hermitage, MO, near Lake Pomme de Terre: its burger and ice cream menus, its hours, and directions.",
+	"tagStr": "A retro roadside diner on Highway 254 in Hermitage, serving burgers, chili dogs, and soft serve shakes, malts, and concretes.",
+	"theObj": {
+		"--acc-hov-col": "#0a4248",
+		"--acc-lig-col": "#c9eef0",
+		"--acc-mai-col": "#0f5b62",
+		"--acc-sec-col": "#e48ab2",
+		"--acc-tin-col": "#e6f7f8",
+		"--acs-dar-col": "#b0336e",
+		"--acs-lig-col": "#f7bdd7",
+		"--acs-tin-col": "#fcecf3",
+		"--bac-inr-col": "#165f66",
+		"--bac-inv-col": "#062528",
+		"--tex-inm-col": "#d2ecee"
+	},
+	"titStr": "Memaw's Shake Shack in Hermitage, MO | Hours & Menu"
+}

@@ -220,6 +220,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Memaw's Shake Shack Front Row. Why: Memaw's Shake Shack's hero fills its band with its pink and teal dining room. How: This keeps the user's upscaled photo, its specials board redrawn and its mirror removed, whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 922,
+		outStr : 'memaws-shake-shack-front.webp',
+		souStr : "memaws-shake-shack/Memaw's Shake Shack Banner Upscaled.jpg",
+		widNum : 2048
+
+
+	},
+
+	{ // What: Memaw's Shake Shack Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 576,
+		outStr : 'memaws-shake-shack-front-small.webp',
+		souStr : "memaws-shake-shack/Memaw's Shake Shack Banner Upscaled.jpg",
+		widNum : 1280
+
+
 	}
 
 

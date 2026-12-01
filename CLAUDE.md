@@ -167,6 +167,9 @@ looks up. A slug with no detail shows the 404 page.
   its own shape with rounded corners rather than in a round badge, read
   from the logo's size in `ui/place-images.ts`. A hero with no photo stays
   a plain band in the place's main color.
+- **Tile logos** (decided by the user 2026-11-30, with Memaw's Shake
+  Shack): a square logo filled to its corners is marked `logTilBoo` and set
+  as a square with rounded corners, so a round badge doesn't cut it off.
 - **Pale photos** (Hickamo's white wall): an image entry marked
   `froLigBoo` gets a heavier shade above 960px wide, solid further across
   and thinning only to half, since the usual shade washes out the words
