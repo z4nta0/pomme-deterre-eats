@@ -184,6 +184,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Mike's Head Row. Why: Each place's page is indexed with its own title. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/mikes-pomme-bbq`,
+		linStr : null,
+		patStr : '/places/mikes-pomme-bbq',
+		titStr : "Mike's Pomme BBQ in Wheatland, MO | Menu & Directions"
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -222,7 +233,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/mikes-pomme-bbq',
+		patStr : '/places/mule-lip-bar-and-grill',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

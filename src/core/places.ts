@@ -213,14 +213,17 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Mikes Pomme BBQ Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '22636 County Road 205L, Wheatland, MO 65779',
-		cheStr : 'low',
+		addStr : '22636 CR 205L, Wheatland, MO 65779',
+		cheStr : 'high',
 		namStr : "Mike's Pomme BBQ",
+		phoStr : '417-298-7776',
 		sluStr : 'mikes-pomme-bbq',
-		tagArr : [ 'BBQ' ],
+		tagArr : [ 'BBQ', 'Food Truck' ],
 		towStr : 'Wheatland',
+		webStr : 'https://www.facebook.com/profile.php?id=61566395879275',
 
-		desStr : 'A barbecue spot in Wheatland, with brisket and ribs.'
+		desStr : 'A barbecue food truck near Wheatland with hickory-smoked brisket, ribs, burnt ends, and bacon-wrapped Hogs and Dogs.'
+
 
 
 	},

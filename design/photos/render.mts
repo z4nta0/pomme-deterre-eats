@@ -244,6 +244,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Mike's Pomme BBQ Front Row. Why: Mike's Pomme BBQ's hero fills its band with its trailer under its awning. How: This cuts a wide band from the user's upscaled photo, which stands taller than it's wide, at its full width, set about a fifth of the way down, where the trailer and its sign sit.
+
+
+		focNum : 0.22,
+		heiNum : 717,
+		outStr : 'mikes-pomme-bbq-front.webp',
+		souStr : "mikes-pomme-bbq/Mike's Pomme BBQ Banner Upscaled.jpg",
+		widNum : 1792
+
+
+	},
+
+	{ // What: Mike's Pomme BBQ Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.22,
+		heiNum : 512,
+		outStr : 'mikes-pomme-bbq-front-small.webp',
+		souStr : "mikes-pomme-bbq/Mike's Pomme BBQ Banner Upscaled.jpg",
+		widNum : 1280
+
+
 	}
 
 

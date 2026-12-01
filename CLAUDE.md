@@ -185,6 +185,12 @@ looks up. A slug with no detail shows the 404 page.
   about 8 pm") with no `opeStr`, and the structured data leaves that day
   out. Each listing uses the place's own spelling of its name, so the
   slug follows it.
+- **A place with no set hours** (decided by the user 2026-12-01, with
+  Mike's Pomme BBQ, a food truck parked at one pickup address): its detail
+  lists no hours, so the hero says "Hours vary, so call ahead", the Hours
+  panel shows only its `houStr` line saying to call before heading out, and
+  the structured data leaves the hours out. A food truck carries the "Food
+  Truck" kind.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit

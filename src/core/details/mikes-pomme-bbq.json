@@ -1,0 +1,170 @@
+{
+	"aboArr": [
+		"Mike's Pomme BBQ is a barbecue food truck, a trailer parked on County Road 205L near Wheatland, where Mike hickory-smokes brisket, ham, baby back ribs, chicken, and burnt ends, and makes his own barbecue sauce. Its signature is the Hog and Dog, a bacon-wrapped hot dog rolled in his Pomme BBQ rub and smoked.",
+		"Call your order in for pickup and pay with cash or Venmo. Its Facebook page posts the daily specials, along with smoked turkeys and sides for the holidays."
+	],
+	"adrObj": {
+		"locStr": "Wheatland",
+		"posStr": "65779",
+		"regStr": "MO",
+		"strStr": "22636 CR 205L"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61566395879275",
+	"froStr": "Mike's Pomme BBQ trailer under its awning, with its sign and a gingham-covered table out front",
+	"houArr": [],
+	"houStr": "Mike's doesn't post set hours, so call 417-298-7776 before heading out to make sure it's open. Its Facebook page posts the daily specials.",
+	"menArr": [
+		{
+			"namStr": "Smoked meats, sandwiches, and sides",
+			"notStr": "Call your order in for pickup. Cash or Venmo only.",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Extra side",
+							"priStr": "$2.50"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Brisket",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Hickory Smoked Ham",
+							"priStr": "$9.50"
+						},
+						{
+							"namStr": "Combo: Ham and Brisket",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Burnt Ends",
+							"priStr": "$14.50"
+						},
+						{
+							"namStr": "Hickory Smoked Shredded Chicken",
+							"priStr": "$9.50"
+						},
+						{
+							"desStr": "A quarter-pound all-beef hot dog wrapped in bacon, rolled in Mike's secret Pomme BBQ rub, and smoked.",
+							"namStr": "Hogs and Dogs",
+							"priStr": "$9.50"
+						}
+					],
+					"namStr": "Sandwiches",
+					"notStr": "Each comes with a quarter pound of meat on a deli-style bun, one 4-ounce side, chips, pickles, and sauce."
+				},
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Pound",
+									"priStr": "$28"
+								},
+								{
+									"namStr": "Half pound",
+									"priStr": "$16"
+								}
+							],
+							"namStr": "Brisket, Chopped or Sliced"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Pound",
+									"priStr": "$14"
+								},
+								{
+									"namStr": "Half pound",
+									"priStr": "$8"
+								}
+							],
+							"namStr": "Hickory Smoked Ham"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Pound",
+									"priStr": "$34"
+								},
+								{
+									"namStr": "Half pound",
+									"priStr": "$17.50"
+								}
+							],
+							"namStr": "Burnt Ends"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Full slab",
+									"priStr": "$26"
+								},
+								{
+									"namStr": "Half slab",
+									"priStr": "$15"
+								}
+							],
+							"namStr": "Baby Back Ribs"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Pound",
+									"priStr": "$16"
+								},
+								{
+									"namStr": "Half pound",
+									"priStr": "$9"
+								}
+							],
+							"namStr": "Hickory Smoked Shredded Chicken"
+						},
+						{
+							"namStr": "4 Pack of Hogs and Dogs",
+							"priStr": "$24"
+						}
+					],
+					"namStr": "Meats by the pound"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Pomme Beans",
+							"priStr": "$8.00"
+						},
+						{
+							"namStr": "Mike's Famous Potato Salad",
+							"priStr": "$8.00"
+						},
+						{
+							"namStr": "Cheese de Corn",
+							"priStr": "$9.00"
+						}
+					],
+					"namStr": "Sides",
+					"notStr": "By the pint, and each one is a sandwich's side too."
+				}
+			]
+		}
+	],
+	"seoStr": "Mike's Pomme BBQ, a barbecue food truck in Wheatland, MO, near Lake Pomme de Terre: its smoked meats menu and directions.",
+	"tagStr": "A barbecue food truck near Wheatland, hickory smoking brisket, ribs, burnt ends, and its bacon-wrapped Hogs and Dogs.",
+	"theObj": {
+		"--acc-hov-col": "#6b1212",
+		"--acc-lig-col": "#f5cfcf",
+		"--acc-mai-col": "#8e1b1b",
+		"--acc-sec-col": "#2f5da8",
+		"--acc-tin-col": "#fbeaea",
+		"--acs-dar-col": "#1e4380",
+		"--acs-lig-col": "#9dbdef",
+		"--acs-tin-col": "#e8eef8",
+		"--bac-inr-col": "#a12a2a",
+		"--bac-inv-col": "#2a0909",
+		"--tex-inm-col": "#f0d3d3"
+	},
+	"titStr": "Mike's Pomme BBQ in Wheatland, MO | Menu & Directions"
+}
