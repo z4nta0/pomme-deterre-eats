@@ -245,65 +245,20 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Nemo Marina Wild Soda Bar Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '23876 Nemo Park, Pittsburg, MO 65724',
-		cheStr : 'high',
-		namStr : 'Nemo Marina Wild Soda Bar',
-		phoStr : '417-993-5160',
-		seaBoo : true,
-		sluStr : 'nemo-marina-wild-soda-bar',
-		tagArr : [ 'Marina', 'Ice Cream' ],
-		towStr : 'Pittsburg',
-		webStr : 'https://www.nemomarina.com/',
-
-		desStr : 'The marina at Nemo Landing, scooping hand-dipped Central Dairy ice cream and running a soda bar through the summer.'
-
-
-	},
-
-	{ // What: Our Kitchen Table Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'low',
-		namStr : 'Our Kitchen Table',
-		sluStr : 'our-kitchen-table',
-		tagArr : [ 'Home Cooking' ],
-		towStr : 'Weaubleau',
-
-		desStr : 'A small, couple-run restaurant in Weaubleau with daily specials beside its regular menu, including a catfish basket.'
-
-
-	},
-
-	{ // What: Ozark Mountain Gourmet Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'low',
-		namStr : 'Ozark Mountain Gourmet',
-		sluStr : 'ozark-mountain-gourmet',
-		tagArr : [ 'American' ],
-		towStr : 'Hermitage',
-
-		desStr : 'An American restaurant in Hermitage.'
-
-
-	},
-
 	{ // What: Paulie Ds Pizza Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '21062 MO-254, Wheatland, MO 65779',
-		cheStr : 'medium',
+		addStr : '21062 MO 254 Highway, Galmey, MO 65779',
+		cheStr : 'high',
 		namStr : "Paulie D's Pizza",
 		phoStr : '417-406-0959',
 		sluStr : 'paulie-ds-pizza',
 		tagArr : [ 'Pizza' ],
 		towStr : 'Wheatland',
-		webStr : 'http://www.pauliedspizza.com/',
+		webStr : 'https://www.pauliedspizza.com/menu',
 
-		desStr : 'A hometown pizza place near the lake, making hand-tossed and thin-crust pizzas with dough made fresh every day.'
+		desStr : 'A locally owned pizza place near Wheatland, with dough made fresh every day and hand-tossed or thin crusts.'
+
 
 
 	},

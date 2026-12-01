@@ -137,6 +137,8 @@ const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The state-
 	{ heiNum : 844, ideStr : 'place-mikes-phone',             patStr : '/places/mikes-pomme-bbq',                        widNum : 390  }, // What: Place Mike's Phone State. Why: The same page stacks its menu and Visit panels on a phone. How: This opens Mike's Pomme BBQ's page at the phone size.
 	{ heiNum : 900, ideStr : 'place-nemo-lanes-desktop',      patStr : '/places/nemo-lanes-and-sports-bar-cafe',         widNum : 1440 }, // What: Place Nemo Lanes Desktop State. Why: A second place with a website of its own sends visitors to its full menu. How: This opens Nemo Lanes' page at the desktop size.
 	{ heiNum : 844, ideStr : 'place-nemo-lanes-phone',        patStr : '/places/nemo-lanes-and-sports-bar-cafe',         widNum : 390  }, // What: Place Nemo Lanes Phone State. Why: The same page stacks its banner strip and buttons on a phone. How: This opens Nemo Lanes' page at the phone size.
+	{ heiNum : 900, ideStr : 'place-paulie-ds-desktop',       patStr : '/places/paulie-ds-pizza',                        widNum : 1440 }, // What: Place Paulie D's Desktop State. Why: A place with a website of its own and a town of its own name sends visitors to its full menu. How: This opens Paulie D's Pizza's page at the desktop size.
+	{ heiNum : 844, ideStr : 'place-paulie-ds-phone',         patStr : '/places/paulie-ds-pizza',                        widNum : 390  }, // What: Place Paulie D's Phone State. Why: The same page stacks its photo strip and buttons on a phone. How: This opens Paulie D's Pizza's page at the phone size.
 
 	MEN_STA_OBJ, // What: Menu Phone State. Why: The open menu is where the phone shows the bar's page links. How: This is the home page's open menu state.
 
