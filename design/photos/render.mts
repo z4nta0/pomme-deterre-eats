@@ -292,6 +292,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Paulie D's Pizza Front Row. Why: Paulie D's hero fills its band with its red building and sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 1174,
+		outStr : 'paulie-ds-pizza-front.webp',
+		souStr : "paulie-ds-pizza/Paulie D's Pizza Banner Upscaled.jpg",
+		widNum : 2048
+
+
+	},
+
+	{ // What: Paulie D's Pizza Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 734,
+		outStr : 'paulie-ds-pizza-front-small.webp',
+		souStr : "paulie-ds-pizza/Paulie D's Pizza Banner Upscaled.jpg",
+		widNum : 1280
+
+
 	}
 
 

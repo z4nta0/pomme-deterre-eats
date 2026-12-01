@@ -216,7 +216,9 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   Grill and Lucky's Restaurant & Sports Bar have closed and are removed.
   Mule Lip Bar & Grill (removed 2026-12-01) seems open but has no official
   page or menu online, so it waits until the user can visit; its details
-  are in `owner-questions.md`.
+  are in `owner-questions.md`. Nemo Marina Wild Soda Bar and Ozark
+  Mountain Gourmet (removed 2026-12-01) wait there the same way, and Our
+  Kitchen Table has closed.
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.

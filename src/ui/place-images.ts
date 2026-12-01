@@ -27,6 +27,9 @@ import mssLogUrl from '../assets/places/memaws-shake-shack-logo.svg';           
 import nlsFroUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-front.webp';               // What: Nemo-Lanes-Sports Front URL. Why: Nemo Lanes' hero shows its banner of a ball striking pins. How: Vite resolves this to the banner's hashed address.
 import nlsFrsUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-front-small.webp';         // What: Nemo-Lanes-Sports Front-Small URL. Why: A narrow screen gets a smaller copy of the banner. How: Vite resolves this to the smaller copy's hashed address.
 import nlsLogUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-logo.svg';                 // What: Nemo-Lanes-Sports Logo URL. Why: Nemo Lanes' page and card show its wordmark. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import pdpFroUrl from '../assets/places/paulie-ds-pizza-front.webp';                              // What: Paulie-Ds-Pizza Front URL. Why: Paulie D's hero shows its red building and sign. How: Vite resolves this to the photo's hashed address.
+import pdpFrsUrl from '../assets/places/paulie-ds-pizza-front-small.webp';                        // What: Paulie-Ds-Pizza Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import pdpLogUrl from '../assets/places/paulie-ds-pizza-logo.svg';                                // What: Paulie-Ds-Pizza Logo URL. Why: Paulie D's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                     // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                               // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.svg';                                       // What: Two-Five-Four Logo URL. Why: 254 Cafe's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -223,6 +226,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : nlsLogUrl,
 		logWidNum : 2448,
 		losUrlStr : nlsLogUrl
+
+
+	},
+
+	'paulie-ds-pizza' : { // What: Paulie-Ds-Pizza Images. Why: Paulie D's Pizza has a photo of its red building and a round logo. How: This holds the photo in two sizes and the logo as a drawing, used at both sizes.
+
+
+		froHeiNum : 1174,
+		froUrlStr : pdpFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : pdpFrsUrl,
+		logHeiNum : 2048,
+		logUrlStr : pdpLogUrl,
+		logWidNum : 2048,
+		losUrlStr : pdpLogUrl
 
 
 	}
