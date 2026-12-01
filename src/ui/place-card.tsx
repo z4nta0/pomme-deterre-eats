@@ -96,7 +96,8 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or is undefined.
 	const plaImaObj = imaLooFun( plaRecObj.sluStr ); // What: Place Images Object. Why: A place with a page of its own shows its logo on its card. How: This looks the place's images up by its slug, or is undefined.
 
-	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined; // What: Theme Style Object. Why: The card of a place with a page should look like a small copy of it. How: This builds the style from the place's colors, or is undefined for a place without a page.
+	const facUrlStr = plaDetObj?.facStr === plaRecObj.webStr ? undefined : plaDetObj?.facStr; // What: Facebook URL String. Why: A place with a website of its own often has a Facebook page too, which its card should offer beside the site. How: This takes the Facebook page from the place's detail, unless the listing's own link is already that page.
+	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined;                  // What: Theme Style Object. Why: The card of a place with a page should look like a small copy of it. How: This builds the style from the place's colors, or is undefined for a place without a page.
 
 	const CarNamTag = heaLevNum === 2 ? 'h2' : 'h3'; // What: Card Name Tag. Why: The card's name has to follow the page's own heading order. How: This picks the h2 or h3 tag the name renders as.
 
@@ -246,6 +247,27 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 								rel='noopener noreferrer'
 								target='_blank'
 							>{ webLabFun( plaRecObj.webStr ) }<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A place's own site or page has its latest news. How: This opens it in a new tab, labelled a website or a Facebook page, its hidden note naming the place and the new tab for screen readers. */ }
+
+
+						</li>
+
+
+					) }
+
+
+					{ facUrlStr && ( // What: Facebook Item Check. Why: Only a place whose detail names a Facebook page apart from its listing's link has one to add. How: This renders the link when the card has a second page to offer.
+
+
+						<li>{ /* What: Card Facebook Item Element. Why: The Facebook link is one item of the list. How: This holds it. */ }
+
+
+							<a
+								className={ cssModObj.carActAnc }
+
+								href={ facUrlStr }
+								rel='noopener noreferrer'
+								target='_blank'
+							>Facebook page<span className={ cssModObj.visHidSpa }> for { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A place's Facebook page posts its specials and changes in hours. How: This opens it in a new tab, its hidden note naming the place and the new tab for screen readers. */ }
 
 
 						</li>
