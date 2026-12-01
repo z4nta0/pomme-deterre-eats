@@ -266,16 +266,16 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Petes Paradise Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '19998 MO-254, Wheatland, MO 65779',
-		cheStr : 'medium',
+		addStr : '19998 Hwy 254, Wheatland, MO 65779',
+		cheStr : 'high',
 		namStr : "Pete's Paradise",
-		phoStr : '417-282-1520',
+		phoStr : '417-557-1015',
 		sluStr : 'petes-paradise',
 		tagArr : [ 'Bar & Grill', 'Live Music' ],
 		towStr : 'Wheatland',
 		webStr : 'https://www.facebook.com/people/Petes-Paradise/61577450480116/',
 
-		desStr : 'A bar and restaurant on Highway 254 with a full kitchen and live music.'
+		desStr : 'A bar and grill on Highway 254 near Wheatland, with burgers, sliders, street tacos, wings, and live music some nights.'
 
 
 	},

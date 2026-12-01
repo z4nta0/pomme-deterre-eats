@@ -1,0 +1,298 @@
+{
+	"aboArr": [
+		"Pete's Paradise is a bar and grill on Highway 254 near Wheatland, in a white building with a red and black sign and a big black star on its wall. It serves starters such as spicy cheese curds and potato bombs with queso, street tacos and nachos with a salsa bar, sandwiches, burgers, and sliders, each with fries or tots.",
+		"Inside, neon signs glow on the walls beside a pool table. Bands play some Saturday nights, the game is on the screens, and its Facebook page posts the daily specials, such as potato soup and chicken fried chicken."
+	],
+	"adrObj": {
+		"locStr": "Wheatland",
+		"posStr": "65779",
+		"regStr": "MO",
+		"strStr": "19998 Hwy 254"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/people/Petes-Paradise/61577450480116/",
+	"froStr": "Pete's Paradise: a white building with its red and black sign and a black star on the wall",
+	"houArr": [
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Tuesday to Thursday",
+			"opeStr": "14:00",
+			"timStr": "2 to 9 pm"
+		},
+		{
+			"cloStr": "23:59",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "12:00",
+			"timStr": "noon to midnight"
+		}
+	],
+	"houStr": "Hours from Pete's Facebook page, last updated around June 2026.",
+	"menArr": [
+		{
+			"namStr": "Food",
+			"notStr": "Check the board for the daily special.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Chips & Salsa",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Chips & Queso",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Fries or Tots",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Pretzel Bites with Queso",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "Spicy Curds with House Ranch",
+							"priStr": "$10.00"
+						},
+						{
+							"namStr": "Crab Rangoons with Sweet & Sour",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Mozzarella or Swiss Sticks with Marinara",
+							"priStr": "$10.00"
+						},
+						{
+							"namStr": "Sweet Potato Fries",
+							"priStr": "$7.99"
+						},
+						{
+							"namStr": "Zucchini Sticks",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Fried Mushrooms with Ranch",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "Fried Pickles with Ranch",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Potato Bombs with Queso",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "Garlic parm, buffalo, mild, hot, dry, or red eye, smoked or fried, and tossed or naked.",
+							"namStr": "Wings",
+							"priStr": "$10.99"
+						}
+					],
+					"namStr": "Munchies & Starters"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Your choice of meat on two grilled corn tortillas with cilantro and onion.",
+							"namStr": "Street Tacos",
+							"priStr": "$3.50"
+						},
+						{
+							"desStr": "A fried shell with hamburger, lettuce, and cheese.",
+							"namStr": "Fried Tacos",
+							"priStr": "$3.50"
+						},
+						{
+							"desStr": "Queso, meat, tomatoes, onion, and cilantro on fresh chips, with salsa and sour cream.",
+							"namStr": "Loaded Nachos",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "Your choice of meat with rice and beans, cheese, and cilantro and onion.",
+							"namStr": "Burrito",
+							"priStr": "$12.99"
+						},
+						{
+							"desStr": "All four house tacos.",
+							"namStr": "Taco Sampler",
+							"priStr": "$12.00"
+						}
+					],
+					"namStr": "South of the Border Bites",
+					"notStr": "All Mexican food comes with the salsa bar."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Fried Chicken Sandwich",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Fried Buffalo Chicken Sandwich",
+							"priStr": "$15.99"
+						},
+						{
+							"desStr": "Grilled chicken, bacon, cheese, and veggies.",
+							"namStr": "Grilled Chipotle Chicken Sandwich",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Philly Chicken or Steak",
+							"priStr": "$16.99"
+						},
+						{
+							"desStr": "With grilled onions and peppers.",
+							"namStr": "Italian Sausage or Bratwurst",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "With Hoss-made barbecue sauce, mild or hot.",
+							"namStr": "Pulled Pork",
+							"priStr": "$14.99"
+						}
+					],
+					"namStr": "Handheld Heaven",
+					"notStr": "Every sandwich comes with fries or tots. Meats are carnitas (fried pork), chicken, carne asada (steak), or smoked pulled pork."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cheeseburger",
+							"priStr": "$14.99"
+						},
+						{
+							"namStr": "Mushroom & Swiss",
+							"priStr": "$16.00"
+						},
+						{
+							"namStr": "Patty Melt",
+							"priStr": "$16.00"
+						},
+						{
+							"desStr": "On sourdough with two slices of cheese, bacon, tomato, and mayo.",
+							"namStr": "Paradise Burger",
+							"priStr": "$16.00"
+						}
+					],
+					"namStr": "Bun-Believable Burgers",
+					"notStr": "Every burger comes with fries or tots."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Steak or chicken, with Hoss-made garlic paste.",
+							"namStr": "Chimichurri Sliders",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Mushroom Swiss Sliders",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Buffalo Chicken Sliders",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Fried Chicken Bacon Sliders",
+							"priStr": "$15.99"
+						},
+						{
+							"namStr": "Cheeseburger Sliders with Grilled Onion",
+							"priStr": "$14.99"
+						},
+						{
+							"namStr": "One Slider with Fries or Tots",
+							"priStr": "$9.99"
+						}
+					],
+					"namStr": "Mini Marvels",
+					"notStr": "Sliders, each order with fries or tots."
+				}
+			]
+		},
+		{
+			"namStr": "Drinks",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Soda Pitcher",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "Tea Pitcher",
+							"priStr": "$3.00"
+						},
+						{
+							"desStr": "Non-alcoholic.",
+							"namStr": "Michelob Ultra Zero"
+						}
+					],
+					"namStr": "Soft Drinks"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "PBR",
+							"priStr": "$2.50"
+						},
+						{
+							"namStr": "Yuengling",
+							"priStr": "$4.00"
+						},
+						{
+							"namStr": "Busch Light",
+							"priStr": "$4.00"
+						},
+						{
+							"namStr": "Michelob Ultra",
+							"priStr": "$4.50"
+						}
+					],
+					"namStr": "Drafts",
+					"notStr": "In a 20-ounce glass."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Budweiser, Bud Light, Coors, Coors Light, Miller Lite, Michelob Ultra, Amberbock, Miller Genuine Draft, Busch, Busch Light, and Yuengling.",
+							"namStr": "Domestic Bottles",
+							"priStr": "$3.50"
+						},
+						{
+							"desStr": "Dos Equis, Modelo, Corona, Rolling Rock, Stella, Hoegaarden, Heineken, 805, Voodoo Ranger, Space Dust, Mango Cart, Angry Orchard, and Shock Top.",
+							"namStr": "IPAs & Imports",
+							"priStr": "$4.50"
+						}
+					],
+					"namStr": "Bottles"
+				}
+			]
+		}
+	],
+	"seoStr": "Pete's Paradise, a bar and grill near Wheatland, MO, and Lake Pomme de Terre: its menu with prices, hours, and directions.",
+	"tagStr": "A bar and grill on Highway 254 near Wheatland, serving burgers, sliders, street tacos, and wings, with live music some nights.",
+	"theObj": {
+		"--acc-hov-col": "#111113",
+		"--acc-lig-col": "#dcdcde",
+		"--acc-mai-col": "#232326",
+		"--acc-sec-col": "#f0484b",
+		"--acc-tin-col": "#f0f0f1",
+		"--acs-dar-col": "#c62f36",
+		"--acs-lig-col": "#f45053",
+		"--acs-tin-col": "#fdecec",
+		"--bac-inr-col": "#2e2e32",
+		"--bac-inv-col": "#121214",
+		"--tex-inm-col": "#d4d4d8"
+	},
+	"titStr": "Pete's Paradise in Wheatland, MO | Hours & Menu"
+}
