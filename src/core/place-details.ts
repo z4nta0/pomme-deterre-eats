@@ -6,6 +6,7 @@
 import hcsDetObj from './details/hermitage-coffee-shop.json';                  // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
 import hicDetObj from './details/hickamo-country-store-cafe.json';             // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
 import hirDetObj from './details/hickory-ridge-hwy-83-resort-and-marina.json'; // What: Hickory-Ridge Detail Object. Why: Hickory Ridge Hwy 83 Resort and Marina's page content lives in its own data file. How: This reads its menus, hours, season, text, and colors.
+import htdDetObj from './details/home-town-diner.json';                        // What: Home-Town-Diner Detail Object. Why: Home Town Diner's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
 import tffDetObj from './details/254-cafe.json';                               // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 
 // #endregion Imports
@@ -88,7 +89,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
 
 // #endregion Constants
 

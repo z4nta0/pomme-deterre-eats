@@ -50,6 +50,14 @@
 
 	</url>
 
+	<url><!-- What: Home Town Diner URL Element. Why: Each place's own page is worth indexing. How: This lists Home Town Diner's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/home-town-diner</loc><!-- What: Home Town Diner Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: About URL Element. Why: The About page says what the guide is. How: This lists it by its canonical address. -->
 
 

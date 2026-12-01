@@ -1,0 +1,552 @@
+{
+	"aboArr": [
+		"Home Town Diner sits on Highway 54 in Hermitage and calls itself a friendly place to eat with homemade food and a family atmosphere. It's open Wednesday to Sunday for breakfast and lunch, from omelets and biscuits and gravy made from scratch to burgers, catfish, and hand-breaded pork tenderloins.",
+		"On Sundays after 11 it serves a fried chicken dinner, and visitors' reviews single out its big portions, its rolls with flavored butters, and its homemade pies."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "902 West Highway 54"
+	},
+	"cheStr": "November 2026",
+	"facStr": "https://www.facebook.com/p/Home-Town-Diner-100036275084144/",
+	"froStr": "Home Town Diner's front: a long building with a red roof and a Diner sign, cars parked before it",
+	"houArr": [
+		{
+			"cloStr": "14:00",
+			"dayArr": [
+				"Wednesday",
+				"Thursday",
+				"Friday",
+				"Saturday",
+				"Sunday"
+			],
+			"labStr": "Wednesday to Sunday",
+			"opeStr": "07:30",
+			"timStr": "7:30 am to 2 pm"
+		}
+	],
+	"logStr": "A round red Eat Here badge for Home Town Diner, made for this guide",
+	"menArr": [
+		{
+			"namStr": "Breakfast",
+			"notStr": "The Good Morning Neighbor Sunrise Menu. A note on it adds 50 cents to each meal.",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Extra meat",
+							"priStr": "$1.50"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "Four eggs with ham, sausage, or bacon, green peppers, onions, tomatoes, and cheese.",
+							"namStr": "The Missourian Supreme",
+							"priStr": "$10.15"
+						},
+						{
+							"desStr": "Three eggs with ham, peppers, onions, and cheese. The diner's best seller.",
+							"namStr": "The Western Special",
+							"priStr": "$9.25"
+						},
+						{
+							"desStr": "Three eggs with your choice of bacon, sausage, or ham, and cheese.",
+							"namStr": "Ozark Mornin'",
+							"priStr": "$8.75"
+						},
+						{
+							"namStr": "Veggie",
+							"priStr": "$8.50"
+						},
+						{
+							"namStr": "Cheese",
+							"priStr": "$8.50"
+						}
+					],
+					"namStr": "Omelets",
+					"notStr": "Served with taters and toast, or a biscuit and gravy."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Skillet taters, sausage, green peppers, onions, scrambled eggs, and cheese, all mixed together and smothered in gravy.",
+							"extArr": [
+								{
+									"namStr": "Full order",
+									"priStr": "$10.75"
+								},
+								{
+									"namStr": "Half order",
+									"priStr": "$7.75"
+								}
+							],
+							"namStr": "Mountaineer Skillet"
+						}
+					],
+					"namStr": "Day starter"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1 Egg",
+							"priStr": "$5.35"
+						},
+						{
+							"namStr": "2 Eggs",
+							"priStr": "$5.75"
+						},
+						{
+							"namStr": "1 Egg with 2 Bacon or 2 Sausage",
+							"priStr": "$6.65"
+						},
+						{
+							"namStr": "2 Eggs with 2 Bacon or 2 Sausage",
+							"priStr": "$6.99"
+						},
+						{
+							"desStr": "Three eggs, two bacon or two sausage, taters, and a half order of biscuits and gravy or one pancake, with coffee.",
+							"namStr": "Big Breakfast",
+							"priStr": "$10.75"
+						}
+					],
+					"namStr": "Classic plates",
+					"notStr": "With skillet taters, and toast or a biscuit and gravy."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Ham, Sausage, or Bacon, Egg and Cheese",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Meat and Cheese",
+							"priStr": "$4.75"
+						},
+						{
+							"namStr": "Egg and Cheese",
+							"priStr": "$3.75"
+						},
+						{
+							"namStr": "Egg",
+							"priStr": "$3.45"
+						},
+						{
+							"desStr": "A half order of your choice of meat with egg and cheese, topped with gravy.",
+							"namStr": "Grande",
+							"priStr": "$6.95"
+						}
+					],
+					"namStr": "Breakfast sandwiches",
+					"notStr": "On a biscuit or toast."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Full Order (4 Biscuits)",
+							"priStr": "$6.95"
+						},
+						{
+							"namStr": "Half Order (2 Biscuits)",
+							"priStr": "$4.90"
+						}
+					],
+					"namStr": "Biscuits and gravy",
+					"notStr": "Made from scratch."
+				},
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Short stack",
+									"priStr": "$6.25"
+								},
+								{
+									"namStr": "Tall stack",
+									"priStr": "$9.50"
+								}
+							],
+							"namStr": "Pancakes"
+						},
+						{
+							"namStr": "French Toast",
+							"priStr": "$4.50"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Add pecan or strawberry",
+									"priStr": "$2.25"
+								}
+							],
+							"namStr": "Waffles",
+							"priStr": "$5.25"
+						}
+					],
+					"namStr": "Favorites"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1 Egg",
+							"priStr": "$1.35"
+						},
+						{
+							"namStr": "4 Bacon or 2 Sausage",
+							"priStr": "$4.50"
+						},
+						{
+							"namStr": "2 Bacon or 1 Sausage",
+							"priStr": "$2.75"
+						},
+						{
+							"namStr": "Ham",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Skillet Taters",
+							"priStr": "$2.50"
+						},
+						{
+							"namStr": "2 Toast or 1 Biscuit",
+							"priStr": "$2.25"
+						},
+						{
+							"namStr": "1 Biscuit with Gravy",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Extra Gravy",
+							"priStr": "$0.90"
+						}
+					],
+					"namStr": "A la carte"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1 Egg, 1 Bacon, 1 Toast",
+							"priStr": "$4.90"
+						},
+						{
+							"namStr": "1 Pancake, 1 Sausage",
+							"priStr": "$4.90"
+						},
+						{
+							"namStr": "1 French Toast, 1 Bacon",
+							"priStr": "$4.90"
+						}
+					],
+					"namStr": "Half-pint breakfasts"
+				}
+			]
+		},
+		{
+			"namStr": "Lunch",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Add fries and a drink",
+							"priStr": "$2.70"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "1/3 lb Hamburger",
+							"priStr": "$8.75"
+						},
+						{
+							"namStr": "2/3 lb Hamburger",
+							"priStr": "$10.50"
+						},
+						{
+							"desStr": "Beef patty, ham, dill, and cheese on toast.",
+							"namStr": "Kansas City Special",
+							"priStr": "$9.45"
+						},
+						{
+							"desStr": "A 1/3-pound burger with pulled pork, onions, sweet sauce, and pickles.",
+							"namStr": "The BBQ Burger",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "A 1/3-pound burger with melted cheese and grilled onion on toast.",
+							"namStr": "The Patty Melt",
+							"priStr": "$9.25"
+						},
+						{
+							"desStr": "Hand breaded or grilled, with lettuce, tomato, and pickle.",
+							"namStr": "Chicken Breast",
+							"priStr": "$8.95"
+						},
+						{
+							"namStr": "Chicken Bacon Ranch",
+							"priStr": "$9.75"
+						},
+						{
+							"namStr": "Chicken Cordon Bleu",
+							"priStr": "$9.75"
+						},
+						{
+							"namStr": "Bacon Swiss Burger",
+							"priStr": "$9.99"
+						}
+					],
+					"namStr": "Classic sandwiches",
+					"notStr": "Cooked when you order."
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Fries instead of chips",
+							"priStr": "$1.85"
+						},
+						{
+							"namStr": "Extra side",
+							"priStr": "$1.75"
+						},
+						{
+							"namStr": "Add fries and a drink",
+							"priStr": "$2.70"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "Hand breaded or grilled.",
+							"namStr": "Pork Tenderloin",
+							"priStr": "$8.50"
+						},
+						{
+							"desStr": "Tender pork barbecue.",
+							"namStr": "Pulled Pork",
+							"priStr": "$8.50"
+						},
+						{
+							"namStr": "Chicken Philly",
+							"priStr": "$9.50"
+						},
+						{
+							"namStr": "Catfish Bun",
+							"priStr": "$8.95"
+						},
+						{
+							"namStr": "Ham and Cheese",
+							"priStr": "$8.45"
+						},
+						{
+							"namStr": "Chicken Strips",
+							"priStr": "$8.50"
+						},
+						{
+							"namStr": "Classic BLT",
+							"priStr": "$8.75"
+						},
+						{
+							"namStr": "Big Mike Combo",
+							"priStr": "$9.35"
+						}
+					],
+					"namStr": "Hometown specials",
+					"notStr": "Come with plain chips and slaw."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Chicken Strips",
+							"priStr": "$11.95"
+						},
+						{
+							"namStr": "Grilled Chicken Breast (2)",
+							"priStr": "$11.95"
+						},
+						{
+							"namStr": "Hamburger Steak",
+							"priStr": "$11.95"
+						},
+						{
+							"namStr": "Shrimp Basket",
+							"priStr": "$12.95"
+						},
+						{
+							"namStr": "Catfish Fillets",
+							"priStr": "$12.75"
+						},
+						{
+							"namStr": "Pulled Pork Openface",
+							"priStr": "$10.95"
+						},
+						{
+							"desStr": "Hand breaded or grilled.",
+							"namStr": "Pork Tenderloin",
+							"priStr": "$10.85"
+						},
+						{
+							"desStr": "Barbecue over fries.",
+							"namStr": "Pulled Pork Pile On",
+							"priStr": "$10.95"
+						},
+						{
+							"desStr": "After 11 on Sundays.",
+							"namStr": "Sunday Fried Chicken Dinner"
+						}
+					],
+					"namStr": "Hearty lunch",
+					"notStr": "With mashed taters and seasoned green beans."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Fresh-Cut Fries",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Onion Rings",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Tater Tots",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Famous Slaw",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Fried Okra",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Green Beans"
+						},
+						{
+							"namStr": "Mashed Potatoes"
+						},
+						{
+							"namStr": "Side Salad",
+							"priStr": "$4.25"
+						}
+					],
+					"namStr": "Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "2 Chicken Strips",
+							"priStr": "$5.95"
+						},
+						{
+							"namStr": "Small Burger",
+							"priStr": "$5.95"
+						},
+						{
+							"namStr": "Grilled Cheese",
+							"priStr": "$5.95"
+						},
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$5.95"
+						}
+					],
+					"namStr": "For young folks of all ages",
+					"notStr": "Small fries and a side included."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A bottomless cup.",
+							"extArr": [
+								{
+									"namStr": "Decaf",
+									"priStr": "$1.99"
+								}
+							],
+							"namStr": "Coffee",
+							"priStr": "$1.75"
+						},
+						{
+							"desStr": "Free refills.",
+							"namStr": "Soda",
+							"priStr": "$2.50"
+						},
+						{
+							"desStr": "Sweet or unsweet, with free refills.",
+							"namStr": "Tea",
+							"priStr": "$2.25"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small",
+									"priStr": "$1.60"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$2.00"
+								}
+							],
+							"namStr": "Milk"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small",
+									"priStr": "$1.60"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$2.00"
+								}
+							],
+							"namStr": "Juice"
+						}
+					],
+					"namStr": "Drinks"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Pies"
+						},
+						{
+							"namStr": "Ice Cream"
+						}
+					],
+					"namStr": "Treats and sweets"
+				}
+			]
+		}
+	],
+	"notObj": {
+		"rowArr": [
+			{
+				"labStr": "November 25 to December 1",
+				"texStr": "Closed"
+			},
+			{
+				"labStr": "From December 2",
+				"texStr": "Open its regular hours"
+			}
+		],
+		"souStr": "From the diner's Facebook page, posted November 24, 2026.",
+		"titStr": "Thanksgiving break"
+	},
+	"seoStr": "Home Town Diner in Hermitage, MO, near Lake Pomme de Terre: its breakfast and lunch menus and prices, hours, and directions.",
+	"tagStr": "A friendly diner on Highway 54 in Hermitage serving homemade breakfast and lunch, with a fried chicken dinner on Sundays.",
+	"theObj": {
+		"--acc-hov-col": "#7e1216",
+		"--acc-lig-col": "#f4d3cf",
+		"--acc-mai-col": "#a3191d",
+		"--acc-sec-col": "#2e2e30",
+		"--acc-tin-col": "#fbeceb",
+		"--acs-dar-col": "#2e2e30",
+		"--acs-lig-col": "#f3e6c8",
+		"--acs-tin-col": "#efede8",
+		"--bac-inr-col": "#b52a2e",
+		"--bac-inv-col": "#2a0709",
+		"--tex-inm-col": "#f0d6d3"
+	},
+	"titStr": "Home Town Diner in Hermitage, MO | Hours & Menu"
+}

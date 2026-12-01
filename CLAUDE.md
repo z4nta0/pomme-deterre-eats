@@ -116,7 +116,9 @@ looks up. A slug with no detail shows the 404 page.
   how far down the original its crop sits: a front photo at 2,386x1,193,
   the original's full width, since the hero spans the screen, with a
   1,280x640 copy for narrow screens, and a logo at 726x726 with a 178x178
-  copy for the card, three times their largest shown sizes.
+  copy for the card, three times their largest shown sizes. A logo the
+  user has as an SVG (Hermitage Coffee Shop's, Home Town Diner's) is used
+  as drawn instead, its viewBox cropped to the badge, at both sizes.
   `ui/place-images.ts` maps a slug to its copies. The originals so far are
   JPEGs, logos included, so they're encoded lossy at 0.85; an SVG logo
   would be better where a place has one.
@@ -202,6 +204,11 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.
+- **Facebook is the source of record** (decided by the user 2026-11-30,
+  with Home Town Diner): where sources disagree on a place's details (its
+  address, name, or hours), its own Facebook page wins over directories
+  such as TripAdvisor. Where two of its menus disagree on a price, the
+  higher one is taken as the newer.
 - **Descriptions are written for the guide**, never copied from a review or
   a place's own site.
 

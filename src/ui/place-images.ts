@@ -14,6 +14,9 @@ import hirFroUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-f
 import hirFrsUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front-small.webp'; // What: Hickory-Ridge Front-Small URL. Why: A narrow screen gets a smaller copy of Hickory Ridge's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hirLogUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo.webp';        // What: Hickory-Ridge Logo URL. Why: Hickory Ridge's page shows its round logo. How: Vite resolves this to the logo's hashed address.
 import hirLosUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo-small.webp';  // What: Hickory-Ridge Logo-Small URL. Why: The resort's card shows its logo far smaller than its page does. How: Vite resolves this to the smaller copy's hashed address.
+import htdFroUrl from '../assets/places/home-town-diner-front.webp';                              // What: Home-Town-Diner Front URL. Why: Home Town Diner's hero shows the diner's front. How: Vite resolves this to the photo's hashed address.
+import htdFrsUrl from '../assets/places/home-town-diner-front-small.webp';                        // What: Home-Town-Diner Front-Small URL. Why: A narrow screen gets a smaller copy of the diner's photo. How: Vite resolves this to the smaller copy's hashed address.
+import htdLogUrl from '../assets/places/home-town-diner-logo.svg';                                // What: Home-Town-Diner Logo URL. Why: Home Town Diner's page shows the round badge made for the guide. How: Vite resolves this to the badge's hashed address, which the card shows too, since a drawing stays sharp at any size.
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                     // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                               // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.webp';                                      // What: Two-Five-Four Logo URL. Why: 254 Cafe's page shows its logo. How: Vite resolves this to the logo's hashed address.
@@ -132,6 +135,22 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : hirLogUrl,
 		logWidNum : 726,
 		losUrlStr : hirLosUrl
+
+
+	},
+
+	'home-town-diner' : { // What: Home-Town-Diner Images. Why: Home Town Diner has a photo of its front and a round badge made for the guide. How: This holds the photo in two sizes, held a little above its middle, where the building sits, and the badge as a drawing, used at both sizes.
+
+
+		froHeiNum : 1529,
+		froPosStr : 'center 40%',
+		froUrlStr : htdFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : htdFrsUrl,
+		logHeiNum : 1750,
+		logUrlStr : htdLogUrl,
+		logWidNum : 1750,
+		losUrlStr : htdLogUrl
 
 
 	}
