@@ -268,6 +268,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Nemo Lanes Front Row. Why: Nemo Lanes' hero fills its band with its banner of a red ball striking pins. How: This keeps the user's edited, upscaled banner, its hours removed so they can't go stale, whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 1143,
+		outStr : 'nemo-lanes-and-sports-bar-cafe-front.webp',
+		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Nemo Lanes Front Small Row. Why: A phone shouldn't download the full-width banner. How: This keeps the whole banner at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 714,
+		outStr : 'nemo-lanes-and-sports-bar-cafe-front-small.webp',
+		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

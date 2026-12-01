@@ -195,6 +195,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Nemo Lanes Head Row. Why: A place with a site of its own is still indexed here, as a guide entry rather than its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/nemo-lanes-and-sports-bar-cafe`,
+		linStr : null,
+		patStr : '/places/nemo-lanes-and-sports-bar-cafe',
+		titStr : 'Nemo Lanes Sports Bar & Cafe near Lake Pomme de Terre'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -233,7 +244,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/mule-lip-bar-and-grill',
+		patStr : '/places/nemo-marina-wild-soda-bar',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

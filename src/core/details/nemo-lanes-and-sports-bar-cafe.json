@@ -1,0 +1,100 @@
+{
+	"aboArr": [
+		"Nemo Lanes is a bowling center on Highway NN near Hermitage, with ten certified lanes with automatic scoring, a game room, leagues for all ages, and parties. On Saturday nights from 8 to 10 it turns into cosmic bowling, with a light show and music.",
+		"Its sports bar and cafe bakes its own pizza fresh, alongside wings, burgers, hot sandwiches, wraps, and salads. It keeps its full menu, with prices, on its own website."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "26868 Highway NN"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/nemolanes/",
+	"froStr": "Nemo Lanes' banner: a red bowling ball scattering pins, beside its name and address",
+	"houArr": [
+		{
+			"cloStr": "22:00",
+			"dayArr": [
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Tuesday to Thursday",
+			"opeStr": "16:00",
+			"timStr": "4 to 10 pm"
+		},
+		{
+			"cloStr": "22:00",
+			"dayArr": [
+				"Friday",
+				"Saturday",
+				"Sunday"
+			],
+			"labStr": "Friday to Sunday",
+			"opeStr": "12:00",
+			"timStr": "noon to 10 pm"
+		}
+	],
+	"houStr": "Hours from Nemo Lanes' own website and Facebook cover, December 2026.",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at the sports bar and cafe's menu, without its prices, which change.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Homemade and baked fresh, from Nemo's original pizza to its specialty pizzas.",
+							"namStr": "Pizza"
+						},
+						{
+							"namStr": "Wings"
+						},
+						{
+							"namStr": "Burgers and Melts"
+						},
+						{
+							"namStr": "Hot Sandwiches and Wraps"
+						},
+						{
+							"namStr": "Salads"
+						},
+						{
+							"namStr": "Appetizers"
+						},
+						{
+							"namStr": "Chicken and Fish Tenders"
+						},
+						{
+							"namStr": "Baked Pasta"
+						},
+						{
+							"namStr": "Kids Meals"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Nemo Lanes keeps its full menu, with prices, on its own website. This is a short look at what its sports bar and cafe serves, read in December 2026.",
+	"menUrlStr": "https://www.nemolanes.com/menu",
+	"seoStr": "Nemo Lanes Sports Bar & Cafe near Hermitage, MO, by Lake Pomme de Terre: its hours, directions, and a link to its full menu.",
+	"tagStr": "A ten-lane bowling center near Hermitage whose sports bar and cafe bakes its own pizza, with wings, burgers, and more.",
+	"theObj": {
+		"--acc-hov-col": "#331c0f",
+		"--acc-lig-col": "#ecd9c6",
+		"--acc-mai-col": "#4a2a18",
+		"--acc-sec-col": "#d2302f",
+		"--acc-tin-col": "#f6efe6",
+		"--acs-dar-col": "#b3232a",
+		"--acs-lig-col": "#ff6f6a",
+		"--acs-tin-col": "#fbe9e7",
+		"--bac-inr-col": "#5c3824",
+		"--bac-inv-col": "#1f110a",
+		"--tex-inm-col": "#e2cfbd"
+	},
+	"titStr": "Nemo Lanes Sports Bar & Cafe near Lake Pomme de Terre",
+	"webStr": "https://www.nemolanes.com/menu"
+}
