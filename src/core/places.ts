@@ -228,31 +228,17 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Mule Lip Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Mule Lip Bar & Grill',
-		sluStr : 'mule-lip-bar-and-grill',
-		tagArr : [ 'Bar & Grill' ],
-		towStr : 'Wheatland',
-
-		desStr : 'A bar and grill in the Wheatland area.'
-
-
-	},
-
 	{ // What: Nemo Lanes And Sports Bar Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '26868 State Hwy NN, Hermitage, MO 65668',
+		addStr : '26868 Highway NN, Hermitage, MO 65668',
 		cheStr : 'high',
 		namStr : 'Nemo Lanes & Sports Bar Cafe',
 		phoStr : '417-993-4274',
 		sluStr : 'nemo-lanes-and-sports-bar-cafe',
-		tagArr : [ 'Pizza', 'Sports Bar' ],
+		tagArr : [ 'Pizza', 'Sports Bar', 'Bowling' ],
 		towStr : 'Hermitage',
-		webStr : 'http://www.nemolanes.com/',
+		webStr : 'https://www.nemolanes.com/menu',
 
 		desStr : 'A ten-lane bowling alley near Nemo with a sports bar and cafe serving homemade pizza, sandwiches, wraps, and appetizers.'
 

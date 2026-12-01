@@ -160,7 +160,9 @@ looks up. A slug with no detail shows the 404 page.
   - **Their details as they write them**: the address and the page linked
     use the place's own spelling and address (`18718 Highway 54`, its
     `/cafe` page over HTTPS), so the name, address, and phone match across
-    the web.
+    the web. Every link to their site goes to its page for the food, not
+    the business's home page (decided by the user 2026-12-01, with Nemo
+    Lanes, whose links go to its `/menu` page).
   - A place with only a Facebook page keeps the full template, as 254 Cafe
     does.
 - **Wide logos**: a logo wider than it's tall (Hickamo's sign) is set at
@@ -212,6 +214,9 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   is still open in Hermitage, but it serves only coffee and posts no real
   menu, so it's left out until it has one to show. Hickory House Bar &
   Grill and Lucky's Restaurant & Sports Bar have closed and are removed.
+  Mule Lip Bar & Grill (removed 2026-12-01) seems open but has no official
+  page or menu online, so it waits until the user can visit; its details
+  are in `owner-questions.md`.
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.
