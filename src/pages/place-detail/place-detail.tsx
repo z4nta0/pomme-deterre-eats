@@ -423,14 +423,14 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 						<img
-							className={` ${ cssModObj.herLogIma }   ${ widLogBoo ? cssModObj.herLogImaWide : '' } `}
+							className={` ${ cssModObj.herLogIma }   ${ widLogBoo ? cssModObj.herLogImaWide : '' }   ${ plaImaObj.logTilBoo ? cssModObj.herLogImaTile : '' } `}
 
 							height={ plaImaObj.logHeiNum } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 							src={ plaImaObj.logUrlStr }
 							width={ plaImaObj.logWidNum } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 							alt={ plaDetObj.logStr ?? `${ plaRecObj.namStr } logo` } // What: Logo Image Alt. Why: A logo made for the guide mustn't be announced as the place's own. How: This reads the place's own description of its logo where it has one, and otherwise names the place's logo.
-						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo beside the words, as a round badge, or as a sign with rounded corners when it's wider than it's tall.
+						/> // What: Hero Logo Image Element. Why: The place's own logo brands its page. How: This shows the logo beside the words, as a round badge, as a sign with rounded corners when it's wider than it's tall, or as a square with rounded corners when it's a tile.
 
 
 					) }
@@ -876,7 +876,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 						<img
-							className={` ${ cssModObj.aboLogIma }   ${ widLogBoo ? cssModObj.aboLogImaWide : '' } `}
+							className={` ${ cssModObj.aboLogIma }   ${ widLogBoo ? cssModObj.aboLogImaWide : '' }   ${ plaImaObj.logTilBoo ? cssModObj.aboLogImaTile : '' } `}
 
 							height={ plaImaObj.logHeiNum } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 							loading='lazy'
@@ -884,7 +884,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 							width={ plaImaObj.logWidNum } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 							alt='' // What: Logo Image Alt. Why: The hero's logo already names itself, and the heading beside this one names the place. How: This leaves the second logo unannounced, as decoration.
-						/> // What: About Logo Image Element. Why: The place's logo fills out its story. How: This shows the logo large and round beside the text, loaded only as it nears the screen.
+						/> // What: About Logo Image Element. Why: The place's logo fills out its story. How: This shows the logo large beside the text, in the same shape as the hero's, loaded only as it nears the screen.
 
 
 					) }

@@ -138,6 +138,13 @@
 
 
 }
+.carLogIma--tile { /* What: Card Logo Image Tile. Why: A square logo filled to its corners would lose them in a round badge. How: This keeps the badge's size and ring with slightly rounded corners. */
+
+
+	border-radius : var( --rad-bor-xsm ); /* Radius Border Extra Small ~= 3.572px */
+
+
+}
 
 
 /* #region carTitDiv */

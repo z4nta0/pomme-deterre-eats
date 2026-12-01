@@ -18,6 +18,9 @@ import htdLogUrl from '../assets/places/home-town-diner-logo.svg';              
 import mddFroUrl from '../assets/places/marva-lous-day-donuts-front.webp';                        // What: Marva-Day-Donuts Front URL. Why: Marva-Lous Day Donuts' hero shows its banner of a donut beside its sunflower logo. How: Vite resolves this to the banner's hashed address.
 import mddFrsUrl from '../assets/places/marva-lous-day-donuts-front-small.webp';                  // What: Marva-Day-Donuts Front-Small URL. Why: A narrow screen gets a smaller copy of the banner. How: Vite resolves this to the smaller copy's hashed address.
 import mddLogUrl from '../assets/places/marva-lous-day-donuts-logo.svg';                          // What: Marva-Day-Donuts Logo URL. Why: Marva-Lous Day Donuts' page and card show its sunflower logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import mssFroUrl from '../assets/places/memaws-shake-shack-front.webp';                           // What: Memaws-Shake-Shack Front URL. Why: Memaw's Shake Shack's hero shows its pink and teal dining room. How: Vite resolves this to the photo's hashed address.
+import mssFrsUrl from '../assets/places/memaws-shake-shack-front-small.webp';                     // What: Memaws-Shake-Shack Front-Small URL. Why: A narrow screen gets a smaller copy of the shack's photo. How: Vite resolves this to the smaller copy's hashed address.
+import mssLogUrl from '../assets/places/memaws-shake-shack-logo.svg';                             // What: Memaws-Shake-Shack Logo URL. Why: Memaw's Shake Shack's page and card show its square tile logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                     // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                               // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.svg';                                       // What: Two-Five-Four Logo URL. Why: 254 Cafe's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -52,16 +55,17 @@ import tffLogUrl from '../assets/places/254-cafe-logo.svg';                     
 type PlaImaTyp = { // What: Place Images Type. Why: A place's page may show a photo in its hero and its logo, which its card shows smaller. How: This types the images' addresses and sizes and the hero photo's focus.
 
 
-	froHeiNum? : number, // What: Front Height Number. Why: The page shouldn't shift while the hero photo loads. How: This holds the photo's height in pixels.
+	froHeiNum? : number,  // What: Front Height Number. Why: The page shouldn't shift while the hero photo loads. How: This holds the photo's height in pixels.
 	froLigBoo? : boolean, // What: Front Light Boolean. Why: A pale photo, such as a white wall, shows through the hero's usual shade enough to wash out the words over it. How: This is true for a pale photo, which the hero gives a heavier shade on wide screens.
-	froPosStr? : string, // What: Front Position String. Why: What matters in a photo isn't always where the page's own crop holds it. How: This holds a CSS object position for the hero photo, used in place of the page's own.
-	froUrlStr? : string, // What: Front URL String. Why: The hero shows the photo. How: This holds its address.
-	froWidNum? : number, // What: Front Width Number. Why: The page shouldn't shift while the hero photo loads, and a browser choosing between copies needs each one's width. How: This holds the photo's width in pixels.
-	frsUrlStr? : string, // What: Front-Small URL String. Why: A narrow screen shouldn't download a large photo. How: This holds the address of a copy 1,280px wide, where the photo is large enough to need one.
-	logHeiNum? : number, // What: Logo Height Number. Why: The page shouldn't shift while the logo loads, and a logo wider than it's tall is set as a sign rather than a round badge. How: This holds the logo's height in pixels.
-	logUrlStr? : string, // What: Logo URL String. Why: A place's page shows its logo where it has one. How: This holds the logo's address.
-	logWidNum? : number, // What: Logo Width Number. Why: The logo's shape decides how the page sets it. How: This holds the logo's width in pixels.
-	losUrlStr? : string  // What: Logo-Small URL String. Why: A place's card shows its logo far smaller than its page does. How: This holds the smaller copy's address.
+	froPosStr? : string,  // What: Front Position String. Why: What matters in a photo isn't always where the page's own crop holds it. How: This holds a CSS object position for the hero photo, used in place of the page's own.
+	froUrlStr? : string,  // What: Front URL String. Why: The hero shows the photo. How: This holds its address.
+	froWidNum? : number,  // What: Front Width Number. Why: The page shouldn't shift while the hero photo loads, and a browser choosing between copies needs each one's width. How: This holds the photo's width in pixels.
+	frsUrlStr? : string,  // What: Front-Small URL String. Why: A narrow screen shouldn't download a large photo. How: This holds the address of a copy 1,280px wide, where the photo is large enough to need one.
+	logHeiNum? : number,  // What: Logo Height Number. Why: The page shouldn't shift while the logo loads, and a logo wider than it's tall is set as a sign rather than a round badge. How: This holds the logo's height in pixels.
+	logTilBoo? : boolean, // What: Logo Tile Boolean. Why: A square logo filled to its corners, such as a tile, would lose its corners in a round badge. How: This is true for such a logo, which is set as a square with rounded corners.
+	logUrlStr? : string,  // What: Logo URL String. Why: A place's page shows its logo where it has one. How: This holds the logo's address.
+	logWidNum? : number,  // What: Logo Width Number. Why: The logo's shape decides how the page sets it. How: This holds the logo's width in pixels.
+	losUrlStr? : string   // What: Logo-Small URL String. Why: A place's card shows its logo far smaller than its page does. How: This holds the smaller copy's address.
 
 
 };
@@ -166,6 +170,22 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : mddLogUrl,
 		logWidNum : 1024,
 		losUrlStr : mddLogUrl
+
+
+	},
+
+	'memaws-shake-shack' : { // What: Memaws-Shake-Shack Images. Why: Memaw's Shake Shack has a photo of its dining room and a square tile logo, filled to its corners. How: This holds the photo in two sizes and the logo as a drawing, used at both sizes and set as a tile.
+
+
+		froHeiNum : 922,
+		froUrlStr : mssFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : mssFrsUrl,
+		logHeiNum : 2048,
+		logTilBoo : true,
+		logUrlStr : mssLogUrl,
+		logWidNum : 2048,
+		losUrlStr : mssLogUrl
 
 
 	}
