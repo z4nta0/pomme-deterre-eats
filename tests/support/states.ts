@@ -129,6 +129,8 @@ const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The state-
 	{ heiNum : 844, ideStr : 'place-hickory-ridge-phone',     patStr : '/places/hickory-ridge-hwy-83-resort-and-marina', widNum : 390  }, // What: Place Hickory Ridge Phone State. Why: The same page stacks its menus and Visit panels on a phone. How: This opens Hickory Ridge's page at the phone size.
 	{ heiNum : 900, ideStr : 'place-home-town-diner-desktop', patStr : '/places/home-town-diner',                        widNum : 1440 }, // What: Place Home Town Diner Desktop State. Why: A place with long menus of many small sections shows them in columns. How: This opens Home Town Diner's page at the desktop size.
 	{ heiNum : 844, ideStr : 'place-home-town-diner-phone',   patStr : '/places/home-town-diner',                        widNum : 390  }, // What: Place Home Town Diner Phone State. Why: The same page stacks its long menus on a phone. How: This opens Home Town Diner's page at the phone size.
+	{ heiNum : 900, ideStr : 'place-marva-lous-desktop',      patStr : '/places/marva-lous-day-donuts',                  widNum : 1440 }, // What: Place Marva-Lous Desktop State. Why: A place with drinks priced by size shows a slash between its two prices. How: This opens Marva-Lous Day Donuts' page at the desktop size.
+	{ heiNum : 844, ideStr : 'place-marva-lous-phone',        patStr : '/places/marva-lous-day-donuts',                  widNum : 390  }, // What: Place Marva-Lous Phone State. Why: The same page stacks its three menus on a phone. How: This opens Marva-Lous Day Donuts' page at the phone size.
 
 	MEN_STA_OBJ, // What: Menu Phone State. Why: The open menu is where the phone shows the bar's page links. How: This is the home page's open menu state.
 

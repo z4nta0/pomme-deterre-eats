@@ -111,17 +111,15 @@ looks up. A slug with no detail shows the 404 page.
   arrives with, flagged with `cleBoo` for the scroll hook.
 - **Photos**: each place's originals (logo, front, menu pictures) sit in
   `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
-  them. `npm run photos` renders the ones the site shows into
-  `src/assets/places/` as WebP, each row of the script naming its size and
-  how far down the original its crop sits: a front photo at 2,386x1,193,
-  the original's full width, since the hero spans the screen, with a
-  1,280x640 copy for narrow screens, and a logo at 726x726 with a 178x178
-  copy for the card, three times their largest shown sizes. A logo the
-  user has as an SVG (Hermitage Coffee Shop's, Home Town Diner's) is used
-  as drawn instead, its viewBox cropped to the badge, at both sizes.
-  `ui/place-images.ts` maps a slug to its copies. The originals so far are
-  JPEGs, logos included, so they're encoded lossy at 0.85; an SVG logo
-  would be better where a place has one.
+  them. `npm run photos` renders the front photos into `src/assets/places/`
+  as WebP, each row of the script naming its size and how far down the
+  original its crop sits: up to the original's full width, since the hero
+  spans the screen, with a 1,280px copy for narrow screens. The originals so
+  far are JPEGs, so they're encoded lossy at 0.85. Every logo is an SVG from
+  the user (decided 2026-11-30), used as drawn without the script, its title
+  dropped and its viewBox cropped to the badge, at both sizes; a new place
+  whose logo is only a raster image waits for one. `ui/place-images.ts` maps
+  a slug to its files.
 - **A place with no logo or posted menu** (decided 2026-11-29, with
   Hermitage Coffee Shop, which has no site or Facebook page): the logo is
   simply left out of the hero, About, and the card, each logo carrying its
@@ -201,6 +199,10 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   level (`high`, `medium`, `low`, or `maybe-closed`). The user will verify
   and curate them, and search for places the research missed, well before
   launch. The home page's picks draw only from `high` and `medium`.
+- **Removed for now** (decided by the user 2026-11-30): Latte-Da Coffee Co
+  is still open in Hermitage, but it serves only coffee and posts no real
+  menu, so it's left out until it has one to show. Hickory House Bar &
+  Grill and Lucky's Restaurant & Sports Bar have closed and are removed.
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.

@@ -58,6 +58,14 @@
 
 	</url>
 
+	<url><!-- What: Marva-Lous Day Donuts URL Element. Why: Each place's own page is worth indexing. How: This lists Marva-Lous Day Donuts' page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/marva-lous-day-donuts</loc><!-- What: Marva-Lous Day Donuts Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: About URL Element. Why: The About page says what the guide is. How: This lists it by its canonical address. -->
 
 
