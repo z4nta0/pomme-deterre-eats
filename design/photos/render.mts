@@ -243,6 +243,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 178
 
 
+	},
+
+	{ // What: Home Town Diner Front Row. Why: Home Town Diner's hero fills its band with the diner's front and its sign. How: This keeps the user's upscaled photo, whose license plates are made up, at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 1529,
+		outStr : 'home-town-diner-front.webp',
+		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Home Town Diner Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 956,
+		outStr : 'home-town-diner-front-small.webp',
+		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

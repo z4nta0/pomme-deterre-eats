@@ -162,15 +162,16 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Home Town Diner Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '22425 US-54, Hermitage, MO 65668',
-		cheStr : 'medium',
+		addStr : '902 West Highway 54, Hermitage, MO 65668',
+		cheStr : 'high',
 		namStr : 'Home Town Diner',
+		phoStr : '417-912-6704',
 		sluStr : 'home-town-diner',
 		tagArr : [ 'Diner', 'Breakfast', 'Home Cooking' ],
 		towStr : 'Hermitage',
 		webStr : 'https://www.facebook.com/p/Home-Town-Diner-100036275084144/',
 
-		desStr : 'A family-run diner on Highway 54 serving homemade breakfast and lunch, with fried chicken on Sundays and fresh rolls and pies.'
+		desStr : 'A friendly diner on Highway 54 serving homemade breakfast and lunch, with fried chicken on Sundays and homemade rolls and pies.'
 
 
 	},
