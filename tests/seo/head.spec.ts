@@ -217,6 +217,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Pete's Paradise Head Row. Why: Pete's Paradise's page is indexed on its own, as a bar and grill near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/petes-paradise`,
+		linStr : null,
+		patStr : '/places/petes-paradise',
+		titStr : "Pete's Paradise in Wheatland, MO | Hours & Menu"
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -255,7 +266,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/petes-paradise',
+		patStr : '/places/pittsburg-pub-and-patio',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

@@ -98,6 +98,14 @@
 
 	</url>
 
+	<url><!-- What: Pete's Paradise URL Element. Why: Each place's own page is worth indexing. How: This lists Pete's Paradise's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/petes-paradise</loc><!-- What: Pete's Paradise Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: About URL Element. Why: The About page says what the guide is. How: This lists it by its canonical address. -->
 
 

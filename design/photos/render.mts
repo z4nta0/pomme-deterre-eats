@@ -316,6 +316,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Pete's Paradise Front Row. Why: Pete's hero fills its band with its white building and sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 869,
+		outStr : 'petes-paradise-front.webp',
+		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
+		widNum : 2048
+
+
+	},
+
+	{ // What: Pete's Paradise Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 543,
+		outStr : 'petes-paradise-front-small.webp',
+		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
+		widNum : 1280
+
+
 	}
 
 
