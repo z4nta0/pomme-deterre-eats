@@ -23,12 +23,12 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
  * cropped to that shape, across its middle and as far down as the row says,
  * scaled down to that size, three times the largest size the site shows it
  * at and never larger than the original, and encoded as WebP at 0.85
- * quality. The originals are JPEGs, so each is encoded as a photograph,
- * while the places' logos are drawings, used as SVG files without this
- * script. Run it with npm run
- * photos whenever a photo is added or replaced, or a display size changes; a
- * row whose original isn't on this machine is skipped with a message, since
- * its copy is already in the repo.
+ * quality. The originals are JPEGs, so each is encoded as a photograph.
+ * The places' logos are drawings, used as SVG files without this script,
+ * except a logo built on a photograph, which is cropped here like any other
+ * photo. Run it with npm run photos whenever a photo is added or replaced,
+ * or a display size changes; a row whose original isn't on this machine is
+ * skipped with a message, since its copy is already in the repo.
  *
  * Sections:
  *  - Constants
@@ -338,6 +338,54 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		outStr : 'petes-paradise-front-small.webp',
 		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
 		widNum : 1280
+
+
+	},
+
+	{ // What: Pomme de Ritas Front Row. Why: Pomme de Ritas' hero fills its band with its building, flags, and motorcycles out front. How: This keeps the user's edited, upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 1143,
+		outStr : 'pomme-de-ritas-front.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Pomme de Ritas Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 714,
+		outStr : 'pomme-de-ritas-front-small.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Pomme de Ritas Logo Row. Why: Its logo is built on a photo of a sunset over water, which can't be drawn as an SVG. How: This crops the original to a square around its gold ring at three times the About section's 242px badge.
+
+
+		focNum : 0.44,
+		heiNum : 727,
+		outStr : 'pomme-de-ritas-logo.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
+		widNum : 727
+
+
+	},
+
+	{ // What: Pomme de Ritas Logo Small Row. Why: A card's badge is far smaller than the page's. How: This crops the same square at three times the card's 59px badge.
+
+
+		focNum : 0.44,
+		heiNum : 178,
+		outStr : 'pomme-de-ritas-logo-small.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
+		widNum : 178
 
 
 	}

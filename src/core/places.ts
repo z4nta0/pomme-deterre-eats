@@ -280,36 +280,19 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Pittsburg Pub And Patio Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+	{ // What: Pomme de Ritas Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23776 County Road 277, Pittsburg, MO 65724',
-		cheStr : 'maybe-closed',
-		namStr : 'Pittsburg Pub & Patio',
-		phoStr : '417-852-4452',
-		sluStr : 'pittsburg-pub-and-patio',
-		tagArr : [ 'Bar & Grill', 'Breakfast', 'Live Music' ],
-		towStr : 'Pittsburg',
-		webStr : 'https://www.facebook.com/PittsburgPub/',
-
-		desStr : 'A pub on the Pittsburg side of the lake serving sandwiches, burgers, catfish, and breakfast, with a patio and live music.'
-
-
-	},
-
-	{ // What: Pomme De Ritas Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '24474 MO-254, Hermitage, MO 65668',
-		cheStr : 'medium',
-		namStr : 'Pomme De Ritas',
+		addStr : '24474 Hwy 254, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : 'Pomme de Ritas',
 		phoStr : '417-745-6900',
 		sluStr : 'pomme-de-ritas',
 		tagArr : [ 'Tex-Mex', 'BBQ', 'Live Music' ],
 		towStr : 'Hermitage',
 		webStr : 'https://www.facebook.com/profile.php?id=100076350699376',
 
-		desStr : 'A Highway 254 restaurant near the lake serving Tex-Mex and barbecue, with weekend breakfast and regular live bands.'
+		desStr : 'A Tex-Mex and barbecue restaurant on Highway 254 in Hermitage, with burritos, tacos, smoked brisket, ribs, and live music.'
 
 
 	},
