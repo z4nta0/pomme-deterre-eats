@@ -114,6 +114,14 @@
 
 	</url>
 
+	<url><!-- What: State Park Marina URL Element. Why: Each place's own page is worth indexing. How: This lists the State Park Marina's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/pomme-de-terre-state-park-marina-store-and-grill</loc><!-- What: State Park Marina Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: About URL Element. Why: The About page says what the guide is. How: This lists it by its canonical address. -->
 
 

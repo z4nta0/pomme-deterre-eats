@@ -388,6 +388,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 178
 
 
+	},
+
+	{ // What: State Park Marina Front Row. Why: The State Park Marina's hero fills its band with its store and grill on the dock. How: This cuts a wide band from the user's upscaled photo, its people removed, at 2,048px wide, set a little below the middle, where the store and its deck sit.
+
+
+		focNum : 0.6,
+		heiNum : 1152,
+		outStr : 'pomme-de-terre-state-park-marina-store-and-grill-front.webp',
+		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: State Park Marina Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.6,
+		heiNum : 720,
+		outStr : 'pomme-de-terre-state-park-marina-store-and-grill-front-small.webp',
+		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Banner Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

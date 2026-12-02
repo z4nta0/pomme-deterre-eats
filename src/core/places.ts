@@ -297,25 +297,10 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Pomme De Terre Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '25817 State Highway 64, Pittsburg, MO 65724',
-		cheStr : 'maybe-closed',
-		namStr : 'Pomme de Terre Grill',
-		sluStr : 'pomme-de-terre-grill',
-		tagArr : [ 'Bar & Grill' ],
-		towStr : 'Pittsburg',
-
-		desStr : 'A grill on Highway 64 in Pittsburg.'
-
-
-	},
-
 	{ // What: Pomme De Terre State Park Marina Store And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23451 Park Entrance Rd, Pittsburg, MO 65724',
+		addStr : '23451 Park Entrance Road, Pittsburg, MO 65724',
 		cheStr : 'high',
 		namStr : 'Pomme de Terre State Park Marina Store & Grill',
 		phoStr : '417-852-1031',
@@ -325,7 +310,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		towStr : 'Pittsburg',
 		webStr : 'https://mofunparks.com/',
 
-		desStr : "The store and grill at the state park's Pittsburg marina, serving burgers, fish tacos, brisket burgers, Philly sandwiches, and hand-dipped ice cream."
+		desStr : "The store and grill on the state park marina's dock near Pittsburg, serving burgers, tacos, nachos, baskets, and hand-dipped ice cream, in season."
 
 
 	},

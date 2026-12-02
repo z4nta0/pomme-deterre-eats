@@ -1,0 +1,338 @@
+{
+	"aboArr": [
+		"The State Park Marina sits on Lake Pomme de Terre inside Pomme de Terre State Park near Pittsburg, with a store and grill on its dock, boat slips, and pontoon, canoe, and kayak rentals. MO Fun Parks, a family business, runs it.",
+		"Its grill is known for its burgers, from The Big Red cheeseburger to a brisket burger, along with fish and shrimp tacos, nachos, baskets, and stacked specialty sandwiches, and it scoops hand-dipped ice cream. The store carries bait, ice, firewood, and camping and fishing supplies."
+	],
+	"adrObj": {
+		"locStr": "Pittsburg",
+		"posStr": "65724",
+		"regStr": "MO",
+		"strStr": "23451 Park Entrance Road"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/pommedeterremarina/",
+	"froStr": "The State Park Marina's store on the dock, with picnic tables, red umbrellas, and the lake beyond",
+	"houArr": [
+		{
+			"cloStr": "18:00",
+			"dayArr": [
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday"
+			],
+			"labStr": "Monday to Friday",
+			"opeStr": "08:00",
+			"timStr": "8 am to 6 pm"
+		},
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Saturday"
+			],
+			"labStr": "Saturday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 8 pm"
+		},
+		{
+			"cloStr": "18:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 6 pm"
+		}
+	],
+	"houStr": "In season. These are the marina's hours from its Facebook page, updated around July 2026, so call ahead to check the grill.",
+	"logStr": "Missouri in stars and stripes between crossed fishing rods, from the marina's menu",
+	"menArr": [
+		{
+			"namStr": "From the grill",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Kimmie's Brisket Burger",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "The Brisket Sandwich",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "The Swifty Brunch Burger",
+							"priStr": "$11.99"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Double",
+									"priStr": "add $2.00"
+								},
+								{
+									"namStr": "Triple",
+									"priStr": "add $4.00"
+								}
+							],
+							"namStr": "The Big Red Cheeseburger",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Pacheco Polish Sausage",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Hot Dog",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Pork Tenderloin Sandwich",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "The Kelce Philly Special",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "Pulled Pork Sandwich",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "Grilled Cheese",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Shawn's Patty Melt",
+							"priStr": "$12.99"
+						}
+					],
+					"namStr": "Off the grill"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Grilled Chicken Sandwich",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Grilled Chicken Wrap",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "Fried Chicken Sandwich",
+							"priStr": "$9.99"
+						}
+					],
+					"namStr": "Chicken"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Cheesesteak, chicken fingers, jalapeño poppers, onion rings, mozzarella sticks, french fries, and honey mustard on a bun.",
+							"namStr": "The Pomme Heart Attack",
+							"priStr": "$14.99"
+						},
+						{
+							"desStr": "Cheesesteak, jalapeño poppers, chicken fingers, french fries, onion rings, and buffalo ranch on a bun.",
+							"namStr": "The Triple Bypass",
+							"priStr": "$15.99"
+						},
+						{
+							"desStr": "Pulled pork, mac and cheese bites, chicken fingers, onion rings, french fries, and barbecue sauce on a bun.",
+							"namStr": "The Godfather",
+							"priStr": "$14.99"
+						}
+					],
+					"namStr": "Specialty sandwiches"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Footlong Corn Dog",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Chicken Strips",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "Shrimp",
+							"priStr": "$11.99"
+						},
+						{
+							"namStr": "Fish",
+							"priStr": "$11.99"
+						}
+					],
+					"namStr": "Baskets",
+					"notStr": "Served with fries."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Six nuggets.",
+							"namStr": "Chicken Nuggets",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Hot Dog",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Grilled Cheese",
+							"priStr": "$8.99"
+						}
+					],
+					"namStr": "Kids",
+					"notStr": "Served with fries."
+				}
+			]
+		},
+		{
+			"namStr": "Tacos, nachos, and sides",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Fish",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Shrimp",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "Brisket",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "Steak",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "Chicken Bacon Ranch",
+							"priStr": "$10.99"
+						},
+						{
+							"namStr": "Grilled Chicken",
+							"priStr": "$10.99"
+						}
+					],
+					"namStr": "Tacos",
+					"notStr": "Two tacos to an order."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Beef Nachos",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Brisket Nachos",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Pulled Pork Nachos",
+							"priStr": "$8.99"
+						},
+						{
+							"desStr": "Grilled chicken or steak.",
+							"namStr": "Quesadilla",
+							"priStr": "$12.99"
+						}
+					],
+					"namStr": "Fiesta favorites"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "French Fries",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Corn Nuggets",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Onion Rings",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Tater Tots",
+							"priStr": "$4.49"
+						},
+						{
+							"namStr": "Fried Pickles",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Pepper Jack Bites",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Mozzarella Sticks",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Fried Mushrooms",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Fried Cauliflower",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Jalapeño Poppers",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Garlic Cheese Curds",
+							"priStr": "$6.99"
+						},
+						{
+							"namStr": "Mac and Cheese Bites",
+							"priStr": "$7.99"
+						}
+					],
+					"namStr": "Savory sides"
+				}
+			]
+		}
+	],
+	"notObj": {
+		"rowArr": [
+			{
+				"labStr": "October 24",
+				"texStr": "The last day of the 2026 season"
+			},
+			{
+				"labStr": "Until 2027",
+				"texStr": "Closed for the season"
+			}
+		],
+		"souStr": "From the marina's Facebook page, posted October 2026.",
+		"titStr": "The 2026 season"
+	},
+	"seoStr": "Pomme de Terre State Park Marina Store & Grill near Pittsburg, MO: its burger, taco, and basket menu with prices, and hours.",
+	"tagStr": "A store and grill on the state park marina's dock near Pittsburg, with burgers, tacos, baskets, and hand-dipped ice cream.",
+	"theObj": {
+		"--acc-hov-col": "#142041",
+		"--acc-lig-col": "#d3dbee",
+		"--acc-mai-col": "#1d2e57",
+		"--acc-sec-col": "#a61e32",
+		"--acc-tin-col": "#eef1f8",
+		"--acs-dar-col": "#a61e32",
+		"--acs-lig-col": "#ff6b78",
+		"--acs-tin-col": "#fbecee",
+		"--bac-inr-col": "#273c6e",
+		"--bac-inv-col": "#121d39",
+		"--tex-inm-col": "#cfd6e8"
+	},
+	"titStr": "Pomme de Terre State Park Marina Grill | Pittsburg, MO"
+}
