@@ -43,6 +43,9 @@ import spmLogUrl from '../assets/places/pomme-de-terre-state-park-marina-store-a
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                               // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                                         // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.svg';                                                 // What: Two-Five-Four Logo URL. Why: 254 Cafe's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import tpcFroUrl from '../assets/places/the-preston-cafe-front.webp';                                       // What: The-Preston-Cafe Front URL. Why: The Preston Cafe's hero shows its shingled building and signs. How: Vite resolves this to the photo's hashed address.
+import tpcFrsUrl from '../assets/places/the-preston-cafe-front-small.webp';                                 // What: The-Preston-Cafe Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import tpcLogUrl from '../assets/places/the-preston-cafe-logo.svg';                                         // What: The-Preston-Cafe Logo URL. Why: The Preston Cafe's page and card show the round badge made for the guide. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 
 // #endregion Imports
 
@@ -297,6 +300,22 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : spmLogUrl,
 		logWidNum : 1952,
 		losUrlStr : spmLogUrl
+
+
+	},
+
+	'the-preston-cafe' : { // What: The-Preston-Cafe Images. Why: The Preston Cafe has a photo of its building and a round badge made for the guide, since it has no logo. How: This holds the photo in two sizes, marked pale for the heavier shade its gravel lot and sky need, and the badge as a drawing, used at both sizes.
+
+
+		froHeiNum : 1143,
+		froLigBoo : true,
+		froUrlStr : tpcFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : tpcFrsUrl,
+		logHeiNum : 1080,
+		logUrlStr : tpcLogUrl,
+		logWidNum : 1080,
+		losUrlStr : tpcLogUrl
 
 
 	}
