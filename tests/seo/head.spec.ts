@@ -228,6 +228,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Pomme de Ritas Head Row. Why: Pomme de Ritas' page is indexed on its own, as a Tex-Mex and barbecue place near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/pomme-de-ritas`,
+		linStr : null,
+		patStr : '/places/pomme-de-ritas',
+		titStr : 'Pomme de Ritas in Hermitage, MO | Hours & Menu'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -266,7 +277,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/pittsburg-pub-and-patio',
+		patStr : '/places/pomme-de-terre-grill',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

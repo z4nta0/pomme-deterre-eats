@@ -30,6 +30,10 @@ import nlsLogUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-logo.svg'
 import pdpFroUrl from '../assets/places/paulie-ds-pizza-front.webp';                              // What: Paulie-Ds-Pizza Front URL. Why: Paulie D's hero shows its red building and sign. How: Vite resolves this to the photo's hashed address.
 import pdpFrsUrl from '../assets/places/paulie-ds-pizza-front-small.webp';                        // What: Paulie-Ds-Pizza Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pdpLogUrl from '../assets/places/paulie-ds-pizza-logo.svg';                                // What: Paulie-Ds-Pizza Logo URL. Why: Paulie D's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import pdrFroUrl from '../assets/places/pomme-de-ritas-front.webp';                               // What: Pomme-de-Ritas Front URL. Why: Pomme de Ritas' hero shows its building with flags and motorcycles out front. How: Vite resolves this to the photo's hashed address.
+import pdrFrsUrl from '../assets/places/pomme-de-ritas-front-small.webp';                         // What: Pomme-de-Ritas Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import pdrLogUrl from '../assets/places/pomme-de-ritas-logo.webp';                                // What: Pomme-de-Ritas Logo URL. Why: Pomme de Ritas' page shows its round logo, built on a sunset photo. How: Vite resolves this to the logo's hashed address.
+import pdrLosUrl from '../assets/places/pomme-de-ritas-logo-small.webp';                          // What: Pomme-de-Ritas Logo-Small URL. Why: A card's badge only needs a small copy of the logo. How: Vite resolves this to the smaller copy's hashed address.
 import pepFroUrl from '../assets/places/petes-paradise-front.webp';                               // What: Petes-Paradise Front URL. Why: Pete's Paradise's hero shows its white building and sign. How: Vite resolves this to the photo's hashed address.
 import pepFrsUrl from '../assets/places/petes-paradise-front-small.webp';                         // What: Petes-Paradise Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pepLogUrl from '../assets/places/petes-paradise-logo.svg';                                 // What: Petes-Paradise Logo URL. Why: Pete's Paradise's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -260,6 +264,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : pepLogUrl,
 		logWidNum : 1894,
 		losUrlStr : pepLogUrl
+
+
+	},
+
+	'pomme-de-ritas' : { // What: Pomme-de-Ritas Images. Why: Pomme de Ritas has a photo of its building and a round logo built on a photo. How: This holds the photo in two sizes and the logo as two cropped photos, since a photo can't be drawn as an SVG.
+
+
+		froHeiNum : 1143,
+		froUrlStr : pdrFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : pdrFrsUrl,
+		logHeiNum : 727,
+		logUrlStr : pdrLogUrl,
+		logWidNum : 727,
+		losUrlStr : pdrLosUrl
 
 
 	}

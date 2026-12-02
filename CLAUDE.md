@@ -118,8 +118,12 @@ looks up. A slug with no detail shows the 404 page.
   far are JPEGs, so they're encoded lossy at 0.85. Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
   dropped and its viewBox cropped to the badge, at both sizes; a new place
-  whose logo is only a raster image waits for one. `ui/place-images.ts` maps
-  a slug to its files.
+  whose logo is only a raster image waits for one. The exception (decided
+  by the user 2026-12-01, with Pomme de Ritas) is a logo built on a
+  photograph, which a vector can't draw: the script crops it to a square
+  around its badge and renders it as WebP at two sizes, three times the
+  About section's badge and three times the card's. `ui/place-images.ts`
+  maps a slug to its files.
 - **A place with no logo or posted menu** (decided 2026-11-29, with
   Hermitage Coffee Shop, which has no site or Facebook page): the logo is
   simply left out of the hero, About, and the card, each logo carrying its
@@ -218,7 +222,9 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   page or menu online, so it waits until the user can visit; its details
   are in `owner-questions.md`. Nemo Marina Wild Soda Bar and Ozark
   Mountain Gourmet (removed 2026-12-01) wait there the same way, and Our
-  Kitchen Table has closed.
+  Kitchen Table and Pittsburg Pub & Patio have closed. Pittsburg Pub's
+  address is now Pollo Loco Mexican Restaurant's, and pittsburgpub.com is
+  no longer the pub's own site.
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.

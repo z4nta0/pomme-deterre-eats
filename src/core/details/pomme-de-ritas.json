@@ -1,0 +1,359 @@
+{
+	"aboArr": [
+		"Pomme de Ritas is a Tex-Mex and barbecue restaurant on Highway 254 in Hermitage, with cactus planters by the door and picnic tables and a stage beside it. Its menu runs from smoked brisket, ribs, and burnt ends to burritos, tacos, and sizzling platters, many of them smothered in its own Rita's Queso.",
+		"Its Facebook page posts live music on Saturday nights, Taco Tuesday specials, and Thursday night football, and it caters and sells smoked meats by the pound."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "24474 Hwy 254"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=100076350699376",
+	"froStr": "Pomme de Ritas' long gray building with American flags, cactus planters, and motorcycles out front",
+	"houArr": [
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Monday to Thursday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 8 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Friday"
+			],
+			"labStr": "Friday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 9 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Saturday"
+			],
+			"labStr": "Saturday",
+			"opeStr": "08:00",
+			"timStr": "8 am to 9 pm"
+		},
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "08:00",
+			"timStr": "8 am to 8 pm"
+		}
+	],
+	"houStr": "Hours from Pomme de Ritas' Facebook page, updated around October 2026.",
+	"menArr": [
+		{
+			"namStr": "Starters, salads, and barbecue",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Creamy and delicious, served with fresh tortilla chips.",
+							"namStr": "Rita's House Queso",
+							"priStr": "$7"
+						},
+						{
+							"desStr": "Tender grilled filet tips served with Rita's Queso and chips.",
+							"namStr": "Filet Tips & Queso",
+							"priStr": "$17"
+						},
+						{
+							"desStr": "Skinny fries with prime rib, BBQ sauce, Boom Boom, bacon, cheddar, and scallions.",
+							"namStr": "417 Prime Fries",
+							"priStr": "$16"
+						},
+						{
+							"desStr": "Crispy rings served with banana peppers, and Boom Boom and honey chili sauces.",
+							"namStr": "Calamari",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "Two tortillas filled with shredded chicken and cheese, grilled, rolled, and cut, served with ranch.",
+							"namStr": "Quesadilla Rollup",
+							"priStr": "$12"
+						},
+						{
+							"desStr": "Fresh tortilla chips covered with smoked pulled pork, Rita's Queso, and fresh pico, served with sour cream and jalapeños.",
+							"namStr": "Bob-O's Nachos",
+							"priStr": "$14"
+						}
+					],
+					"namStr": "Savories"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Crisp romaine, grilled chicken, cheese, black beans, corn, tomatoes, and tortilla strips, served with homemade ranch.",
+							"namStr": "Fiesta Salad",
+							"priStr": "$14"
+						},
+						{
+							"desStr": "Crisp romaine, grilled chicken, corn, carrots, cilantro, and tortilla strips tossed in honey lime vinaigrette, topped with peanut sauce.",
+							"namStr": "PDR Chix Salad",
+							"priStr": "$14"
+						},
+						{
+							"desStr": "Crisp romaine tossed with Caesar dressing and fresh parmesan, topped with grilled shrimp.",
+							"namStr": "Shrimp Caesar",
+							"priStr": "$15"
+						}
+					],
+					"namStr": "Greens"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Slow-roasted, thinly shaved prime rib with Monterey Jack cheese, grilled onions, and mayo, served with au jus.",
+							"namStr": "Pittsburg Prime",
+							"priStr": "$16"
+						},
+						{
+							"desStr": "Mounds of fresh smoked pulled pork on a toasted bun with BBQ sauce.",
+							"namStr": "Boldrock Pulled Pork",
+							"priStr": "$12"
+						},
+						{
+							"desStr": "Tender beef morsels served with skinny fries, creamy coleslaw, and Awesome sauce.",
+							"namStr": "Sun Burnt Ends",
+							"priStr": "$17"
+						},
+						{
+							"desStr": "Cheddar cheese, lettuce, tomato, onion, mayo, and mustard.",
+							"namStr": "Dan Burger",
+							"priStr": "$9"
+						},
+						{
+							"desStr": "Topped with bacon, shredded cheddar, diced white onion, and hickory sauce.",
+							"namStr": "Hickory Burger",
+							"priStr": "$13"
+						},
+						{
+							"desStr": "Creamy white cheddar mac and cheese topped with mounds of pulled pork, BBQ sauce, shredded cheddar, and scallions.",
+							"namStr": "Wilbur's Cheesy Mac",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "Smoked, sliced brisket with grilled onions and homemade BBQ sauce on a bun.",
+							"namStr": "Clint's Brisket",
+							"priStr": "$13"
+						},
+						{
+							"desStr": "A full rack of pork ribs, slow cooked and basted in BBQ sauce, served with fries and slaw.",
+							"namStr": "Big Poppa's Ribs",
+							"priStr": "$24"
+						},
+						{
+							"desStr": "A loaded baked potato topped with your choice of burnt ends, pulled pork, or brisket, and BBQ sauce.",
+							"namStr": "Joyce's Choice Potato",
+							"priStr": "$18"
+						},
+						{
+							"desStr": "Topped with smoked brisket, grilled onions, Rita's Queso, and BBQ sauce.",
+							"namStr": "BBQ Queso Burger",
+							"priStr": "$17"
+						},
+						{
+							"desStr": "Topped with grilled mushrooms, Swiss cheese, lettuce, tomato, onion, and mayo.",
+							"namStr": "Button Cove Burger",
+							"priStr": "$13"
+						},
+						{
+							"desStr": "Topped with shaved prime rib, Jack cheese, grilled onions, BBQ sauce, an onion ring, lettuce, tomato, and light horseradish sauce.",
+							"namStr": "Mahomes Burger",
+							"priStr": "$17"
+						}
+					],
+					"namStr": "BBQ & Burgers",
+					"notStr": "Every burger and sandwich comes with skinny fries."
+				}
+			]
+		},
+		{
+			"namStr": "Tex-Mex",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A giant flour tortilla filled with your choice of chicken, steak, pulled pork, pork carnitas, or shrimp, stuffed with black beans, cheese, grilled onions, peppers, and pico, and smothered in Rita's Queso.",
+							"extArr": [
+								{
+									"namStr": "One meat",
+									"priStr": "$12"
+								},
+								{
+									"namStr": "Two meats",
+									"priStr": "$14"
+								},
+								{
+									"namStr": "Three meats",
+									"priStr": "$16"
+								}
+							],
+							"namStr": "Build Your Own Burrito"
+						},
+						{
+							"desStr": "A giant flour tortilla filled with your choice of chicken, pork, or steak, with cheese and grilled onions and peppers.",
+							"namStr": "Build Your Own Quesadilla",
+							"priStr": "$15"
+						}
+					],
+					"namStr": "Burritos and Quesadillas"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Seasoned grilled shrimp or breaded crispy fish atop cilantro lime slaw with white cheddar and pico.",
+							"namStr": "Grilled Shrimp or Crispy Fish Tacos",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "Smoked pulled pork atop creamy slaw with white cheddar and BBQ sauce.",
+							"namStr": "Pulled Pork Tacos",
+							"priStr": "$13"
+						},
+						{
+							"desStr": "Grilled marinated skirt steak atop cilantro lime slaw with white cheddar and pico.",
+							"namStr": "Grilled Steak Tacos",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "Seasoned shredded chicken atop cilantro lime slaw with white cheddar and pico.",
+							"namStr": "Savory Chicken Tacos",
+							"priStr": "$12"
+						}
+					],
+					"namStr": "Let's Taco 'Bout It!",
+					"notStr": "Three tacos, served with hickory or black beans and rice."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Sizzling steak, chicken, and shrimp with onions and peppers, served atop Rita's Queso.",
+							"namStr": "Lake Time",
+							"priStr": "$22"
+						},
+						{
+							"desStr": "Succulent seasoned grilled shrimp in a warm verde sauce.",
+							"namStr": "Verde Shrimp",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "One pork, one chicken, and one steak enchilada, drizzled with Rita's Queso and salsa verde, served with black beans and rice.",
+							"namStr": "Enchilada Trio",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "Grilled ribeye steak and seasoned shrimp with onions and peppers, atop bubbling queso.",
+							"namStr": "Rip's Ranchero",
+							"priStr": "$22"
+						},
+						{
+							"desStr": "Chunks of marinated pork in a warm chile verde sauce.",
+							"namStr": "Earl's Carnitas",
+							"priStr": "$15"
+						},
+						{
+							"desStr": "Sizzling grilled chicken with onions and peppers, served atop bubbling queso. Add Cajun shrimp for $6.",
+							"namStr": "Pomme Chix",
+							"priStr": "$16"
+						}
+					],
+					"namStr": "Mexi-licious Dishes",
+					"notStr": "Served with warm tortillas, and hickory or black beans and rice."
+				}
+			]
+		},
+		{
+			"namStr": "Kids and sides",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Hawaiian rolls topped with smoked brisket.",
+							"namStr": "Kid's Brisket Sliders",
+							"priStr": "$8"
+						},
+						{
+							"desStr": "Topped with cheddar on Hawaiian rolls.",
+							"namStr": "Kid's Burger Sliders",
+							"priStr": "$8"
+						},
+						{
+							"desStr": "Two soft tacos with chicken and white cheddar.",
+							"namStr": "Chicken Tacos",
+							"priStr": "$8"
+						},
+						{
+							"namStr": "Chicken Tenders",
+							"priStr": "$8"
+						}
+					],
+					"namStr": "Kiddos",
+					"notStr": "For kids 12 and under, served with skinny fries and a fountain drink."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Side Salad",
+							"priStr": "$5"
+						},
+						{
+							"namStr": "Skinny Fries",
+							"priStr": "$4"
+						},
+						{
+							"namStr": "Hickory Beans",
+							"priStr": "$4"
+						},
+						{
+							"namStr": "Black Beans",
+							"priStr": "$4"
+						},
+						{
+							"namStr": "Street Corn",
+							"priStr": "$4"
+						},
+						{
+							"namStr": "Rita's Rice",
+							"priStr": "$4"
+						},
+						{
+							"namStr": "Cole Slaw",
+							"priStr": "$4"
+						}
+					],
+					"namStr": "Sides"
+				}
+			]
+		}
+	],
+	"seoStr": "Pomme de Ritas in Hermitage, MO, near Lake Pomme de Terre: its Tex-Mex and barbecue menu with prices, hours, and directions.",
+	"tagStr": "A Tex-Mex and barbecue restaurant on Highway 254 in Hermitage, with burritos, tacos, smoked brisket, ribs, and live music.",
+	"theObj": {
+		"--acc-hov-col": "#121a63",
+		"--acc-lig-col": "#d6dbff",
+		"--acc-mai-col": "#1c2580",
+		"--acc-sec-col": "#f4b72e",
+		"--acc-tin-col": "#eceefb",
+		"--acs-dar-col": "#8a5c00",
+		"--acs-lig-col": "#f4b72e",
+		"--acs-tin-col": "#fdf4df",
+		"--bac-inr-col": "#26309a",
+		"--bac-inv-col": "#0e1450",
+		"--tex-inm-col": "#cfd4f5"
+	},
+	"titStr": "Pomme de Ritas in Hermitage, MO | Hours & Menu"
+}
