@@ -1,0 +1,694 @@
+{
+	"aboArr": [
+		"The Preston Cafe is a locally owned diner in a shingled building where Highways 65 and 54 meet in Preston, opening at 7 every morning and serving breakfast all day.",
+		"Its menu runs from biscuits and sausage gravy and three-egg omelettes to chicken fried steak, hot beef sandwiches, and plate dinners with a salad, a vegetable, a hot roll, and potato. On Friday and Saturday evenings it sets out an all-you-can-eat dinner with a soup and salad bar."
+	],
+	"adrObj": {
+		"locStr": "Preston",
+		"posStr": "65732",
+		"regStr": "MO",
+		"strStr": "Highways 65 and 54"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61559053642462",
+	"froStr": "The Preston Cafe's shingled building, with red CAFE signs and an OPEN sign, beside its gravel lot",
+	"houArr": [
+		{
+			"cloStr": "14:00",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Sunday to Thursday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 2 pm"
+		},
+		{
+			"cloStr": "19:30",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 7:30 pm"
+		}
+	],
+	"houStr": "From a flyer on The Preston Cafe's Facebook page, posted October 2026. Breakfast is served all day.",
+	"logStr": "A round coffee cup badge for The Preston Cafe, made for this guide",
+	"menArr": [
+		{
+			"namStr": "Breakfast",
+			"notStr": "Served all day.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Three large eggs scrambled with diced ham, with American fries, toast, and jelly.",
+							"namStr": "Morning Special",
+							"priStr": "$8.25"
+						},
+						{
+							"desStr": "Hash browns with ham, onions, green peppers, cheese, and tomatoes, with toast and jelly.",
+							"namStr": "Hash Browns Deluxe",
+							"priStr": "$10.05"
+						}
+					],
+					"namStr": "House specials"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1 Egg, Toast, and Jelly",
+							"priStr": "$3.75"
+						},
+						{
+							"namStr": "2 Eggs, Toast, and Jelly",
+							"priStr": "$4.60"
+						}
+					],
+					"namStr": "Eggs"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1 Egg",
+							"priStr": "$5.90"
+						},
+						{
+							"namStr": "2 Eggs",
+							"priStr": "$7.20"
+						},
+						{
+							"namStr": "1 Egg with Bacon or Sausage",
+							"priStr": "$8.15"
+						},
+						{
+							"namStr": "2 Eggs with Bacon or Sausage",
+							"priStr": "$9.00"
+						},
+						{
+							"namStr": "1 Egg with Ham",
+							"priStr": "$9.75"
+						},
+						{
+							"namStr": "2 Eggs with Ham",
+							"priStr": "$10.35"
+						},
+						{
+							"desStr": "With a 6 oz steak.",
+							"namStr": "Steak & Eggs",
+							"priStr": "$12.35"
+						},
+						{
+							"namStr": "Chicken Fried Steak & Eggs",
+							"priStr": "$12.35"
+						}
+					],
+					"namStr": "Eggs with potatoes",
+					"notStr": "Served with hash browns or American fries, toast, and jelly."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Full Order",
+							"priStr": "$6.20"
+						},
+						{
+							"namStr": "Half Order",
+							"priStr": "$4.35"
+						},
+						{
+							"namStr": "One Biscuit",
+							"priStr": "$3.15"
+						}
+					],
+					"namStr": "Biscuits and sausage gravy"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cheese",
+							"priStr": "$9.90"
+						},
+						{
+							"namStr": "Ham",
+							"priStr": "$11.40"
+						},
+						{
+							"namStr": "Western",
+							"priStr": "$11.40"
+						},
+						{
+							"namStr": "Spanish",
+							"priStr": "$11.40"
+						},
+						{
+							"namStr": "Denver",
+							"priStr": "$11.40"
+						}
+					],
+					"namStr": "Three-egg omelettes",
+					"notStr": "Served with hash browns or American fries and toast."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Full Stack",
+							"priStr": "$6.50"
+						},
+						{
+							"namStr": "Half Stack",
+							"priStr": "$5.25"
+						},
+						{
+							"namStr": "One Cake",
+							"priStr": "$3.30"
+						}
+					],
+					"namStr": "Pancakes"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "3 Pieces",
+							"priStr": "$6.50"
+						},
+						{
+							"namStr": "2 Pieces",
+							"priStr": "$5.25"
+						},
+						{
+							"namStr": "1 Piece",
+							"priStr": "$3.30"
+						}
+					],
+					"namStr": "French toast"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Ham",
+							"priStr": "$5.55"
+						},
+						{
+							"namStr": "Bacon",
+							"priStr": "$4.20"
+						},
+						{
+							"namStr": "Sausage",
+							"priStr": "$4.20"
+						},
+						{
+							"namStr": "Sausage Gravy",
+							"priStr": "$1.30"
+						},
+						{
+							"namStr": "Hash Browns",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "American Fries",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "1 Egg",
+							"priStr": "$1.55"
+						},
+						{
+							"namStr": "Toast & Jelly",
+							"priStr": "$1.90"
+						},
+						{
+							"namStr": "Rye Toast",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Cinnamon Toast",
+							"priStr": "$2.35"
+						},
+						{
+							"namStr": "Oatmeal and Toast",
+							"priStr": "$6.50"
+						},
+						{
+							"namStr": "English Muffin",
+							"priStr": "$2.15"
+						}
+					],
+					"namStr": "Breakfast sides"
+				}
+			]
+		},
+		{
+			"namStr": "Lunch",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Slow baked.",
+							"namStr": "Roast Beef",
+							"priStr": "$13.85"
+						},
+						{
+							"desStr": "In the cafe's own breading.",
+							"namStr": "Pork Tenderloin",
+							"priStr": "$13.85"
+						},
+						{
+							"desStr": "Crisp breading and select spices.",
+							"namStr": "Chicken Fried Steak",
+							"priStr": "$13.85"
+						},
+						{
+							"desStr": "Thin sliced.",
+							"namStr": "Liver & Onions",
+							"priStr": "$13.85"
+						},
+						{
+							"desStr": "A filet dusted in flour.",
+							"namStr": "Breast of Chicken",
+							"priStr": "$13.85"
+						},
+						{
+							"namStr": "Ham Dinner",
+							"priStr": "$13.85"
+						},
+						{
+							"desStr": "With grilled onions.",
+							"namStr": "Hamburger Steak",
+							"priStr": "$13.85"
+						},
+						{
+							"namStr": "Chicken Strip Dinner",
+							"priStr": "$13.85"
+						}
+					],
+					"namStr": "Dinners",
+					"notStr": "Dinners include a choice of salad, a vegetable, a hot roll, and potato."
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Half order",
+							"priStr": "$10.00"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Hot Beef",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Hot Ham",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Hot Turkey",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Hot Tenderloin",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Hot Chicken Fry",
+							"priStr": "$12.50"
+						}
+					],
+					"namStr": "Hot sandwiches",
+					"notStr": "Served with mashed potatoes and gravy."
+				},
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Half",
+									"priStr": "$8.85"
+								}
+							],
+							"namStr": "Chicken Strip",
+							"priStr": "$10.95"
+						},
+						{
+							"desStr": "Ham, turkey, and cheese.",
+							"extArr": [
+								{
+									"namStr": "Half",
+									"priStr": "$8.85"
+								}
+							],
+							"namStr": "Chef",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "In a tortilla basket.",
+							"namStr": "Taco",
+							"priStr": "$12.50"
+						},
+						{
+							"desStr": "Lettuce and tomato.",
+							"namStr": "Side Salad",
+							"priStr": "$2.50"
+						},
+						{
+							"namStr": "Cole Slaw",
+							"priStr": "$2.05"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "With fruit",
+									"priStr": "$3.30"
+								}
+							],
+							"namStr": "Cottage Cheese",
+							"priStr": "$2.95"
+						},
+						{
+							"desStr": "A 6 oz hamburger patty or chicken breast, with cottage cheese, fruit, sliced tomatoes, and Texas toast.",
+							"namStr": "Lite Plate",
+							"priStr": "$11.40"
+						}
+					],
+					"namStr": "Salads"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "With fries, slaw, cocktail sauce, and toast.",
+							"namStr": "Breaded Shrimp",
+							"priStr": "$12.30"
+						},
+						{
+							"desStr": "With fries, slaw, toast, and barbecue or honey mustard sauce.",
+							"namStr": "Chicken Strips",
+							"priStr": "$11.05"
+						},
+						{
+							"desStr": "With fries, slaw, tartar sauce, and toast.",
+							"namStr": "Fish",
+							"priStr": "$12.30"
+						}
+					],
+					"namStr": "Baskets"
+				}
+			]
+		},
+		{
+			"namStr": "Sandwiches and sides",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Cheese",
+							"priStr": "add $0.65"
+						},
+						{
+							"namStr": "Bacon",
+							"priStr": "add $1.25"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "Pickle and onion.",
+							"namStr": "1/4 lb. Hamburger",
+							"priStr": "$6.00"
+						},
+						{
+							"desStr": "Pickle and onion.",
+							"namStr": "1/4 lb. Cheeseburger",
+							"priStr": "$6.25"
+						},
+						{
+							"desStr": "Lettuce, tomato, mayo, and onion.",
+							"namStr": "1/4 lb. California Burger",
+							"priStr": "$6.20"
+						},
+						{
+							"namStr": "1/4 lb. California Cheeseburger",
+							"priStr": "$6.55"
+						},
+						{
+							"namStr": "Bar-B-Que Beef",
+							"priStr": "$8.70"
+						},
+						{
+							"desStr": "Thin sliced, with lettuce, tomato, and mayo.",
+							"namStr": "Roast Beef",
+							"priStr": "$8.70"
+						},
+						{
+							"desStr": "Thin sliced, with lettuce, tomato, and mayo.",
+							"namStr": "Ham",
+							"priStr": "$8.70"
+						},
+						{
+							"desStr": "Deli sliced, with lettuce, tomato, and mayo.",
+							"namStr": "Turkey",
+							"priStr": "$8.70"
+						},
+						{
+							"namStr": "Pork Tenderloin",
+							"priStr": "$9.90"
+						},
+						{
+							"desStr": "Bacon, lettuce, tomato, and mayo on toast.",
+							"namStr": "B.L.T.",
+							"priStr": "$8.05"
+						},
+						{
+							"desStr": "Bacon, turkey, lettuce, tomato, and mayo on toast.",
+							"namStr": "Club House",
+							"priStr": "$9.90"
+						},
+						{
+							"desStr": "The Club House with Swiss and American cheese.",
+							"namStr": "King Club",
+							"priStr": "$10.30"
+						},
+						{
+							"namStr": "Ham & Cheese",
+							"priStr": "$8.70"
+						},
+						{
+							"desStr": "Grilled on rye bread.",
+							"namStr": "Ham & Swiss Melt",
+							"priStr": "$8.70"
+						},
+						{
+							"desStr": "American cheese.",
+							"namStr": "Grilled Cheese",
+							"priStr": "$4.00"
+						},
+						{
+							"desStr": "Pickle and tartar sauce.",
+							"namStr": "Fishwich",
+							"priStr": "$8.70"
+						},
+						{
+							"namStr": "Chicken Filet",
+							"priStr": "$8.70"
+						},
+						{
+							"namStr": "Patty Melt",
+							"priStr": "$8.70"
+						}
+					],
+					"namStr": "Sandwiches"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Lettuce, tomato, mayo, onion, and pickle.",
+							"namStr": "1/2 lb. Big Daddy Burger",
+							"priStr": "$9.90"
+						},
+						{
+							"desStr": "A 6 oz burger with mushrooms and Swiss cheese.",
+							"namStr": "Mushroom & Swiss Burger",
+							"priStr": "$9.90"
+						},
+						{
+							"desStr": "Corned beef, kraut, and Swiss cheese on grilled rye.",
+							"namStr": "Reuben",
+							"priStr": "$9.90"
+						},
+						{
+							"desStr": "A 6 oz burger with grilled onions and American and Swiss cheese on grilled sourdough.",
+							"namStr": "Frisco Burger",
+							"priStr": "$9.90"
+						},
+						{
+							"desStr": "Melted Swiss cheese over grilled steak, onions, and green pepper on a toasted hoagie roll.",
+							"namStr": "Philly Steak Sandwich",
+							"priStr": "$9.90"
+						}
+					],
+					"namStr": "Big sandwiches"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Onion Rings",
+							"priStr": "$5.65"
+						},
+						{
+							"namStr": "French Fries",
+							"priStr": "$3.35"
+						},
+						{
+							"namStr": "Tater Tots",
+							"priStr": "$3.35"
+						},
+						{
+							"namStr": "Fried Mushrooms",
+							"priStr": "$5.60"
+						},
+						{
+							"namStr": "American Fries",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "Hash Browns",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "Corn Nuggets",
+							"priStr": "$4.45"
+						},
+						{
+							"namStr": "Mashed Potato with Gravy",
+							"priStr": "$3.00"
+						},
+						{
+							"namStr": "Sour Cream Fries",
+							"priStr": "$3.75"
+						}
+					],
+					"namStr": "Side orders"
+				}
+			]
+		},
+		{
+			"namStr": "Specials, desserts, and drinks",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Daily Lunch Special",
+							"priStr": "$12"
+						},
+						{
+							"desStr": "All you can eat, 4 to 7:30 pm.",
+							"namStr": "Friday: Shrimp and Barbecue Ribs",
+							"priStr": "$19.79"
+						},
+						{
+							"desStr": "All you can eat, 4 to 7:30 pm.",
+							"namStr": "Saturday: Fried Chicken and Smoked Pork Chops",
+							"priStr": "$16.49"
+						}
+					],
+					"namStr": "Specials",
+					"notStr": "The weekend dinners include potato, a vegetable, a roll, and the soup and salad bar."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Pie",
+							"priStr": "$2.65"
+						},
+						{
+							"namStr": "Pie à la Mode",
+							"priStr": "$3.40"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Two scoops",
+									"priStr": "$2.65"
+								}
+							],
+							"namStr": "Ice Cream",
+							"priStr": "$1.55"
+						},
+						{
+							"namStr": "Cinnamon Roll",
+							"priStr": "$2.65"
+						}
+					],
+					"namStr": "Desserts"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Coffee",
+							"priStr": "$1.65"
+						},
+						{
+							"namStr": "Decaf",
+							"priStr": "$1.75"
+						},
+						{
+							"namStr": "Hot Tea",
+							"priStr": "$1.65"
+						},
+						{
+							"namStr": "Iced Tea",
+							"priStr": "$2.40"
+						},
+						{
+							"namStr": "Lemonade",
+							"priStr": "$2.40"
+						},
+						{
+							"namStr": "Orange, Tomato, or Apple Juice",
+							"priStr": "$1.80"
+						},
+						{
+							"namStr": "Milk"
+						},
+						{
+							"namStr": "Chocolate Milk",
+							"priStr": "$2.10"
+						},
+						{
+							"namStr": "Soft Drinks",
+							"priStr": "$2.40"
+						},
+						{
+							"namStr": "Hot Chocolate",
+							"priStr": "$2.40"
+						},
+						{
+							"namStr": "Cappuccino",
+							"priStr": "$2.40"
+						}
+					],
+					"namStr": "Drinks"
+				}
+			]
+		}
+	],
+	"seoStr": "The Preston Cafe in Preston, MO, near Lake Pomme de Terre: its breakfast and lunch menus with prices, hours, and directions.",
+	"tagStr": "A locally owned diner where Highways 65 and 54 meet in Preston, with breakfast all day and all-you-can-eat weekend dinners.",
+	"theObj": {
+		"--acc-hov-col": "#7d211b",
+		"--acc-lig-col": "#f6d5d1",
+		"--acc-mai-col": "#9c2a23",
+		"--acc-sec-col": "#162b47",
+		"--acc-tin-col": "#fbeeec",
+		"--acs-dar-col": "#162b47",
+		"--acs-lig-col": "#bcd0f0",
+		"--acs-tin-col": "#e8eef7",
+		"--bac-inr-col": "#1c3152",
+		"--bac-inv-col": "#0f1f36",
+		"--tex-inm-col": "#c9d3e3"
+	},
+	"titStr": "The Preston Cafe in Preston, MO | Hours & Menu"
+}

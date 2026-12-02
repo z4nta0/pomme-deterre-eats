@@ -315,21 +315,6 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Preston Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '18445 US-65, Preston, MO 65732',
-		cheStr : 'low',
-		namStr : 'Preston Cafe',
-		sluStr : 'preston-cafe',
-		tagArr : [ 'Diner', 'Breakfast' ],
-		towStr : 'Preston',
-
-		desStr : 'A small roadside cafe in Preston serving breakfast and lunch comfort food, from chicken fried steak to biscuits and gravy.'
-
-
-	},
-
 	{ // What: Rural Sips And Dips Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
@@ -392,6 +377,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		webStr : 'https://www.facebook.com/theharborafloatinggoodtime/',
 
 		desStr : 'A restaurant and lounge on the water at Harbor Campground and Marina, a lake hangout with bands and drinks.'
+
+
+	},
+
+	{ // What: The Preston Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : 'Highways 65 and 54, Preston, MO 65732',
+		cheStr : 'high',
+		namStr : 'The Preston Cafe',
+		phoStr : '417-722-4227',
+		sluStr : 'the-preston-cafe',
+		tagArr : [ 'Diner', 'Breakfast' ],
+		towStr : 'Preston',
+		webStr : 'https://www.facebook.com/profile.php?id=61559053642462',
+
+		desStr : 'A locally owned diner where Highways 65 and 54 meet in Preston, with breakfast all day, plate lunches, and all-you-can-eat weekend dinners.'
 
 
 	},

@@ -412,6 +412,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: The Preston Cafe Front Row. Why: The Preston Cafe's hero fills its band with its shingled building and its "CAFE" signs. How: This keeps the user's upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 1143,
+		outStr : 'the-preston-cafe-front.webp',
+		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: The Preston Cafe Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 714,
+		outStr : 'the-preston-cafe-front-small.webp',
+		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 
