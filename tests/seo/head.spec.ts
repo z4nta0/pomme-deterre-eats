@@ -239,6 +239,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place State Park Marina Head Row. Why: The State Park Marina's page is indexed on its own, as a seasonal grill on the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/pomme-de-terre-state-park-marina-store-and-grill`,
+		linStr : null,
+		patStr : '/places/pomme-de-terre-state-park-marina-store-and-grill',
+		titStr : 'Pomme de Terre State Park Marina Grill | Pittsburg, MO'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -277,7 +288,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/pomme-de-terre-grill',
+		patStr : '/places/preston-cafe',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

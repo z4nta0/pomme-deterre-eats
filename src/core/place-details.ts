@@ -3,18 +3,19 @@
 
 // #region Imports
 
-import hcsDetObj from './details/hermitage-coffee-shop.json';                  // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
-import hicDetObj from './details/hickamo-country-store-cafe.json';             // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import hirDetObj from './details/hickory-ridge-hwy-83-resort-and-marina.json'; // What: Hickory-Ridge Detail Object. Why: Hickory Ridge Hwy 83 Resort and Marina's page content lives in its own data file. How: This reads its menus, hours, season, text, and colors.
-import htdDetObj from './details/home-town-diner.json';                        // What: Home-Town-Diner Detail Object. Why: Home Town Diner's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import mddDetObj from './details/marva-lous-day-donuts.json';                  // What: Marva-Day-Donuts Detail Object. Why: Marva-Lous Day Donuts' page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import mpbDetObj from './details/mikes-pomme-bbq.json';                        // What: Mikes-Pomme-BBQ Detail Object. Why: Mike's Pomme BBQ's page content lives in its own data file. How: This reads its menu, hours note, text, and colors.
-import mssDetObj from './details/memaws-shake-shack.json';                     // What: Memaws-Shake-Shack Detail Object. Why: Memaw's Shake Shack's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import nlsDetObj from './details/nemo-lanes-and-sports-bar-cafe.json';         // What: Nemo-Lanes-Sports Detail Object. Why: Nemo Lanes Sports Bar & Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import pdpDetObj from './details/paulie-ds-pizza.json';                        // What: Paulie-Ds-Pizza Detail Object. Why: Paulie D's Pizza's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import pdrDetObj from './details/pomme-de-ritas.json';                         // What: Pomme-de-Ritas Detail Object. Why: Pomme de Ritas' page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import pepDetObj from './details/petes-paradise.json';                         // What: Petes-Paradise Detail Object. Why: Pete's Paradise's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import tffDetObj from './details/254-cafe.json';                               // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
+import hcsDetObj from './details/hermitage-coffee-shop.json';                            // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
+import hicDetObj from './details/hickamo-country-store-cafe.json';                       // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
+import hirDetObj from './details/hickory-ridge-hwy-83-resort-and-marina.json';           // What: Hickory-Ridge Detail Object. Why: Hickory Ridge Hwy 83 Resort and Marina's page content lives in its own data file. How: This reads its menus, hours, season, text, and colors.
+import htdDetObj from './details/home-town-diner.json';                                  // What: Home-Town-Diner Detail Object. Why: Home Town Diner's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
+import mddDetObj from './details/marva-lous-day-donuts.json';                            // What: Marva-Day-Donuts Detail Object. Why: Marva-Lous Day Donuts' page content lives in its own data file. How: This reads its menus, hours, text, and colors.
+import mpbDetObj from './details/mikes-pomme-bbq.json';                                  // What: Mikes-Pomme-BBQ Detail Object. Why: Mike's Pomme BBQ's page content lives in its own data file. How: This reads its menu, hours note, text, and colors.
+import mssDetObj from './details/memaws-shake-shack.json';                               // What: Memaws-Shake-Shack Detail Object. Why: Memaw's Shake Shack's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
+import nlsDetObj from './details/nemo-lanes-and-sports-bar-cafe.json';                   // What: Nemo-Lanes-Sports Detail Object. Why: Nemo Lanes Sports Bar & Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
+import pdpDetObj from './details/paulie-ds-pizza.json';                                  // What: Paulie-Ds-Pizza Detail Object. Why: Paulie D's Pizza's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
+import pdrDetObj from './details/pomme-de-ritas.json';                                   // What: Pomme-de-Ritas Detail Object. Why: Pomme de Ritas' page content lives in its own data file. How: This reads its menus, hours, text, and colors.
+import pepDetObj from './details/petes-paradise.json';                                   // What: Petes-Paradise Detail Object. Why: Pete's Paradise's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
+import spmDetObj from './details/pomme-de-terre-state-park-marina-store-and-grill.json'; // What: State-Park-Marina Detail Object. Why: Pomme de Terre State Park Marina Store & Grill's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
+import tffDetObj from './details/254-cafe.json';                                         // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 
 // #endregion Imports
 
@@ -96,7 +97,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pomme-de-ritas' : pdrDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pomme-de-ritas' : pdrDetObj, 'pomme-de-terre-state-park-marina-store-and-grill' : spmDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
 
 // #endregion Constants
 
