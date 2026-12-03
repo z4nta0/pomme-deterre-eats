@@ -8,6 +8,7 @@
 		"dev": "vite",
 		"icons": "node design/icons/render.mts",
 		"lint": "eslint .",
+		"listing-check": "node scripts/listing-check.mts",
 		"og-image": "node design/og-image/render.mts",
 		"photos": "node design/photos/render.mts",
 		"preview": "vite preview",
