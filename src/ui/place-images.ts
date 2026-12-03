@@ -37,6 +37,9 @@ import pdrLosUrl from '../assets/places/pomme-de-ritas-logo-small.webp';        
 import pepFroUrl from '../assets/places/petes-paradise-front.webp';                                         // What: Petes-Paradise Front URL. Why: Pete's Paradise's hero shows its white building and sign. How: Vite resolves this to the photo's hashed address.
 import pepFrsUrl from '../assets/places/petes-paradise-front-small.webp';                                   // What: Petes-Paradise Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pepLogUrl from '../assets/places/petes-paradise-logo.svg';                                           // What: Petes-Paradise Logo URL. Why: Pete's Paradise's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import rsdFroUrl from '../assets/places/rural-sips-and-dips-front.webp';                                    // What: Rural-Sips-Dips Front URL. Why: Rural Sips & Dips' hero shows its roadside sign beside Highway 65. How: Vite resolves this to the hashed file.
+import rsdFrsUrl from '../assets/places/rural-sips-and-dips-front-small.webp';                              // What: Rural-Sips-Dips Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
+import rsdLogUrl from '../assets/places/rural-sips-and-dips-logo.svg';                                      // What: Rural-Sips-Dips Logo URL. Why: Rural Sips & Dips' page and card show its round milkshake logo. How: Vite resolves this to the hashed file.
 import spmFroUrl from '../assets/places/pomme-de-terre-state-park-marina-store-and-grill-front.webp';       // What: State-Park-Marina Front URL. Why: The State Park Marina's hero shows its store and grill on the dock. How: Vite resolves this to the photo's hashed address.
 import spmFrsUrl from '../assets/places/pomme-de-terre-state-park-marina-store-and-grill-front-small.webp'; // What: State-Park-Marina Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import spmLogUrl from '../assets/places/pomme-de-terre-state-park-marina-store-and-grill-logo.svg';         // What: State-Park-Marina Logo URL. Why: The State Park Marina's page and card show the Missouri flag logo from its menu. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -300,6 +303,22 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : spmLogUrl,
 		logWidNum : 1952,
 		losUrlStr : spmLogUrl
+
+
+	},
+
+	'rural-sips-and-dips' : { // What: Rural-Sips-Dips Images. Why: Rural Sips & Dips has a photo of its roadside sign and a round logo. How: This holds the photo in two sizes, marked pale for the heavier shade its sky and grass need, and the logo as a drawing, used at both sizes.
+
+
+		froHeiNum : 869,
+		froLigBoo : true,
+		froUrlStr : rsdFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : rsdFrsUrl,
+		logHeiNum : 1384,
+		logUrlStr : rsdLogUrl,
+		logWidNum : 1384,
+		losUrlStr : rsdLogUrl
 
 
 	},

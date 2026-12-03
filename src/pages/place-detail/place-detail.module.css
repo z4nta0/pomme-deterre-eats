@@ -607,6 +607,19 @@
 
 }
 
+.menWarPar { /* What: Menu Warning Paragraph. Why: A place whose offerings change often has to tell visitors plainly to check before they go, more firmly than the quiet note above. How: This sets the warning in bold on a pale wash of the second accent, with a thick rule in its dark shade down the left edge and rounded corners, capped at the base text width. */
+
+
+	background-color : var( --acs-tin-col );                            /* Accent-Secondary Tint Color = #fde5de */
+	border-left      : var( --bor-wid-xla ) solid var( --acs-dar-col ); /* Border Width Extra Large ~= 3.572px, Accent-Secondary Dark Color = #b13d22 */
+	border-radius    : var( --rad-bor-med );                            /* Radius Border Medium = 11px */
+	font-weight      : 700;
+	max-width        : var( --tex-wid-bas );                            /* Text Width Base ~= 29.207em */
+	padding          : var( --tie-ver-004 ) var( --tie-hor-003 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 3, about 19.304px - 33.876px */
+
+
+}
+
 .menLinAnc { /* What: Menu Link Anchor. Why: The link to the place's full menu reads as a button as wide as its words. How: This holds it at the column's start rather than stretched across it. */
 
 
