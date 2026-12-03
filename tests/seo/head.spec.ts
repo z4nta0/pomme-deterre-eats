@@ -118,6 +118,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Crappie Hole Head Row. Why: Crappie Hole Bar & Grill's page is indexed on its own, as a bar and grill near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/crappie-hole-bar-and-grill`,
+		linStr : null,
+		patStr : '/places/crappie-hole-bar-and-grill',
+		titStr : 'Crappie Hole Bar & Grill in Hermitage, MO | Hours & Menu'
+
+
+	},
+
 	{ // What: Place Hermitage Coffee Shop Head Row. Why: Each place's own page is indexed on its own. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
@@ -310,7 +321,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/sidetrack-lounge-and-cafe',
+		patStr : '/places/the-harbor',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

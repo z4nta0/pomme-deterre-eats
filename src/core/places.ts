@@ -109,6 +109,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Crappie Hole Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '20774 CR 295, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : 'Crappie Hole Bar & Grill',
+		phoStr : '417-745-0220',
+		sluStr : 'crappie-hole-bar-and-grill',
+		tagArr : [ 'Bar & Grill' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/',
+
+		desStr : 'A brick bar and grill near Hermitage serving appetizers, half-pound burgers, hot beef sandwiches, and catfish and country fried steak dinners.'
+
+
+	},
+
 	{ // What: Hermitage Coffee Shop Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
@@ -328,37 +345,6 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		webStr : 'https://www.facebook.com/people/Rural-Sips-Dips/61577094878722/',
 
 		desStr : 'A drive-thru stop on Highway 65 in Preston for coffee, sodas, energy drinks, lemonade, and hand-dipped ice cream, with drinks that change each season.'
-
-
-	},
-
-	{ // What: Sidetrack Lounge And Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Sidetrack Lounge & Cafe',
-		sluStr : 'sidetrack-lounge-and-cafe',
-		tagArr : [ 'Cafe' ],
-		towStr : 'Wheatland',
-
-		desStr : 'A lounge and cafe in the Wheatland area.'
-
-
-	},
-
-	{ // What: The Crappie Hole Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '20774 County Road 295, Hermitage, MO 65668',
-		cheStr : 'medium',
-		namStr : 'The Crappie Hole Bar & Grill',
-		phoStr : '417-745-0220',
-		sluStr : 'the-crappie-hole-bar-and-grill',
-		tagArr : [ 'Bar & Grill' ],
-		towStr : 'Hermitage',
-		webStr : 'https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/',
-
-		desStr : 'A casual bar and grill near the lake serving comfort food such as fried fish, steaks, and sandwiches, with a full bar.'
 
 
 	},

@@ -3,6 +3,9 @@
 
 // #region Imports
 
+import chbFroUrl from '../assets/places/crappie-hole-bar-and-grill-front.webp';                             // What: Crappie-Hole Front URL. Why: Crappie Hole Bar & Grill's hero shows its brick building and sign. How: Vite resolves this to the hashed file.
+import chbFrsUrl from '../assets/places/crappie-hole-bar-and-grill-front-small.webp';                       // What: Crappie-Hole Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
+import chbLogUrl from '../assets/places/crappie-hole-bar-and-grill-logo.svg';                               // What: Crappie-Hole Logo URL. Why: Crappie Hole Bar & Grill's page and card show the logo made for the guide from its menu. How: Vite resolves this to the hashed file.
 import hcsFroUrl from '../assets/places/hermitage-coffee-shop-front.webp';                                  // What: Hermitage-Coffee-Shop Front URL. Why: Hermitage Coffee Shop's hero shows a photo of its dining room. How: Vite resolves this to the photo's hashed address.
 import hcsFrsUrl from '../assets/places/hermitage-coffee-shop-front-small.webp';                            // What: Hermitage-Coffee-Shop Front-Small URL. Why: A narrow screen gets a smaller copy of Hermitage Coffee Shop's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hcsLogUrl from '../assets/places/hermitage-coffee-shop-logo.svg';                                    // What: Hermitage-Coffee-Shop Logo URL. Why: Hermitage Coffee Shop's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
@@ -115,6 +118,23 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : tffLogUrl,
 		logWidNum : 2048,
 		losUrlStr : tffLogUrl
+
+
+	},
+
+	'crappie-hole-bar-and-grill' : { // What: Crappie-Hole Images. Why: Crappie Hole Bar & Grill has a photo of its building and a square logo made for the guide from its menu. How: This holds the photo in two sizes, marked pale for the heavier shade its sky and lawn need, and the logo as a drawing set as a square tile, used at both sizes.
+
+
+		froHeiNum : 818,
+		froLigBoo : true,
+		froUrlStr : chbFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : chbFrsUrl,
+		logHeiNum : 1976,
+		logTilBoo : true,
+		logUrlStr : chbLogUrl,
+		logWidNum : 1976,
+		losUrlStr : chbLogUrl
 
 
 	},
