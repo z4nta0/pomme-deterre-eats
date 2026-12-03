@@ -439,10 +439,16 @@ src/
     (392 KB), Hickory Ridge 654 KB (237 KB), Pete's Paradise 636 KB
     (241 KB), Mike's Pomme BBQ 629 KB (245 KB), Hickamo Country Store Cafe
     521 KB (184 KB), and The Harbor 334 KB (83 KB).
-  - Hero photos, the full-width copy: Home Town Diner 571 KB, The Preston
-    Cafe 526 KB, Rural Sips & Dips 435 KB, Hickory Ridge 405 KB, Pete's
-    Paradise 355 KB, Crappie Hole Bar & Grill 353 KB, Pomme de Ritas
-    322 KB, and the State Park Marina 309 KB.
+  - Hero photos, the full-width copy: Home Town Diner 571 KB, The Rustic
+    Spoon 561 KB, The Preston Cafe 526 KB, Rural Sips & Dips 435 KB,
+    Hickory Ridge 405 KB, Pete's Paradise 355 KB, Crappie Hole Bar & Grill
+    353 KB, Pomme de Ritas 322 KB, and the State Park Marina 309 KB.
+- **A new About page, once the pages are done** (decided by the user
+  2026-12-03): the About page is redone, with the user deciding what it
+  holds.
+- **A business card, once the pages are done** (decided by the user
+  2026-12-03): a business card designed from the site's own look, for the
+  user to hand to owners and visitors.
 - **254 Cafe's page is confirmed**: the user checked every price and that
   its burgers are half-pound ones on 2026-11-29.
 - **A Chromium test to look into, once every page is done** (decided by

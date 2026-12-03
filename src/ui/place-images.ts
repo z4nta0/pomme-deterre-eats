@@ -55,6 +55,9 @@ import thhLogUrl from '../assets/places/the-harbor-logo.svg';                   
 import tpcFroUrl from '../assets/places/the-preston-cafe-front.webp';                                       // What: The-Preston-Cafe Front URL. Why: The Preston Cafe's hero shows its shingled building and signs. How: Vite resolves this to the photo's hashed address.
 import tpcFrsUrl from '../assets/places/the-preston-cafe-front-small.webp';                                 // What: The-Preston-Cafe Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import tpcLogUrl from '../assets/places/the-preston-cafe-logo.svg';                                         // What: The-Preston-Cafe Logo URL. Why: The Preston Cafe's page and card show the round badge made for the guide. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import trsFroUrl from '../assets/places/the-rustic-spoon-front.webp';                                       // What: The-Rustic-Spoon Front URL. Why: The Rustic Spoon's hero shows its banner, its name on a wooden sign over a burger and biscuits. How: Vite resolves this to the photo's hashed address.
+import trsFrsUrl from '../assets/places/the-rustic-spoon-front-small.webp';                                 // What: The-Rustic-Spoon Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import trsLogUrl from '../assets/places/the-rustic-spoon-logo.svg';                                         // What: The-Rustic-Spoon Logo URL. Why: The Rustic Spoon's page and card show its round logo, its name in script inside a ring. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 
 // #endregion Imports
 
@@ -374,6 +377,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : tpcLogUrl,
 		logWidNum : 1080,
 		losUrlStr : tpcLogUrl
+
+
+	},
+
+	'the-rustic-spoon' : { // What: The-Rustic-Spoon Images. Why: The Rustic Spoon has a banner of its own and a round logo. How: This holds the banner in two sizes and the logo as a drawing on a cream ground, used at both sizes.
+
+
+		froHeiNum : 1101,
+		froUrlStr : trsFroUrl,
+		froWidNum : 2752,
+		frsUrlStr : trsFrsUrl,
+		logHeiNum : 1880,
+		logUrlStr : trsLogUrl,
+		logWidNum : 1880,
+		losUrlStr : trsLogUrl
 
 
 	}

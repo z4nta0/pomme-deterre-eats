@@ -387,14 +387,14 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: The Rustic Spoon Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '11446 US-54, Weaubleau, MO 65774',
-		cheStr : 'medium',
+		addStr : '11446 US 54, Weaubleau, MO 65774',
+		cheStr : 'high',
 		namStr : 'The Rustic Spoon',
 		phoStr : '417-428-3019',
 		sluStr : 'the-rustic-spoon',
 		tagArr : [ 'Breakfast', 'BBQ', 'Desserts' ],
 		towStr : 'Weaubleau',
-		webStr : 'http://www.therusticspoonweaubleau.com/',
+		webStr : 'https://www.therusticspoonweaubleau.com/the-rustic-spoon-restaurant-in-weaubleau-missouri-menu',
 
 		desStr : 'A family restaurant on Highway 54 serving breakfast, smoked brisket, pork, and chicken, and desserts such as sundaes and cheesecake.'
 
