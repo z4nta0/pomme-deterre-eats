@@ -352,17 +352,17 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: The Harbor Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23140 Quarry Point Rd, Hermitage, MO 65668',
-		cheStr : 'medium',
+		addStr : '23140 Quarry Point Rd., Hermitage, MO 65668',
+		cheStr : 'high',
 		namStr : 'The Harbor',
-		phoStr : '417-745-6868',
+		phoStr : '417-745-6865',
 		seaBoo : true,
 		sluStr : 'the-harbor',
 		tagArr : [ 'Marina', 'Bar & Grill', 'Live Music' ],
 		towStr : 'Hermitage',
-		webStr : 'https://www.facebook.com/theharborafloatinggoodtime/',
+		webStr : 'https://www.theharboratpomme.com/eating',
 
-		desStr : 'A restaurant and lounge on the water at Harbor Campground and Marina, a lake hangout with bands and drinks.'
+		desStr : 'A restaurant and bar on a floating deck at a lakeside campground and marina, with smashed burgers, pizza, frozen drinks, and weekend music.'
 
 
 	},

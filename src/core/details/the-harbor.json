@@ -1,0 +1,129 @@
+{
+	"aboArr": [
+		"The Harbor is a campground, marina, restaurant, and bar on Lake Pomme de Terre near Hermitage, with a big covered deck that floats on the water. Boaters can tie up at its docks and walk straight in.",
+		"Its kitchen serves lake snacks, smashed burgers, wings, wraps, paninis, and pizza, and its bar pours beer, wine, frozen drinks, and house specials like the Harbor Breeze. In season there's something on every weekend, from live music to karaoke and bingo.",
+		"It opens in the warm months only, Thursday to Sunday, and posts its season's news on Facebook and its full menu, with prices, on its own website."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "23140 Quarry Point Rd."
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/theharborafloatinggoodtime/",
+	"froStr": "The Harbor's covered deck floating at the end of its dock, at sunset",
+	"houArr": [
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Thursday"
+			],
+			"labStr": "Thursday",
+			"opeStr": "16:00",
+			"timStr": "4 pm to 9 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Friday"
+			],
+			"labStr": "Friday",
+			"opeStr": "15:00",
+			"timStr": "3 pm to 9 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Saturday"
+			],
+			"labStr": "Saturday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 9 pm"
+		},
+		{
+			"cloStr": "18:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 6 pm"
+		}
+	],
+	"houStr": "The restaurant's hours in season, from The Harbor's own website, December 2026. The bar stays open later, until 10 pm on Thursday and 1:30 am on Friday and Saturday.",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at the menu, without its prices, which change.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Cheese curds, fried green beans, coconut shrimp, crab rangoon, bacon-wrapped Sea Hogs, loaded fries, and nacho platters.",
+							"namStr": "Lake snacks"
+						},
+						{
+							"desStr": "Smashed steakburgers, single or double, from a plain hamburger to bacon jam, avocado, and nacho burgers.",
+							"namStr": "Smashed burgers"
+						},
+						{
+							"desStr": "Boneless and traditional wings, chicken strips, fish nuggets, and chicken wraps, served with fries.",
+							"namStr": "Baskets and wraps"
+						},
+						{
+							"desStr": "A burnt end sandwich, a pork tenderloin, and paninis from a turkey club to a Reuben.",
+							"namStr": "Sandwiches and paninis"
+						},
+						{
+							"desStr": "Regular crusts in two sizes or a cauliflower crust, from one topping to the Harbor Special.",
+							"namStr": "Pizza"
+						},
+						{
+							"desStr": "A side or chicken salad, and kids' meals with a drink, fries, and a scoop of ice cream.",
+							"namStr": "Salads and kids' meals"
+						},
+						{
+							"desStr": "Beer on tap and by the can, wine, seltzers, frozen drinks like the Harbor Dreamsicle, and specials like the Harbor Breeze.",
+							"namStr": "Behind the bar"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "The Harbor keeps its full menu, with prices, on its own website. This is a short look at what it serves, read in December 2026.",
+	"menUrlStr": "https://www.theharboratpomme.com/eating",
+	"notObj": {
+		"rowArr": [
+			{
+				"labStr": "Since September 8",
+				"texStr": "Closed for the season"
+			},
+			{
+				"labStr": "Next season",
+				"texStr": "Its opening day isn't posted yet"
+			}
+		],
+		"souStr": "From The Harbor's Facebook page, posted September 2026.",
+		"titStr": "The 2026 season"
+	},
+	"seoStr": "The Harbor, a floating restaurant and bar on Lake Pomme de Terre near Hermitage, MO: its season, hours, and the way there.",
+	"tagStr": "A restaurant and bar floating at a lakeside campground and marina near Hermitage, with something on every weekend in the warm months.",
+	"theObj": {
+		"--acc-hov-col": "#174f7c",
+		"--acc-lig-col": "#d5e9f0",
+		"--acc-mai-col": "#1b5f94",
+		"--acc-sec-col": "#d7a772",
+		"--acc-tin-col": "#eaf4f8",
+		"--acs-dar-col": "#8f5b1a",
+		"--acs-lig-col": "#f7dd9d",
+		"--acs-tin-col": "#fbf1df",
+		"--bac-inr-col": "#1d4a70",
+		"--bac-inv-col": "#0b2640",
+		"--tex-inm-col": "#cfe0ea"
+	},
+	"titStr": "The Harbor on Lake Pomme de Terre near Hermitage, MO",
+	"webStr": "https://www.theharboratpomme.com/eating"
+}
