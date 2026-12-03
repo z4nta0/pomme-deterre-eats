@@ -508,6 +508,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: The Rustic Spoon Front Row. Why: The Rustic Spoon's hero fills its band with its banner, its name on a wooden sign over a burger and biscuits. How: This crops the user's upscaled banner to a wide band at its full 2,752px width, held near the top, so the whole sign shows above the food.
+
+
+		focNum : 0.1,
+		heiNum : 1101,
+		outStr : 'the-rustic-spoon-front.webp',
+		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
+		widNum : 2752
+
+
+	},
+
+	{ // What: The Rustic Spoon Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.1,
+		heiNum : 512,
+		outStr : 'the-rustic-spoon-front-small.webp',
+		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

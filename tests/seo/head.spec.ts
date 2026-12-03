@@ -294,6 +294,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place The Rustic Spoon Head Row. Why: The Rustic Spoon's page is indexed on its own, as a family restaurant near the lake, while its own site keeps its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/the-rustic-spoon`,
+		linStr : null,
+		patStr : '/places/the-rustic-spoon',
+		titStr : 'The Rustic Spoon in Weaubleau, MO, near Lake Pomme de Terre'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -332,7 +343,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/the-rustic-spoon',
+		patStr : '/places/tipsy-mule-fob550',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 
