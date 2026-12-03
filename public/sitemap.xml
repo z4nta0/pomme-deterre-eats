@@ -138,6 +138,14 @@
 
 	</url>
 
+	<url><!-- What: The Harbor URL Element. Why: Each place's own page is worth indexing. How: This lists The Harbor's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/the-harbor</loc><!-- What: The Harbor Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: The Preston Cafe URL Element. Why: Each place's own page is worth indexing. How: This lists The Preston Cafe's page by its canonical address. -->
 
 

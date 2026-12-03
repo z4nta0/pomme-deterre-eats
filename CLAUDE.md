@@ -437,8 +437,8 @@ src/
   disk, with the compressed size an SVG is sent at in parentheses:
   - Logos: Rural Sips & Dips 1.8 MB (491 KB), Memaw's Shake Shack 1.1 MB
     (392 KB), Hickory Ridge 654 KB (237 KB), Pete's Paradise 636 KB
-    (241 KB), Mike's Pomme BBQ 629 KB (245 KB), and Hickamo Country Store
-    Cafe 521 KB (184 KB).
+    (241 KB), Mike's Pomme BBQ 629 KB (245 KB), Hickamo Country Store Cafe
+    521 KB (184 KB), and The Harbor 334 KB (83 KB).
   - Hero photos, the full-width copy: Home Town Diner 571 KB, The Preston
     Cafe 526 KB, Rural Sips & Dips 435 KB, Hickory Ridge 405 KB, Pete's
     Paradise 355 KB, Crappie Hole Bar & Grill 353 KB, Pomme de Ritas

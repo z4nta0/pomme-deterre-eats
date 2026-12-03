@@ -460,7 +460,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
-},
+	},
 
 	{ // What: Crappie Hole Front Row. Why: Crappie Hole Bar & Grill's hero fills its band with its brick building and its sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
 
@@ -481,6 +481,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 511,
 		outStr : 'crappie-hole-bar-and-grill-front-small.webp',
 		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: The Harbor Front Row. Why: The Harbor's hero fills its band with its floating deck at sunset, seen down the dock. How: This crops the user's upscaled photo to a wide band at its full 2,390px width, held most of the way down, where the deck and dock sit under the sky.
+
+
+		focNum : 0.7,
+		heiNum : 956,
+		outStr : 'the-harbor-front.webp',
+		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
+		widNum : 2390
+
+
+	},
+
+	{ // What: The Harbor Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.7,
+		heiNum : 512,
+		outStr : 'the-harbor-front-small.webp',
+		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
 		widNum : 1280
 
 

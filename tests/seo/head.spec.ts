@@ -272,6 +272,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place The Harbor Head Row. Why: The Harbor's page is indexed on its own, as a restaurant and bar on the lake, while its own site keeps its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/the-harbor`,
+		linStr : null,
+		patStr : '/places/the-harbor',
+		titStr : 'The Harbor on Lake Pomme de Terre near Hermitage, MO'
+
+
+	},
+
 	{ // What: Place The Preston Cafe Head Row. Why: The Preston Cafe's page is indexed on its own, as a diner near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
@@ -321,7 +332,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/the-harbor',
+		patStr : '/places/the-rustic-spoon',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

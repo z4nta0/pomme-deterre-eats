@@ -18,6 +18,7 @@ import pepDetObj from './details/petes-paradise.json';                          
 import rsdDetObj from './details/rural-sips-and-dips.json';                              // What: Rural-Sips-Dips Detail Object. Why: Rural Sips & Dips' page content lives in its own data file. How: This reads its menus, warning, hours, text, and colors.
 import spmDetObj from './details/pomme-de-terre-state-park-marina-store-and-grill.json'; // What: State-Park-Marina Detail Object. Why: Pomme de Terre State Park Marina Store & Grill's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
 import tffDetObj from './details/254-cafe.json';                                         // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
+import thhDetObj from './details/the-harbor.json';                                       // What: The-Harbor Detail Object. Why: The Harbor's page content lives in its own data file. How: This reads its menu highlights, hours, season notice, text, and colors.
 import tpcDetObj from './details/the-preston-cafe.json';                                 // What: The-Preston-Cafe Detail Object. Why: The Preston Cafe's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
 
 // #endregion Imports
@@ -101,7 +102,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'crappie-hole-bar-and-grill' : chbDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pomme-de-ritas' : pdrDetObj, 'pomme-de-terre-state-park-marina-store-and-grill' : spmDetObj, 'rural-sips-and-dips' : rsdDetObj, 'the-preston-cafe' : tpcDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'crappie-hole-bar-and-grill' : chbDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pomme-de-ritas' : pdrDetObj, 'pomme-de-terre-state-park-marina-store-and-grill' : spmDetObj, 'rural-sips-and-dips' : rsdDetObj, 'the-harbor' : thhDetObj, 'the-preston-cafe' : tpcDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
 
 // #endregion Constants
 

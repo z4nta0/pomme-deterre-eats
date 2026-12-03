@@ -49,6 +49,9 @@ import spmLogUrl from '../assets/places/pomme-de-terre-state-park-marina-store-a
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                               // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                                         // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.svg';                                                 // What: Two-Five-Four Logo URL. Why: 254 Cafe's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import thhFroUrl from '../assets/places/the-harbor-front.webp';                                             // What: The-Harbor Front URL. Why: The Harbor's hero shows its covered deck floating at the end of its dock at sunset. How: Vite resolves this to the photo's hashed address.
+import thhFrsUrl from '../assets/places/the-harbor-front-small.webp';                                       // What: The-Harbor Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import thhLogUrl from '../assets/places/the-harbor-logo.svg';                                               // What: The-Harbor Logo URL. Why: The Harbor's page and card show its wide logo, a lighthouse and an anchor around its name. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import tpcFroUrl from '../assets/places/the-preston-cafe-front.webp';                                       // What: The-Preston-Cafe Front URL. Why: The Preston Cafe's hero shows its shingled building and signs. How: Vite resolves this to the photo's hashed address.
 import tpcFrsUrl from '../assets/places/the-preston-cafe-front-small.webp';                                 // What: The-Preston-Cafe Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import tpcLogUrl from '../assets/places/the-preston-cafe-logo.svg';                                         // What: The-Preston-Cafe Logo URL. Why: The Preston Cafe's page and card show the round badge made for the guide. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -339,6 +342,22 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : rsdLogUrl,
 		logWidNum : 1384,
 		losUrlStr : rsdLogUrl
+
+
+	},
+
+	'the-harbor' : { // What: The-Harbor Images. Why: The Harbor has a photo of its floating deck and a wide logo of its own. How: This holds the photo in two sizes, marked pale for the heavier shade its bright dock and sky need, and the logo as a drawing at its own wide shape, used at both sizes.
+
+
+		froHeiNum : 956,
+		froLigBoo : true,
+		froUrlStr : thhFroUrl,
+		froWidNum : 2390,
+		frsUrlStr : thhFrsUrl,
+		logHeiNum : 1244,
+		logUrlStr : thhLogUrl,
+		logWidNum : 2616,
+		losUrlStr : thhLogUrl
 
 
 	},
