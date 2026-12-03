@@ -441,10 +441,15 @@ src/
     Cafe 521 KB (184 KB).
   - Hero photos, the full-width copy: Home Town Diner 571 KB, The Preston
     Cafe 526 KB, Rural Sips & Dips 435 KB, Hickory Ridge 405 KB, Pete's
-    Paradise 355 KB, Pomme de Ritas 322 KB, and the State Park Marina
-    309 KB.
+    Paradise 355 KB, Crappie Hole Bar & Grill 353 KB, Pomme de Ritas
+    322 KB, and the State Park Marina 309 KB.
 - **254 Cafe's page is confirmed**: the user checked every price and that
   its burgers are half-pound ones on 2026-11-29.
+- **A Chromium test to look into, once every page is done** (decided by
+  the user 2026-12-02): the interaction suite's smooth scrolling check of
+  the bar's "Visit" link on 254 Cafe's page fails in Chromium, on `main`
+  too, ending about 8px short of the section, while the link lands right
+  when the user tries it by hand.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
