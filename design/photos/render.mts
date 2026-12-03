@@ -436,6 +436,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+},
+
+	{ // What: Rural Sips And Dips Front Row. Why: Rural Sips & Dips' hero fills its band with its roadside sign beside Highway 65. How: This keeps the user's upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 869,
+		outStr : 'rural-sips-and-dips-front.webp',
+		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Rural Sips And Dips Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 543,
+		outStr : 'rural-sips-and-dips-front-small.webp',
+		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

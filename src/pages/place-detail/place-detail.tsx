@@ -599,6 +599,8 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 				<p className={ cssModObj.menChePar }>{ plaDetObj.menStr ?? `Menu and prices as of ${ plaDetObj.cheStr }. They change, so check with ${ plaRecObj.namStr } before you go.` }</p>{ /* What: Menu Checked Paragraph Element. Why: Menus and prices change, and the page should say when its copy was read and where it came from. How: This gives the place's own line where it has one, and otherwise the month and year, in quiet text. */ }
 
+				{ plaDetObj.warStr && <p className={ cssModObj.menWarPar }>{ plaDetObj.warStr }</p> }{ /* What: Menu Warning Paragraph Element. Why: A place whose offerings change often has to tell visitors plainly to check before they go. How: This shows the place's warning in a tinted panel when it has one. */ }
+
 				{ plaDetObj.menUrlStr && ( // What: Full Menu Link Check. Why: A place that keeps its menu on its own site should get the visit, not a copy here. How: This renders the link when the place has a menu page.
 
 

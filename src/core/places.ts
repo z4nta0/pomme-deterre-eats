@@ -318,8 +318,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Rural Sips And Dips Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '18314 US-65, Preston, MO 65732',
-		cheStr : 'low',
+		addStr : '18314 US Hwy 65, Preston, MO 65732',
+		cheStr : 'high',
 		namStr : 'Rural Sips & Dips',
 		phoStr : '417-718-9337',
 		sluStr : 'rural-sips-and-dips',
@@ -327,7 +327,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		towStr : 'Preston',
 		webStr : 'https://www.facebook.com/people/Rural-Sips-Dips/61577094878722/',
 
-		desStr : 'A small shop on Highway 65 in Preston serving drinks and ice cream beside its gifts.'
+		desStr : 'A drive-thru stop on Highway 65 in Preston for coffee, sodas, energy drinks, lemonade, and hand-dipped ice cream, with drinks that change each season.'
 
 
 	},

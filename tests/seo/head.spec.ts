@@ -250,6 +250,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Rural Sips And Dips Head Row. Why: Rural Sips & Dips' page is indexed on its own, as a drink and ice cream stop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/rural-sips-and-dips`,
+		linStr : null,
+		patStr : '/places/rural-sips-and-dips',
+		titStr : 'Rural Sips & Dips in Preston, MO | Hours & Menu'
+
+
+	},
+
 	{ // What: Place The Preston Cafe Head Row. Why: The Preston Cafe's page is indexed on its own, as a diner near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
@@ -299,7 +310,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/rural-sips-and-dips',
+		patStr : '/places/sidetrack-lounge-and-cafe',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

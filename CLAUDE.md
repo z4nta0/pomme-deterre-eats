@@ -197,6 +197,15 @@ looks up. A slug with no detail shows the 404 page.
   panel shows only its `houStr` line saying to call before heading out, and
   the structured data leaves the hours out. A food truck carries the "Food
   Truck" kind.
+- **A place whose offerings change often** (decided by the user
+  2026-12-02, with Rural Sips & Dips, a drive-thru drink and ice cream stop
+  whose drinks change each season and day): its detail's `warStr` holds a
+  warning to check its Facebook page or call before going, which the Menu
+  section sets apart in a bold panel on the second accent's pale wash, under
+  the line on where the menu came from. Its menu puts its everyday price
+  list first, then a "Seasonal drinks" part with one section per season,
+  listing each drink's ingredients without prices, since its seasonal menus
+  give none.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit
@@ -420,6 +429,20 @@ src/
 - **The user's curation of the listings**, before launch.
 - **The other places' pages**, in the listing's order, one branch each,
   each verified by the user first.
+- **Heavy images, once the pages are done** (decided by the user
+  2026-12-02): any image in `src/assets/places/` over 300 KB is listed
+  here as its page is built, and once every page is done, the user goes
+  through them one at a time to decide whether to shrink each (a heavy
+  logo drawing could become WebP, as Pomme de Ritas' is). Sizes are on
+  disk, with the compressed size an SVG is sent at in parentheses:
+  - Logos: Rural Sips & Dips 1.8 MB (491 KB), Memaw's Shake Shack 1.1 MB
+    (392 KB), Hickory Ridge 654 KB (237 KB), Pete's Paradise 636 KB
+    (241 KB), Mike's Pomme BBQ 629 KB (245 KB), and Hickamo Country Store
+    Cafe 521 KB (184 KB).
+  - Hero photos, the full-width copy: Home Town Diner 571 KB, The Preston
+    Cafe 526 KB, Rural Sips & Dips 435 KB, Hickory Ridge 405 KB, Pete's
+    Paradise 355 KB, Pomme de Ritas 322 KB, and the State Park Marina
+    309 KB.
 - **254 Cafe's page is confirmed**: the user checked every price and that
   its burgers are half-pound ones on 2026-11-29.
 
