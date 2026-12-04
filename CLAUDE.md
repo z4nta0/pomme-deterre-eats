@@ -233,7 +233,8 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   Mountain Gourmet (removed 2026-12-01) wait there the same way, and Our
   Kitchen Table and Pittsburg Pub & Patio have closed. Pittsburg Pub's
   address is now Pollo Loco Mexican Restaurant's, and pittsburgpub.com is
-  no longer the pub's own site.
+  no longer the pub's own site. Tipsy Mule FOB550, Tony's BBQ, Town Video
+  & Pizza, and Vickie & Tim's have closed and are removed (2026-12-03).
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.
@@ -427,8 +428,10 @@ src/
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
-- **The other places' pages**, in the listing's order, one branch each,
-  each verified by the user first.
+- **Pages for places added later**: with Turn 1 Bar & Grill (2026-12-03),
+  every listed place has a page. A place added later (Pollo Loco, or one
+  waiting in `owner-questions.md`) gets its page on its own branch,
+  verified by the user first.
 - **Heavy images, once the pages are done** (decided by the user
   2026-12-02): any image in `src/assets/places/` over 300 KB is listed
   here as its page is built, and once every page is done, the user goes
@@ -440,9 +443,10 @@ src/
     (241 KB), Mike's Pomme BBQ 629 KB (245 KB), Hickamo Country Store Cafe
     521 KB (184 KB), and The Harbor 334 KB (83 KB).
   - Hero photos, the full-width copy: Home Town Diner 571 KB, The Rustic
-    Spoon 561 KB, The Preston Cafe 526 KB, Rural Sips & Dips 435 KB,
-    Hickory Ridge 405 KB, Pete's Paradise 355 KB, Crappie Hole Bar & Grill
-    353 KB, Pomme de Ritas 322 KB, and the State Park Marina 309 KB.
+    Spoon 561 KB, The Preston Cafe 526 KB, Rural Sips & Dips 435 KB, Turn 1
+    Bar & Grill 414 KB, Hickory Ridge 405 KB, Pete's Paradise 355 KB,
+    Crappie Hole Bar & Grill 353 KB, Pomme de Ritas 322 KB, and the State
+    Park Marina 309 KB.
 - **A new About page, once the pages are done** (decided by the user
   2026-12-03): the About page is redone, with the user deciding what it
   holds.

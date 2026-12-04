@@ -532,6 +532,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		widNum : 1280
 
 
+	},
+
+	{ // What: Turn 1 Bar And Grill Front Row. Why: Turn 1 Bar & Grill's hero fills its band with its dining room, its tables under racing signs on tin walls. How: This crops the user's upscaled photo to a wide band at its full 2,390px width, held a little above the middle, where the signs hang.
+
+
+		focNum : 0.4,
+		heiNum : 956,
+		outStr : 'turn-1-bar-and-grill-front.webp',
+		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
+		widNum : 2390
+
+
+	},
+
+	{ // What: Turn 1 Bar And Grill Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.4,
+		heiNum : 512,
+		outStr : 'turn-1-bar-and-grill-front-small.webp',
+		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
+		widNum : 1280
+
+
 	}
 
 

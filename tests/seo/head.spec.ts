@@ -305,6 +305,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Turn 1 Head Row. Why: Turn 1 Bar & Grill's page is indexed on its own, as a bar and grill near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/turn-1-bar-and-grill`,
+		linStr : null,
+		patStr : '/places/turn-1-bar-and-grill',
+		titStr : 'Turn 1 Bar & Grill in Wheatland, MO | Hours & Menu'
+
+
+	},
+
 	{ // What: About Head Row. Why: The About page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
 
 
@@ -338,12 +349,12 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
-	{ // What: Pageless Place Head Row. Why: A listed place with no page of its own shows the 404 page at its address, which stays out of search. How: This pairs such a place's address with the 404 page's title, no footer link, and no canonical address.
+	{ // What: Unknown Place Head Row. Why: A place address whose slug has no page shows the 404 page, which stays out of search. How: This pairs a made-up place address with the 404 page's title, no footer link, and no canonical address.
 
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/tipsy-mule-fob550',
+		patStr : '/places/no-such-place',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 

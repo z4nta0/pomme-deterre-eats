@@ -46,6 +46,9 @@ import rsdLogUrl from '../assets/places/rural-sips-and-dips-logo.svg';          
 import spmFroUrl from '../assets/places/pomme-de-terre-state-park-marina-store-and-grill-front.webp';       // What: State-Park-Marina Front URL. Why: The State Park Marina's hero shows its store and grill on the dock. How: Vite resolves this to the photo's hashed address.
 import spmFrsUrl from '../assets/places/pomme-de-terre-state-park-marina-store-and-grill-front-small.webp'; // What: State-Park-Marina Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import spmLogUrl from '../assets/places/pomme-de-terre-state-park-marina-store-and-grill-logo.svg';         // What: State-Park-Marina Logo URL. Why: The State Park Marina's page and card show the Missouri flag logo from its menu. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import tbgFroUrl from '../assets/places/turn-1-bar-and-grill-front.webp';                                   // What: Turn-Bar-Grill Front URL. Why: Turn 1 Bar & Grill's hero shows its dining room, its tables under racing signs on tin walls. How: Vite resolves this to the photo's hashed address.
+import tbgFrsUrl from '../assets/places/turn-1-bar-and-grill-front-small.webp';                             // What: Turn-Bar-Grill Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import tbgLogUrl from '../assets/places/turn-1-bar-and-grill-logo.svg';                                     // What: Turn-Bar-Grill Logo URL. Why: Turn 1 Bar & Grill's page and card show its wide logo, its name under checkered flags. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import tffFroUrl from '../assets/places/254-cafe-front.webp';                                               // What: Two-Five-Four Front URL. Why: 254 Cafe's hero shows a photo of the place. How: Vite resolves this to the photo's hashed address.
 import tffFrsUrl from '../assets/places/254-cafe-front-small.webp';                                         // What: Two-Five-Four Front-Small URL. Why: A narrow screen gets a smaller copy of 254 Cafe's front photo. How: Vite resolves this to the smaller copy's hashed address.
 import tffLogUrl from '../assets/places/254-cafe-logo.svg';                                                 // What: Two-Five-Four Logo URL. Why: 254 Cafe's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -392,6 +395,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : trsLogUrl,
 		logWidNum : 1880,
 		losUrlStr : trsLogUrl
+
+
+	},
+
+	'turn-1-bar-and-grill' : { // What: Turn-Bar-Grill Images. Why: Turn 1 Bar & Grill has a photo of its dining room and a wide logo. How: This holds the photo in two sizes and the logo as a drawing at its own wide shape, used at both sizes.
+
+
+		froHeiNum : 956,
+		froUrlStr : tbgFroUrl,
+		froWidNum : 2390,
+		frsUrlStr : tbgFrsUrl,
+		logHeiNum : 840,
+		logUrlStr : tbgLogUrl,
+		logWidNum : 1362,
+		losUrlStr : tbgLogUrl
 
 
 	}
