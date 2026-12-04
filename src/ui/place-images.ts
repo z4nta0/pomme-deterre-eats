@@ -40,6 +40,9 @@ import pdrLosUrl from '../assets/places/pomme-de-ritas-logo-small.webp';        
 import pepFroUrl from '../assets/places/petes-paradise-front.webp';                                         // What: Petes-Paradise Front URL. Why: Pete's Paradise's hero shows its white building and sign. How: Vite resolves this to the photo's hashed address.
 import pepFrsUrl from '../assets/places/petes-paradise-front-small.webp';                                   // What: Petes-Paradise Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pepLogUrl from '../assets/places/petes-paradise-logo.svg';                                           // What: Petes-Paradise Logo URL. Why: Pete's Paradise's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import plmFroUrl from '../assets/places/pollo-loco-mexican-restaurant-front.webp';                          // What: Pollo-Loco-Mexican Front URL. Why: Pollo Loco Mexican Restaurant's hero shows chips, salsa, and its menus on a table in its dining room. How: Vite resolves this to the photo's hashed address.
+import plmFrsUrl from '../assets/places/pollo-loco-mexican-restaurant-front-small.webp';                    // What: Pollo-Loco-Mexican Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import plmLogUrl from '../assets/places/pollo-loco-mexican-restaurant-logo.svg';                            // What: Pollo-Loco-Mexican Logo URL. Why: Pollo Loco Mexican Restaurant's page and card show its square logo, a rooster in a sombrero raising a beer. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import rsdFroUrl from '../assets/places/rural-sips-and-dips-front.webp';                                    // What: Rural-Sips-Dips Front URL. Why: Rural Sips & Dips' hero shows its roadside sign beside Highway 65. How: Vite resolves this to the hashed file.
 import rsdFrsUrl from '../assets/places/rural-sips-and-dips-front-small.webp';                              // What: Rural-Sips-Dips Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
 import rsdLogUrl from '../assets/places/rural-sips-and-dips-logo.svg';                                      // What: Rural-Sips-Dips Logo URL. Why: Rural Sips & Dips' page and card show its round milkshake logo. How: Vite resolves this to the hashed file.
@@ -302,6 +305,22 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : pepLogUrl,
 		logWidNum : 1894,
 		losUrlStr : pepLogUrl
+
+
+	},
+
+	'pollo-loco-mexican-restaurant' : { // What: Pollo-Loco-Mexican Images. Why: Pollo Loco Mexican Restaurant has a photo of a table in its dining room and a logo filled to its corners. How: This holds the photo in two sizes and the logo as a drawing cropped square, used at both sizes and set as a tile.
+
+
+		froHeiNum : 1017,
+		froUrlStr : plmFroUrl,
+		froWidNum : 2542,
+		frsUrlStr : plmFrsUrl,
+		logHeiNum : 1600,
+		logTilBoo : true,
+		logUrlStr : plmLogUrl,
+		logWidNum : 1600,
+		losUrlStr : plmLogUrl
 
 
 	},

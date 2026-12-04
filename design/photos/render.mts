@@ -342,6 +342,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Pollo Loco Mexican Restaurant Front Row. Why: Pollo Loco's hero fills its band with a basket of chips, salsa, and its menus on a table in its dining room. How: This crops the user's upscaled photo to a wide band at its full 2,542px width, held at the top, which leaves out the menu cover's small print, which the upscaling garbled.
+
+
+		focNum : 0,
+		heiNum : 1017,
+		outStr : 'pollo-loco-mexican-restaurant-front.webp',
+		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
+		widNum : 2542
+
+
+	},
+
+	{ // What: Pollo Loco Mexican Restaurant Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0,
+		heiNum : 512,
+		outStr : 'pollo-loco-mexican-restaurant-front-small.webp',
+		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
 	{ // What: Pomme de Ritas Front Row. Why: Pomme de Ritas' hero fills its band with its building, flags, and motorcycles out front. How: This keeps the user's edited, upscaled photo whole at 2,048px wide.
 
 

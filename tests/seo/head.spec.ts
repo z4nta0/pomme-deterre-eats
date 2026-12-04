@@ -239,6 +239,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Pollo Loco Head Row. Why: Pollo Loco Mexican Restaurant's page is indexed on its own, as a Mexican restaurant near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/pollo-loco-mexican-restaurant`,
+		linStr : null,
+		patStr : '/places/pollo-loco-mexican-restaurant',
+		titStr : 'Pollo Loco Mexican Restaurant in Pittsburg, MO | Menu'
+
+
+	},
+
 	{ // What: Place Pomme de Ritas Head Row. Why: Pomme de Ritas' page is indexed on its own, as a Tex-Mex and barbecue place near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
