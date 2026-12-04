@@ -5,7 +5,7 @@
 
 import { expect    } from '@playwright/test';     // What: Expect. Why: Each page passes only when every paragraph keeps its measure. How: This asserts the problem list is empty.
 import { opeStaFun } from '../support/states.ts'; // What: Open State Function. Why: Each width is measured settled. How: This loads the page and waits for it.
-import { test      } from '@playwright/test';     // What: Test. Why: Each page is its own test. How: This declares them.
+import { test      } from '@playwright/test';     // What: Test. Why: Each page at each width is its own test. How: This declares them.
 
 // #endregion Imports
 
@@ -221,21 +221,17 @@ function meaProFun ( limSetObj : { bodNum : number, sizNum : number, smaNum : nu
 
 test.use( { reducedMotion : 'reduce' } ); // What: Reduced Motion Use. Why: Entrance animations would otherwise still be moving text when it's measured. How: This makes every page in this file match prefers-reduced-motion: reduce.
 
+test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own state in its own page, so none depends on another, and run in sequence this file set the pace of the end of a run. How: This lets the file's tests spread across the workers.
 
 
-for ( const meaCasObj of MEA_CAS_ARR ) { // What: Case Test Loop. Why: Every page and the open menu are checked. How: This declares one test per case.
+
+for ( const meaCasObj of MEA_CAS_ARR ) { // What: Case Loop. Why: Every page and the open menu are checked. How: This declares each case's tests.
 
 
-	test( `${ meaCasObj.ideStr } keeps every paragraph within its measure`, async ( { page : curPagObj } ) => { // What: Measure Test. Why: Long lines are hard to read at any width. How: This measures the case at each width and collects every problem.
+	for ( const widValNum of WID_LIS_ARR.filter( ( widCurNum ) => !meaCasObj.menBoo || widCurNum <= MEN_MAX_NUM ) ) { // What: Width Loop. Why: Each width lays the text out differently. How: This declares one test per width, leaving the menu case out above the width where the menu folds away.
 
 
-		test.setTimeout( 180000 ); // What: Test Timeout Call. Why: Each case is measured at up to seventeen widths, one character at a time, which took about 30 seconds alone and passed 90 while every suite ran at once. How: This gives the test three minutes.
-
-
-		const proAllArr : string[] = []; // What: Problem All Array. Why: Every width's problems are reported together. How: This collects them.
-
-
-		for ( const widValNum of WID_LIS_ARR.filter( ( widCurNum ) => !meaCasObj.menBoo || widCurNum <= MEN_MAX_NUM ) ) { // What: Width Loop. Why: Each width lays the text out differently. How: This measures the case at every width, the menu only where it exists.
+		test( `${ meaCasObj.ideStr } keeps every paragraph within its measure at ${ widValNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj } ) => { // What: Measure Test. Why: Long lines are hard to read at any width. How: This opens the case at the width and checks every paragraph's longest line against its limit.
 
 
 			await opeStaFun( curPagObj, { // What: Case Open Call. Why: The text is measured settled. How: This opens the case's path at the width, opening the menu first for the menu case.
@@ -255,17 +251,13 @@ for ( const meaCasObj of MEA_CAS_ARR ) { // What: Case Test Loop. Why: Every pag
 			const proWidArr = await curPagObj.evaluate( meaProFun, { bodNum : BOD_MAX_NUM, sizNum : SMA_SIZ_NUM, smaNum : SMA_MAX_NUM } ); // What: Problem Width Array. Why: This width's problems are collected. How: This measures each visible paragraph in the page.
 
 
-			proAllArr.push( ...proWidArr.map( ( proCurStr ) => `${ widValNum.toLocaleString( 'en-US' ) }px ${ proCurStr }` ) ); // What: Problem Record Call. Why: A problem should say the width it appeared at. How: This prefixes each with the width.
+			expect( proWidArr ).toEqual( [] ); // What: No Measure Problems Assertion. Why: The width passes only when every paragraph keeps its measure. How: This compares the problems with an empty list, so a failure prints each one.
 
 
-		}
+		} );
 
 
-
-		expect( proAllArr ).toEqual( [] ); // What: No Measure Problems Assertion. Why: The case passes only when every paragraph keeps its measure. How: This compares the problems with an empty list, so a failure prints each one.
-
-
-	} );
+	}
 
 
 }

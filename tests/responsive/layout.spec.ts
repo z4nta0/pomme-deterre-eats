@@ -333,6 +333,10 @@ function layProFun () : string[] {
 
 // #region Module Init
 
+test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own state in its own page, so none depends on another, and run in sequence this file set the pace of the end of a run. How: This lets the file's tests spread across the workers.
+
+
+
 for ( const layCasObj of LAY_CAS_ARR ) { // What: Case Loop. Why: Every page and the open menu are measured. How: This declares each case's tests.
 
 
