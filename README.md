@@ -19,7 +19,8 @@ npm run dev
 
 - `npm run build` type checks and builds the site into `dist/`.
 - `npm run lint` lints the whole project.
-- `npm test` runs every test suite in Chromium, Firefox, and WebKit.
+- `npm test` runs the tests a branch's changes can reach, in Chromium,
+  Firefox, and WebKit, and `npm run test:full` runs every suite.
 
 ## Support
 

@@ -16,10 +16,10 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Opening a stat
  * The page states the suites visit, and the helper that opens one. A state
  * is a page at a width, sometimes with something opened on it, such as the
  * phone menu.
- * opeStaFun sizes the viewport, loads the page, waits for the fonts, scrolls
- * through the page so any lazily loaded image loads, waits for every image
- * to decode, runs the state's own action, such as opening the menu, and then
- * waits for the page to stay still so a check doesn't start mid-fade.
+ * opeStaFun sizes the viewport, loads the page, waits for the fonts, starts
+ * any lazily loaded image loading, waits for every image to decode, runs
+ * the state's own action, such as opening the menu, and then waits for the
+ * page to stay still so a check doesn't start mid-fade.
  *
  * Sections:
  *  - Types
@@ -178,53 +178,40 @@ const STA_REC_ARR : StaRecTyp[] = [ // What: State Record Array. Why: The state-
 
 // #region Helpers
 
-// #region revPagFun
+// #region loaLazFun
 
 /**
- * revPagFun = Reveal Page Function
+ * loaLazFun = Load Lazy Function
  *
  * @summary
- * Scrolls the page from top to bottom half a screen at a time, the way a
- * visitor reading it would, then jumps back to the top. An image set to load
- * lazily only loads once it nears the screen, so a page that's never scrolled
- * would keep it blank, and a full-page screenshot or an axe scan would miss
- * it. Each step pauses briefly so the browser starts the images coming into
- * view, and every jump is instant, overriding any smooth scrolling the page
- * asks for.
+ * Starts every lazily loaded image and frame on the page loading at once. An
+ * element set to load lazily only loads once it nears the screen, so a page
+ * that's never scrolled would keep it blank, and a full-page screenshot or an
+ * axe scan would miss it. Switching each one to eager loading starts it
+ * without moving the page, so the check still begins at the top, where a
+ * visitor arrives.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param curPagObj - Current Page Object: The page to scroll through.
+ * @param curPagObj - Current Page Object: The page whose lazy elements load.
  *
- * @returns A promise that settles once the whole page has been scrolled
- *          through, with no value.
+ * @returns A promise that settles once every lazy element is set to load,
+ *          with no value.
  *
  * @example
  * ```ts
- * revPagFun(page) // => Promise<void>
+ * loaLazFun(page) // => Promise<void>
  * ```
  *
 */
 
-async function revPagFun ( curPagObj : Page ) : Promise< void > {
+async function loaLazFun ( curPagObj : Page ) : Promise< void > {
 
 
-	await curPagObj.evaluate( async () => { // What: Page Scroll Pass. Why: Images that load lazily have to be scrolled near before they're checked. How: This steps down the page half a screen at a time, pausing at each step, then returns to the top.
+	await curPagObj.evaluate( () => { // What: Eager Loading Pass. Why: Lazy images and frames have to load before they're checked. How: This switches each one to eager loading, which starts it at once.
 
 
-		for ( let scrTopNum = 0; scrTopNum < document.documentElement.scrollHeight; scrTopNum += window.innerHeight / 2 ) { // What: Scroll Step Loop. Why: Every image has to come near the viewport at some point. How: This moves the scroll position down by half the viewport's height each pass until it passes the page's end.
-
-
-			window.scrollTo( { behavior : 'instant', top : scrTopNum } ); // What: Scroll Step Call. Why: The next stretch of the page has to come into view. How: This jumps straight to the step's position, skipping any smooth scrolling.
-
-			await new Promise( ( resProFun ) => setTimeout( resProFun, 100 ) ); // What: Step Pause Wait. Why: The browser decides to start a lazy image on its own schedule, not the moment the page moves. How: This waits 100ms before the next step.
-
-
-		}
-
-
-
-		window.scrollTo( { behavior : 'instant', top : 0 } ); // What: Scroll Reset Call. Why: Each state is checked from the top of the page, where a visitor arrives. How: This jumps back to the top.
+		for ( const lazCurEle of document.querySelectorAll( '[loading="lazy"]' ) ) lazCurEle.setAttribute( 'loading', 'eager' ); // What: Lazy Element Loop. Why: Every lazy element has to load, wherever it sits on the page. How: This sets each one's loading attribute to eager.
 
 
 	} );
@@ -232,7 +219,7 @@ async function revPagFun ( curPagObj : Page ) : Promise< void > {
 
 }
 
-// #endregion revPagFun
+// #endregion loaLazFun
 
 
 
@@ -305,12 +292,11 @@ async function waiSetFun ( curPagObj : Page ) : Promise< void > {
  *
  * @summary
  * Opens one state on a page and waits until it's settled: sizes the
- * viewport, loads the path, waits for the web fonts, scrolls through the
- * page so every lazily loaded image starts loading ({@link revPagFun}),
- * waits for every image to decode, runs the state's action if it has one,
- * then waits until the page stays still ({@link waiSetFun}), so a check
- * doesn't measure a heading halfway through its entrance fade or a menu
- * halfway open.
+ * viewport, loads the path, waits for the web fonts, starts the lazily
+ * loaded images and frames loading ({@link loaLazFun}), waits for every
+ * image to decode, runs the state's action if it has one, then waits until
+ * the page stays still ({@link waiSetFun}), so a check doesn't measure a
+ * heading halfway through its entrance fade or a menu halfway open.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -338,7 +324,7 @@ async function opeStaFun ( curPagObj : Page, staRecObj : StaRecTyp ) : Promise< 
 
 	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text measured before its web font loads would have the wrong size and wrapping. How: This waits until the fonts the page uses have loaded.
 
-	await revPagFun( curPagObj ); // What: Page Reveal Call. Why: Lazy images stay blank until scrolled near. How: This scrolls through the page and back to the top.
+	await loaLazFun( curPagObj ); // What: Lazy Loading Call. Why: Lazy images stay blank until scrolled near. How: This starts them loading without scrolling.
 
 	await curPagObj.evaluate( () => Promise.all( Array.from( document.images ).filter( ( imaCurEle ) => imaCurEle.getClientRects().length > 0 ).map( ( imaCurEle ) => imaCurEle.decode() ) ) ); // What: Images Decoded Wait. Why: A check shouldn't measure or capture the page before its images are drawn, while a lazy image inside a hidden part never loads, so waiting on it would never end. How: This waits until every image the page draws has finished decoding.
 

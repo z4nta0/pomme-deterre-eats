@@ -73,7 +73,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 	outputDir            : 'output/results',                                   // What: Output Directory. Why: Failure screenshots and traces need a home git ignores. How: This writes them under tests/output/results.
 	snapshotPathTemplate : '{testFileDir}/baselines/{arg}-{projectName}{ext}', // What: Snapshot Path Template. Why: The rendering suite's approved screenshots belong in the repo beside their spec, one per state and engine. How: This writes each to tests/rendering/baselines, named after its state and project.
 	testDir              : '.',                                                // What: Test Directory. Why: Each project picks its own folder below. How: This roots test discovery at tests/.
-	workers              : 6,                                                  // What: Workers. Why: The engines are independent, but each worker drives a full browser. How: This runs up to six spec files, or tests of a parallel file, at once.
+	workers              : 9,                                                  // What: Workers. Why: The engines are independent, but each worker drives a full browser, and measured on this 24-core machine, 9 ran a full run in 21.5 minutes against 28.5 at 6, while 12 saved only 3 more minutes and started timing tests out. How: This runs up to nine spec files, or tests of a parallel file, at once.
 
 	projects : SUI_NAM_ARR.flatMap( ( suiNamStr ) => ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Projects. Why: Each suite runs on its own in each engine. How: This crosses every suite with every engine into a project named after both, runnable alone with --project.
 

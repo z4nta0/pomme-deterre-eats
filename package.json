@@ -1,6 +1,6 @@
 {
 	"name": "pomme-deterre-eats",
-	"version": "0.25.0",
+	"version": "0.26.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -12,8 +12,9 @@
 		"og-image": "node design/og-image/render.mts",
 		"photos": "node design/photos/render.mts",
 		"preview": "vite preview",
-		"test": "playwright test --config tests/playwright.config.ts",
+		"test": "node scripts/test-changed.mts",
 		"test:accessibility": "playwright test --config tests/playwright.config.ts --project \"accessibility-*\"",
+		"test:full": "playwright test --config tests/playwright.config.ts",
 		"test:interaction": "playwright test --config tests/playwright.config.ts --project \"interaction-*\"",
 		"test:rendering": "playwright test --config tests/playwright.config.ts --project \"rendering-*\"",
 		"test:responsive": "playwright test --config tests/playwright.config.ts --project \"responsive-*\"",

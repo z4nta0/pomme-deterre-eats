@@ -265,6 +265,10 @@ function griProFun ( griArgObj : GriArgTyp ) : string[] {
 
 // #region Module Init
 
+test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own state in its own page, so none depends on another, and run in sequence this file set the pace of the end of a run. How: This lets the file's tests spread across the workers.
+
+
+
 for ( const pagCasObj of PAG_CAS_ARR ) { // What: Page Loop. Why: Every page with a grid of cards is checked. How: This declares each page's tests.
 
 
