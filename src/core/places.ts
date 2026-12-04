@@ -297,6 +297,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Pollo Loco Mexican Restaurant Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '23776 County Road 277, Pittsburg, MO 65724',
+		cheStr : 'high',
+		namStr : 'Pollo Loco Mexican Restaurant',
+		phoStr : '417-991-6660',
+		sluStr : 'pollo-loco-mexican-restaurant',
+		tagArr : [ 'Mexican' ],
+		towStr : 'Pittsburg',
+		webStr : 'https://www.facebook.com/profile.php?id=61588626234065',
+
+		desStr : 'A Mexican restaurant on County Road 277 near Pittsburg, with fajitas, enchiladas, chicken specialties, lunch specials, and margaritas.'
+
+
+	},
+
 	{ // What: Pomme de Ritas Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

@@ -1,0 +1,995 @@
+{
+	"aboArr": [
+		"Pollo Loco Mexican Restaurant opened in 2026 on County Road 277 near Pittsburg, on the Lake Pomme de Terre side of Hickory County, serving lunch and dinner every day in a wood-paneled dining room with a full bar.",
+		"Its menu runs from chips and dips, nachos, and salads to fajitas, enchiladas, burritos, and a long list of chicken specialties, the Pollo Loco itself among them, with shrimp and bacon under cheese sauce. Lunch specials are served every day from 11 am to 3 pm, and the bar pours margaritas by the glass or the pitcher, beer, and cocktails.",
+		"Its Facebook page posts its news, such as game day gatherings, its Wednesday night darts tournaments, and the days it's closed for a holiday."
+	],
+	"adrObj": {
+		"locStr": "Pittsburg",
+		"posStr": "65724",
+		"regStr": "MO",
+		"strStr": "23776 County Road 277"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61588626234065",
+	"froStr": "A basket of chips and a bowl of salsa beside Pollo Loco's menus, in its dining room",
+	"houArr": [
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Monday to Thursday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 9 pm"
+		},
+		{
+			"cloStr": "22:00",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 10 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 9 pm"
+		}
+	],
+	"houStr": "From Pollo Loco Mexican Restaurant's Facebook page, December 2026.",
+	"menArr": [
+		{
+			"namStr": "Appetizers and salads",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Chorizo dip",
+							"priStr": "$9.99"
+						},
+						{
+							"namStr": "Bean dip",
+							"priStr": "$6.99"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small",
+									"priStr": "$5.50"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$8.99"
+								}
+							],
+							"namStr": "White cheese dip"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small",
+									"priStr": "$5.50"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$8.99"
+								}
+							],
+							"namStr": "Guacamole dip"
+						},
+						{
+							"desStr": "Ground beef, beans, and cheese.",
+							"namStr": "Mezcal",
+							"priStr": "$7.00"
+						},
+						{
+							"desStr": "Mexican sausage on a bed of beans, topped with cheese and pico de gallo.",
+							"namStr": "Choriqueso",
+							"priStr": "$11.50"
+						},
+						{
+							"desStr": "Mixed avocado, onion, tomatoes, cilantro, and jalapeños.",
+							"namStr": "Guacamole Mexicano",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "Two taquitos Mexicanos, one chicken and one beef, a cheese quesadilla, guacamole salad, and sour cream.",
+							"namStr": "Mexican plate"
+						}
+					],
+					"namStr": "Appetizers"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Nachos with cheese",
+							"priStr": "$8.50"
+						},
+						{
+							"namStr": "Nachos with beans",
+							"priStr": "$9.50"
+						},
+						{
+							"namStr": "Nachos with beef",
+							"priStr": "$10.50"
+						},
+						{
+							"namStr": "Nachos with chicken",
+							"priStr": "$11.50"
+						},
+						{
+							"namStr": "Nachos with beef and beans",
+							"priStr": "$11.50"
+						},
+						{
+							"namStr": "Nachos with grilled chicken",
+							"priStr": "$14.50"
+						},
+						{
+							"namStr": "Nachos with steak",
+							"priStr": "$14.50"
+						},
+						{
+							"desStr": "With grilled chicken strips, chorizo, pico de gallo, sour cream, and cheese sauce.",
+							"namStr": "Nachos Lago",
+							"priStr": "$15.00"
+						}
+					],
+					"namStr": "Nachos",
+					"notStr": "All nachos come with cheese."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Grilled shrimp over a bed of lettuce, topped with pico de gallo and sliced avocado.",
+							"namStr": "Shrimp salad",
+							"priStr": "$18.50"
+						},
+						{
+							"desStr": "A crispy flour tortilla bowl filled with cheese sauce and your choice of steak or grilled chicken, topped with cheese and sour cream.",
+							"namStr": "Fajita taco salad",
+							"priStr": "$16.50"
+						},
+						{
+							"desStr": "A crisp flour tortilla bowl with cheese sauce, topped with seasoned ground beef or shredded chicken, tomatoes, cheese, sour cream, and lettuce.",
+							"namStr": "Taco salad",
+							"priStr": "$13.50"
+						},
+						{
+							"desStr": "A crispy flour tortilla bowl filled with grilled chicken, lettuce, and whole beans, topped with pico de gallo, feta cheese, and toasted tortilla strips.",
+							"namStr": "Chicken bowl",
+							"priStr": "$15.50"
+						},
+						{
+							"desStr": "Lettuce, tomatoes, onions, and bell pepper, topped with grilled chicken, mushrooms, and cheese.",
+							"namStr": "Grilled chicken salad",
+							"priStr": "$14.50"
+						}
+					],
+					"namStr": "Salads",
+					"notStr": "Dressings are Thousand Island and ranch."
+				}
+			]
+		},
+		{
+			"namStr": "Lunch specials",
+			"notStr": "Served every day from 11 am to 3 pm, ready in about 15 minutes. Ordered after 3 pm, $1.99 is added. Cheese sauce in place of red sauce is $1.50 more.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A chile relleno, a beef taco, refried beans, and guacamole salad.",
+							"namStr": "Lunch special 1",
+							"priStr": "$12.99"
+						},
+						{
+							"desStr": "A beef burrito with rice and beans.",
+							"namStr": "Lunch special 2",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "A bean burrito and a cheese enchilada, with rice.",
+							"namStr": "Lunch special 3",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Two soft fajita tacos of grilled steak, chicken, or pork with onions, peppers, and tomato, with rice and beans.",
+							"namStr": "Lunch special 4",
+							"priStr": "$14.99"
+						}
+					],
+					"namStr": "Lunch specials"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A crisp flour tortilla bowl with cheese sauce, topped with seasoned ground beef or shredded chicken, tomatoes, cheese, sour cream, and lettuce.",
+							"namStr": "Taco salad",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "One taco and one enchilada with red sauce, with your choice of rice or beans.",
+							"namStr": "Speedy Gonzalez",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "One ground beef burrito topped with red sauce, lettuce, tomatoes, sour cream, and shredded cheese, with rice and beans.",
+							"namStr": "Burrito especial",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Ranch-style eggs: three eggs topped with ranchero sauce, with rice, beans, and tortillas.",
+							"namStr": "Huevos rancheros",
+							"priStr": "$14.99"
+						},
+						{
+							"desStr": "Scrambled eggs with Mexican sausage, with rice, beans, and tortillas.",
+							"namStr": "Huevos con chorizo",
+							"priStr": "$14.99"
+						},
+						{
+							"desStr": "A grilled chicken breast strip and chorizo smothered in cheese sauce, with rice, beans, and flour tortillas.",
+							"namStr": "Chori pollo",
+							"priStr": "$15.99"
+						},
+						{
+							"desStr": "Tender strips of marinated chicken breast, skirt steak, or pork cooked with sautéed onions, bell peppers, and tomatoes, with lettuce, guacamole, sour cream, pico de gallo, tortillas, rice, and beans.",
+							"namStr": "Fajitas",
+							"priStr": "$15.99"
+						},
+						{
+							"desStr": "A deep-fried chicken or beef burrito topped with cheese sauce, lettuce, sour cream, guacamole, and pico de gallo, with rice and beans.",
+							"namStr": "Chimichanga",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "Two fried corn or flour taquitos with beef or chicken, with lettuce, guacamole, tomatoes, and sour cream, with rice and beans.",
+							"namStr": "Taquitos Mexicanos",
+							"priStr": "$14.99"
+						},
+						{
+							"desStr": "One soft taco stuffed with sautéed steak, tomatoes, onions, Anaheim peppers, and crispy bacon, topped with pico de gallo, cheese, and fresh avocado, with rice and whole beans.",
+							"namStr": "Tacos al carbon",
+							"priStr": "$12.99"
+						},
+						{
+							"desStr": "A crispy corn tortilla stuffed with your choice of filling, plus lettuce and cheese, with rice and beans.",
+							"namStr": "Taco",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "A soft corn tortilla stuffed with your choice of filling and topped with enchilada sauce, with rice and beans.",
+							"namStr": "Enchilada",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "A traditional Mexican pork tamale topped with mild sauce, with rice and beans.",
+							"namStr": "Tamale",
+							"priStr": "$12.99"
+						},
+						{
+							"desStr": "With rice and beans.",
+							"namStr": "Chile relleno",
+							"priStr": "$12.99"
+						},
+						{
+							"desStr": "California style, stuffed with chunks of steak, chicken, or pork, rice, and beans, topped with cheese sauce and wrapped in an 8-inch homemade flour tortilla, with sour cream, pico de gallo, and guacamole on the side.",
+							"namStr": "Burrito loco",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "Chicken or beef in a corn tortilla with tomatoes, lettuce, and cheese, with rice and beans.",
+							"namStr": "Deep-fried taco",
+							"priStr": "$11.99"
+						}
+					],
+					"namStr": "Lunch plates"
+				}
+			]
+		},
+		{
+			"namStr": "Specialties",
+			"notStr": "Cheese sauce in place of red sauce is $1.50 more.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Grilled chicken breast or steak strips cooked with onions and bacon, topped with shredded cheese, with rice, beans, tortillas, lettuce, sour cream, pico de gallo, and guacamole.",
+							"extArr": [
+								{
+									"namStr": "With steak, chicken, and shrimp",
+									"priStr": "$23.99"
+								}
+							],
+							"namStr": "Alambre",
+							"priStr": "$20.99"
+						},
+						{
+							"desStr": "Three steak or grilled chicken tacos on flour tortillas, with lettuce, pico de gallo, shredded cheese, and refried beans.",
+							"namStr": "Tacos carne asada",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "Four taquitos, beef or chicken, on corn or flour tortillas, with lettuce, guacamole, tomatoes, and sour cream.",
+							"namStr": "Taquitos Mexicanos",
+							"priStr": "$17.99"
+						},
+						{
+							"desStr": "Four tacos of steak, chicken, pork, or chorizo on soft corn tortillas, topped with cilantro, onions, and lime, with rice and beans.",
+							"namStr": "Street tacos",
+							"priStr": "$19.99"
+						},
+						{
+							"desStr": "Three corn tortillas with tender, juicy stewed meat and cheese, grilled and topped with onions, cilantro, and fried jalapeños, with consommé, rice, and beans.",
+							"namStr": "Birria tacos",
+							"priStr": "$19.99"
+						},
+						{
+							"desStr": "Grilled chicken strips on a bed of rice, topped with cheese sauce.",
+							"namStr": "Pollo con arroz",
+							"priStr": "$17.99"
+						},
+						{
+							"desStr": "Three fried ground beef or chicken tacos on corn tortillas, with tomatoes, lettuce, and cheese, with rice and beans.",
+							"namStr": "Tacos dorados",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "Sliced chicken or steak in ranchera sauce, with rice, beans, and tortillas.",
+							"extArr": [
+								{
+									"namStr": "With steak, chicken, and shrimp",
+									"priStr": "$19.99"
+								}
+							],
+							"namStr": "Chile colorado",
+							"priStr": "$17.99"
+						},
+						{
+							"desStr": "A deep-fried chicken or beef burrito topped with cheese sauce, lettuce, sour cream, guacamole, and pico de gallo, with rice and beans.",
+							"namStr": "Chimichanga",
+							"priStr": "$16.99"
+						},
+						{
+							"desStr": "A rolled, deep-fried large flour tortilla with your choice of chicken, steak, or pork cooked with sautéed onions, peppers, and tomato, topped with cheese sauce, with rice, beans, lettuce, guacamole, sour cream, and pico de gallo.",
+							"namStr": "Fajita chimichanga",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "Three mini chimichangas, one each of beef, chicken, and pork, topped with cheese, red sauce, and green sauce, with rice, beans, lettuce, guacamole, sour cream, and pico de gallo.",
+							"namStr": "Mini chimi",
+							"priStr": "$19.99"
+						}
+					],
+					"namStr": "More specialties"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Three items, such as a tamale, taco, enchilada, burrito, tostada, quesadilla, chile relleno, or rice and beans.",
+							"namStr": "Pick three",
+							"priStr": "$15.99"
+						}
+					],
+					"namStr": "Combinations",
+					"notStr": "Build your own plate when nothing else fits."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Shredded pork covered with green sauce, with rice, beans, and tortillas.",
+							"namStr": "Chile verde",
+							"priStr": "$17.50"
+						},
+						{
+							"desStr": "Pork tips with rice, beans, guacamole salad, and tortillas.",
+							"namStr": "Carnitas"
+						}
+					],
+					"namStr": "Pork"
+				}
+			]
+		},
+		{
+			"namStr": "Fajitas and chicken",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Chicken",
+									"priStr": "$19.99"
+								},
+								{
+									"namStr": "Steak",
+									"priStr": "$19.99"
+								},
+								{
+									"namStr": "Shrimp",
+									"priStr": "$23.99"
+								},
+								{
+									"namStr": "Steak and chicken",
+									"priStr": "$20.99"
+								},
+								{
+									"namStr": "Two people, steak, chicken, or mixed",
+									"priStr": "$33.99"
+								},
+								{
+									"namStr": "Two people, shrimp",
+									"priStr": "$36.99"
+								}
+							],
+							"namStr": "Fajitas"
+						},
+						{
+							"desStr": "Chorizo, shrimp, chicken, and beef.",
+							"extArr": [
+								{
+									"namStr": "One person",
+									"priStr": "$24.99"
+								},
+								{
+									"namStr": "Two people",
+									"priStr": "$39.99"
+								}
+							],
+							"namStr": "Fajita extra"
+						},
+						{
+							"namStr": "Pork fajitas"
+						},
+						{
+							"desStr": "Marinated tender strips of beef, chicken, and shrimp.",
+							"extArr": [
+								{
+									"namStr": "One person",
+									"priStr": "$23.99"
+								},
+								{
+									"namStr": "Two people",
+									"priStr": "$34.99"
+								}
+							],
+							"namStr": "Fajitas three star"
+						},
+						{
+							"desStr": "Chicken, beef, shrimp, mushrooms, and pineapple, topped with shredded cheese.",
+							"extArr": [
+								{
+									"namStr": "One person",
+									"priStr": "$25.99"
+								},
+								{
+									"namStr": "Two people",
+									"priStr": "$37.99"
+								}
+							],
+							"namStr": "Fajitas Veracruz"
+						},
+						{
+							"desStr": "Shrimp, scallops, fish, and imitation crab.",
+							"namStr": "Fajitas mar"
+						},
+						{
+							"desStr": "Steak, chicken, carnitas, and shrimp, with a jalapeño toreado and cebollitas cambray, covered with cheese sauce.",
+							"namStr": "Casuela"
+						}
+					],
+					"namStr": "Fajitas",
+					"notStr": "Every fajita comes with sautéed bell pepper, onion, and tomatoes, plus rice, beans, lettuce, guacamole, sour cream, pico de gallo, and tortillas."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A grilled chicken breast strip in the house chipotle sauce, with rice, beans, and tortillas.",
+							"namStr": "Pollo chipotle",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "A grilled chicken breast strip with shrimp, pineapple, and mushrooms, with guacamole salad, tortillas, rice, and beans.",
+							"namStr": "Pollo costeño",
+							"priStr": "$19.99"
+						},
+						{
+							"desStr": "A grilled chicken breast strip and chorizo smothered in cheese sauce, with rice, beans, and tortillas.",
+							"namStr": "Chori pollo",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "Shredded, seasoned chicken soup topped with diced cheese, avocado, cilantro, onions, and fried tortilla strips.",
+							"namStr": "Tortilla soup",
+							"priStr": "$16.99"
+						},
+						{
+							"desStr": "Grilled chicken breast, shrimp, and bacon topped with cheese sauce, with rice, beans, tortillas, lettuce, pico de gallo, guacamole, and sour cream.",
+							"namStr": "Pollo Loco",
+							"priStr": "$23.99"
+						},
+						{
+							"desStr": "A grilled chicken breast strip cooked with broccoli, cauliflower, and mushroom on a bed of rice, topped with cheese sauce, with tortillas.",
+							"namStr": "Pollo tapatio",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "A grilled chicken breast strip cooked with sautéed peppers, onion, tomatoes, and mushroom on a bed of rice, topped with cheese sauce, with tortillas.",
+							"namStr": "Pollo feliz",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "A grilled chicken breast with herbs and spices, cooked with onions, pepper, mushrooms, and shrimp, topped with cheese sauce, with rice, beans, tortillas, lettuce, guacamole, pico de gallo, and sour cream.",
+							"namStr": "Pollo poblano",
+							"priStr": "$24.99"
+						},
+						{
+							"desStr": "Grilled chicken, beef, and shrimp cooked with bell peppers, onions, and tomatoes on a bed of rice, topped with green sauce, with sour cream and guacamole on the side.",
+							"namStr": "Mariachi",
+							"priStr": "$19.99"
+						},
+						{
+							"desStr": "Chicken soup made with fresh vegetables, served with rice.",
+							"namStr": "Caldo de pollo",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "Grilled chicken strips topped with cheese sauce, with rice, beans, tortillas, and guacamole salad.",
+							"namStr": "Pollo bandido",
+							"priStr": "$18.99"
+						},
+						{
+							"desStr": "Marinated grilled steak, chicken, and shrimp topped with cheese sauce, with rice, beans, lettuce, guacamole, sour cream, pico de gallo, and tortillas.",
+							"namStr": "Fajita suiza",
+							"priStr": "$25.99"
+						}
+					],
+					"namStr": "Chicken specialties"
+				}
+			]
+		},
+		{
+			"namStr": "Enchiladas, burritos, and quesadillas",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Two cheese enchiladas topped with pork, tomatoes, onions, bell peppers, and red sauce, with rice and guacamole salad.",
+							"namStr": "Enchiladas rancheras",
+							"priStr": "$16.00"
+						},
+						{
+							"desStr": "One each of beef, chicken, and cheese, covered with green sauce, red sauce, and cheese sauce, with rice and beans.",
+							"namStr": "Enchiladas bandera",
+							"priStr": "$17.00"
+						},
+						{
+							"desStr": "One each of beef, chicken, cheese, and bean, covered with enchilada sauce, lettuce, tomato, sour cream, and cheddar cheese.",
+							"namStr": "Enchiladas supremas",
+							"priStr": "$17.00"
+						},
+						{
+							"desStr": "Three chicken enchiladas topped with red sauce, with rice and guacamole salad.",
+							"namStr": "Enchiladas rojas",
+							"priStr": "$17.00"
+						},
+						{
+							"desStr": "Three corn tortillas filled with sizzling chicken and shrimp, covered in chipotle sauce, with rice, avocado, lettuce, and shredded cheese.",
+							"namStr": "Enchiladas chipotle",
+							"priStr": "$18.00"
+						},
+						{
+							"desStr": "Three cheese enchiladas topped with grilled chicken strips and cheese sauce, with rice, lettuce, tomatoes, and sour cream.",
+							"namStr": "Enchiladas Xtra",
+							"priStr": "$18.00"
+						}
+					],
+					"namStr": "Enchiladas"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Your choice of seasoned ground beef or shredded chicken, topped with lettuce, tomatoes, and sour cream, with rice and beans.",
+							"namStr": "Burrito especial",
+							"priStr": "$13.50"
+						},
+						{
+							"desStr": "A large flour tortilla stuffed with chicken, steak, shrimp, rice, and beans, topped with a special sauce and cheese sauce.",
+							"namStr": "Burrito suizo",
+							"priStr": "$17.00"
+						},
+						{
+							"desStr": "A large flour tortilla stuffed with ground beef, chicken, or pork, potatoes, grilled onions, peppers, tomatoes, and refried beans, topped with cheese sauce, with lettuce, tomatoes, and sour cream.",
+							"namStr": "Burrito GTO",
+							"priStr": "$15.50"
+						},
+						{
+							"desStr": "California style, stuffed with chunks of steak, chicken, or pork, rice, and beans, topped with cheese sauce and wrapped in an 8-inch homemade flour tortilla, with sour cream, pico de gallo, and guacamole on the side.",
+							"namStr": "Burrito loco",
+							"priStr": "$15.50"
+						},
+						{
+							"desStr": "A flour tortilla filled with your choice of grilled chicken strips, steak strips, or chunks of pork, cooked with sautéed peppers, onion, and tomatoes, topped with cheese sauce, lettuce, and tomatoes, with rice and beans.",
+							"namStr": "Fajita burrito",
+							"priStr": "$16.50"
+						},
+						{
+							"desStr": "A large flour tortilla filled with steak, chicken, shrimp, and bacon cooked with onions and jalapeños, with rice and beans, topped with lettuce, sour cream, tomatoes, and cheese sauce.",
+							"namStr": "Burrito gigante",
+							"priStr": "$17.50"
+						},
+						{
+							"desStr": "California style, stuffed with chunks of steak, chicken, and shrimp, rice, and beans, topped with cheese sauce and wrapped in a 14-inch homemade flour tortilla, then topped with lettuce, sour cream, pico de gallo, and guacamole.",
+							"namStr": "Burrito supreme",
+							"priStr": "$17.50"
+						}
+					],
+					"namStr": "Burritos"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A grilled flour tortilla stuffed with your choice of steak or chicken fajita and beans, with rice, lettuce, guacamole, pico de gallo, and sour cream.",
+							"extArr": [
+								{
+									"namStr": "Add shrimp",
+									"priStr": "$2.50"
+								}
+							],
+							"namStr": "Quesadilla fajita",
+							"priStr": "$17.00"
+						},
+						{
+							"desStr": "A Parmesan-toasted tortilla filled with grilled shrimp, imitation crab, fresh avocado, and cheese, with lettuce, sour cream, and pico de gallo.",
+							"namStr": "Quesadilla mar",
+							"priStr": "$18.50"
+						},
+						{
+							"desStr": "A grilled flour tortilla stuffed with cheese, your choice of chopped beef or shredded chicken, and refried beans, with lettuce, guacamole, and sour cream.",
+							"namStr": "Quesadilla rellena",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "A cheese-filled tortilla loaded with grilled chicken, crispy bacon, and fresh spinach, with lettuce, sour cream, pico de gallo, and guacamole.",
+							"namStr": "Quesadilla especial"
+						}
+					],
+					"namStr": "Quesadillas"
+				}
+			]
+		},
+		{
+			"namStr": "À la carte",
+			"notStr": "The prices on this part of the menu are too small to read in the photo, so they're left off.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Steak, grilled chicken, ground beef, shredded chicken, fish, or shrimp, or a deep-fried taco.",
+							"namStr": "Tacos"
+						},
+						{
+							"desStr": "Ground beef, chicken, cheese, grilled chicken, steak, or shrimp.",
+							"namStr": "Quesadillas"
+						},
+						{
+							"desStr": "Ground beef, chicken, bean, grilled chicken, or steak.",
+							"namStr": "Burritos"
+						},
+						{
+							"namStr": "Chile relleno"
+						},
+						{
+							"desStr": "Beef, chicken, or pork, with lettuce, guacamole, sour cream, and pico de gallo for a little more.",
+							"namStr": "Chimichanga"
+						},
+						{
+							"desStr": "Beef, chicken, or cheese.",
+							"namStr": "Enchiladas"
+						},
+						{
+							"namStr": "Tamales"
+						}
+					],
+					"namStr": "By the piece",
+					"notStr": "Ordered by the one or more."
+				}
+			]
+		},
+		{
+			"namStr": "Kids, sides, and desserts",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "One taco with rice and beans"
+						},
+						{
+							"namStr": "One enchilada with rice and beans"
+						},
+						{
+							"namStr": "Burrito with rice and beans"
+						},
+						{
+							"namStr": "Quesadilla with rice and beans"
+						},
+						{
+							"namStr": "Quesadilla with french fries"
+						},
+						{
+							"namStr": "Plain burger with french fries"
+						},
+						{
+							"namStr": "Chicken nuggets with french fries"
+						},
+						{
+							"namStr": "Pollo con arroz"
+						},
+						{
+							"namStr": "Hot dog with french fries"
+						},
+						{
+							"namStr": "Macaroni and cheese"
+						},
+						{
+							"namStr": "Chicken chimichanga with rice"
+						}
+					],
+					"namStr": "Kids' plates",
+					"notStr": "Every kids' plate is $10.50, drink included."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Lettuce",
+							"priStr": "$1.50"
+						},
+						{
+							"namStr": "Tomatoes",
+							"priStr": "$1.50"
+						},
+						{
+							"namStr": "Pico de gallo",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "French fries"
+						},
+						{
+							"namStr": "Mexican rice",
+							"priStr": "$4.50"
+						},
+						{
+							"namStr": "Refried beans",
+							"priStr": "$4.50"
+						},
+						{
+							"namStr": "Whole beans",
+							"priStr": "$4.00"
+						},
+						{
+							"namStr": "Black beans",
+							"priStr": "$4.00"
+						},
+						{
+							"namStr": "Shredded cheese",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Sour cream"
+						},
+						{
+							"namStr": "Sliced jalapeños",
+							"priStr": "$1.50"
+						},
+						{
+							"namStr": "Tortillas",
+							"priStr": "$1.50"
+						},
+						{
+							"namStr": "Tomatillo hot sauce",
+							"priStr": "$1.50"
+						}
+					],
+					"namStr": "Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Vanilla cheesecake",
+							"priStr": "$7.99"
+						},
+						{
+							"desStr": "Mexican custard.",
+							"namStr": "Flan",
+							"priStr": "$7.99"
+						},
+						{
+							"desStr": "Vanilla ice cream rolled in corn flakes and coconut, deep-fried, and topped with whipped cream, chocolate, strawberry syrup, and sprinkles.",
+							"namStr": "Fried ice cream",
+							"priStr": "$7.99"
+						},
+						{
+							"desStr": "Two dough squares topped with honey, cinnamon, sugar, chocolate, whipped cream, and strawberry syrup.",
+							"namStr": "Sopapilla",
+							"priStr": "$7.99"
+						}
+					],
+					"namStr": "Desserts"
+				}
+			]
+		},
+		{
+			"namStr": "Drinks",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Dr Pepper, Diet Dr Pepper, lemonade, root beer, Sprite, Diet Coke, Coca-Cola, Fanta, or Mello Yello.",
+							"namStr": "Fountain drinks",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Coffee",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Sweet or unsweet tea",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Orange juice",
+							"priStr": "$3.25"
+						},
+						{
+							"namStr": "Cranberry juice"
+						},
+						{
+							"namStr": "Chocolate milk"
+						}
+					],
+					"namStr": "Soft drinks",
+					"notStr": "Free refills."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Frozen or on the rocks.",
+							"extArr": [
+								{
+									"namStr": "1½ oz",
+									"priStr": "$7.99"
+								},
+								{
+									"namStr": "21 oz",
+									"priStr": "$10.99"
+								}
+							],
+							"namStr": "House margarita, lime"
+						},
+						{
+							"desStr": "Frozen or on the rocks.",
+							"extArr": [
+								{
+									"namStr": "1½ oz",
+									"priStr": "$8.99"
+								},
+								{
+									"namStr": "21 oz",
+									"priStr": "$11.99"
+								}
+							],
+							"namStr": "House margarita, strawberry, peach, or mango"
+						},
+						{
+							"desStr": "64 oz.",
+							"namStr": "Pitcher of margarita",
+							"priStr": "$30.99"
+						},
+						{
+							"desStr": "21 oz.",
+							"namStr": "Margarita Cadillac",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "21 oz.",
+							"namStr": "Margarita jalapeño",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "21 oz.",
+							"namStr": "Margarita blue",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "Frozen or on the rocks, 21 oz.",
+							"namStr": "Margarita sangria",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "21 oz.",
+							"namStr": "Marga beer",
+							"priStr": "$14.00"
+						},
+						{
+							"desStr": "21 oz.",
+							"namStr": "Margarita skinny",
+							"priStr": "$14.00"
+						}
+					],
+					"namStr": "Margaritas",
+					"notStr": "The premium margaritas are made with your choice of tequila, silver, reposado, or añejo, such as Patrón, Don Julio, Cazadores, Jimador, Hornitos, or 1800."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "1½ oz.",
+							"namStr": "Piña colada",
+							"priStr": "$8.99"
+						},
+						{
+							"desStr": "Strawberry, peach, or mango, 1½ oz.",
+							"namStr": "Daiquiri",
+							"priStr": "$8.99"
+						},
+						{
+							"desStr": "Rum, whiskey, vodka, and more, mixed with your favorite soft drink. Mixing with juice may cost extra.",
+							"namStr": "Well cocktail",
+							"priStr": "$8.75"
+						},
+						{
+							"desStr": "J&B, Jack Daniel's, Johnnie Walker, Crown Royal, Seagram's 7, or Wild Turkey.",
+							"namStr": "Premium cocktail",
+							"priStr": "$9.75"
+						},
+						{
+							"desStr": "Dos Equis lager, Corona, Corona Light, Pacifico, Negra Modelo, Modelo Especial, Dos Equis amber, or Modelo Oro.",
+							"namStr": "Imported beer"
+						},
+						{
+							"desStr": "Budweiser, Bud Light, Coors Light, Miller Lite, Busch Light, Michelob Ultra, O'Doul's, Busch, or Coors.",
+							"namStr": "Domestic beer",
+							"priStr": "$3.85"
+						},
+						{
+							"desStr": "House or premium.",
+							"namStr": "Shots"
+						},
+						{
+							"desStr": "Merlot, Chardonnay, white Zinfandel, or sangria.",
+							"namStr": "Wine"
+						}
+					],
+					"namStr": "More from the bar"
+				}
+			]
+		}
+	],
+	"menStr": "Pollo Loco Mexican Restaurant doesn't post its menu online. This is from photos of its printed menu, read in December 2026. A price the photos don't show clearly is left off, and prices may have changed, so call to check before you go.",
+	"seoStr": "Pollo Loco Mexican Restaurant near Pittsburg, MO, and Lake Pomme de Terre: its full menu with prices, hours, and directions.",
+	"tagStr": "A Mexican restaurant near Pittsburg with fajitas, enchiladas, chicken specialties, daily lunch specials, and margaritas.",
+	"theObj": {
+		"--acc-hov-col": "#5c070a",
+		"--acc-lig-col": "#f3dcdc",
+		"--acc-mai-col": "#780a0e",
+		"--acc-sec-col": "#5f8e3e",
+		"--acc-tin-col": "#fbeeee",
+		"--acs-dar-col": "#4a7330",
+		"--acs-lig-col": "#a5bd41",
+		"--acs-tin-col": "#edf5e4",
+		"--bac-inr-col": "#4d080b",
+		"--bac-inv-col": "#3a0507",
+		"--tex-inm-col": "#ecd3d3"
+	},
+	"titStr": "Pollo Loco Mexican Restaurant in Pittsburg, MO | Menu"
+}

@@ -434,10 +434,10 @@ src/
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
-- **Pages for places added later**: with Turn 1 Bar & Grill (2026-12-03),
-  every listed place has a page. A place added later (Pollo Loco, or one
-  waiting in `owner-questions.md`) gets its page on its own branch,
-  verified by the user first.
+- **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
+  Mexican Restaurant (2026-12-03), every listed place has a page. A place
+  added later (one waiting in `owner-questions.md`) gets its page on its
+  own branch, verified by the user first.
 - **Heavy images, once the pages are done** (decided by the user
   2026-12-02): any image in `src/assets/places/` over 300 KB is listed
   here as its page is built, and once every page is done, the user goes

@@ -114,6 +114,14 @@
 
 	</url>
 
+	<url><!-- What: Pollo Loco Mexican Restaurant URL Element. Why: Each place's own page is worth indexing. How: This lists Pollo Loco Mexican Restaurant's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/pollo-loco-mexican-restaurant</loc><!-- What: Pollo Loco Mexican Restaurant Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Pomme de Ritas URL Element. Why: Each place's own page is worth indexing. How: This lists Pomme de Ritas' page by its canonical address. -->
 
 
