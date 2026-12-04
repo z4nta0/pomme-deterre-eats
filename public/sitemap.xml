@@ -162,6 +162,14 @@
 
 	</url>
 
+	<url><!-- What: Turn 1 Bar And Grill URL Element. Why: Each place's own page is worth indexing. How: This lists Turn 1 Bar & Grill's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/turn-1-bar-and-grill</loc><!-- What: Turn 1 Bar And Grill Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: About URL Element. Why: The About page says what the guide is. How: This lists it by its canonical address. -->
 
 

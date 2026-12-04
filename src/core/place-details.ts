@@ -17,6 +17,7 @@ import pdrDetObj from './details/pomme-de-ritas.json';                          
 import pepDetObj from './details/petes-paradise.json';                                   // What: Petes-Paradise Detail Object. Why: Pete's Paradise's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 import rsdDetObj from './details/rural-sips-and-dips.json';                              // What: Rural-Sips-Dips Detail Object. Why: Rural Sips & Dips' page content lives in its own data file. How: This reads its menus, warning, hours, text, and colors.
 import spmDetObj from './details/pomme-de-terre-state-park-marina-store-and-grill.json'; // What: State-Park-Marina Detail Object. Why: Pomme de Terre State Park Marina Store & Grill's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
+import tbgDetObj from './details/turn-1-bar-and-grill.json';                             // What: Turn-Bar-Grill Detail Object. Why: Turn 1 Bar & Grill's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 import tffDetObj from './details/254-cafe.json';                                         // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
 import thhDetObj from './details/the-harbor.json';                                       // What: The-Harbor Detail Object. Why: The Harbor's page content lives in its own data file. How: This reads its menu highlights, hours, season notice, text, and colors.
 import tpcDetObj from './details/the-preston-cafe.json';                                 // What: The-Preston-Cafe Detail Object. Why: The Preston Cafe's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
@@ -54,6 +55,7 @@ type HouRowTyp = { cloStr : string, dayArr : string[], labStr : string, opeStr? 
 type MenExtTyp = { namStr : string, priStr? : string };                                                      // What: Menu Extra Type. Why: An item or a section can carry extras, such as a half order or an add-on. How: This types one extra's name and its price, left out where the menu's price couldn't be read.
 type NotRowTyp = { labStr : string, texStr : string };                                                       // What: Notice Row Type. Why: A notice lists dated changes to a place's hours. How: This types one row: the date or dates and what happens then.
 type PlaAdrTyp = { locStr : string, posStr : string, regStr : string, strStr : string };                     // What: Place Address Type. Why: Search engines read an address in parts, and the page shows the same parts. How: This types the town, the ZIP code, the state, and the street address.
+type PlaSouTyp = { namStr : string, urlStr : string };                                                       // What: Place Source Type. Why: A menu may be read in part from a site that collects menus, which visitors may find useful. How: This types the site's name, as the menu notes write it, and the address its name links to.
 
 type MenIteTyp = { // What: Menu Item Type. Why: A menu is a list of items, each with what the menu says about it. How: This types one item, whose optional parts are left out where the menu has none.
 
@@ -88,6 +90,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 	menUrlStr? : string,                   // What: Menu URL String. Why: A place with a site of its own keeps its full menu there, which the page sends visitors to rather than copying. How: This holds that menu page's address.
 	notObj?    : PlaNotTyp,                // What: Notice Object. Why: Temporary hours have to show beside the regular ones. How: This holds the notice.
 	seoStr     : string,                   // What: SEO String. Why: The page has its own search description. How: This holds it, 120 to 125 characters long.
+	souObj?    : PlaSouTyp,                // What: Source Object. Why: A menu read in part from a site that collects menus credits it, and that site may help a visitor. How: This holds the site's name and address, and the menu notes link the name wherever they write it.
 	tagStr     : string,                   // What: Tagline String. Why: The hero says in a sentence what the place is. How: This holds that sentence, written for the guide.
 	theObj     : Record< string, string >, // What: Theme Object. Why: The page wears the place's own colors. How: This maps each color token the page overrides to its value.
 	titStr     : string,                   // What: Title String. Why: The page has its own title. How: This holds it, 60 characters at most.
@@ -103,7 +106,7 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'crappie-hole-bar-and-grill' : chbDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pomme-de-ritas' : pdrDetObj, 'pomme-de-terre-state-park-marina-store-and-grill' : spmDetObj, 'rural-sips-and-dips' : rsdDetObj, 'the-harbor' : thhDetObj, 'the-preston-cafe' : tpcDetObj, 'the-rustic-spoon' : trsDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'crappie-hole-bar-and-grill' : chbDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pomme-de-ritas' : pdrDetObj, 'pomme-de-terre-state-park-marina-store-and-grill' : spmDetObj, 'rural-sips-and-dips' : rsdDetObj, 'the-harbor' : thhDetObj, 'the-preston-cafe' : tpcDetObj, 'the-rustic-spoon' : trsDetObj, 'turn-1-bar-and-grill' : tbgDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
 
 // #endregion Constants
 
@@ -154,7 +157,7 @@ function detLooFun ( sluKeyStr : string | undefined ) : PlaDetTyp | undefined {
 
 // #region Exports
 
-export { detLooFun, type MenGroTyp, type PlaDetTyp }; // What: Named Exports. Why: The pages and the bar look a place's detail up and read its parts. How: This exports the lookup and the types they use.
+export { detLooFun, type MenGroTyp, type PlaDetTyp, type PlaSouTyp }; // What: Named Exports. Why: The pages and the bar look a place's detail up and read its parts. How: This exports the lookup and the types they use.
 
 // #endregion Exports
 

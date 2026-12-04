@@ -401,56 +401,11 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
-	{ // What: Tipsy Mule FOB550 Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '19998 MO-254, Wheatland, MO 65779',
-		cheStr : 'maybe-closed',
-		namStr : 'Tipsy Mule FOB550',
-		sluStr : 'tipsy-mule-fob550',
-		tagArr : [ 'Bar & Grill', 'BBQ' ],
-		towStr : 'Wheatland',
-		webStr : 'https://www.facebook.com/profile.php?id=100093273338939',
-
-		desStr : 'A bar and barbecue spot on Highway 254.'
-
-
-	},
-
-	{ // What: Tonys BBQ Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '17668 County Road 240, Weaubleau, MO',
-		cheStr : 'low',
-		namStr : "Tony's BBQ",
-		sluStr : 'tonys-bbq',
-		tagArr : [ 'BBQ' ],
-		towStr : 'Weaubleau',
-
-		desStr : 'A barbecue spot on a county road near Weaubleau.'
-
-
-	},
-
-	{ // What: Town Video And Pizza Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Town Video & Pizza',
-		sluStr : 'town-video-and-pizza',
-		tagArr : [ 'Pizza' ],
-		towStr : 'Hermitage',
-
-		desStr : 'A pizza and video shop in Hermitage.'
-
-
-	},
-
 	{ // What: Turn 1 Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '19502 MO-254, Wheatland, MO 65779',
-		cheStr : 'medium',
+		addStr : '19502 State Highway 254, Wheatland, MO 65779',
+		cheStr : 'high',
 		namStr : 'Turn 1 Bar & Grill',
 		phoStr : '417-282-1662',
 		sluStr : 'turn-1-bar-and-grill',
@@ -459,20 +414,6 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		webStr : 'https://www.facebook.com/people/Turn-1-Bar-Grill/61550854203518/',
 
 		desStr : 'A NASCAR-themed bar and grill near Lucas Oil Speedway with daily specials, pool, and darts.'
-
-
-	},
-
-	{ // What: Vickie And Tims Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : "Vickie & Tim's",
-		sluStr : 'vickie-and-tims',
-		tagArr : [ 'Fast Food' ],
-		towStr : 'Hermitage',
-
-		desStr : 'A fast food spot in Hermitage.'
 
 
 	}

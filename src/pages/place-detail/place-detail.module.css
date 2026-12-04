@@ -597,6 +597,9 @@
 
 }
 
+
+/* #region menChePar */
+
 .menChePar { /* What: Menu Checked Paragraph. Why: The date the menu was read should be there without drawing the eye. How: This sets it in the muted text color, pulled up close under the heading and capped at the base text width. */
 
 
@@ -606,6 +609,47 @@
 
 
 }
+
+.souLinAnc { /* What: Source Link Anchor. Why: A menu's source named in a quiet note should read as a link without shouting over the note. How: This underlines it in the note's own color, easing its hover color, press dim, and focus ring. */
+
+
+	color                 : inherit;
+	text-decoration       : underline;
+	text-underline-offset : 0.2em;
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.souLinAnc:hover { /* What: Hovered Source Link Anchor. Why: A link should respond to the pointer. How: This shifts it to the place's main accent. */
+
+
+	color : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+
+
+}
+.souLinAnc:active { /* What: Pressed Source Link Anchor. Why: A press should register before the link opens. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Source Link Anchor. Why: Someone who asked for less motion should see the link's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.souLinAnc { /* What: Motionless Source Link Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion menChePar */
+
 
 .menWarPar { /* What: Menu Warning Paragraph. Why: A place whose offerings change often has to tell visitors plainly to check before they go, more firmly than the quiet note above. How: This sets the warning in bold on a pale wash of the second accent, with a thick rule in its dark shade down the left edge and rounded corners, capped at the base text width. */
 
@@ -650,6 +694,9 @@
 
 }
 
+
+/* #region groNotPar */
+
 .groNotPar { /* What: Group Note Paragraph. Why: A part's note reads quieter than its name. How: This sets it in the secondary text color, pulled up close under the name. */
 
 
@@ -658,6 +705,11 @@
 
 
 }
+
+/* What: Source Link Anchor Pointer. Why: A part's note may name the menu's source too. How: Its link is styled in the menChePar region above. */
+
+/* #endregion groNotPar */
+
 
 
 /* #region groSecDiv */

@@ -1,0 +1,340 @@
+{
+	"aboArr": [
+		"Turn 1 Bar & Grill is a NASCAR-themed bar and grill on Highway 254 in Wheatland, with racing signs on its tin walls, pool, darts, cold drinks, and the game on its TVs. It's open for dine-in and takeout, with outdoor seating.",
+		"Its menu starts its engines with appetizers such as cheese curds, fried pickles, and loaded tater tots, then fuels up with handmade third-pound burgers, among them the Elvis burger with a peanut butter drizzle, plus Phillys, sliders, and sandwiches, all served with fries.",
+		"Its Facebook page posts the week's events and deals, such as Xtreme Bar Bingo, music bingo and karaoke on Friday nights, Saturday 8-ball tournaments, dart tournaments, and game night specials."
+	],
+	"adrObj": {
+		"locStr": "Wheatland",
+		"posStr": "65779",
+		"regStr": "MO",
+		"strStr": "19502 State Highway 254"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/people/Turn-1-Bar-Grill/61550854203518/",
+	"froStr": "Turn 1 Bar & Grill's dining room, with racing signs on its tin walls",
+	"houArr": [
+		{
+			"cloStr": "23:00",
+			"dayArr": [
+				"Monday",
+				"Tuesday",
+				"Wednesday"
+			],
+			"labStr": "Monday to Wednesday",
+			"opeStr": "14:00",
+			"timStr": "2 pm to 11 pm"
+		},
+		{
+			"cloStr": "00:00",
+			"dayArr": [
+				"Thursday"
+			],
+			"labStr": "Thursday",
+			"opeStr": "14:00",
+			"timStr": "2 pm to midnight"
+		},
+		{
+			"cloStr": "01:30",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "12:00",
+			"timStr": "noon to 1:30 am"
+		},
+		{
+			"cloStr": "22:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "12:00",
+			"timStr": "noon to 10 pm"
+		}
+	],
+	"houStr": "From Turn 1 Bar & Grill's Facebook page, December 2026. Its printed menu says it's open until midnight Monday to Thursday and until close Friday to Sunday, so call to check late in the evening.",
+	"menArr": [
+		{
+			"namStr": "From the printed menu",
+			"notStr": "Read from a visitor's photo of its printed menu. The photo isn't dated, so prices are left off.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Basket with queso cheese"
+								}
+							],
+							"namStr": "Lightly seasoned crinkle fries"
+						},
+						{
+							"desStr": "Beer battered.",
+							"namStr": "Onion rings"
+						},
+						{
+							"namStr": "Fried green beans with ranch"
+						},
+						{
+							"namStr": "Fried pickles with ranch"
+						},
+						{
+							"namStr": "Cheese curds"
+						},
+						{
+							"namStr": "Fried mushrooms"
+						},
+						{
+							"desStr": "Tots covered in queso cheese and your choice of meat.",
+							"extArr": [
+								{
+									"namStr": "Taco"
+								},
+								{
+									"namStr": "BBQ beef"
+								}
+							],
+							"namStr": "Loaded tater tots"
+						},
+						{
+							"namStr": "Chips and queso cheese"
+						},
+						{
+							"desStr": "Chips covered in queso cheese and taco meat.",
+							"namStr": "Loaded nachos"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small"
+								},
+								{
+									"namStr": "Large"
+								}
+							],
+							"namStr": "Queso cheese"
+						}
+					],
+					"namStr": "Start Your Engines"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A third-pound handmade, seasoned burger with pickles, lettuce, onion, and tomato.",
+							"namStr": "Hamburger"
+						},
+						{
+							"desStr": "A third-pound handmade, seasoned burger with pickles, lettuce, onion, and tomato.",
+							"namStr": "Cheeseburger"
+						},
+						{
+							"desStr": "A third-pound handmade, seasoned burger covered in BBQ sauce, with your choice of cheese, an onion ring, pickle, lettuce, and tomato.",
+							"namStr": "Hickory County burger"
+						},
+						{
+							"desStr": "A third-pound handmade, seasoned burger with smoked bacon slices and your choice of cheese, with pickles, lettuce, onion, and tomato.",
+							"namStr": "Bacon cheeseburger"
+						},
+						{
+							"desStr": "Two third-pound handmade, seasoned burgers with your choice of cheese, pickles, lettuce, onion, and tomato. Bacon can be added.",
+							"namStr": "Double cheeseburger"
+						},
+						{
+							"desStr": "A thin quarter-pound handmade, seasoned smash burger with your choice of cheese, pickles, lettuce, onions, and tomato. Double patties cost extra.",
+							"namStr": "Flat Tire burger"
+						},
+						{
+							"desStr": "A third-pound handmade, seasoned burger topped with your choice of cheese, bacon, pickles, onions, and a peanut butter drizzle.",
+							"namStr": "Elvis burger"
+						},
+						{
+							"desStr": "Four meatballs on a hoagie bun, smothered in marinara sauce and mozzarella cheese.",
+							"namStr": "Meatball sub"
+						},
+						{
+							"desStr": "Black Forest ham grilled with your choice of cheese on toasted bread.",
+							"namStr": "Grilled ham and cheese"
+						},
+						{
+							"desStr": "Breaded Italian steak with melted mozzarella, covered with marinara sauce and topped with tomato slices on a hoagie bun.",
+							"namStr": "Italian steak"
+						},
+						{
+							"desStr": "Chopped brisket smothered in BBQ sauce, on a bun with pickles.",
+							"namStr": "BBQ brisket"
+						},
+						{
+							"desStr": "Four slices of fried bologna with your choice of cheese on grilled bread.",
+							"namStr": "Fried bologna sandwich"
+						},
+						{
+							"desStr": "Thinly sliced beef seared with onions and green peppers on a hoagie bun, covered in melted mozzarella.",
+							"namStr": "Philly cheesesteak"
+						},
+						{
+							"desStr": "Shredded chicken seared with onions and green peppers on a hoagie bun, covered in melted mozzarella.",
+							"namStr": "Chicken Philly cheesesteak"
+						},
+						{
+							"desStr": "Hamburger, cheeseburger, BBQ brisket, or meatball, with your choice of cheese.",
+							"extArr": [
+								{
+									"namStr": "2 sliders and fries"
+								},
+								{
+									"namStr": "3 sliders and fries"
+								}
+							],
+							"namStr": "Sliders"
+						},
+						{
+							"desStr": "Crispy fried chicken tenders.",
+							"extArr": [
+								{
+									"namStr": "2 tenders and fries"
+								},
+								{
+									"namStr": "3 tenders and fries"
+								}
+							],
+							"namStr": "Chicken tenders"
+						}
+					],
+					"namStr": "Racing Fuel",
+					"notStr": "Every sandwich comes with fries, which can be swapped for an extra charge. Cheese choices are American, pepper jack, or Swiss."
+				}
+			]
+		},
+		{
+			"namStr": "Also on the menu",
+			"notStr": "Named in its menu as listed on SelbyMenu, a site that collects restaurant menus, but not on the printed page above. Listed by name only.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Cheese and bacon, brisket, taco, or combo.",
+							"namStr": "Potato skins"
+						},
+						{
+							"namStr": "Sweet potato fries"
+						}
+					],
+					"namStr": "More starters"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "BLT"
+						},
+						{
+							"namStr": "Club sandwich"
+						},
+						{
+							"namStr": "Jalapeño ranch smash burger"
+						},
+						{
+							"namStr": "Tenderloin sandwich"
+						}
+					],
+					"namStr": "More sandwiches"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Chicken or beef.",
+							"namStr": "Soft tacos"
+						},
+						{
+							"desStr": "Chicken or beef.",
+							"namStr": "Hard tacos"
+						},
+						{
+							"desStr": "Chicken or beef.",
+							"namStr": "Burritos"
+						},
+						{
+							"desStr": "Cheese, chicken, or beef.",
+							"namStr": "Quesadillas"
+						},
+						{
+							"desStr": "Chicken or beef.",
+							"namStr": "Taco salad"
+						}
+					],
+					"namStr": "Tacos"
+				},
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "A third of a pound"
+								},
+								{
+									"namStr": "Half a pound"
+								}
+							],
+							"namStr": "Shrimp basket"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "2 fillets"
+								},
+								{
+									"namStr": "3 fillets"
+								}
+							],
+							"namStr": "Fish basket"
+						}
+					],
+					"namStr": "Seafood"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Chicken tender and a side"
+						},
+						{
+							"namStr": "Hamburger slider and a side"
+						},
+						{
+							"namStr": "Grilled cheese and a side"
+						},
+						{
+							"namStr": "Hot dog and a side"
+						},
+						{
+							"namStr": "Mac and cheese"
+						}
+					],
+					"namStr": "Legends & Junior Racers",
+					"notStr": "Meals for kids."
+				}
+			]
+		}
+	],
+	"menStr": "Turn 1 Bar & Grill doesn't post its menu online. This is from a visitor's photo of its printed menu and a menu listing on SelbyMenu, read in December 2026. The two give different prices and neither is dated, so prices are left off. Call to check before you go.",
+	"seoStr": "Turn 1 Bar & Grill, a NASCAR-themed bar and grill in Wheatland, MO, near Lake Pomme de Terre: menu, hours, and directions.",
+	"souObj": {
+		"namStr": "SelbyMenu",
+		"urlStr": "https://turn-1-bar-and-grill.selbymenu.com/menu"
+	},
+	"tagStr": "A NASCAR-themed bar and grill on Highway 254 in Wheatland, with handmade burgers, pool, darts, and bar bingo.",
+	"theObj": {
+		"--acc-hov-col": "#183a66",
+		"--acc-lig-col": "#dbe6f3",
+		"--acc-mai-col": "#1f4a80",
+		"--acc-sec-col": "#d22e2a",
+		"--acc-tin-col": "#eef3f9",
+		"--acs-dar-col": "#b52824",
+		"--acs-lig-col": "#ffa79e",
+		"--acs-tin-col": "#fbe8e6",
+		"--bac-inr-col": "#16305a",
+		"--bac-inv-col": "#0f2440",
+		"--tex-inm-col": "#d2dcea"
+	},
+	"titStr": "Turn 1 Bar & Grill in Wheatland, MO | Hours & Menu"
+}
