@@ -454,7 +454,8 @@ design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
                          card, and each place's photos
 scripts/                 listing-check.mts, which writes the monthly listing
-                         check's checklist
+                         check's checklist, and test-changed.mts, which
+                         runs the tests a branch's changes can reach
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
@@ -511,8 +512,26 @@ src/
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
 the scripted checks, and the form's announcement), interaction, rendering,
-responsive, security, and SEO, each in Chromium, Firefox, and WebKit, at six
-workers. `npm test` runs all of them, and `npm run test:<suite>` one.
+responsive, security, and SEO, each in Chromium, Firefox, and WebKit, at nine
+workers (measured 2026-12-04: a full run took 28.5 minutes at six, 21.5 at
+nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full` runs all of them, and `npm run test:<suite>` one.
+- **`npm test` runs only what a branch can reach** (decided by the user
+  2026-12-04, keeping full coverage without retesting pages nothing
+  touched): `scripts/test-changed.mts` reads every file the branch changes
+  against `main`, committed or not.
+  - **A change limited to listed places** (a detail file, a photo or logo,
+    a row in `places.ts`, `place-images.ts`, `place-details.ts`, the
+    sitemap, or a test's case row, and those places' baselines) runs every
+    suite on those places' pages, Home, and Places, plus About when
+    `places.ts` changed, and every test tied to no one page.
+  - **A change to notes or scripts alone** (the Markdown files, `design/`,
+    `scripts/`) runs nothing.
+  - **Anything else** runs every suite, the same as `npm run test:full`, and
+    the script names the file that made it full.
+  - **Full runs on request**: the user asks for `npm run test:full` when they
+    want one. Claude suggests one where a change could reach pages the
+    script doesn't run, such as an upgrade of a dependency, a change to how
+    the tests open or settle a page, or before a release.
 - **Shared states** live in `tests/support/`: every page at phone and
   desktop widths and the open phone menu (`states.ts`), a filtered listing
   (`places.ts`), and the Contact form's sent, failed, and refused results

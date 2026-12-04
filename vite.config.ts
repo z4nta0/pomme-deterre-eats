@@ -24,9 +24,10 @@ import type { Plugin } from 'vite'; // What: Plugin. Why: The page minifier is a
  * than a data URL, which the Content-Security-Policy would block, and, for
  * production builds only, compacts index.html, which Vite processes but never
  * minifies, so the page's comments, indentation, and JSON-LD whitespace stay
- * out of what visitors download. Every other setting stays at Vite's default,
- * including copying the files in public/ (such as Netlify's _headers) into the
- * build untouched.
+ * out of what visitors download. The dev server's file watcher leaves out
+ * logs, the build, the photo originals, and the test output. Every other
+ * setting stays at Vite's default, including copying the files in public/
+ * (such as Netlify's _headers) into the build untouched.
  *
  * Sections:
  *  - Helpers
@@ -108,9 +109,10 @@ const minHtmFun = () : Plugin => ({ // What: Minify HTML Function. Why: index.ht
 const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads its whole configuration from this file's default export. How: This builds the config, including the minHtmFun plugin above.
 
 
-	build   : { assetsInlineLimit : 0 },                            // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file.
-	css     : { modules : { localsConvention : 'camelCaseOnly' } }, // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so a modifier class such as `.butBasAnc--primary` is read as cssModObj.butBasAncPrimary, per the CSS modules rules. How: This sets the locals convention.
-	plugins : [ reaPluFun(), minHtmFun() ]                          // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React and the page minifier.
+	build   : { assetsInlineLimit : 0 },                                                                          // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file.
+	css     : { modules : { localsConvention : 'camelCaseOnly' } },                                               // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so a modifier class such as `.butBasAnc--primary` is read as cssModObj.butBasAncPrimary, per the CSS modules rules. How: This sets the locals convention.
+	plugins : [ reaPluFun(), minHtmFun() ],                                                                       // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React and the page minifier.
+	server  : { watch : { ignored : [ '**/*.log', '**/design/photos/**', '**/dist/**', '**/tests/output/**' ] } } // What: Server. Why: A test run writes hundreds of files a second into the test output, and the place photo originals are large, so watching them keeps every dev server busy for nothing. How: This leaves logs, the build, the photo originals, and the test output out of the dev server's file watcher.
 
 
 });

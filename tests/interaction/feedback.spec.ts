@@ -872,7 +872,7 @@ for ( const staRecObj of [ ...STA_REC_ARR, ...RES_STA_ARR ] ) { // What: State T
 	test( `${ staRecObj.ideStr } draws its first keyboard stop's focus ring at full width`, async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Focus Ring Test. Why: A keyboard user has to see where focus lands. How: This tabs to the first stop and reads its ring once it has had time to settle, while the feedback probe checks that the ring eases.
 
 
-		test.setTimeout( 120000 ); // What: Test Timeout Call. Why: Opening and settling a state scrolls through the whole page, which on the listing can pass the default 30 seconds while the other workers are busy. How: This gives the test two minutes.
+		test.setTimeout( 120000 ); // What: Test Timeout Call. Why: Opening and settling a state loads and decodes every image on the page, which on the listing can pass the default 30 seconds while the other workers are busy. How: This gives the test two minutes.
 
 		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The walk starts from the state settled. How: This loads and settles it.
 
