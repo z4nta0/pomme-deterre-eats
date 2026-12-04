@@ -66,6 +66,14 @@
 
 	</url>
 
+	<url><!-- What: Hot Jo's And Cold Mo's URL Element. Why: Each place's own page is worth indexing. How: This lists Hot Jo's & Cold Mo's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/hot-jos-and-cold-mos</loc><!-- What: Hot Jo's And Cold Mo's Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Marva-Lous Day Donuts URL Element. Why: Each place's own page is worth indexing. How: This lists Marva-Lous Day Donuts' page by its canonical address. -->
 
 

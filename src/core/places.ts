@@ -193,6 +193,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Hot Jos And Cold Mos Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '202 Spring Street, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : "Hot Jo's & Cold Mo's",
+		phoStr : '417-594-6485',
+		sluStr : 'hot-jos-and-cold-mos',
+		tagArr : [ 'Coffee', 'Breakfast', 'Home Cooking' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/profile.php?id=61595633173766',
+
+		desStr : 'A coffee shop on the Hermitage square with home-cooked breakfast and lunch, fresh pastries, and family dinners to pick up.'
+
+
+	},
+
 	{ // What: Marva Lous Day Donuts Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

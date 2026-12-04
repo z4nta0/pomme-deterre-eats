@@ -198,6 +198,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Hot Jo's And Cold Mo's Front Row. Why: Hot Jo's & Cold Mo's hero fills its band with its banner, its name in glowing pink letters beside a ringed H on black. How: This crops the user's upscaled banner to a wide band at its full 2,330px width, held to its middle, where the name sits.
+
+
+		focNum : 0.5,
+		heiNum : 932,
+		outStr : 'hot-jos-and-cold-mos-front.webp',
+		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
+		widNum : 2330
+
+
+	},
+
+	{ // What: Hot Jo's And Cold Mo's Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 512,
+		outStr : 'hot-jos-and-cold-mos-front-small.webp',
+		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
+		widNum : 1280
+
+
+	},
+
 	{ // What: Marva-Lous Day Donuts Front Row. Why: Marva-Lous Day Donuts' hero fills its band with its Facebook banner, a donut beside its sunflower logo. How: This keeps the user's upscaled copy, mirrored and without its opening notice, whole at 2,048px wide.
 
 
