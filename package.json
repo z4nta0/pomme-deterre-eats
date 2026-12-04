@@ -1,6 +1,6 @@
 {
 	"name": "pomme-deterre-eats",
-	"version": "0.23.0",
+	"version": "0.24.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -8,6 +8,7 @@
 		"dev": "vite",
 		"icons": "node design/icons/render.mts",
 		"lint": "eslint .",
+		"listing-check": "node scripts/listing-check.mts",
 		"og-image": "node design/og-image/render.mts",
 		"photos": "node design/photos/render.mts",
 		"preview": "vite preview",

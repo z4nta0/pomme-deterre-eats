@@ -252,6 +252,45 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
 - **Descriptions are written for the guide**, never copied from a review or
   a place's own site.
 
+## Monthly listing check
+Decided by the user 2026-12-02. About once a month, when the user asks for
+it, every listing is checked against its sources, hours first, since they
+go stale soonest, then phone, address, and menu. Claude checks what it can
+reach and logs the rest for the user, who checks those by hand.
+- **Only on request**: the check runs when the user asks for the monthly
+  listing check, never on its own or as part of other work.
+- **Its own branch**: `listing-check-YYYY-MM`, from an up-to-date `main`,
+  so every fix it makes is reviewed before it goes live.
+- **The checklist**: `npm run listing-check` writes
+  `listings-check-YYYY-MM.md` in the project root, kept out of git in
+  `.git/info/exclude` like `owner-questions.md`. For each place with a page
+  it lists the page's sources, its hours and any dated notice, its phone
+  and address, and how long ago its menu was read, flagging a menu 6 months
+  old or older for a new photo. Each listing without a page gets a line
+  asking whether it's still open, the possibly closed first.
+- **What Claude checks itself**:
+  - A place's own website and menu page, read and compared with its page.
+  - A dated notice whose dates have passed, which is removed or updated, and
+    a seasonal place whose season has opened or closed since.
+  - Signs a place has closed or changed hands, searched for by its name and
+    address, which are flagged for the user rather than acted on.
+  - Facebook needs a login, so a Facebook page is never counted as checked;
+    Google, Yelp, menu sites, and other directories never confirm anything
+    on their own, since Facebook is the source of record, though a
+    disagreement they show is worth noting.
+- **Each place's result** is one of three:
+  - **Confirmed**, naming the source and the date it was read.
+  - **Changed**, fixed on the check's branch, with what changed.
+  - **Needs you**, with its Facebook link and exactly what to look at (its
+    hours, its phone, a menu photo newer than the page's date).
+- **Fixes follow the usual rules**: nothing is invented, a changed menu
+  updates its `cheStr` month, a changed listing moves its rendering
+  baselines, and the full suites run in all three engines before the commit.
+- **The report** ends the run: a short summary of what was confirmed,
+  changed, and left for the user, with the checklist's path.
+- **The user's answers**: once the user has checked the "Needs you" places,
+  each answer either confirms the page or becomes a fix on the same branch.
+
 ## Voice
 Decided by the user 2026-11-26: the site's copy speaks as one person, the
 builder, in the first person singular: "I", "me", and "my", never "we",
@@ -414,6 +453,8 @@ The-bernie-bears' layout for a site with routes:
 design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
                          card, and each place's photos
+scripts/                 listing-check.mts, which writes the monthly listing
+                         check's checklist
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
