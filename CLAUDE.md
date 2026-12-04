@@ -231,7 +231,8 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   closed included, is in `src/core/places.ts`, each with a `cheStr` check
   level (`high`, `medium`, `low`, or `maybe-closed`). The user will verify
   and curate them, and search for places the research missed, well before
-  launch. The home page's picks draw only from `high` and `medium`.
+  launch. The home page's picks draw only from `high` and `medium`, and
+  never from a seasonal place (`seaBoo`), decided by the user 2026-12-04.
 - **Removed for now** (decided by the user 2026-11-30): Latte-Da Coffee Co
   is still open in Hermitage, but it serves only coffee and posts no real
   menu, so it's left out until it has one to show. Hickory House Bar &

@@ -24,10 +24,10 @@ import { useState    } from 'react';                   // What: Use State. Why: 
  * @summary
  * The site's landing page: a hero over a map of the lake that
  * says what the guide is and searches it, three steps on how to use it, a
- * few places chosen at random from the better confirmed ones under "Worth
- * the drive", and a navy band inviting owners to add their place or update its
- * listing. Its title and description are index.html's own, so it sets
- * neither.
+ * few places chosen at random from the better confirmed, year-round ones
+ * under "Worth the drive", and a navy band inviting owners to add their
+ * place or update its listing. Its title and description are index.html's
+ * own, so it sets neither.
  *
  * Sections:
  *  - Constants
@@ -116,10 +116,10 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
  *
  * @summary
  * Chooses the home page's picks: PIC_COU_NUM places at random from those
- * whose records are confirmed at the high or medium level, so a visitor's
- * first look at the guide shows places most likely to be open. It shuffles a
- * copy of those places and takes the first ones, leaving the table itself
- * untouched.
+ * whose records are confirmed at the high or medium level and that stay open
+ * all year, so a visitor's first look at the guide shows places most likely
+ * to be open whatever the season. It shuffles a copy of those places and
+ * takes the first ones, leaving the table itself untouched.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -138,8 +138,24 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
 function picPlaFun () {
 
 
-	const conPlaArr = PLA_REC_ARR.filter( ( plaRecObj ) => plaRecObj.cheStr === 'high' || plaRecObj.cheStr === 'medium' ); // What: Confirmed Place Array. Why: The picks should be places the sources agree on. How: This keeps the records checked at the high or medium level.
-	const shuPlaArr = conPlaArr.map( ( plaRecObj ) => ( { plaRecObj, sorNum : Math.random() } ) ).sort( ( oneEntObj, twoEntObj ) => oneEntObj.sorNum - twoEntObj.sorNum ).slice( 0, PIC_COU_NUM ).map( ( entCurObj ) => entCurObj.plaRecObj ); // What: Shuffled Place Array. Why: Each visit should show a different few. How: This pairs every place with a random number, sorts by it, keeps the first few, and unpairs them.
+	const eliPlaArr = PLA_REC_ARR.filter( ( plaRecObj ) => { // What: Eligible Place Array. Why: The picks should be places the sources agree on, open whatever the season. How: This keeps the records checked at the high or medium level that aren't marked seasonal.
+
+
+		const higCheBoo = plaRecObj.cheStr === 'high';   // What: High Check Boolean. Why: A place checked at the high level is well confirmed. How: This compares the record's check level.
+		const medCheBoo = plaRecObj.cheStr === 'medium'; // What: Medium Check Boolean. Why: A place checked at the medium level is confirmed well enough. How: This compares the record's check level.
+		const yeaRouBoo = !plaRecObj.seaBoo;             // What: Year-Round Boolean. Why: A place open only in the warm months would send a visitor to a closed door the rest of the year. How: This is true unless the record marks the place seasonal.
+
+		const picEliBoo = ( higCheBoo || medCheBoo ) && yeaRouBoo; // What: Pick Eligible Boolean. Why: A pick has to be both confirmed and open all year. How: This combines the three checks.
+
+
+
+		return picEliBoo; // What: Pick Eligible Return. Why: The filter keeps the places that pass. How: This hands back whether this one does.
+
+
+	} );
+
+
+	const shuPlaArr = eliPlaArr.map( ( plaRecObj ) => ( { plaRecObj, sorNum : Math.random() } ) ).sort( ( oneEntObj, twoEntObj ) => oneEntObj.sorNum - twoEntObj.sorNum ).slice( 0, PIC_COU_NUM ).map( ( entCurObj ) => entCurObj.plaRecObj ); // What: Shuffled Place Array. Why: Each visit should show a different few. How: This pairs every place with a random number, sorts by it, keeps the first few, and unpairs them.
 
 
 
