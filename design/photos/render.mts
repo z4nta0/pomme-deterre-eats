@@ -22,8 +22,10 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
  * src/assets/places, and the size the copy is cut to: the original is
  * cropped to that shape, across its middle and as far down as the row says,
  * scaled down to that size, three times the largest size the site shows it
- * at and never larger than the original, and encoded as WebP at 0.85
- * quality. The originals are JPEGs, so each is encoded as a photograph.
+ * at and never larger than the original, and encoded as WebP at 0.75
+ * quality, or the higher quality a row sets where 0.75 would lose detail
+ * that shows at 3x zoom. The originals are JPEGs, so each is encoded as a
+ * photograph.
  * The places' logos are drawings, used as SVG files without this script,
  * except a logo built on a photograph, which is cropped here like any other
  * photo. Run it with npm run photos whenever a photo is added or replaced,
@@ -44,9 +46,9 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
 
 const OUT_DIR_STR = fileURLToPath( new URL( '../../src/assets/places/', import.meta.url ) ); // What: Output Directory String. Why: The pages import each copy from one folder. How: This resolves src/assets/places from this script's folder.
 const PHO_DIR_STR = fileURLToPath( new URL( './', import.meta.url ) );                       // What: Photo Directory String. Why: The originals live in folders beside this script. How: This resolves this script's own folder.
-const WEB_QUA_NUM = 0.85;                                                                    // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality every copy is encoded at.
+const WEB_QUA_NUM = 0.75;                                                                    // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality a copy is encoded at, unless its row sets its own.
 
-type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, and its original's path under this folder.
+type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number, quaNum? : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts, plus a quality where it needs its own. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, its original's path under this folder, and an optional quality.
 
 // #region PHO_REC_ARR
 
@@ -70,6 +72,10 @@ type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : s
  * - `widNum` (Number): Width Number, the copy's width in pixels, at most
  *   three times the largest width the site shows it at, and never wider than
  *   the original.
+ *
+ * - `quaNum` (Number, optional): Quality Number, the WebP quality for a
+ *   photo whose fine texture 0.75 would smooth away, in place of
+ *   WEB_QUA_NUM.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -109,7 +115,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 1142,
 		outStr : 'hermitage-coffee-shop-front.webp',
 		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
-		widNum : 1632
+		widNum : 1632,
+		quaNum : 0.85 // What: Quality Note. Why: Lower qualities smooth away the speckle in its floor. How: This keeps it at 0.85, its quality before the rest dropped to 0.75.
 
 
 	},
@@ -121,7 +128,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 896,
 		outStr : 'hermitage-coffee-shop-front-small.webp',
 		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.85 // What: Quality Note. Why: Lower qualities smooth away the speckle in its floor. How: This keeps it at 0.85, its quality before the rest dropped to 0.75.
 
 
 	},
@@ -133,7 +141,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 1696,
 		outStr : 'hickamo-country-store-cafe-front.webp',
 		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
-		widNum : 2514
+		widNum : 2514,
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wooden sign. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -145,7 +154,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 864,
 		outStr : 'hickamo-country-store-cafe-front-small.webp',
 		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wooden sign. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -301,7 +311,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 1143,
 		outStr : 'nemo-lanes-and-sports-bar-cafe-front.webp',
 		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
-		widNum : 2048
+		widNum : 2048,
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wall. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -313,7 +324,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 714,
 		outStr : 'nemo-lanes-and-sports-bar-cafe-front-small.webp',
 		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wall. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -565,7 +577,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 1101,
 		outStr : 'the-rustic-spoon-front.webp',
 		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
-		widNum : 2752
+		widNum : 2752,
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -577,7 +590,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 512,
 		outStr : 'the-rustic-spoon-front-small.webp',
 		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -673,7 +687,7 @@ for ( const phoRecObj of PHO_REC_ARR ) { // What: Photo Loop. Why: Each photo is
 		return finCanEle.toDataURL( 'image/webp', webQuaNum ).split( ',' )[ 1 ]; // What: WebP Data Return. Why: The bytes have to leave the page as text. How: This encodes the canvas as WebP at the given quality and returns its base64 part.
 
 
-	}, [ souB64Str, phoRecObj.focNum, phoRecObj.heiNum, phoRecObj.widNum, WEB_QUA_NUM ] as const ); // What: Drawing Arguments. Why: The page can't read this script's variables. How: This hands the original's data, the crop's place, the copy's size, and the quality into the page. // What: Type Assertion Note. Why: Without it the array widens to one mixed type, so the page function's destructured parameters lose their own types. How: as const keeps it a readonly tuple, so each parameter is typed by its position.
+	}, [ souB64Str, phoRecObj.focNum, phoRecObj.heiNum, phoRecObj.widNum, phoRecObj.quaNum ?? WEB_QUA_NUM ] as const ); // What: Drawing Arguments. Why: The page can't read this script's variables. How: This hands the original's data, the crop's place, the copy's size, and the row's quality or the usual one into the page. // What: Type Assertion Note. Why: Without it the array widens to one mixed type, so the page function's destructured parameters lose their own types. How: as const keeps it a readonly tuple, so each parameter is typed by its position.
 
 	const webBufObj = Buffer.from( webB64Str, 'base64' ); // What: WebP Buffer Object. Why: The file is written as bytes, not text. How: This decodes the base64 WebP into a buffer.
 
