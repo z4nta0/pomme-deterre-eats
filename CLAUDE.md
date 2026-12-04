@@ -275,9 +275,9 @@ reach and logs the rest for the user, who checks those by hand.
   - Signs a place has closed or changed hands, searched for by its name and
     address, which are flagged for the user rather than acted on.
   - Facebook needs a login, so a Facebook page is never counted as checked;
-    Google, Yelp, and other directories never confirm anything on their own,
-    since Facebook is the source of record, though a disagreement they show
-    is worth noting.
+    Google, Yelp, menu sites, and other directories never confirm anything
+    on their own, since Facebook is the source of record, though a
+    disagreement they show is worth noting.
 - **Each place's result** is one of three:
   - **Confirmed**, naming the source and the date it was read.
   - **Changed**, fixed on the check's branch, with what changed.

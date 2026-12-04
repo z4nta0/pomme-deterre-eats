@@ -44,9 +44,10 @@ import type { PlaRecTyp } from '../src/core/places.ts'; // What: Place Record Ty
 
 // #region Types
 
-type HouRowTyp = { labStr : string, timStr : string };                     // What: Hours Row Type. Why: The checklist repeats the page's hours in words. How: This types the two parts of a run of days it reads.
-type NotRowTyp = { labStr : string, texStr : string };                     // What: Notice Row Type. Why: A notice's dates are what go stale. How: This types one row's date and what happens then.
+type HouRowTyp = { labStr : string, timStr : string };                       // What: Hours Row Type. Why: The checklist repeats the page's hours in words. How: This types the two parts of a run of days it reads.
+type NotRowTyp = { labStr : string, texStr : string };                       // What: Notice Row Type. Why: A notice's dates are what go stale. How: This types one row's date and what happens then.
 type NotObjTyp = { rowArr : NotRowTyp[], souStr : string, titStr : string }; // What: Notice Object Type. Why: A dated notice has to be checked for passed dates. How: This types its title, rows, and source.
+type SouObjTyp = { namStr : string, urlStr : string };                       // What: Source Object Type. Why: A menu read from a menu site is checked there again. How: This types the site's name and address.
 
 type DetObjTyp = { // What: Detail Object Type. Why: The checklist reads only part of a place's detail file. How: This types the parts it reads, the optional ones left out where a place has none.
 
@@ -57,6 +58,7 @@ type DetObjTyp = { // What: Detail Object Type. Why: The checklist reads only pa
 	houStr?    : string,      // What: Hours String. Why: The checklist says where the hours came from. How: This holds the page's source line.
 	menUrlStr? : string,      // What: Menu URL String. Why: A place's own menu page can be read directly. How: This holds its address.
 	notObj?    : NotObjTyp,   // What: Notice Object. Why: A notice's dates may have passed. How: This holds the notice.
+	souObj?    : SouObjTyp,   // What: Source Object. Why: A menu site the page credits is a source to read again. How: This holds the site's name and address.
 	webStr?    : string       // What: Website String. Why: A place's own site can be read directly. How: This holds its address.
 
 
@@ -125,7 +127,7 @@ function monAgeFun ( cheValStr : string ) : number | null {
 
 
 
-	if ( monIndNum === -1 || yeaValStr === undefined ) return null;
+	if ( monIndNum === -1 || yeaValStr === undefined ) return null; // What: Unreadable Date Guard. Why: A date with an unknown month or no year has no age to count. How: This returns null, which the checklist reports as unknown.
 
 
 
@@ -180,6 +182,10 @@ function pagSecFun ( plaRecObj : PlaRecTyp, detObj : DetObjTyp ) : string {
 
 
 	if ( detObj.menUrlStr && detObj.menUrlStr !== detObj.webStr ) linLisArr.push( `- Menu page: ${ detObj.menUrlStr }` ); // What: Menu Page Line Check. Why: A place's own menu page can be read directly. How: This adds its address when it differs from the website's.
+
+
+
+	if ( detObj.souObj ) linLisArr.push( `- Menu source: ${ detObj.souObj.namStr }, ${ detObj.souObj.urlStr }` ); // What: Menu Source Line Check. Why: A menu read from a menu site can be compared there again, though it never confirms the menu on its own. How: This adds the site's name and address when the page credits one.
 
 
 
