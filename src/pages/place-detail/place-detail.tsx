@@ -21,6 +21,7 @@ import { usePlaDetFun } from '../../ui/place-theme.ts';       // What: Use Place
 import type { MenGroTyp } from '../../core/place-details.ts'; // What: Menu Group Type. Why: The menu renders one part at a time. How: This types the part a menu group component shows.
 import type { PlaDetTyp } from '../../core/place-details.ts'; // What: Place Detail Type. Why: The page's body shows one place's detail. How: This types that prop.
 import type { PlaRecTyp } from '../../core/places.ts';        // What: Place Record Type. Why: The page's body also shows the place's listing record. How: This types that prop.
+import type { PlaSouTyp } from '../../core/place-details.ts'; // What: Place Source Type. Why: A menu note may credit a site the menu was read from. How: This types the site a source text component links.
 
 // #endregion Imports
 
@@ -61,7 +62,66 @@ const DAY_NAM_ARR = [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'S
 
 // #region Components
 
-type MgcProTyp = { menGroObj : MenGroTyp }; // What: Menu-Group-Component Props Type. Why: The component shows one part of a menu. How: This types its one prop.
+type StcProTyp = { souObj? : PlaSouTyp, texStr : string }; // What: Source-Text-Component Props Type. Why: The component shows one note, linking a source's name in it. How: This types the note and the optional source.
+
+// #region SouTexCom
+
+/**
+ * SouTexCom = Source Text Component
+ *
+ * @summary
+ * Renders a menu note, turning the first place it names the source site into
+ * a link to that site. The link opens in a new tab with nofollow, so it helps
+ * a visitor without vouching for the site to search engines. A note with no
+ * source, or one that doesn't name it, shows as plain text.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.souObj - Source Object: The site the menu was read from, if
+ *                       any.
+ * @param props.texStr - Text String: The note to show.
+ *
+ * @returns The note's text, with the source's name as a link where it
+ *          appears.
+ *
+ * @example
+ * ```tsx
+ * SouTexCom({ souObj, texStr }) // => <SouTexCom />
+ * ```
+ *
+*/
+
+function SouTexCom ( { souObj, texStr } : StcProTyp ) : React.JSX.Element {
+
+
+	const souIndNum = souObj ? texStr.indexOf( souObj.namStr ) : -1; // What: Source Index Number. Why: The link goes where the note names the source. How: This finds the name's first place in the note, or -1 when there's no source or the note doesn't name it.
+
+
+
+	if ( !souObj || souIndNum === -1 ) return <>{ texStr }</>; // What: Plain Text Guard. Why: A note with no source to link shows as written. How: This returns the note as text.
+
+
+
+	return (
+
+
+		<>{ /* What: Source Text Fragment. Why: The note's words and its link sit in one run of text. How: This groups the text before the name, the link, and the text after it. */ }
+
+			{ texStr.slice( 0, souIndNum ) }<a className={ cssModObj.souLinAnc } href={ souObj.urlStr } rel='nofollow noopener noreferrer' target='_blank'>{ souObj.namStr }<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span></a>{ texStr.slice( souIndNum + souObj.namStr.length ) }{ /* What: Source Link Anchor Element. Why: A visitor may find the site the menu came from useful, while the guide passes it no search credit. How: This links the source's name in a new tab that can't reach back to this one, marked nofollow, between the note's words before and after it. */ }
+
+		</>
+
+
+	);
+
+
+}
+
+// #endregion SouTexCom
+
+
+
+type MgcProTyp = { menGroObj : MenGroTyp, souObj? : PlaSouTyp }; // What: Menu-Group-Component Props Type. Why: The component shows one part of a menu, whose note may credit a source. How: This types the part and the optional source.
 
 // #region MenGroCom
 
@@ -78,17 +138,19 @@ type MgcProTyp = { menGroObj : MenGroTyp }; // What: Menu-Group-Component Props 
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.menGroObj - Menu Group Object: The part of the menu to show.
+ * @param props.souObj    - Source Object: The site the menu was read from, if
+ *                          any, whose name the part's note links.
  *
  * @returns The part's div element.
  *
  * @example
  * ```tsx
- * MenGroCom({ menGroObj }) // => <MenGroCom />
+ * MenGroCom({ menGroObj, souObj }) // => <MenGroCom />
  * ```
  *
 */
 
-function MenGroCom ( { menGroObj } : MgcProTyp ) : React.JSX.Element {
+function MenGroCom ( { menGroObj, souObj } : MgcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -99,7 +161,7 @@ function MenGroCom ( { menGroObj } : MgcProTyp ) : React.JSX.Element {
 
 			<h3 className={ cssModObj.groTitHea }>{ menGroObj.namStr }</h3>{ /* What: Group Title Heading Element. Why: Each part of the menu names itself. How: This shows the part's name under the Menu heading. */ }
 
-			{ menGroObj.notStr && <p className={ cssModObj.groNotPar }>{ menGroObj.notStr }</p> }{ /* What: Group Note Paragraph Element. Why: A part may carry a note, such as when it's served. How: This shows the note when the part has one. */ }
+			{ menGroObj.notStr && <p className={ cssModObj.groNotPar }><SouTexCom souObj={ souObj } texStr={ menGroObj.notStr } /></p> }{ /* What: Group Note Paragraph Element. Why: A part may carry a note, such as when it's served. How: This shows the note when the part has one, linking the menu's source where the note names it. */ }
 
 
 
@@ -597,7 +659,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 					className={ cssModObj.secTitHea }
 				>Menu</h2>{ /* What: Section Title Heading Element. Why: The section names itself. How: This shows "Menu", naming the section through its ID. */ }
 
-				<p className={ cssModObj.menChePar }>{ plaDetObj.menStr ?? `Menu and prices as of ${ plaDetObj.cheStr }. They change, so check with ${ plaRecObj.namStr } before you go.` }</p>{ /* What: Menu Checked Paragraph Element. Why: Menus and prices change, and the page should say when its copy was read and where it came from. How: This gives the place's own line where it has one, and otherwise the month and year, in quiet text. */ }
+				<p className={ cssModObj.menChePar }><SouTexCom souObj={ plaDetObj.souObj } texStr={ plaDetObj.menStr ?? `Menu and prices as of ${ plaDetObj.cheStr }. They change, so check with ${ plaRecObj.namStr } before you go.` } /></p>{ /* What: Menu Checked Paragraph Element. Why: Menus and prices change, and the page should say when its copy was read and where it came from. How: This gives the place's own line where it has one, and otherwise the month and year, in quiet text, linking the menu's source where the line names it. */ }
 
 				{ plaDetObj.warStr && <p className={ cssModObj.menWarPar }>{ plaDetObj.warStr }</p> }{ /* What: Menu Warning Paragraph Element. Why: A place whose offerings change often has to tell visitors plainly to check before they go. How: This shows the place's warning in a tinted panel when it has one. */ }
 
@@ -624,6 +686,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						key={ menGroObj.namStr }
 
 						menGroObj={ menGroObj }
+						souObj={ plaDetObj.souObj }
 					/> // What: Menu Group Component. Why: Each part of the menu renders the same way. How: This shows the part's name, note, and sections.
 
 

@@ -318,6 +318,10 @@
 	],
 	"menStr": "Turn 1 Bar & Grill doesn't post its menu online. This is from a visitor's photo of its printed menu and a menu listing on SelbyMenu, read in December 2026. The two give different prices and neither is dated, so prices are left off. Call to check before you go.",
 	"seoStr": "Turn 1 Bar & Grill, a NASCAR-themed bar and grill in Wheatland, MO, near Lake Pomme de Terre: menu, hours, and directions.",
+	"souObj": {
+		"namStr": "SelbyMenu",
+		"urlStr": "https://turn-1-bar-and-grill.selbymenu.com/menu"
+	},
 	"tagStr": "A NASCAR-themed bar and grill on Highway 254 in Wheatland, with handmade burgers, pool, darts, and bar bingo.",
 	"theObj": {
 		"--acc-hov-col": "#183a66",

@@ -206,6 +206,12 @@ looks up. A slug with no detail shows the 404 page.
   list first, then a "Seasonal drinks" part with one section per season,
   listing each drink's ingredients without prices, since its seasonal menus
   give none.
+- **A menu read from a menu site** (decided by the user 2026-12-03, with
+  Turn 1 Bar & Grill, whose menu is partly from SelbyMenu): a site that
+  collects restaurants' menus isn't the place's own, so it's never its
+  `webStr`. The detail's `souObj` names it, and the menu notes link its
+  name wherever they write it, in a new tab with `rel='nofollow'`, so it
+  helps a visitor without passing it any search credit.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit
