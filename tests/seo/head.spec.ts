@@ -173,6 +173,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Hot Jos Head Row. Why: Hot Jo's & Cold Mo's page is indexed on its own, as a coffee shop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hot-jos-and-cold-mos`,
+		linStr : null,
+		patStr : '/places/hot-jos-and-cold-mos',
+		titStr : "Hot Jo's & Cold Mo's in Hermitage, MO | Menu & Hours"
+
+
+	},
+
 	{ // What: Place Marva-Lous Head Row. Why: Each place's page is indexed with its own title. How: This pairs its path with its title, no footer link, and its canonical address.
 
 

@@ -15,6 +15,9 @@ import hicLogUrl from '../assets/places/hickamo-country-store-cafe-logo.svg';   
 import hirFroUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front.webp';                 // What: Hickory-Ridge Front URL. Why: Hickory Ridge's hero shows the resort from the air. How: Vite resolves this to the photo's hashed address.
 import hirFrsUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front-small.webp';           // What: Hickory-Ridge Front-Small URL. Why: A narrow screen gets a smaller copy of Hickory Ridge's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hirLogUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo.svg';                   // What: Hickory-Ridge Logo URL. Why: Hickory Ridge's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import hjcFroUrl from '../assets/places/hot-jos-and-cold-mos-front.webp';                                   // What: Hot-Jos-Cold Front URL. Why: Hot Jo's & Cold Mo's hero shows its banner, its name in glowing pink letters beside a ringed H. How: Vite resolves this to the banner's hashed address.
+import hjcFrsUrl from '../assets/places/hot-jos-and-cold-mos-front-small.webp';                             // What: Hot-Jos-Cold Front-Small URL. Why: A narrow screen gets a smaller copy of the banner. How: Vite resolves this to the smaller copy's hashed address.
+import hjcLogUrl from '../assets/places/hot-jos-and-cold-mos-logo.svg';                                     // What: Hot-Jos-Cold Logo URL. Why: Hot Jo's & Cold Mo's page and card show its round logo, its name over a cup of coffee. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import htdFroUrl from '../assets/places/home-town-diner-front.webp';                                        // What: Home-Town-Diner Front URL. Why: Home Town Diner's hero shows the diner's front. How: Vite resolves this to the photo's hashed address.
 import htdFrsUrl from '../assets/places/home-town-diner-front-small.webp';                                  // What: Home-Town-Diner Front-Small URL. Why: A narrow screen gets a smaller copy of the diner's photo. How: Vite resolves this to the smaller copy's hashed address.
 import htdLogUrl from '../assets/places/home-town-diner-logo.svg';                                          // What: Home-Town-Diner Logo URL. Why: Home Town Diner's page shows the round badge made for the guide. How: Vite resolves this to the badge's hashed address, which the card shows too, since a drawing stays sharp at any size.
@@ -212,6 +215,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : htdLogUrl,
 		logWidNum : 1750,
 		losUrlStr : htdLogUrl
+
+
+	},
+
+	'hot-jos-and-cold-mos' : { // What: Hot-Jos-Cold Images. Why: Hot Jo's & Cold Mo's has a neon banner of its name and a round logo. How: This holds the banner in two sizes and the logo as a drawing, used at both sizes.
+
+
+		froHeiNum : 932,
+		froUrlStr : hjcFroUrl,
+		froWidNum : 2330,
+		frsUrlStr : hjcFrsUrl,
+		logHeiNum : 1880,
+		logUrlStr : hjcLogUrl,
+		logWidNum : 1880,
+		losUrlStr : hjcLogUrl
 
 
 	},
