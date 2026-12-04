@@ -115,7 +115,10 @@ looks up. A slug with no detail shows the 404 page.
   as WebP, each row of the script naming its size and how far down the
   original its crop sits: up to the original's full width, since the hero
   spans the screen, with a 1,280px copy for narrow screens. The originals so
-  far are JPEGs, so they're encoded lossy at 0.85. Every logo is an SVG from
+  far are JPEGs, so they're encoded lossy at 0.75 (decided by the user
+  2026-12-03, down from 0.85), except where a photo's row keeps a higher
+  quality because 0.75 smoothed fine texture that shows at 3x zoom (Hermitage
+  Coffee Shop's floor at 0.85). Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
   dropped and its viewBox cropped to the badge, at both sizes; a new place
   whose logo is only a raster image waits for one. The exception (decided
@@ -490,11 +493,9 @@ src/
     (392 KB), Hickory Ridge 654 KB (237 KB), Pete's Paradise 636 KB
     (241 KB), Mike's Pomme BBQ 629 KB (245 KB), Hickamo Country Store Cafe
     521 KB (184 KB), and The Harbor 334 KB (83 KB).
-  - Hero photos, the full-width copy: Home Town Diner 571 KB, The Rustic
-    Spoon 561 KB, The Preston Cafe 526 KB, Rural Sips & Dips 435 KB, Turn 1
-    Bar & Grill 414 KB, Hickory Ridge 405 KB, Pete's Paradise 355 KB,
-    Crappie Hole Bar & Grill 353 KB, Pomme de Ritas 322 KB, and the State
-    Park Marina 309 KB.
+  - Hero photos, the full-width copy, after the drop to 0.75 quality: The
+    Rustic Spoon 458 KB (at 0.8), Home Town Diner 393 KB, The Preston Cafe
+    364 KB, and Rural Sips & Dips 318 KB.
 - **A new About page, once the pages are done** (decided by the user
   2026-12-03): the About page is redone, with the user deciding what it
   holds.
