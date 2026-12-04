@@ -23,13 +23,15 @@
 
 /* #region plaCarArt */
 
-.plaCarArt { /* What: Place Card Article. Why: Each place reads as a card of its own, the same size as its row's neighbors. How: This stacks the card's top over its body, which takes the rest of the card's height, on a white panel with a soft border and rounded corners, easing its hover lift on the decelerating curve both ways. */
+.plaCarArt { /* What: Place Card Article. Why: Each place reads as a card of its own, the same size as its row's neighbors, and its top changes layout with the card's own width rather than the screen's. How: This stacks the card's top over its body, which takes the rest of the card's height, on a white panel with a soft border and rounded corners, makes the card a container its parts measure, and eases its hover lift on the decelerating curve both ways. */
 
 
 	align-content      : start;
 	background         : var( --bac-sur-col );                                /* Background Surface Color = #ffffff */
 	border             : var( --bor-wid-bas ) solid var( --bor-mai-col );     /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
 	border-radius      : var( --rad-bor-med );                                /* Radius Border Medium = 11px */
+	container-name     : plaCarArt;
+	container-type     : inline-size;
 	display            : grid;
 	grid-template-rows : auto 1fr;
 	isolation          : isolate;                                             /* What: Card Stacking Context. Why: The shadow layer sits behind the card at a negative layer, which has to stay inside the card. How: This makes the card its own stacking context. */
@@ -94,28 +96,107 @@
 
 /* #region carTopDiv */
 
-.carTopDiv { /* What: Card Top Div. Why: The card opens with the place's town, kinds, and name. How: This holds them in one column, padded like the rest of the card, with no padding below, where the body's own follows. */
+.carTopDiv { /* What: Card Top Div. Why: The card opens with the place's town and kinds, then its name. How: This stacks them in one column a part's tier apart, padded like the rest of the card, with no padding below, where the body's own follows. */
 
 
 	display             : grid;
-	grid-template-areas : 'carTitDiv';
+	grid-template-areas : 'carMetPar' 'carNamHea';
 	padding             : var( --tie-ver-004 ) var( --tie-hor-004 ) 0; /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	row-gap             : var( --tie-ver-005 );                        /* Tier Vertical 5 = 11px */
 
 
 }
-.plaCarArt--themed .carTopDiv { /* What: Card Top Div In Themed Card. Why: A place with a page of its own opens its card the way its page opens, on a band in its main color. How: This fills the top in the main accent with a stripe of the second accent under it, sets the logo beside the words, their middles level, the logo carrying the space after it so a place with no logo leaves no gap, and rounds its top corners to sit inside the card's. */
+.plaCarArt--themed .carTopDiv { /* What: Card Top Div In Themed Card. Why: A place with a page of its own opens its card the way its page opens, on a band in its main color, and its town and kinds need the band's whole width so they don't wrap down beside the logo. How: This fills the top in the main accent with a stripe of the second accent under it, centers the town and kinds across the top and the logo and name below them as one group, their middles level, the logo carrying the space after it so a place with no logo leaves no gap, and rounds its top corners to sit inside the card's. */
 
 
 	align-items           : center;
 	background            : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
 	border-bottom         : var( --bor-wid-xla ) solid var( --acc-sec-col ); /* Border Width Extra Large ~= 3.572px, Accent Secondary Color = #f26a4b */
 	border-radius         : var( --rad-bor-sma ) var( --rad-bor-sma ) 0 0;   /* Radius Border Small ~= 8.304px */
-	grid-template-areas   : 'carLogIma carTitDiv';
-	grid-template-columns : auto 1fr;
+	grid-template-areas   : 'carMetPar carMetPar carMetPar carMetPar' '. carLogIma carNamHea .';
+	grid-template-columns : 1fr max-content auto 1fr;                      /* What: Logo Track. Why: A wide logo would shrink, squashing it and its space after it, when the name needs the room. How: This holds the logo's column at its full size, so the name's column gives way instead. */
 	padding               : var( --tie-ver-004 ) var( --tie-hor-004 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
 
 
 }
+@container plaCarArt ( max-width : 440px ) { /* What: Narrow Card Top Div. Why: Beside the logo, a long name in a narrow card would wrap onto three or four lines. How: This applies only while the card is 440px wide or less. */
+
+
+	.plaCarArt--themed .carTopDiv { /* What: Stacked Card Top Div In Themed Card. Why: The name needs the band's whole width in a narrow card. How: This stacks the town and kinds, the logo, and the name in one centered column, each carrying the space below it so a place with no logo leaves no gap. */
+
+
+		grid-template-areas   : 'carMetPar' 'carLogIma' 'carNamHea';
+		grid-template-columns : 1fr;
+		justify-items         : center;
+		row-gap               : 0;
+
+
+	}
+
+
+}
+
+
+/* #region carMetPar */
+
+.carMetPar { /* What: Card Meta Paragraph. Why: The town and kinds read as a small label above the name. How: This sets the pin beside the text in a row, small, bold, and uppercase in the coral's text shade. */
+
+
+	align-items           : center;
+	color                 : var( --acs-dar-col );                   /* Accent-Secondary Dark Color = #b13d22 */
+	column-gap            : var( --tie-hor-005 );                   /* Tier Horizontal 5, about 6.268px - 11px */
+	display               : grid;
+	font-size             : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
+	font-weight           : 800;
+	grid-area             : carMetPar;
+	grid-template-columns : auto 1fr;
+	letter-spacing        : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
+	text-transform        : uppercase;
+
+
+}
+.plaCarArt--themed .carMetPar { /* What: Card Meta Paragraph In Themed Card. Why: The coral's text shade would sink into the band, and the label heads a centered band. How: This sets the label in the second accent's light shade, which reads on the main accent, centered with no pin beside it, a wrapped label's lines balanced in length. */
+
+
+	color      : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+	display    : block;
+	text-align : center;
+	text-wrap  : balance;
+
+
+}
+@container plaCarArt ( max-width : 440px ) { /* What: Narrow Card Meta Paragraph. Why: In a narrow card the band's rows carry their own spacing. How: This applies only while the card is 440px wide or less. */
+
+
+	.plaCarArt--themed .carMetPar { /* What: Stacked Card Meta Paragraph In Themed Card. Why: The label should sit a part's tier above the logo or name below it. How: This adds that space under it, in place of the band's row gap. */
+
+
+		margin-bottom : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+	}
+
+
+}
+
+.carIteSpa { /* What: Card Item Span. Why: A town or kind should never break across lines. How: This keeps each piece and its trailing dot whole on one line, a word's space after every piece but the last, so the label wraps only between pieces. */
+
+
+	display     : inline-block;
+	white-space : nowrap;
+
+
+}
+.carIteSpa:not( :last-child ) { /* What: Card Item Span Spacing. Why: The pieces sit apart as words do, with no space after the last to pull a centered label off center. How: This adds a word's space after every piece but the last. */
+
+
+	margin-right : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
+
+
+}
+
+/* #endregion carMetPar */
+
 
 .carLogIma { /* What: Card Logo Image. Why: The place's logo brands its card like a badge. How: This sets it round at a rhythm step, ringed in white so it stands off the band. */
 
@@ -127,6 +208,20 @@
 	height        : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
 	margin-right  : var( --tie-hor-004 );                            /* Tier Horizontal 4, about 11px - 19.304px */
 	width         : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+
+
+}
+@container plaCarArt ( max-width : 440px ) { /* What: Narrow Card Logo Image. Why: In a narrow card the logo sits above the name rather than beside it. How: This applies only while the card is 440px wide or less. */
+
+
+	.carLogIma { /* What: Stacked Card Logo Image. Why: The logo's space should fall between it and the name below it. How: This moves the logo's margin from its right side to its foot. */
+
+
+		margin-bottom : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+		margin-right  : 0;
+
+
+	}
 
 
 }
@@ -146,59 +241,37 @@
 
 }
 
-
-/* #region carTitDiv */
-
-.carTitDiv { /* What: Card Title Div. Why: The town and kinds read with the name they set up. How: This stacks them above the name a part's tier apart. */
-
-
-	display   : grid;
-	grid-area : carTitDiv;
-	row-gap   : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
-
-
-}
-
-.carMetPar { /* What: Card Meta Paragraph. Why: The town and kinds read as a small label above the name. How: This sets the pin beside the text in a row, small, bold, and uppercase in the coral's text shade. */
-
-
-	align-items           : center;
-	color                 : var( --acs-dar-col );                   /* Accent-Secondary Dark Color = #b13d22 */
-	column-gap            : var( --tie-hor-005 );                   /* Tier Horizontal 5, about 6.268px - 11px */
-	display               : grid;
-	font-size             : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
-	font-weight           : 800;
-	grid-template-columns : auto 1fr;
-	letter-spacing        : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
-	text-transform        : uppercase;
-
-
-}
-.plaCarArt--themed .carMetPar { /* What: Card Meta Paragraph In Themed Card. Why: The coral's text shade would sink into the band. How: This sets the label in the second accent's light shade, which reads on the main accent. */
-
-
-	color : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
-
-
-}
-
 .carNamHea { /* What: Card Name Heading. Why: The place's name is the card's heading. How: This sets it at Base Plus 3 with lines a little apart, since a long name wraps. */
 
 
 	font-size   : var( --fon-siz-p03 ); /* Font Size Base Plus 3 ~= 25.572px */
+	grid-area   : carNamHea;
 	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
 
 
 }
-.plaCarArt--themed .carNamHea { /* What: Card Name Heading In Themed Card. Why: The name has to read on the band. How: This sets it in white. */
+.plaCarArt--themed .carNamHea { /* What: Card Name Heading In Themed Card. Why: The name has to read on the band, and a wrapped name beside the logo shouldn't leave one word alone on its last line. How: This sets it in white, a wrapped name's lines balanced in length. */
 
 
-	color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	color     : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+	text-wrap : balance;
 
 
 }
+@container plaCarArt ( max-width : 440px ) { /* What: Narrow Card Name Heading. Why: A long name should fit in two lines even in the narrowest card. How: This applies only while the card is 440px wide or less. */
 
-/* #endregion carTitDiv */
+
+	.plaCarArt--themed .carNamHea { /* What: Smaller Card Name Heading In Themed Card. Why: The name sits centered under the logo, and the band is only so wide. How: This sets it one size down, at Base Plus 2, centered. */
+
+
+		font-size  : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+		text-align : center;
+
+
+	}
+
+
+}
 
 /* #endregion carTopDiv */
 

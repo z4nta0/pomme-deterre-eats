@@ -113,7 +113,37 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 		>{ /* What: Place Card Article Element. Why: Each place reads as a card of its own. How: This stacks the card's top and body on a white panel that lifts on hover. A place with a page of its own wears its colors here, like a small copy of that page, and the whole card opens the page. */ }
 
 
-			<div className={ cssModObj.carTopDiv }>{ /* What: Card Top Div Element. Why: The card opens with what the place is called and where it is. How: This holds the place's logo, where it has one, beside its town, kinds, and name, on a band in the place's main color when the place has a page. */ }
+			<div className={ cssModObj.carTopDiv }>{ /* What: Card Top Div Element. Why: The card opens with where the place is, what it serves, and what it's called. How: This sets the town and kinds across the top, then the place's logo, where it has one, beside its name, on a band in the place's main color when the place has a page. */ }
+
+
+				<p className={ cssModObj.carMetPar }>{ /* What: Card Meta Paragraph Element. Why: A visitor scans first for where a place is and what it serves. How: This sets the pin, the town, and the kinds in one line across the card's top. */ }
+
+
+					{ !plaDetObj && <MapPinCom sizStr='small' /> }{ /* What: Map Pin Component. Why: The town is marked with a pin, as on a map, except on a card whose logo already brands it. How: This draws the small pin with its coral dot for a place without a page. */ }
+
+
+
+					<span>{ /* What: Card Meta Span Element. Why: The town and the kinds read as one line, which may wrap only between its pieces. How: This holds the town and the place's tags, each a piece of its own. */ }
+
+
+						{ [ plaRecObj.towStr, ...plaRecObj.tagArr ].map( ( metIteStr, metIndNum, metIteArr ) => ( // What: Meta Item Map. Why: A wrapped line should break after a middle dot, never inside a town or kind such as "Fried Chicken". How: This renders the town and each tag as its own piece, a middle dot ending every piece but the last.
+
+
+							<span
+								key={ metIteStr }
+
+								className={ cssModObj.carIteSpa }
+							>{ metIteStr }{ metIndNum < metIteArr.length - 1 ? ' · ' : '' }</span> // What: Card Item Span Element. Why: A town or kind with a space or hyphen in it should stay whole on one line, and the label's text should still read with a space after each dot. How: This holds one piece and its trailing middle dot and space, which the stylesheet keeps from breaking and which isn't drawn at the piece's end.
+
+
+						))}
+
+
+					</span>
+
+
+				</p>
+
 
 
 				{ plaDetObj && plaImaObj?.losUrlStr && ( // What: Logo Check. Why: Only a place with a page and a logo shows one. How: This renders the logo when the guide holds one for the place.
@@ -133,28 +163,7 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 
 				) }
 
-
-				<div className={ cssModObj.carTitDiv }>{ /* What: Card Title Div Element. Why: The town and kinds read with the name they set up. How: This stacks them above the name. */ }
-
-
-					<p className={ cssModObj.carMetPar }>{ /* What: Card Meta Paragraph Element. Why: A visitor scans first for where a place is and what it serves. How: This sets the pin, the town, and the kinds in one line above the name. */ }
-
-
-						{ !plaDetObj && <MapPinCom sizStr='small' /> }{ /* What: Map Pin Component. Why: The town is marked with a pin, as on a map, except on a card whose logo already leads it. How: This draws the small pin with its coral dot for a place without a page. */ }
-
-
-
-						<span>{ [ plaRecObj.towStr, ...plaRecObj.tagArr ].join( ' · ' ) }</span>{ /* What: Card Meta Span Element. Why: The town and the kinds read as one line. How: This joins the town and the place's tags with middle dots. */ }
-
-
-					</p>
-
-
-
-					<CarNamTag className={ cssModObj.carNamHea }>{ plaRecObj.namStr }</CarNamTag>{ /* What: Card Name Heading Element. Why: The place's name is what the card is about. How: This shows it as the card's heading, at the level its props name. */ }
-
-
-				</div>
+				<CarNamTag className={ cssModObj.carNamHea }>{ plaRecObj.namStr }</CarNamTag>{ /* What: Card Name Heading Element. Why: The place's name is what the card is about. How: This shows it as the card's heading, at the level its props name. */ }
 
 
 			</div>
