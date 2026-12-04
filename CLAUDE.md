@@ -197,6 +197,21 @@ looks up. A slug with no detail shows the 404 page.
   panel shows only its `houStr` line saying to call before heading out, and
   the structured data leaves the hours out. A food truck carries the "Food
   Truck" kind.
+- **A place whose offerings change often** (decided by the user
+  2026-12-02, with Rural Sips & Dips, a drive-thru drink and ice cream stop
+  whose drinks change each season and day): its detail's `warStr` holds a
+  warning to check its Facebook page or call before going, which the Menu
+  section sets apart in a bold panel on the second accent's pale wash, under
+  the line on where the menu came from. Its menu puts its everyday price
+  list first, then a "Seasonal drinks" part with one section per season,
+  listing each drink's ingredients without prices, since its seasonal menus
+  give none.
+- **A menu read from a menu site** (decided by the user 2026-12-03, with
+  Turn 1 Bar & Grill, whose menu is partly from SelbyMenu): a site that
+  collects restaurants' menus isn't the place's own, so it's never its
+  `webStr`. The detail's `souObj` names it, and the menu notes link its
+  name wherever they write it, in a new tab with `rel='nofollow'`, so it
+  helps a visitor without passing it any search credit.
 - **A photo shows no people** unless the place's owner has agreed to it:
   254 Cafe's front photo is its Facebook banner with the people removed.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit
@@ -224,7 +239,8 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   Mountain Gourmet (removed 2026-12-01) wait there the same way, and Our
   Kitchen Table and Pittsburg Pub & Patio have closed. Pittsburg Pub's
   address is now Pollo Loco Mexican Restaurant's, and pittsburgpub.com is
-  no longer the pub's own site.
+  no longer the pub's own site. Tipsy Mule FOB550, Tony's BBQ, Town Video
+  & Pizza, and Vickie & Tim's have closed and are removed (2026-12-03).
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.
@@ -459,10 +475,38 @@ src/
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
-- **The other places' pages**, in the listing's order, one branch each,
-  each verified by the user first.
+- **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
+  Mexican Restaurant (2026-12-03), every listed place has a page. A place
+  added later (one waiting in `owner-questions.md`) gets its page on its
+  own branch, verified by the user first.
+- **Heavy images, once the pages are done** (decided by the user
+  2026-12-02): any image in `src/assets/places/` over 300 KB is listed
+  here as its page is built, and once every page is done, the user goes
+  through them one at a time to decide whether to shrink each (a heavy
+  logo drawing could become WebP, as Pomme de Ritas' is). Sizes are on
+  disk, with the compressed size an SVG is sent at in parentheses:
+  - Logos: Rural Sips & Dips 1.8 MB (491 KB), Memaw's Shake Shack 1.1 MB
+    (392 KB), Hickory Ridge 654 KB (237 KB), Pete's Paradise 636 KB
+    (241 KB), Mike's Pomme BBQ 629 KB (245 KB), Hickamo Country Store Cafe
+    521 KB (184 KB), and The Harbor 334 KB (83 KB).
+  - Hero photos, the full-width copy: Home Town Diner 571 KB, The Rustic
+    Spoon 561 KB, The Preston Cafe 526 KB, Rural Sips & Dips 435 KB, Turn 1
+    Bar & Grill 414 KB, Hickory Ridge 405 KB, Pete's Paradise 355 KB,
+    Crappie Hole Bar & Grill 353 KB, Pomme de Ritas 322 KB, and the State
+    Park Marina 309 KB.
+- **A new About page, once the pages are done** (decided by the user
+  2026-12-03): the About page is redone, with the user deciding what it
+  holds.
+- **A business card, once the pages are done** (decided by the user
+  2026-12-03): a business card designed from the site's own look, for the
+  user to hand to owners and visitors.
 - **254 Cafe's page is confirmed**: the user checked every price and that
   its burgers are half-pound ones on 2026-11-29.
+- **A Chromium test to look into, once every page is done** (decided by
+  the user 2026-12-02): the interaction suite's smooth scrolling check of
+  the bar's "Visit" link on 254 Cafe's page fails in Chromium, on `main`
+  too, ending about 8px short of the section, while the link lands right
+  when the user tries it by hand.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,

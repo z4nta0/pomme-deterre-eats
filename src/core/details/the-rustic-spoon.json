@@ -1,0 +1,106 @@
+{
+	"aboArr": [
+		"The Rustic Spoon is a family restaurant on Highway 54 in Weaubleau, opened in 2023 and known for its smoked meats, cheeseburgers, and homemade desserts.",
+		"It opens at 7 am for breakfast, then serves burgers, sandwiches, smoked brisket and pork, country dinners, and pasta, with five-layer cakes, cobblers, cheesecakes, and sundaes to finish. Its daily specials go up on Facebook.",
+		"Orders can be called in ahead or placed online through its website, and it welcomes large parties and meetings."
+	],
+	"adrObj": {
+		"locStr": "Weaubleau",
+		"posStr": "65774",
+		"regStr": "MO",
+		"strStr": "11446 US 54"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/therusticspoonweaubleau/",
+	"froStr": "The Rustic Spoon's banner, its name on a wooden sign over a burger and biscuits",
+	"houArr": [
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Monday to Saturday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 9 pm"
+		},
+		{
+			"cloStr": "16:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 4 pm"
+		}
+	],
+	"houStr": "Hours from The Rustic Spoon's own website and menu, December 2026.",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at the menu, without its prices, which change.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Eggs with hash browns and toast, omelets, the Farm Hand Breakfast, biscuits and gravy, pancakes, French toast, and breakfast sandwiches and burritos.",
+							"namStr": "Breakfast"
+						},
+						{
+							"desStr": "Third-pound burgers up to the Big Boy on Texas toast, a patty melt, a Reuben, a Philly, and a breaded tenderloin, served with fries.",
+							"namStr": "Burgers and sandwiches"
+						},
+						{
+							"desStr": "Brisket, pulled pork, and pulled chicken, on a bun, as a dinner, or piled on a baked potato.",
+							"namStr": "Smoked meats"
+						},
+						{
+							"desStr": "Country fried steak, chicken fried chicken, hot roast beef, shrimp, whitefish, a hamburger steak, and a 12-ounce ribeye, each with two sides.",
+							"namStr": "Dinners"
+						},
+						{
+							"desStr": "Spaghetti and alfredos, loaded baked potatoes, quesadillas, and salads with a long list of dressings.",
+							"namStr": "Pasta, potatoes, and salads"
+						},
+						{
+							"desStr": "Onion petals, mozzarella sticks, fried okra, mushrooms, zucchini, and pickles, and loaded fries.",
+							"namStr": "Appetizers"
+						},
+						{
+							"desStr": "Five-layer cakes, homemade cobblers, cheesecakes, and sundaes, with sugar-free sundaes too.",
+							"namStr": "Desserts"
+						},
+						{
+							"desStr": "A kids' menu for breakfast and dinner, and coffee, cappuccino, teas, lemonades, and specialty drinks like a dirty Dr. Pepper.",
+							"namStr": "Kids' meals and drinks"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "The Rustic Spoon keeps its full menu, with prices, on its own website, along with online ordering, and posts its daily specials on Facebook. This is a short look at what it serves, read in December 2026.",
+	"menUrlStr": "https://www.therusticspoonweaubleau.com/the-rustic-spoon-restaurant-in-weaubleau-missouri-menu",
+	"seoStr": "The Rustic Spoon, a family restaurant in Weaubleau, MO, near Lake Pomme de Terre: its hours, directions, and what it serves.",
+	"tagStr": "A family restaurant on Highway 54 in Weaubleau, with breakfast, smoked meats, country dinners, and homemade desserts.",
+	"theObj": {
+		"--acc-hov-col": "#573a27",
+		"--acc-lig-col": "#f1e4cf",
+		"--acc-mai-col": "#694730",
+		"--acc-sec-col": "#f2b632",
+		"--acc-tin-col": "#f8f1e6",
+		"--acs-dar-col": "#875a14",
+		"--acs-lig-col": "#f4bc40",
+		"--acs-tin-col": "#fdf3da",
+		"--bac-inr-col": "#3e271a",
+		"--bac-inv-col": "#2b1a10",
+		"--tex-inm-col": "#ead9c4"
+	},
+	"titStr": "The Rustic Spoon in Weaubleau, MO, near Lake Pomme de Terre",
+	"webStr": "https://www.therusticspoonweaubleau.com/the-rustic-spoon-restaurant-in-weaubleau-missouri-menu"
+}

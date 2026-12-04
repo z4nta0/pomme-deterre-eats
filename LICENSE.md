@@ -3,9 +3,10 @@ Required Notice: Copyright 2026 Gary S. Walton (https://github.com/z4nta0)
 The code in this repository is licensed under the PolyForm Noncommercial
 License 1.0.0 below. Its written content, images, and the Lake Pomme de Terre
 Eats name and marks are not covered by that license, and remain copyright 2026
-Gary S. Walton, all rights reserved. The names, logos, menus, and photos of
-the eating places it lists belong to those businesses and are not covered by
-this license either.
+Gary S. Walton, all rights reserved. The names, logos, and menus of the eating
+places it lists belong to those businesses, and all rights to the images in
+each place's entry, such as its photos and logo, belong exclusively to that
+place. None of them are covered by this license.
 
 # PolyForm Noncommercial License 1.0.0
 

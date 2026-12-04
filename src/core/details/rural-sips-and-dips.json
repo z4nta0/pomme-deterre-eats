@@ -1,0 +1,388 @@
+{
+	"aboArr": [
+		"Rural Sips & Dips opened in 2025 beside Highway 65 in Preston, a drive-thru stop for hot and iced coffee, sodas, energy drinks, fresh-squeezed lemonade, and hand-dipped ice cream, with gifts inside.",
+		"Its specialty drinks start from a base such as lemonade, Sprite, an Alani energy drink, or a latte, add fruit and dessert flavors, and finish with a cold foam, and the list changes with every season. A whiteboard in the shop names a sip and a dip of the day beside its snacks, from muffins and breakfast sandwiches to biscuits and gravy."
+	],
+	"adrObj": {
+		"locStr": "Preston",
+		"posStr": "65732",
+		"regStr": "MO",
+		"strStr": "18314 US Hwy 65"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/people/Rural-Sips-Dips/61577094878722/",
+	"froStr": "Rural Sips & Dips' roadside sign on Highway 65, offering coffee, lemonade, and ice cream",
+	"houArr": [
+		{
+			"cloStr": "16:00",
+			"dayArr": [
+				"Monday"
+			],
+			"labStr": "Monday",
+			"opeStr": "06:30",
+			"timStr": "6:30 am to 4 pm"
+		},
+		{
+			"cloStr": "17:00",
+			"dayArr": [
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Tuesday to Thursday",
+			"opeStr": "06:30",
+			"timStr": "6:30 am to 5 pm"
+		},
+		{
+			"cloStr": "18:00",
+			"dayArr": [
+				"Friday"
+			],
+			"labStr": "Friday",
+			"opeStr": "06:30",
+			"timStr": "6:30 am to 6 pm"
+		},
+		{
+			"cloStr": "16:00",
+			"dayArr": [
+				"Saturday"
+			],
+			"labStr": "Saturday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 4 pm"
+		}
+	],
+	"houStr": "From Rural Sips & Dips' Facebook page, last updated around September 2026.",
+	"menArr": [
+		{
+			"namStr": "Everyday menu",
+			"notStr": "From the price list in the shop.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Small",
+									"priStr": "$5"
+								},
+								{
+									"namStr": "Medium",
+									"priStr": "$6"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$7"
+								}
+							],
+							"namStr": "Country Lane Latte"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Medium",
+									"priStr": "$5"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$6"
+								},
+								{
+									"namStr": "Extra large",
+									"priStr": "$7"
+								}
+							],
+							"namStr": "Back Porch Alani"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Medium",
+									"priStr": "$3.50"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$4"
+								},
+								{
+									"namStr": "Extra large",
+									"priStr": "$5"
+								}
+							],
+							"namStr": "Porch Pop"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Medium",
+									"priStr": "$4"
+								},
+								{
+									"namStr": "Large",
+									"priStr": "$5"
+								},
+								{
+									"namStr": "Extra large",
+									"priStr": "$6"
+								}
+							],
+							"namStr": "Harvest Chai Latte"
+						}
+					],
+					"namStr": "Drinks"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Cheesecake cups",
+							"priStr": "$5"
+						},
+						{
+							"namStr": "Yogurt parfait",
+							"priStr": "$4"
+						},
+						{
+							"namStr": "Ice cream sundae",
+							"priStr": "$5"
+						}
+					],
+					"namStr": "Treats"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Muffins"
+						},
+						{
+							"namStr": "Breakfast sandwich"
+						},
+						{
+							"namStr": "Yogurt"
+						},
+						{
+							"namStr": "Biscuits and gravy"
+						},
+						{
+							"namStr": "Cheesecakes"
+						},
+						{
+							"namStr": "Cookies"
+						},
+						{
+							"namStr": "Pumpkin pie slices"
+						},
+						{
+							"namStr": "Pumpkin roll cake"
+						}
+					],
+					"namStr": "Snacks",
+					"notStr": "From the shop's whiteboard in December 2026, without prices."
+				}
+			]
+		},
+		{
+			"namStr": "Seasonal drinks",
+			"notStr": "Each season brings a new list of specialty drinks. The menus don't give prices, so they're left off here.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Lemonade, blue raspberry, kiwi, and a gummy frog.",
+							"namStr": "Pond Water"
+						},
+						{
+							"desStr": "Lemonade, strawberry, dragon fruit, coconut, and vanilla cold foam.",
+							"namStr": "Gulfside Glow"
+						},
+						{
+							"desStr": "Lime Slush Alani, strawberry, coconut, and marshmallow cold foam.",
+							"namStr": "Limeberry Breeze"
+						},
+						{
+							"desStr": "Lemonade, strawberry, lavender, and strawberry cold foam.",
+							"namStr": "Porchside Bloom"
+						},
+						{
+							"desStr": "Sprite, blue raspberry, vanilla, and blue raspberry cold foam.",
+							"namStr": "Blue Ridge"
+						},
+						{
+							"desStr": "Orange Kiss Alani, blackberry, pineapple, and marshmallow cold foam.",
+							"namStr": "Sunset Kiss"
+						},
+						{
+							"desStr": "Coke, raspberry, and strawberry cold foam.",
+							"namStr": "Backyard Berry"
+						},
+						{
+							"desStr": "Dr Pepper, blackberry, and blackberry cold foam.",
+							"namStr": "Blackberry Hollow"
+						},
+						{
+							"desStr": "Sprite, pineapple, coconut, and marshmallow cold foam.",
+							"namStr": "Sun Porch"
+						}
+					],
+					"namStr": "Spring"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Lemonade, watermelon, lime, and watermelon cold foam.",
+							"namStr": "Watermelon Wagon"
+						},
+						{
+							"desStr": "Cherry Slush Alani, raspberry, pineapple, and marshmallow cold foam.",
+							"namStr": "Summer Skies"
+						},
+						{
+							"desStr": "Hawaiian Shaved Ice Alani, pineapple, coconut, and marshmallow cold foam.",
+							"namStr": "Driftwood Dream"
+						},
+						{
+							"desStr": "Lemonade, peach, and raspberry.",
+							"namStr": "Summer Harvest"
+						},
+						{
+							"desStr": "Sherbet Swirl Alani, pineapple, blue cotton candy, and marshmallow cold foam.",
+							"namStr": "Big Top Breeze"
+						},
+						{
+							"desStr": "Lemonade, desert pear, lime, coconut, and a splash of cream.",
+							"namStr": "Desert Tide"
+						},
+						{
+							"desStr": "Root beer, strawberry, and marshmallow cold foam.",
+							"namStr": "Strawberry Barrel"
+						},
+						{
+							"desStr": "Sprite, dragon fruit, pineapple, and marshmallow cold foam.",
+							"namStr": "Dragonfly Grove"
+						},
+						{
+							"desStr": "A blackberry mocha latte and blackberry cold foam.",
+							"namStr": "Bramble & Brew"
+						},
+						{
+							"desStr": "A caramel, vanilla, and toasted coconut latte and vanilla cold foam.",
+							"namStr": "Beach House"
+						},
+						{
+							"desStr": "A honey and vanilla latte and cinnamon bun cold foam.",
+							"namStr": "Golden Morning"
+						}
+					],
+					"namStr": "Summer"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Chai, caramel apple butter, and vanilla cold foam.",
+							"namStr": "Apple Butter Chai"
+						},
+						{
+							"desStr": "Pink Slush Alani, Granny Smith apple, blue raspberry, and marshmallow cold foam.",
+							"namStr": "Candy Apple"
+						},
+						{
+							"desStr": "Chai, maple, cinnamon bun, and vanilla cold foam.",
+							"namStr": "Honey Bun"
+						},
+						{
+							"desStr": "Witch's Brew Alani, caramel drizzle, white chocolate, and caramel cold foam.",
+							"namStr": "Caramel Cauldron"
+						},
+						{
+							"desStr": "Coke, cupcake, cinnamon bun, and marshmallow cold foam.",
+							"namStr": "Sticky Bun"
+						},
+						{
+							"desStr": "A pumpkin pie and vanilla latte and marshmallow cold foam.",
+							"namStr": "Harvest Pie"
+						},
+						{
+							"desStr": "A pumpkin spice and cookie butter latte and vanilla cold foam.",
+							"namStr": "Harvest Cookie"
+						},
+						{
+							"desStr": "Root beer, maple, and vanilla cold foam.",
+							"namStr": "Maple Cream"
+						},
+						{
+							"desStr": "Brown sugar, shaken espresso, and maple cold foam.",
+							"namStr": "Maple Shaker"
+						},
+						{
+							"desStr": "Sprite, Granny Smith apple, caramel drizzle, and caramel cold foam.",
+							"namStr": "Caramel Apple Fizz"
+						}
+					],
+					"namStr": "Fall"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A white chocolate and cinnamon bun latte and vanilla cold foam.",
+							"namStr": "Sugar & Spice"
+						},
+						{
+							"desStr": "Chai, salted caramel, toasted marshmallow, and marshmallow cold foam.",
+							"namStr": "Fireside Chai"
+						},
+						{
+							"desStr": "White chocolate, gingerbread, and gingerbread cold foam.",
+							"namStr": "Frosted Gingerbread"
+						},
+						{
+							"desStr": "Chai, vanilla, and gingerbread cold foam.",
+							"namStr": "Gingerbread Drift"
+						},
+						{
+							"desStr": "Dr Pepper, hot chocolate, and marshmallow cold foam.",
+							"namStr": "Cocoa Fizz"
+						},
+						{
+							"desStr": "Coconut, spiced brown sugar, and salted caramel cold foam.",
+							"namStr": "Spiced Coconut Cream"
+						},
+						{
+							"desStr": "Sprite, cranberry, vanilla, and vanilla cold foam.",
+							"namStr": "Winterberry"
+						},
+						{
+							"desStr": "Pink Slush Alani, pomegranate, vanilla, and vanilla cold foam.",
+							"namStr": "Velvet Crush"
+						},
+						{
+							"desStr": "Hot chocolate, green mint, and marshmallow cold foam.",
+							"namStr": "Snowcap"
+						},
+						{
+							"desStr": "Cotton Candy Alani, raspberry, vanilla, and marshmallow cold foam.",
+							"namStr": "Midway Magic"
+						}
+					],
+					"namStr": "Winter"
+				}
+			]
+		}
+	],
+	"menStr": "Prices from a price list in the shop and drinks from its seasonal menus, all posted on Rural Sips & Dips' Facebook page and read in December 2026.",
+	"seoStr": "Rural Sips & Dips in Preston, MO, near Lake Pomme de Terre: coffee, sodas, lemonade, ice cream, seasonal drinks, and hours.",
+	"tagStr": "A drive-thru stop on Highway 65 in Preston for coffee, sodas, lemonade, and ice cream, with drinks that change each season.",
+	"theObj": {
+		"--acc-hov-col": "#27272a",
+		"--acc-lig-col": "#dcdcde",
+		"--acc-mai-col": "#3a3a3c",
+		"--acc-sec-col": "#df242b",
+		"--acc-tin-col": "#f2f2f3",
+		"--acs-dar-col": "#c41f26",
+		"--acs-lig-col": "#ff8589",
+		"--acs-tin-col": "#fde9ea",
+		"--bac-inr-col": "#2e2e30",
+		"--bac-inv-col": "#1f1f20",
+		"--tex-inm-col": "#cfcfd2"
+	},
+	"titStr": "Rural Sips & Dips in Preston, MO | Hours & Menu",
+	"warStr": "Rural Sips & Dips changes its drinks and treats often, with a new list each season and a sip and a dip of the day, so check its Facebook page or call before you go to see what's on today."
+}

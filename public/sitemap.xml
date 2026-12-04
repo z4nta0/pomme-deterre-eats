@@ -26,6 +26,14 @@
 
 	</url>
 
+	<url><!-- What: Crappie Hole URL Element. Why: Each place's own page is worth indexing. How: This lists Crappie Hole Bar & Grill's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/crappie-hole-bar-and-grill</loc><!-- What: Crappie Hole Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Hermitage Coffee Shop URL Element. Why: Each place's own page is worth indexing. How: This lists Hermitage Coffee Shop's page by its canonical address. -->
 
 
@@ -54,6 +62,14 @@
 
 
 		<loc>https://pommedeterreeats.com/places/home-town-diner</loc><!-- What: Home Town Diner Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
+	<url><!-- What: Hot Jo's And Cold Mo's URL Element. Why: Each place's own page is worth indexing. How: This lists Hot Jo's & Cold Mo's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/hot-jos-and-cold-mos</loc><!-- What: Hot Jo's And Cold Mo's Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
 
 
 	</url>
@@ -106,6 +122,14 @@
 
 	</url>
 
+	<url><!-- What: Pollo Loco Mexican Restaurant URL Element. Why: Each place's own page is worth indexing. How: This lists Pollo Loco Mexican Restaurant's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/pollo-loco-mexican-restaurant</loc><!-- What: Pollo Loco Mexican Restaurant Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Pomme de Ritas URL Element. Why: Each place's own page is worth indexing. How: This lists Pomme de Ritas' page by its canonical address. -->
 
 
@@ -122,10 +146,42 @@
 
 	</url>
 
+	<url><!-- What: Rural Sips And Dips URL Element. Why: Each place's own page is worth indexing. How: This lists Rural Sips & Dips' page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/rural-sips-and-dips</loc><!-- What: Rural Sips And Dips Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
+	<url><!-- What: The Harbor URL Element. Why: Each place's own page is worth indexing. How: This lists The Harbor's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/the-harbor</loc><!-- What: The Harbor Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: The Preston Cafe URL Element. Why: Each place's own page is worth indexing. How: This lists The Preston Cafe's page by its canonical address. -->
 
 
 		<loc>https://pommedeterreeats.com/places/the-preston-cafe</loc><!-- What: The Preston Cafe Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
+	<url><!-- What: The Rustic Spoon URL Element. Why: Each place's own page is worth indexing. How: This lists The Rustic Spoon's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/the-rustic-spoon</loc><!-- What: The Rustic Spoon Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
+	<url><!-- What: Turn 1 Bar And Grill URL Element. Why: Each place's own page is worth indexing. How: This lists Turn 1 Bar & Grill's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/turn-1-bar-and-grill</loc><!-- What: Turn 1 Bar And Grill Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
 
 
 	</url>

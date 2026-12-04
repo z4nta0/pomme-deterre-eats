@@ -109,6 +109,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Crappie Hole Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '20774 CR 295, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : 'Crappie Hole Bar & Grill',
+		phoStr : '417-745-0220',
+		sluStr : 'crappie-hole-bar-and-grill',
+		tagArr : [ 'Bar & Grill' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/',
+
+		desStr : 'A brick bar and grill near Hermitage serving appetizers, half-pound burgers, hot beef sandwiches, and catfish and country fried steak dinners.'
+
+
+	},
+
 	{ // What: Hermitage Coffee Shop Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
@@ -172,6 +189,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		webStr : 'https://www.facebook.com/p/Home-Town-Diner-100036275084144/',
 
 		desStr : 'A friendly diner on Highway 54 serving homemade breakfast and lunch, with fried chicken on Sundays and homemade rolls and pies.'
+
+
+	},
+
+	{ // What: Hot Jos And Cold Mos Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '202 Spring Street, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : "Hot Jo's & Cold Mo's",
+		phoStr : '417-594-6485',
+		sluStr : 'hot-jos-and-cold-mos',
+		tagArr : [ 'Coffee', 'Breakfast', 'Home Cooking' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/profile.php?id=61595633173766',
+
+		desStr : 'A coffee shop on the Hermitage square with home-cooked breakfast and lunch, fresh pastries, and family dinners to pick up.'
 
 
 	},
@@ -280,6 +314,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Pollo Loco Mexican Restaurant Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '23776 County Road 277, Pittsburg, MO 65724',
+		cheStr : 'high',
+		namStr : 'Pollo Loco Mexican Restaurant',
+		phoStr : '417-991-6660',
+		sluStr : 'pollo-loco-mexican-restaurant',
+		tagArr : [ 'Mexican' ],
+		towStr : 'Pittsburg',
+		webStr : 'https://www.facebook.com/profile.php?id=61588626234065',
+
+		desStr : 'A Mexican restaurant on County Road 277 near Pittsburg, with fajitas, enchiladas, chicken specialties, lunch specials, and margaritas.'
+
+
+	},
+
 	{ // What: Pomme de Ritas Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
@@ -318,8 +369,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Rural Sips And Dips Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '18314 US-65, Preston, MO 65732',
-		cheStr : 'low',
+		addStr : '18314 US Hwy 65, Preston, MO 65732',
+		cheStr : 'high',
 		namStr : 'Rural Sips & Dips',
 		phoStr : '417-718-9337',
 		sluStr : 'rural-sips-and-dips',
@@ -327,38 +378,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		towStr : 'Preston',
 		webStr : 'https://www.facebook.com/people/Rural-Sips-Dips/61577094878722/',
 
-		desStr : 'A small shop on Highway 65 in Preston serving drinks and ice cream beside its gifts.'
-
-
-	},
-
-	{ // What: Sidetrack Lounge And Cafe Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Sidetrack Lounge & Cafe',
-		sluStr : 'sidetrack-lounge-and-cafe',
-		tagArr : [ 'Cafe' ],
-		towStr : 'Wheatland',
-
-		desStr : 'A lounge and cafe in the Wheatland area.'
-
-
-	},
-
-	{ // What: The Crappie Hole Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '20774 County Road 295, Hermitage, MO 65668',
-		cheStr : 'medium',
-		namStr : 'The Crappie Hole Bar & Grill',
-		phoStr : '417-745-0220',
-		sluStr : 'the-crappie-hole-bar-and-grill',
-		tagArr : [ 'Bar & Grill' ],
-		towStr : 'Hermitage',
-		webStr : 'https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/',
-
-		desStr : 'A casual bar and grill near the lake serving comfort food such as fried fish, steaks, and sandwiches, with a full bar.'
+		desStr : 'A drive-thru stop on Highway 65 in Preston for coffee, sodas, energy drinks, lemonade, and hand-dipped ice cream, with drinks that change each season.'
 
 
 	},
@@ -366,17 +386,17 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: The Harbor Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23140 Quarry Point Rd, Hermitage, MO 65668',
-		cheStr : 'medium',
+		addStr : '23140 Quarry Point Rd., Hermitage, MO 65668',
+		cheStr : 'high',
 		namStr : 'The Harbor',
-		phoStr : '417-745-6868',
+		phoStr : '417-745-6865',
 		seaBoo : true,
 		sluStr : 'the-harbor',
 		tagArr : [ 'Marina', 'Bar & Grill', 'Live Music' ],
 		towStr : 'Hermitage',
-		webStr : 'https://www.facebook.com/theharborafloatinggoodtime/',
+		webStr : 'https://www.theharboratpomme.com/eating',
 
-		desStr : 'A restaurant and lounge on the water at Harbor Campground and Marina, a lake hangout with bands and drinks.'
+		desStr : 'A restaurant and bar on a floating deck at a lakeside campground and marina, with smashed burgers, pizza, frozen drinks, and weekend music.'
 
 
 	},
@@ -401,61 +421,16 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: The Rustic Spoon Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '11446 US-54, Weaubleau, MO 65774',
-		cheStr : 'medium',
+		addStr : '11446 US 54, Weaubleau, MO 65774',
+		cheStr : 'high',
 		namStr : 'The Rustic Spoon',
 		phoStr : '417-428-3019',
 		sluStr : 'the-rustic-spoon',
 		tagArr : [ 'Breakfast', 'BBQ', 'Desserts' ],
 		towStr : 'Weaubleau',
-		webStr : 'http://www.therusticspoonweaubleau.com/',
+		webStr : 'https://www.therusticspoonweaubleau.com/the-rustic-spoon-restaurant-in-weaubleau-missouri-menu',
 
 		desStr : 'A family restaurant on Highway 54 serving breakfast, smoked brisket, pork, and chicken, and desserts such as sundaes and cheesecake.'
-
-
-	},
-
-	{ // What: Tipsy Mule FOB550 Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '19998 MO-254, Wheatland, MO 65779',
-		cheStr : 'maybe-closed',
-		namStr : 'Tipsy Mule FOB550',
-		sluStr : 'tipsy-mule-fob550',
-		tagArr : [ 'Bar & Grill', 'BBQ' ],
-		towStr : 'Wheatland',
-		webStr : 'https://www.facebook.com/profile.php?id=100093273338939',
-
-		desStr : 'A bar and barbecue spot on Highway 254.'
-
-
-	},
-
-	{ // What: Tonys BBQ Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		addStr : '17668 County Road 240, Weaubleau, MO',
-		cheStr : 'low',
-		namStr : "Tony's BBQ",
-		sluStr : 'tonys-bbq',
-		tagArr : [ 'BBQ' ],
-		towStr : 'Weaubleau',
-
-		desStr : 'A barbecue spot on a county road near Weaubleau.'
-
-
-	},
-
-	{ // What: Town Video And Pizza Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : 'Town Video & Pizza',
-		sluStr : 'town-video-and-pizza',
-		tagArr : [ 'Pizza' ],
-		towStr : 'Hermitage',
-
-		desStr : 'A pizza and video shop in Hermitage.'
 
 
 	},
@@ -463,8 +438,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Turn 1 Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '19502 MO-254, Wheatland, MO 65779',
-		cheStr : 'medium',
+		addStr : '19502 State Highway 254, Wheatland, MO 65779',
+		cheStr : 'high',
 		namStr : 'Turn 1 Bar & Grill',
 		phoStr : '417-282-1662',
 		sluStr : 'turn-1-bar-and-grill',
@@ -473,20 +448,6 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		webStr : 'https://www.facebook.com/people/Turn-1-Bar-Grill/61550854203518/',
 
 		desStr : 'A NASCAR-themed bar and grill near Lucas Oil Speedway with daily specials, pool, and darts.'
-
-
-	},
-
-	{ // What: Vickie And Tims Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
-
-
-		cheStr : 'maybe-closed',
-		namStr : "Vickie & Tim's",
-		sluStr : 'vickie-and-tims',
-		tagArr : [ 'Fast Food' ],
-		towStr : 'Hermitage',
-
-		desStr : 'A fast food spot in Hermitage.'
 
 
 	}

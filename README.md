@@ -33,4 +33,5 @@ on Ko-fi. It's never required, and always appreciated.
 Source available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md):
 free to use, copy, and change for any noncommercial purpose. The written
 content, images, and Lake Pomme de Terre Eats name and marks aren't covered,
-and remain all rights reserved.
+and remain all rights reserved. All rights to the images in each place's
+entry, such as its photos and logo, belong exclusively to that place.

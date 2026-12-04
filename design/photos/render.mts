@@ -198,6 +198,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Hot Jo's And Cold Mo's Front Row. Why: Hot Jo's & Cold Mo's hero fills its band with its banner, its name in glowing pink letters beside a ringed H on black. How: This crops the user's upscaled banner to a wide band at its full 2,330px width, held to its middle, where the name sits.
+
+
+		focNum : 0.5,
+		heiNum : 932,
+		outStr : 'hot-jos-and-cold-mos-front.webp',
+		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
+		widNum : 2330
+
+
+	},
+
+	{ // What: Hot Jo's And Cold Mo's Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 512,
+		outStr : 'hot-jos-and-cold-mos-front-small.webp',
+		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
+		widNum : 1280
+
+
+	},
+
 	{ // What: Marva-Lous Day Donuts Front Row. Why: Marva-Lous Day Donuts' hero fills its band with its Facebook banner, a donut beside its sunflower logo. How: This keeps the user's upscaled copy, mirrored and without its opening notice, whole at 2,048px wide.
 
 
@@ -342,6 +366,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Pollo Loco Mexican Restaurant Front Row. Why: Pollo Loco's hero fills its band with a basket of chips, salsa, and its menus on a table in its dining room. How: This crops the user's upscaled photo to a wide band at its full 2,542px width, held at the top, which leaves out the menu cover's small print, which the upscaling garbled.
+
+
+		focNum : 0,
+		heiNum : 1017,
+		outStr : 'pollo-loco-mexican-restaurant-front.webp',
+		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
+		widNum : 2542
+
+
+	},
+
+	{ // What: Pollo Loco Mexican Restaurant Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0,
+		heiNum : 512,
+		outStr : 'pollo-loco-mexican-restaurant-front-small.webp',
+		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
 	{ // What: Pomme de Ritas Front Row. Why: Pomme de Ritas' hero fills its band with its building, flags, and motorcycles out front. How: This keeps the user's edited, upscaled photo whole at 2,048px wide.
 
 
@@ -433,6 +481,126 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 714,
 		outStr : 'the-preston-cafe-front-small.webp',
 		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
+		widNum : 1280
+
+
+},
+
+	{ // What: Rural Sips And Dips Front Row. Why: Rural Sips & Dips' hero fills its band with its roadside sign beside Highway 65. How: This keeps the user's upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 869,
+		outStr : 'rural-sips-and-dips-front.webp',
+		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Rural Sips And Dips Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 543,
+		outStr : 'rural-sips-and-dips-front-small.webp',
+		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Crappie Hole Front Row. Why: Crappie Hole Bar & Grill's hero fills its band with its brick building and its sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
+
+
+		focNum : 0.5,
+		heiNum : 818,
+		outStr : 'crappie-hole-bar-and-grill-front.webp',
+		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Crappie Hole Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 511,
+		outStr : 'crappie-hole-bar-and-grill-front-small.webp',
+		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: The Harbor Front Row. Why: The Harbor's hero fills its band with its floating deck at sunset, seen down the dock. How: This crops the user's upscaled photo to a wide band at its full 2,390px width, held most of the way down, where the deck and dock sit under the sky.
+
+
+		focNum : 0.7,
+		heiNum : 956,
+		outStr : 'the-harbor-front.webp',
+		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
+		widNum : 2390
+
+
+	},
+
+	{ // What: The Harbor Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.7,
+		heiNum : 512,
+		outStr : 'the-harbor-front-small.webp',
+		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: The Rustic Spoon Front Row. Why: The Rustic Spoon's hero fills its band with its banner, its name on a wooden sign over a burger and biscuits. How: This crops the user's upscaled banner to a wide band at its full 2,752px width, held near the top, so the whole sign shows above the food.
+
+
+		focNum : 0.1,
+		heiNum : 1101,
+		outStr : 'the-rustic-spoon-front.webp',
+		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
+		widNum : 2752
+
+
+	},
+
+	{ // What: The Rustic Spoon Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.1,
+		heiNum : 512,
+		outStr : 'the-rustic-spoon-front-small.webp',
+		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Turn 1 Bar And Grill Front Row. Why: Turn 1 Bar & Grill's hero fills its band with its dining room, its tables under racing signs on tin walls. How: This crops the user's upscaled photo to a wide band at its full 2,390px width, held a little above the middle, where the signs hang.
+
+
+		focNum : 0.4,
+		heiNum : 956,
+		outStr : 'turn-1-bar-and-grill-front.webp',
+		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
+		widNum : 2390
+
+
+	},
+
+	{ // What: Turn 1 Bar And Grill Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.4,
+		heiNum : 512,
+		outStr : 'turn-1-bar-and-grill-front-small.webp',
+		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
 		widNum : 1280
 
 

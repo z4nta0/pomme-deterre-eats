@@ -1,0 +1,203 @@
+{
+	"aboArr": [
+		"Hot Jo's & Cold Mo's is a coffee shop and kitchen on Spring Street in Hermitage, on the square between Lightfoot Hardware and First Baptist Church. Two grandmothers opened it in 2026 to serve grandma's home cooking, made from scratch.",
+		"It serves breakfast, such as pancakes, French toast, and biscuits with sausage gravy, and homemade lunches like lasagna, hot roast beef, and stuffed peppers, with coffee, specialty coffee and teas, and lemonade. Its Facebook page shows pastries such as blueberry muffins and chocolate chip cookies.",
+		"Dinner is made to order for pickup: call at least an hour ahead, and a family of four eats for $35."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "202 Spring Street"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61595633173766",
+	"froStr": "Hot Jo's & Cold Mo's name in glowing pink letters beside a ringed H",
+	"houArr": [
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Wednesday",
+				"Thursday",
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Wednesday to Saturday",
+			"opeStr": "06:00",
+			"timStr": "6 am to 8 pm"
+		},
+		{
+			"cloStr": "14:30",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"timStr": "6 am to 10:45 am and noon to 2:30 pm"
+		}
+	],
+	"houStr": "From Hot Jo's & Cold Mo's Facebook page, December 2026. It's closed Monday and Tuesday.",
+	"menArr": [
+		{
+			"namStr": "Breakfast",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Ham or bacon with egg and cheese.",
+							"namStr": "Breakfast sandwich",
+							"priStr": "$3.00"
+						},
+						{
+							"desStr": "Blueberry or apple strudel.",
+							"namStr": "Muffins",
+							"priStr": "$2.50"
+						}
+					],
+					"namStr": "Sandwiches and muffins"
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Half order",
+							"priStr": "$3.50"
+						},
+						{
+							"namStr": "Full order",
+							"priStr": "$6.00"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "With eggs and bacon.",
+							"namStr": "Pancakes"
+						},
+						{
+							"desStr": "With bacon and egg.",
+							"namStr": "French toast"
+						},
+						{
+							"desStr": "With sausage gravy.",
+							"namStr": "Buttermilk biscuits"
+						}
+					],
+					"namStr": "Half or full orders",
+					"notStr": "Each comes as a half order or a full order."
+				}
+			]
+		},
+		{
+			"namStr": "Lunch",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "With garlic bread.",
+							"namStr": "Lasagna"
+						},
+						{
+							"desStr": "With chips.",
+							"namStr": "Hot ham and cheese sandwich"
+						},
+						{
+							"desStr": "With chips.",
+							"namStr": "Tenderloin sandwich"
+						},
+						{
+							"desStr": "With mashed potatoes and gravy.",
+							"namStr": "Open-faced hot roast beef"
+						},
+						{
+							"namStr": "Stuffed peppers"
+						},
+						{
+							"desStr": "It changes from day to day.",
+							"namStr": "Soup of the day"
+						}
+					],
+					"namStr": "Lunch plates",
+					"notStr": "Every lunch is $7.50."
+				}
+			]
+		},
+		{
+			"namStr": "Dinner",
+			"notStr": "Call at least an hour ahead and pick it up.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "With garlic bread.",
+							"namStr": "Lasagna"
+						},
+						{
+							"desStr": "With mashed potatoes, gravy, and vegetables.",
+							"namStr": "Tenderloin"
+						},
+						{
+							"desStr": "In bread bowls.",
+							"namStr": "Soup of the day"
+						},
+						{
+							"desStr": "With mashed potatoes, gravy, and a vegetable.",
+							"namStr": "Hot roast beef"
+						},
+						{
+							"desStr": "With a vegetable and garlic bread.",
+							"namStr": "Stuffed bell pepper"
+						}
+					],
+					"namStr": "Dinners to pick up",
+					"notStr": "Each dinner is $10, or $35 for a family of four."
+				}
+			]
+		},
+		{
+			"namStr": "Drinks",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Regular coffee",
+							"priStr": "$2.00"
+						},
+						{
+							"namStr": "Specialty coffee",
+							"priStr": "$6.00"
+						},
+						{
+							"namStr": "Specialty teas",
+							"priStr": "$2.50"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "A gallon",
+									"priStr": "$5.00"
+								}
+							],
+							"namStr": "Tea and lemonade",
+							"priStr": "$2.00"
+						}
+					],
+					"namStr": "Coffee, tea, and lemonade"
+				}
+			]
+		}
+	],
+	"seoStr": "Hot Jo's & Cold Mo's, a coffee shop in Hermitage, MO, near Lake Pomme de Terre, with home cooking: its menu, hours, and map.",
+	"tagStr": "A coffee shop on the Hermitage square with grandma's home cooking, made from scratch, for breakfast, lunch, and dinner.",
+	"theObj": {
+		"--acc-hov-col": "#5f2025",
+		"--acc-lig-col": "#f2dcdd",
+		"--acc-mai-col": "#7b2b31",
+		"--acc-sec-col": "#ee8750",
+		"--acc-tin-col": "#faf0f0",
+		"--acs-dar-col": "#a13c29",
+		"--acs-lig-col": "#f9c694",
+		"--acs-tin-col": "#fbe9e2",
+		"--bac-inr-col": "#4d1c20",
+		"--bac-inv-col": "#3a1417",
+		"--tex-inm-col": "#ecd5d6"
+	},
+	"titStr": "Hot Jo's & Cold Mo's in Hermitage, MO | Menu & Hours"
+}

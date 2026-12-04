@@ -1,0 +1,467 @@
+{
+	"aboArr": [
+		"Crappie Hole Bar & Grill is a brick bar and grill on County Road 295 near Hermitage, serving lunch and dinner Tuesday through Saturday, with takeout and curbside pickup.",
+		"Its menu runs from \"Crappetizers\" such as wings, steak bites, and fried pickles to half-pound burgers, hot beef, and sandwiches, and dinners such as a catfish basket and country fried steak with two sides and Texas toast. Its Facebook page posts specials for holidays, such as corned beef and cabbage on St. Patrick's Day."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "20774 CR 295"
+	},
+	"cheStr": "August 2023",
+	"facStr": "https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/",
+	"froStr": "Crappie Hole Bar & Grill's brick building, with its sign over the front porch and an OPEN sign",
+	"houArr": [
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Tuesday to Thursday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 8 pm"
+		},
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 9 pm"
+		}
+	],
+	"houStr": "From Crappie Hole Bar & Grill's Facebook page, matching the holiday hours it posted in 2026.",
+	"logStr": "Crappie Hole Bar & Grill's name over a crappie among cattails, made for this guide from its menu",
+	"menArr": [
+		{
+			"namStr": "Appetizers and salads",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Six wings: Trashed, garlic Parmesan, Buffalo, barbecue, or sweet and sour.",
+							"namStr": "Wings",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "Half a pound, with a Bloody Mary dipping sauce.",
+							"namStr": "Steak bites",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Grilled or Buffalo chicken with cheese and onions, with sour cream and salsa.",
+							"namStr": "Chicken quesadilla",
+							"priStr": "$6.99"
+						},
+						{
+							"desStr": "Grilled ham, bacon, cheddar, tomato, and ranch dressing.",
+							"namStr": "BLT quesadilla",
+							"priStr": "$6.99"
+						},
+						{
+							"desStr": "Three hand-breaded white meat tenders, fried golden brown.",
+							"namStr": "Chicken tenders",
+							"priStr": "$10.79"
+						},
+						{
+							"desStr": "Six, topped with bacon, cheddar, and onions, with sour cream and salsa.",
+							"namStr": "Potato skins",
+							"priStr": "$6.29"
+						},
+						{
+							"desStr": "Fries covered with cheddar, bacon, and sour cream.",
+							"namStr": "Loaded fries",
+							"priStr": "$5.99"
+						},
+						{
+							"desStr": "Six, with cheddar or cream cheese.",
+							"namStr": "Jalapeño poppers",
+							"priStr": "$5.99"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Add queso",
+									"priStr": "$2.79"
+								}
+							],
+							"namStr": "Chips and salsa",
+							"priStr": "$3.79"
+						},
+						{
+							"namStr": "Homemade-style chips",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Fried okra",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Mozzarella cheese sticks",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Tater tots",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Hand-breaded mushrooms",
+							"priStr": "$6.49"
+						},
+						{
+							"namStr": "Hand-breaded onion straws",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Sweet potato fries",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Fried green beans",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Breaded cauliflower",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Basket of fries",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Crispy fried pickle slices",
+							"priStr": "$5.99"
+						},
+						{
+							"desStr": "Five.",
+							"namStr": "Crab rangoons",
+							"priStr": "$5.99"
+						},
+						{
+							"namStr": "Crispy fried jalapeño slices",
+							"priStr": "$5.99"
+						}
+					],
+					"namStr": "Crappetizers"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Lettuce, cheese, and onions.",
+							"namStr": "Side salad",
+							"priStr": "$2.99"
+						},
+						{
+							"desStr": "Romaine blend with grated Parmesan and garlic croutons.",
+							"extArr": [
+								{
+									"namStr": "Add chicken",
+									"priStr": "$3.00"
+								}
+							],
+							"namStr": "Caesar salad",
+							"priStr": "$9.99"
+						},
+						{
+							"desStr": "Iceberg and romaine with tomatoes, onions, bacon bits, 2 oz of smoked turkey, 2 oz of ham, and Swiss and cheddar.",
+							"namStr": "Classic chef salad",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Fried or grilled chicken breast on iceberg and romaine, with cheddar, tomatoes, and onions.",
+							"namStr": "Classic chicken salad",
+							"priStr": "$11.99"
+						}
+					],
+					"namStr": "Salads"
+				}
+			]
+		},
+		{
+			"namStr": "Burgers and sandwiches",
+			"notStr": "Served with potato chips, and a choice of American, Swiss, pepper jack, cheddar, or mozzarella. Add fries, tater tots, or homestyle chips for $1.99.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A half-pound beef patty.",
+							"extArr": [
+								{
+									"namStr": "With cheese",
+									"priStr": "$9.99"
+								},
+								{
+									"namStr": "Double, add",
+									"priStr": "$4.79"
+								},
+								{
+									"namStr": "Bacon",
+									"priStr": "$1.49"
+								},
+								{
+									"namStr": "Mushrooms",
+									"priStr": "$0.99"
+								},
+								{
+									"namStr": "Onion straws",
+									"priStr": "$0.99"
+								},
+								{
+									"namStr": "Jalapeños",
+									"priStr": "$0.79"
+								},
+								{
+									"namStr": "Sautéed onions",
+									"priStr": "$0.79"
+								}
+							],
+							"namStr": "Hamburger",
+							"priStr": "$8.99"
+						},
+						{
+							"desStr": "Sautéed mushrooms with melted Swiss.",
+							"namStr": "Mushroom Swiss burger",
+							"priStr": "$10.79"
+						},
+						{
+							"desStr": "A beef patty with sautéed onions and Swiss on marble rye.",
+							"namStr": "Patty melt",
+							"priStr": "$11.49"
+						},
+						{
+							"desStr": "A half-pound burger on Texas toast, with American, Swiss, and bacon.",
+							"namStr": "Dam Burger",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Hamburger, tenderloin, catfish, or French dip, at least two of each.",
+							"extArr": [
+								{
+									"namStr": "Two (1/4 lb)",
+									"priStr": "$6.99"
+								},
+								{
+									"namStr": "Four (1/2 lb)",
+									"priStr": "$12.99"
+								}
+							],
+							"namStr": "Sliders"
+						}
+					],
+					"namStr": "Burgers"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A half-pound chicken breast, grilled or deep-fried, topped with bacon and Swiss.",
+							"namStr": "Chicken sandwich",
+							"priStr": "$12.49"
+						},
+						{
+							"desStr": "A half-pound tenderloin, fried golden brown.",
+							"namStr": "Hand-breaded pork tenderloin",
+							"priStr": "$12.79"
+						},
+						{
+							"desStr": "Sautéed green peppers, onions, and Swiss on a grilled hoagie bun.",
+							"namStr": "Philly steak or chicken Philly",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "A half pound of seasoned beef and Swiss on a hoagie bun, with au jus.",
+							"namStr": "French dip",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Three slices of white toast with bacon, ham, turkey, American, Swiss, lettuce, and tomato.",
+							"namStr": "Club sandwich",
+							"priStr": "$11.79"
+						},
+						{
+							"desStr": "Corned beef, sauerkraut, Swiss, and Thousand Island on marble rye.",
+							"namStr": "Reuben",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "Bacon, lettuce, and tomato.",
+							"namStr": "Triple-decker BLT",
+							"priStr": "$10.79"
+						},
+						{
+							"desStr": "With mashed potatoes.",
+							"namStr": "Open hot beef",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "With mashed potatoes.",
+							"namStr": "Half hot beef",
+							"priStr": "$8.99"
+						}
+					],
+					"namStr": "Sandwiches"
+				}
+			]
+		},
+		{
+			"namStr": "Dinners and sides",
+			"notStr": "Served with two sides and Texas toast. Swapping a regular side for a premium one is $1.00 more.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "With country gravy.",
+							"namStr": "Chicken fried chicken or country fried steak",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "With hush puppies, coleslaw, and fries.",
+							"namStr": "Catfish basket",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "With country gravy.",
+							"namStr": "Chicken tender dinner",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "Eight ounces, marinated in Italian dressing.",
+							"namStr": "Grilled chicken breast",
+							"priStr": "$13.99"
+						},
+						{
+							"desStr": "With country gravy.",
+							"namStr": "Hand-breaded tenderloin dinner",
+							"priStr": "$12.99"
+						},
+						{
+							"desStr": "Six pieces.",
+							"namStr": "Breaded butterfly shrimp",
+							"priStr": "$12.79"
+						},
+						{
+							"desStr": "With grilled onions and mushrooms, and brown gravy.",
+							"namStr": "Hamburger steak",
+							"priStr": "$11.99"
+						},
+						{
+							"desStr": "Half a pound.",
+							"namStr": "Popcorn shrimp",
+							"priStr": "$10.99"
+						},
+						{
+							"desStr": "Ask your server what's available.",
+							"namStr": "Steaks"
+						}
+					],
+					"namStr": "Dinners"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Homestyle chips",
+							"priStr": "$3.79"
+						},
+						{
+							"namStr": "Tater tots",
+							"priStr": "$3.79"
+						},
+						{
+							"namStr": "Fries",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Mac and cheese",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Mashed potatoes with gravy",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Coleslaw",
+							"priStr": "$1.79"
+						},
+						{
+							"namStr": "Cottage cheese",
+							"priStr": "$1.79"
+						},
+						{
+							"namStr": "Green beans",
+							"priStr": "$1.79"
+						},
+						{
+							"namStr": "Applesauce",
+							"priStr": "$1.59"
+						}
+					],
+					"namStr": "Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Caesar salad",
+							"priStr": "$3.89"
+						},
+						{
+							"namStr": "Side salad",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Steamed vegetables",
+							"priStr": "$2.89"
+						},
+						{
+							"namStr": "Baked potato",
+							"priStr": "$2.79"
+						}
+					],
+					"namStr": "Premium sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Grilled cheese",
+							"priStr": "$5.79"
+						},
+						{
+							"namStr": "Popcorn chicken",
+							"priStr": "$5.79"
+						},
+						{
+							"namStr": "Mac and cheese",
+							"priStr": "$5.79"
+						},
+						{
+							"namStr": "One slider",
+							"priStr": "$5.79"
+						}
+					],
+					"namStr": "Kids' menu",
+					"notStr": "For 12 and under, with a soft drink and a choice of fries, applesauce, Jell-O, or pudding."
+				}
+			]
+		}
+	],
+	"menStr": "Crappie Hole Bar & Grill doesn't post its menu online. This is from a visitor's photo of its menu in August 2023, so prices may have gone up since. Call to check before you go.",
+	"seoStr": "Crappie Hole Bar & Grill near Hermitage, MO, and Lake Pomme de Terre: its menu of burgers and catfish, hours, and directions.",
+	"tagStr": "A bar and grill near Hermitage with Crappetizers, half-pound burgers, hot beef sandwiches, and catfish dinners.",
+	"theObj": {
+		"--acc-hov-col": "#2c3526",
+		"--acc-lig-col": "#d7decf",
+		"--acc-mai-col": "#3b4733",
+		"--acc-sec-col": "#c62f2a",
+		"--acc-tin-col": "#eef1ea",
+		"--acs-dar-col": "#b72a26",
+		"--acs-lig-col": "#ff9a90",
+		"--acs-tin-col": "#fbe8e6",
+		"--bac-inr-col": "#34402c",
+		"--bac-inv-col": "#222a1d",
+		"--tex-inm-col": "#cdd5c4"
+	},
+	"titStr": "Crappie Hole Bar & Grill in Hermitage, MO | Hours & Menu"
+}

@@ -118,6 +118,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Crappie Hole Head Row. Why: Crappie Hole Bar & Grill's page is indexed on its own, as a bar and grill near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/crappie-hole-bar-and-grill`,
+		linStr : null,
+		patStr : '/places/crappie-hole-bar-and-grill',
+		titStr : 'Crappie Hole Bar & Grill in Hermitage, MO | Hours & Menu'
+
+
+	},
+
 	{ // What: Place Hermitage Coffee Shop Head Row. Why: Each place's own page is indexed on its own. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
@@ -158,6 +169,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		linStr : null,
 		patStr : '/places/home-town-diner',
 		titStr : 'Home Town Diner in Hermitage, MO | Hours & Menu'
+
+
+	},
+
+	{ // What: Place Hot Jos Head Row. Why: Hot Jo's & Cold Mo's page is indexed on its own, as a coffee shop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hot-jos-and-cold-mos`,
+		linStr : null,
+		patStr : '/places/hot-jos-and-cold-mos',
+		titStr : "Hot Jo's & Cold Mo's in Hermitage, MO | Menu & Hours"
 
 
 	},
@@ -228,6 +250,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Pollo Loco Head Row. Why: Pollo Loco Mexican Restaurant's page is indexed on its own, as a Mexican restaurant near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/pollo-loco-mexican-restaurant`,
+		linStr : null,
+		patStr : '/places/pollo-loco-mexican-restaurant',
+		titStr : 'Pollo Loco Mexican Restaurant in Pittsburg, MO | Menu'
+
+
+	},
+
 	{ // What: Place Pomme de Ritas Head Row. Why: Pomme de Ritas' page is indexed on its own, as a Tex-Mex and barbecue place near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
@@ -250,6 +283,28 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Rural Sips And Dips Head Row. Why: Rural Sips & Dips' page is indexed on its own, as a drink and ice cream stop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/rural-sips-and-dips`,
+		linStr : null,
+		patStr : '/places/rural-sips-and-dips',
+		titStr : 'Rural Sips & Dips in Preston, MO | Hours & Menu'
+
+
+	},
+
+	{ // What: Place The Harbor Head Row. Why: The Harbor's page is indexed on its own, as a restaurant and bar on the lake, while its own site keeps its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/the-harbor`,
+		linStr : null,
+		patStr : '/places/the-harbor',
+		titStr : 'The Harbor on Lake Pomme de Terre near Hermitage, MO'
+
+
+	},
+
 	{ // What: Place The Preston Cafe Head Row. Why: The Preston Cafe's page is indexed on its own, as a diner near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
@@ -257,6 +312,28 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		linStr : null,
 		patStr : '/places/the-preston-cafe',
 		titStr : 'The Preston Cafe in Preston, MO | Hours & Menu'
+
+
+	},
+
+	{ // What: Place The Rustic Spoon Head Row. Why: The Rustic Spoon's page is indexed on its own, as a family restaurant near the lake, while its own site keeps its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/the-rustic-spoon`,
+		linStr : null,
+		patStr : '/places/the-rustic-spoon',
+		titStr : 'The Rustic Spoon in Weaubleau, MO, near Lake Pomme de Terre'
+
+
+	},
+
+	{ // What: Place Turn 1 Head Row. Why: Turn 1 Bar & Grill's page is indexed on its own, as a bar and grill near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/turn-1-bar-and-grill`,
+		linStr : null,
+		patStr : '/places/turn-1-bar-and-grill',
+		titStr : 'Turn 1 Bar & Grill in Wheatland, MO | Hours & Menu'
 
 
 	},
@@ -294,12 +371,12 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
-	{ // What: Pageless Place Head Row. Why: A listed place with no page of its own shows the 404 page at its address, which stays out of search. How: This pairs such a place's address with the 404 page's title, no footer link, and no canonical address.
+	{ // What: Unknown Place Head Row. Why: A place address whose slug has no page shows the 404 page, which stays out of search. How: This pairs a made-up place address with the 404 page's title, no footer link, and no canonical address.
 
 
 		canStr : null,
 		linStr : null,
-		patStr : '/places/rural-sips-and-dips',
+		patStr : '/places/no-such-place',
 		titStr : 'Page Not Found | Lake Pomme de Terre Eats'
 
 
