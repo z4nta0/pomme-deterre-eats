@@ -461,6 +461,15 @@ lake finds the guide.
 - **Icons**: `npm run icons` renders the raster set from the mark, the plain
   disc (`public/favicon.svg`) at 16, 32, and 48px and the ringed mark
   (`design/icons/mark-ringed.svg`) at 180, 192, and 512px.
+- **Business card** (designed 2026-12-05): front and back SVGs in
+  `design/business-cards/`, kept out of git in `.git/info/exclude` since
+  the back carries the user's address and phone, for the user to upload to
+  Vistaprint. Every word is outlined from Plus Jakarta Sans, since custom
+  fonts don't survive the upload, and the back's QR code opens the site.
+  Each side is 3.75 by 2.25 inches, the card plus an eighth-inch bleed.
+  `make.mjs` beside them redraws both from `details.json`, using the
+  fontkit and qrcode packages installed in a scratch folder, never the
+  project, with the font's variable TTF from Google Fonts.
 - **For the user, off-site, after launch**: add the site to Google Search
   Console and Bing Webmaster Tools and submit the sitemap, and check the
   preview card through opengraph.xyz. A Google Business Profile belongs to
@@ -497,10 +506,8 @@ src/
 
 ## Next steps
 - **The road to launch** (planned by the user 2026-12-04), in this order:
-  1. **Finish `finishing-touches`**: a new About page, with the user
-     deciding what it holds, and a business card designed from the site's
-     own look, for the user to hand to owners and visitors. The user then
-     pushes and merges the branch.
+  1. **A new place**, found by the user 2026-12-05, on its own branch once
+     `finishing-touches` merges, built like the others.
   2. **Distance and sorting** (planned by the user 2026-12-05), on their
      own branch after `finishing-touches` merges:
      - **Coordinates**: each listing gains its map position, looked up once
