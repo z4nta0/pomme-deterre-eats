@@ -7,9 +7,9 @@
  * @summary
  * Styles for PlaPagCom: the white filter panel with its search box, two
  * selects drawn with the site's own arrow, and its clear button, the match
- * count, and the grid of place cards, or the white note shown when nothing
- * matches. They sit below the shared header band in the centered column, a
- * section's or a heading's tier apart.
+ * count beside the sort menu and its toggle, and the grid of place cards, or
+ * the white note shown when nothing matches. They sit below the shared
+ * header band in the centered column, a section's or a heading's tier apart.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -261,14 +261,140 @@
 
 /* #endregion filPanFor */
 
+
+
+/* #region resBarDiv */
+
+.resBarDiv { /* What: Results Bar Div. Why: The count and the sort controls share the line above the cards. How: This sets the count on the left and the controls on the right, centered on one line, a part's tier apart where they wrap. */
+
+
+	align-items           : center;
+	display               : grid;
+	gap                   : var( --tie-ver-004 ) var( --tie-hor-004 ); /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	grid-template-areas   : 'resCouPar sorConDiv';
+	grid-template-columns : 1fr auto;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Results Bar Div. Why: The count and the controls get cramped side by side on a phone. How: This applies 640px wide and below. */
+
+
+	.resBarDiv { /* What: Stacked Results Bar Div. Why: The controls read best below the count, across the column. How: This sets a single column, the count above the controls. */
+
+
+		grid-template-areas   : 'resCouPar' 'sorConDiv';
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
 .resCouPar { /* What: Results Count Paragraph. Why: The count is a quiet line above the cards. How: This sets it bold in the muted gray. */
 
 
 	color       : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
 	font-weight : 700;
+	grid-area   : resCouPar;
 
 
 }
+
+
+/* #region sorConDiv */
+
+.sorConDiv { /* What: Sort Controls Div. Why: The sort menu, its label, and the toggle read as one group. How: This sets them in a row a piece's tier apart, centered on one line. */
+
+
+	align-items           : center;
+	column-gap            : var( --tie-hor-005 ); /* Tier Horizontal 5, about 6px - 11px */
+	display               : grid;
+	grid-area             : sorConDiv;
+	grid-template-columns : auto auto auto;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Sort Controls Div. Why: The menu should stretch across a phone's column. How: This applies 640px wide and below. */
+
+
+	.sorConDiv { /* What: Stretched Sort Controls Div. Why: A wide menu is easier to tap. How: This lets the menu's column take the room the label and the toggle leave. */
+
+
+		grid-template-columns : auto 1fr auto;
+
+
+	}
+
+
+}
+
+/* What: Filter Label Label Pointer. Why: The sort menu's label looks like the filters' labels. How: Its rule sits in the filFieDiv region. */
+
+/* What: Filter Control Select Pointer. Why: The sort menu looks like the filters' menus, its arrow included. How: Its rules sit in the filFieDiv region. */
+
+.sorRevBut { /* What: Sort Reverse Button. Why: Reversing the order is a quiet toggle beside the menu. How: This sets it as an outlined navy button, as tall as the menu, easing its hover tint and lift, its press, its pressed fill, and its focus ring. */
+
+
+	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
+	border        : var( --bor-wid-bas ) solid var( --acc-mai-col ); /* Border Width Base ~= 1.160px, Accent Main Color = #12355b */
+	border-radius : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
+	color         : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
+	font-weight   : 700;
+	padding       : var( --spa-ver-m01 ) var( --spa-hor-p01 );       /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px */
+	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.sorRevBut:hover { /* What: Hovered Sort Reverse Button. Why: The toggle should respond to the pointer. How: This tints it the pale accent and lifts it 2px. */
+
+
+	background : var( --acc-tin-col );                            /* Accent Tint Color = #eaf0f6 */
+	transform  : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.sorRevBut[aria-pressed='true'] { /* What: Reversed Sort Reverse Button. Why: A reversed order should show at a glance. How: This fills the toggle navy with white text while the order runs backward. */
+
+
+	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color      : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+
+
+}
+.sorRevBut[aria-pressed='true']:hover { /* What: Hovered Reversed Sort Reverse Button. Why: The filled toggle should still respond to the pointer. How: This deepens its navy. */
+
+
+	background : var( --acc-hov-col ); /* Accent Hover Color = #0b2340 */
+
+
+}
+.sorRevBut:active { /* What: Pressed Sort Reverse Button. Why: A press should register before the order flips. How: This presses the toggle in slightly, which also undoes its hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, which also undoes its hover lift, a literal since no scale step lands within 10%. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Sort Reverse Button. Why: Someone who asked for less motion should see the toggle's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.sorRevBut { /* What: Motionless Sort Reverse Button. Why: The hover, press, pressed, and focus looks should simply switch, the lift and press still applying at once. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion sorConDiv */
+
+/* #endregion resBarDiv */
+
+
 
 .resGriDiv { /* What: Results Grid Div. Why: The matches read as a grid of cards that never leaves a short row hanging. How: This sets them two across on four tracks an item's tier apart, each card spanning two, and starts an odd last card on the second track, so it sits centered below the others at their width. */
 

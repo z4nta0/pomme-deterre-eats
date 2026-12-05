@@ -18,8 +18,10 @@ import { test   } from '@playwright/test'; // What: Test. Why: Each way of narro
  * engine the project runs. Each choice narrows the cards to the places that
  * match it, updates the count, and is kept in the address, and an address
  * that already carries choices opens the listing with them applied. The home
- * page's hero search opens the listing searched. "Clear" resets every choice
- * and stays disabled while there's nothing to clear, and a search nothing
+ * page's hero search opens the listing searched. The cards sort by name or
+ * by town, forward or reversed, kept in the address too. "Clear" resets the
+ * search and both filters, keeping the order, and stays disabled while
+ * there's nothing to clear, and a search nothing
  * matches swaps the cards for a note whose button brings every place back.
  * The checks read their search words, towns, and kinds from the page, so
  * they hold as the listings change.
@@ -47,6 +49,7 @@ const NAM_SEL_STR = '[class*="carNamHea"]'; // What: Name Selector String. Why: 
 
 // #region Helpers
 
+const colComFun = new Intl.Collator( 'en', { numeric : true, sensitivity : 'base' } ).compare; // What: Collator Compare Function. Why: The listing sorts its names and towns ignoring case and accents, with numbers by value, so the checks compare them the same way. How: This builds that English comparison.
 const norTexFun = ( rawTexStr : string ) : string => rawTexStr.normalize( 'NFD' ).replace( /\p{Diacritic}/gu, '' ).toLowerCase(); // What: Normalize Text Function. Why: The listing's search ignores case and accents, so a card is compared with a search word the same way. How: This splits accents from their letters, drops them, and lowercases the rest.
 
 // #endregion Helpers
@@ -235,6 +238,133 @@ test( '"Clear" resets the search and both filters, and stays disabled with nothi
 	await expect( carLocObj ).toHaveCount( allCouNum );                                                       // What: Cards Back Assertion. Why: Every card should be back. How: This counts the cards again.
 	await expect( seaInpObj ).toBeFocused();                                                                  // What: Search Focus Assertion. Why: The button disables itself as it clears, so focus has to move to a control that's still there. How: This checks the search field holds focus.
 	await expect( cleButObj ).toBeDisabled();                                                                 // What: Idle Again Assertion. Why: With everything cleared there's nothing left to clear. How: This checks the button is disabled again.
+
+
+} );
+
+
+
+test( "the cards start in name order, and sorting by town gathers each town's places, kept in the address", async ( { page : curPagObj } ) => { // What: Sort Test. Why: A visitor should find the places alphabetical, or each town's together, at an address they can share. How: This checks the names start sorted, chooses "Town" in "Sort by", and checks the address and that the towns run in order with each town's names sorted.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The sort lives on the Places page. How: This loads it.
+
+
+	const namLocObj = curPagObj.locator( NAM_SEL_STR ); // What: Name Locator Object. Why: The order is read from the cards' names. How: This finds every card's heading.
+
+
+	await expect( namLocObj.first() ).toBeVisible(); // What: Cards Shown Assertion. Why: The names are read only once the page has drawn them. How: This waits for the first card.
+
+
+	const namTexArr = ( await namLocObj.allTextContents() ).map( ( namTexStr ) => namTexStr.trim() ); // What: Name Text Array. Why: The starting order is checked against a sorted copy. How: This reads every card's name.
+
+
+	expect( namTexArr ).toEqual( [ ...namTexArr ].sort( colComFun ) ); // What: Name Order Assertion. Why: The listing's default order is by name. How: This checks the names already read as a sorted copy of themselves.
+
+	await curPagObj.getByLabel( 'Sort by' ).selectOption( { label : 'Town' } ); // What: Town Sort Call. Why: This is the action under test. How: This chooses "Town" in the "Sort by" menu.
+
+	await expect( curPagObj ).toHaveURL( ( curUrlObj ) => curUrlObj.searchParams.get( 'sort' ) === 'town' ); // What: Sorted Address Assertion. Why: The order should be kept in the address. How: This waits until the address carries town as its sort.
+
+
+	const ordProFun = async () : Promise< string[] > => { // What: Order Problems Function. Why: The cards reorder a moment after the address changes, so the check reads them until they settle. How: This reads each card's town and name and lists every neighboring pair out of town order, or out of name order within one town.
+
+
+		const rowParArr = await curPagObj.locator( CAR_SEL_STR ).evaluateAll( ( carEleArr, selStrArr ) => carEleArr.map( ( carEleObj ) => selStrArr.map( ( selStr ) => carEleObj.querySelector( selStr )?.textContent?.trim() ?? '' ) ), [ MET_SEL_STR, NAM_SEL_STR ] ); // What: Row Pair Array. Why: Each card's town and name are read together. How: This reads each card's meta line and name in one pass.
+
+
+
+		return rowParArr.slice( 1 ).flatMap( ( [ metTexStr, namTexStr ], rowIndNum ) => { // What: Problems Return. Why: An empty list means the order is right. How: This compares each card with the one before it.
+
+
+			const preTowStr = rowParArr[ rowIndNum ][ 0 ].split( ' · ' )[ 0 ];       // What: Previous Town String. Why: The town is the meta line's first part. How: This reads the card before's town.
+			const towComNum = colComFun( preTowStr, metTexStr.split( ' · ' )[ 0 ] ); // What: Town Compare Number. Why: The towns should run in order. How: This compares the two cards' towns.
+
+
+
+			return towComNum > 0 || ( towComNum === 0 && colComFun( rowParArr[ rowIndNum ][ 1 ], namTexStr ) > 0 ) ? [ `"${ namTexStr }" follows "${ rowParArr[ rowIndNum ][ 1 ] }" out of order` ] : []; // What: Problem Return. Why: A card in an earlier town, or before its neighbor's name within one town, is out of order. How: This returns a finding for it, or nothing.
+
+
+		} );
+
+
+	};
+
+
+
+	await expect.poll( ordProFun ).toEqual( [] ); // What: Town Order Assertion. Why: Each town's places should sit together, the towns in order and each town's places by name. How: This reads the cards until no neighboring pair is out of order.
+
+
+} );
+
+
+
+test( '"Reverse order" runs the order backward, kept in the address, and a second press restores it', async ( { page : curPagObj } ) => { // What: Reverse Test. Why: A visitor may want the list from Z to A, and pressing again should undo it. How: This reads the names, presses "Reverse order", checks the toggle, the address, and the names reversed, then presses it again and checks all three are back.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The toggle lives on the Places page. How: This loads it.
+
+
+	const namLocObj = curPagObj.locator( NAM_SEL_STR );                              // What: Name Locator Object. Why: The order is read from the cards' names. How: This finds every card's heading.
+	const revButObj = curPagObj.getByRole( 'button', { name : 'Reverse order' } );   // What: Reverse Button Object. Why: The toggle is pressed and its state read. How: This finds it by its words.
+
+
+	await expect( namLocObj.first() ).toBeVisible(); // What: Cards Shown Assertion. Why: The names are read only once the page has drawn them. How: This waits for the first card.
+
+
+	const namTexArr = ( await namLocObj.allTextContents() ).map( ( namTexStr ) => namTexStr.trim() ); // What: Name Text Array. Why: The reversed order is compared with the starting one. How: This reads every card's name.
+
+
+	await expect( revButObj ).toHaveAttribute( 'aria-pressed', 'false' ); // What: Forward Toggle Assertion. Why: The order starts forward. How: This checks the toggle starts unpressed.
+
+	await revButObj.click(); // What: Reverse Click Call. Why: This is the action under test. How: This presses "Reverse order".
+
+	await expect( curPagObj ).toHaveURL( ( curUrlObj ) => curUrlObj.searchParams.get( 'dir' ) === 'desc' ); // What: Reversed Address Assertion. Why: The reversed order should be kept in the address. How: This waits until the address carries desc as its dir.
+	await expect( revButObj ).toHaveAttribute( 'aria-pressed', 'true' );                                    // What: Reversed Toggle Assertion. Why: Screen reader users should hear the order is reversed. How: This checks the toggle reads as pressed.
+	await expect( namLocObj ).toHaveText( [ ...namTexArr ].reverse() );                                     // What: Reversed Names Assertion. Why: The cards should run backward. How: This checks the names read in the reverse of their starting order.
+
+	await revButObj.click(); // What: Forward Click Call. Why: A second press should undo the first. How: This presses "Reverse order" again.
+
+	await expect( curPagObj ).toHaveURL( '/places' );                     // What: Forward Address Assertion. Why: The default order shouldn't linger in the address. How: This waits until the address is the listing's plain path.
+	await expect( revButObj ).toHaveAttribute( 'aria-pressed', 'false' ); // What: Forward Again Assertion. Why: The toggle should read as unpressed again. How: This checks its state.
+	await expect( namLocObj ).toHaveText( namTexArr );                    // What: Forward Names Assertion. Why: The cards should be back in their starting order. How: This checks the names.
+
+
+} );
+
+
+
+test( 'an address with a sort and a reversed order opens the listing that way, and an unknown sort falls back to name', async ( { page : curPagObj } ) => { // What: Address Sort Test. Why: A shared or bookmarked address should open in its order, and a mistyped one shouldn't leave the menu blank. How: This loads the listing sorted by town and reversed, checks the menu, the toggle, and that the first card is in the last town, then loads an unknown sort and checks the menu shows "Name".
+
+
+	await curPagObj.goto( '/places?sort=town&dir=desc' ); // What: Sorted Address Navigation. Why: This is the navigation under test. How: This loads the listing with a town sort and a reversed order in its address.
+
+	await expect( curPagObj.getByLabel( 'Sort by' ) ).toHaveValue( 'town' );                                             // What: Town Chosen Assertion. Why: The menu should show the address's sort. How: This checks its value.
+	await expect( curPagObj.getByRole( 'button', { name : 'Reverse order' } ) ).toHaveAttribute( 'aria-pressed', 'true' ); // What: Reversed Toggle Assertion. Why: The toggle should show the address's order. How: This checks it reads as pressed.
+
+
+	const towTexArr = await curPagObj.getByLabel( 'Town', { exact : true } ).locator( 'option' ).allTextContents(); // What: Town Text Array. Why: The last town alphabetically should lead a reversed town sort. How: This reads the town filter's options, which list every town in order after "Every town".
+
+
+	await expect( curPagObj.locator( MET_SEL_STR ).first() ).toHaveText( new RegExp( `^\\s*${ towTexArr[ towTexArr.length - 1 ] } · ` ) ); // What: Last Town First Assertion. Why: A reversed town sort starts with the last town. How: This checks the first card's meta line opens with that town.
+
+	await curPagObj.goto( '/places?sort=price' ); // What: Unknown Sort Navigation. Why: A stale or mistyped sort shouldn't break the listing. How: This loads the listing with a sort it doesn't offer.
+
+	await expect( curPagObj.getByLabel( 'Sort by' ) ).toHaveValue( 'name' ); // What: Name Fallback Assertion. Why: The listing should fall back to its default order. How: This checks the menu shows "Name".
+
+
+} );
+
+
+
+test( '"Clear" keeps the chosen order while it resets the search and both filters', async ( { page : curPagObj } ) => { // What: Clear Keeps Order Test. Why: The order is how the visitor likes to read the list, not a choice that narrows it. How: This loads the listing searched and sorted by town, presses "Clear", and checks the address keeps only the sort.
+
+
+	await curPagObj.goto( '/places?q=a&sort=town' ); // What: Searched Sorted Navigation. Why: Clearing needs a search to reset and an order to keep. How: This loads the listing with both in its address.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Clear' } ).click(); // What: Clear Click Call. Why: This is the action under test. How: This presses "Clear".
+
+	await expect( curPagObj ).toHaveURL( '/places?sort=town' );                // What: Kept Order Address Assertion. Why: The search should go and the order stay. How: This waits until the address carries only the sort.
+	await expect( curPagObj.getByLabel( 'Sort by' ) ).toHaveValue( 'town' );   // What: Kept Order Menu Assertion. Why: The menu should still show the order. How: This checks its value.
 
 
 } );
