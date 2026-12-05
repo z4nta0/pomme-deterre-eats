@@ -26,6 +26,14 @@
 
 	</url>
 
+	<url><!-- What: Cashew Express URL Element. Why: Each place's own page is worth indexing. How: This lists Cashew Express's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/cashew-express</loc><!-- What: Cashew Express Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Crappie Hole URL Element. Why: Each place's own page is worth indexing. How: This lists Crappie Hole Bar & Grill's page by its canonical address. -->
 
 

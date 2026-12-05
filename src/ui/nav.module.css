@@ -629,6 +629,10 @@
 
 /* #endregion navLinAnc */
 
+
+
+/* #region navAddAnc */
+
 .navAddAnc { /* What: Navigation Add Anchor. Why: The owners' way in is the bar's one filled button, so it stands apart from the page links. How: This sets it as a navy button with white text and slightly rounded corners, a little apart from the last link, easing its hover fill and lift, its press, and its focus ring. */
 
 
@@ -659,7 +663,7 @@
 
 
 }
-.navAddAnc--place { /* What: Navigation Add Anchor Place. Why: On a place's own page the bar's button calls the place, so it wears the place's second accent like the page's main buttons. How: This fills it in the second accent's text shade. */
+.navAddAnc--place { /* What: Navigation Add Anchor Place. Why: On a place's own page the bar's button calls the place, or gives directions to one with no phone number, so it wears the place's second accent like the page's main buttons. How: This fills it in the second accent's text shade. */
 
 
 	background : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
@@ -700,6 +704,23 @@
 
 
 }
+
+.visHidSpa { /* What: Visually Hidden Span. Why: The directions button's new tab note is for screen reader users only. How: This shrinks the span to a clipped single pixel off to the side, out of view but still read aloud. */
+
+
+	clip-path   : inset( 50% );
+	height      : 1px;
+	overflow    : hidden;
+	position    : absolute;
+	white-space : nowrap;
+	width       : 1px;
+
+
+}
+
+/* #endregion navAddAnc */
+
+
 
 /* #region menConDiv */
 

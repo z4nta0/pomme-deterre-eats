@@ -1,0 +1,107 @@
+{
+	"aboArr": [
+		"Cashew Express is a food truck, a bright green trailer parked beside a metal building on US-54 in Hermitage, serving the Springfield-style cashew chicken southwest Missouri is known for: fried chicken in a brown sauce, topped with cashews. Its specials come with fried rice and an egg roll, beside sweet and sour chicken, General chicken, crab rangoon, and egg drop soup.",
+		"It’s open for lunch into the early evening on weekdays, except Tuesdays. There’s no phone number, so check its Facebook page, which posts the days it’s open, the days it closes, and its specials, or send it a message there."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "23503 US-54"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61579756747505",
+	"froStr": "Cashew Express’s green trailer, its name painted beside a cartoon rooster in a chef’s hat",
+	"houArr": [
+		{
+			"cloStr": "17:30",
+			"dayArr": [
+				"Monday"
+			],
+			"labStr": "Monday",
+			"opeStr": "11:30",
+			"timStr": "11:30 am to 5:30 pm"
+		},
+		{
+			"cloStr": "17:30",
+			"dayArr": [
+				"Wednesday",
+				"Thursday",
+				"Friday"
+			],
+			"labStr": "Wednesday to Friday",
+			"opeStr": "11:30",
+			"timStr": "11:30 am to 5:30 pm"
+		}
+	],
+	"houStr": "From Cashew Express’s Facebook page, December 2026. It has no phone number, so check its posts before heading out, since it sometimes closes for the day.",
+	"logStr": "A badge made for this guide, the truck’s name inside a ring of Chinese key pattern",
+	"menArr": [
+		{
+			"namStr": "Chinese takeout",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Cashew Chicken",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "Sweet & Sour Chicken",
+							"priStr": "$8.99"
+						},
+						{
+							"namStr": "General Chicken",
+							"priStr": "$8.99"
+						}
+					],
+					"namStr": "Specials",
+					"notStr": "Each comes with fried rice and an egg roll."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Chicken and shrimp.",
+							"namStr": "Combination Fried Rice",
+							"priStr": "$10.25"
+						},
+						{
+							"namStr": "Egg Drop Soup",
+							"priStr": "$4.50"
+						},
+						{
+							"namStr": "Egg Roll (1)",
+							"priStr": "$1.99"
+						},
+						{
+							"namStr": "Crab Rangoon (4)",
+							"priStr": "$4.99"
+						},
+						{
+							"namStr": "Wontons (4)",
+							"priStr": "$1.99"
+						}
+					],
+					"namStr": "More"
+				}
+			]
+		}
+	],
+	"menStr": "Cashew Express doesn’t post its menu online. This is from a photo of the menu sign at its truck, read in December 2026. Prices may have changed, so check its Facebook page before you go.",
+	"seoStr": "Cashew Express in Hermitage, MO: a food truck near Lake Pomme de Terre with Springfield-style cashew chicken. Menu and hours.",
+	"tagStr": "A food truck on US-54 in Hermitage serving Springfield-style cashew chicken, crab rangoon, and egg rolls on weekdays.",
+	"theObj": {
+		"--acc-hov-col": "#144f20",
+		"--acc-lig-col": "#cfe6d4",
+		"--acc-mai-col": "#1d6a2c",
+		"--acc-sec-col": "#e8642a",
+		"--acc-tin-col": "#ecf5ee",
+		"--acs-dar-col": "#b23c10",
+		"--acs-lig-col": "#f8cdba",
+		"--acs-tin-col": "#fdeee6",
+		"--bac-inr-col": "#25793a",
+		"--bac-inv-col": "#0c2a13",
+		"--tex-inm-col": "#d4e9d8"
+	},
+	"titStr": "Cashew Express in Hermitage, MO | Menu & Hours"
+}
