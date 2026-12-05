@@ -501,7 +501,28 @@ src/
      deciding what it holds, and a business card designed from the site's
      own look, for the user to hand to owners and visitors. The user then
      pushes and merges the branch.
-  2. **Go live, on a `go-live` branch** of steps for the user:
+  2. **Distance and sorting** (planned by the user 2026-12-05), on their
+     own branch after `finishing-touches` merges:
+     - **Coordinates**: each listing gains its map position, looked up once
+       from its address by a script and checked by the user against the
+       map.
+     - **Sorting** the listing by name or town, ascending by default with a
+       toggle for descending, kept in the address (`sort`, `dir`).
+     - **Distance from a starting point** the visitor picks: one of the
+       towns, using driving distances a script works out ahead of time from
+       each town to each place (the lake makes a straight line misleading),
+       or "My location", using the browser's position and a straight-line
+       distance labeled as one. The browser asks for the position only when
+       the visitor presses the button, and it never leaves their device or
+       goes into the address; a chosen town may. Each card then shows its
+       distance by the town pin, the filters gain a distance band
+       (`within`, its bands chosen once the spread is known), and sorting
+       gains distance.
+     - **Privacy**: a short privacy page (the location feature, the Google
+       map, the Contact form's handling by Netlify, and that nothing is
+       sold or stored), and `_headers`' Permissions-Policy allowing
+       geolocation for the site itself, with the security suite following.
+  3. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending
        visitors to the bare address, a certificate in place, and
@@ -514,7 +535,7 @@ src/
      - **Checked live**: a real submission of the Contact form arrives, a
        mistyped address shows the 404 page, and `robots.txt` and
        `sitemap.xml` load.
-  3. **Search and checks, once live**:
+  4. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
      - The security headers checked live (securityheaders.com and
