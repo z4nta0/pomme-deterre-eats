@@ -228,11 +228,13 @@ looks up. A slug with no detail shows the 404 page.
 Decided by the user 2026-11-25: the first listings come from research of
 public sources (each place's own site or page, official listings), drafted
 by Claude. Nothing is invented: a detail no source confirms is left out.
-- **All in for now**: every place the research found, those that may have
-  closed included, is in `src/core/places.ts`, each with a `cheStr` check
-  level (`high`, `medium`, `low`, or `maybe-closed`). The user will verify
-  and curate them, and search for places the research missed, well before
-  launch. The home page's picks draw only from `high` and `medium`, and
+- **Curated** (closed out by the user 2026-12-04): every place the research
+  found went into `src/core/places.ts` with a `cheStr` check level (`high`,
+  `medium`, `low`, or `maybe-closed`), and the user then verified the list,
+  removed the closed and unverified places, and searched for any the
+  research missed. Every listing is now `high`, each with a page of its
+  own, and a new place starts at the level its sources support. The home
+  page's picks draw only from `high` and `medium`, and
   never from a seasonal place (`seaBoo`), decided by the user 2026-12-04.
 - **Removed for now** (decided by the user 2026-11-30): Latte-Da Coffee Co
   is still open in Hermitage, but it serves only coffee and posts no real
@@ -487,7 +489,6 @@ src/
 ```
 
 ## Next steps
-- **The user's curation of the listings**, before launch.
 - **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
