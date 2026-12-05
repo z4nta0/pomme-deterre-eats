@@ -226,6 +226,23 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Latte Da Coffee Co Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : 'Wheatland, MO 65779',
+		cheStr : 'high',
+		namStr : 'Latte-Da Coffee Co.',
+		phoStr : '417-912-5717',
+		sluStr : 'latte-da-coffee-co',
+		tagArr : [ 'Coffee', 'Energy Drinks' ],
+		towStr : 'Wheatland',
+		webStr : 'https://www.facebook.com/profile.php?id=61558483534459',
+
+		desStr : 'A coffee trailer in Wheatland with seasonal lattes and energy drinks, plus a second truck that travels. Drinks only, no food.'
+
+
+	},
+
 	{ // What: Marva Lous Day Donuts Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

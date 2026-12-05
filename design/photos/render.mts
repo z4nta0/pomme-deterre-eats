@@ -284,6 +284,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Latte-Da Coffee Co Front Row. Why: Latte-Da Coffee Co.'s hero fills its band with its mint green trailer. How: This crops the user's upscaled photo to a wide band at its full 2,400px width, held below the middle, where the trailer's sides and wheels sit.
+
+
+		focNum : 0.6,
+		heiNum : 960,
+		outStr : 'assets/places/latte-da-coffee-co-front.webp',
+		souStr : 'latte-da-coffee-co/Latte-Da Coffee Co. Banner Upscaled.jpg',
+		widNum : 2400
+
+
+	},
+
+	{ // What: Latte-Da Coffee Co Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.6,
+		heiNum : 512,
+		outStr : 'assets/places/latte-da-coffee-co-front-small.webp',
+		souStr : 'latte-da-coffee-co/Latte-Da Coffee Co. Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
 	{ // What: Marva-Lous Day Donuts Front Row. Why: Marva-Lous Day Donuts' hero fills its band with its Facebook banner, a donut beside its sunflower logo. How: This keeps the user's upscaled copy, mirrored and without its opening notice, whole at 2,048px wide.
 
 

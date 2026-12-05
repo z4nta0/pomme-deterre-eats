@@ -195,6 +195,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Latte-Da Head Row. Why: Latte-Da Coffee Co.'s page is indexed on its own, as a coffee trailer near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/latte-da-coffee-co`,
+		linStr : null,
+		patStr : '/places/latte-da-coffee-co',
+		titStr : 'Latte-Da Coffee Co. in Wheatland, MO | Coffee & Drinks'
+
+
+	},
+
 	{ // What: Place Marva-Lous Head Row. Why: Each place's page is indexed with its own title. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
