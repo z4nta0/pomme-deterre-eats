@@ -107,7 +107,7 @@ const FAC_REC_ARR = [ // What: Fact Record Array. Why: The sidebar sums the guid
 function AboPagCom () : React.JSX.Element {
 
 
-	usePagDesFun( 'What Lake Pomme de Terre Eats is, where its listings come from, and how owners can add or update their place in the guide.' ); // What: Page Description Call. Why: Search listings should describe this page, not repeat the home page. How: This swaps the one description tag's text for the page's own while it shows.
+	usePagDesFun( 'Who builds Lake Pomme de Terre Eats and why, where its listings come from, and how owners can add or update their place.' ); // What: Page Description Call. Why: Search listings should describe this page, not repeat the home page. How: This swaps the one description tag's text for the page's own while it shows.
 
 
 
