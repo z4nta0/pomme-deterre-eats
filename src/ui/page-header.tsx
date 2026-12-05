@@ -5,6 +5,9 @@
 
 import cssModObj from './page-header.module.css'; // What: CSS Module Object. Why: The header is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
+
+import { LakMapCom } from './lake-map.tsx'; // What: Lake Map Component. Why: The band sits on the map of the lake. How: This draws it behind the band's words.
+
 // #endregion Imports
 
 
@@ -15,25 +18,16 @@ import cssModObj from './page-header.module.css'; // What: CSS Module Object. Wh
  * @summary
  * The header band that opens an inner page: a navy band across the page
  * holding the page's eyebrow, its one heading, its lead, and an optional
- * note, over faint contour lines with a pin, ending in a wave where it meets
- * the page. The drawings are decoration, hidden from screen readers.
+ * note, over a faint map of the lake, ending in a wave where it meets the
+ * page. The drawings are decoration, hidden from screen readers.
  *
  * Sections:
- *  - Constants
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
-
-
-
-// #region Constants
-
-const RIN_RAD_ARR = [ 46, 104, 172, 250, 340, 444, 564 ]; // What: Ring Radius Array. Why: The contour lines ring one rise of ground, spreading wider as they go out. How: Each number is a ring's shorter radius in the map's drawing units, smallest first.
-
-// #endregion Constants
 
 
 
@@ -56,10 +50,9 @@ type PhcProTyp = { // What: Page-Header-Component Props Type. Why: Each page han
  * PagHeaCom = Page Header Component
  *
  * @summary
- * Renders the band as a header element holding the page's h1. The contour
- * lines sit toward the band's right and fade out toward its words, the pin
- * shows above 640px wide, and the note's paragraph renders only when the
- * page hands the band children.
+ * Renders the band as a header element holding the page's h1. The map sits
+ * toward the band's right and fades out toward its words, and the note's
+ * paragraph renders only when the page hands the band children.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -86,65 +79,10 @@ function PagHeaCom ( { children, eyeTexStr, leaTexStr, titTexStr } : PhcProTyp )
 	return (
 
 
-		<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: An inner page opens with a band that names it. How: This sets the page's words over the map drawing on navy, ending in the wave. */ }
+		<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: An inner page opens with a band that names it. How: This sets the page's words over the lake's map on navy, ending in the wave. */ }
 
 
-			<svg
-				className={ cssModObj.heaMapSvg }
-
-				preserveAspectRatio='xMaxYMid slice'
-				viewBox='0 0 1440 260'
-
-				aria-hidden='true'
-			>{ /* What: Header Map SVG Element. Why: The band sits on a corner of the home page's map. How: This covers the band with the drawing, sliced to fill it from its right edge, hidden from screen readers as decoration. */ }
-
-
-				<g className={ cssModObj.mapConGro }>{ /* What: Map Contours Group Element. Why: Contour lines read as a map at a glance. How: This strokes every ring in the group in the raised navy, with no fill. */ }
-
-
-					{ RIN_RAD_ARR.map( ( rinRadNum ) => ( // What: Ring Map. Why: Each contour line gets a ring. How: This renders one ring per radius in RIN_RAD_ARR.
-
-
-						<ellipse
-							key={ rinRadNum }
-
-							cx='1150'
-							cy='150'
-							rx={ rinRadNum * 1.55 } // What: Ring Width. Why: The rise of ground is longer than it is tall. How: This stretches each ring to a little over one and a half times its shorter radius.
-							ry={ rinRadNum }
-							transform='rotate( -9 1150 150 )'
-						/> // What: Map Contour Ellipse Element. Why: The contours ring a rise of ground. How: This draws the ring around the map's one center, tipped a little.
-
-
-					))}
-
-
-				</g>
-
-
-
-				<g className={ cssModObj.mapPinGro }>{ /* What: Map Pin Group Element. Why: One pin marks the middle of the rise, the band's small focal point. How: This groups the pin's body and its dot, shown above 640px wide. */ }
-
-
-					<path
-						className={ cssModObj.pinBodPat }
-
-						d='M1150 150c0 0-13-14-13-23a13 13 0 0 1 26 0c0 9-13 23-13 23z'
-					/>{ /* What: Pin Body Path Element. Why: The marker is the site's teardrop pin. How: This fills it in the pale lake blue, its tip on the rings' center. */ }
-
-					<circle
-						className={ cssModObj.pinDotCir }
-
-						cx='1150'
-						cy='127'
-						r='5'
-					/>{ /* What: Pin Dot Circle Element. Why: The pin's head carries a coral dot. How: This draws the dot at the head's center. */ }
-
-
-				</g>
-
-
-			</svg>
+			<LakMapCom className={ cssModObj.heaMapSvg } />{ /* What: Lake Map Component. Why: The band sits on the map of the lake. How: This draws the lake, its contour lines, the dotted trail, and its pins toward the band's right, fading out toward its words. */ }
 
 
 

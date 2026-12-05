@@ -6,8 +6,8 @@
  *
  * @summary
  * Styles for PagHeaCom: the navy band across the page, its words in the
- * centered column in the inverse text colors, the contour lines and pin
- * behind them, fading out toward the words, and the two-layer wave along its
+ * centered column in the inverse text colors, the lake's map behind them,
+ * fading out toward the words, and the two-layer wave along its
  * bottom edge, every color read from the color tokens.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -18,82 +18,32 @@
 
 /* #region pagHeaHed */
 
-.pagHeaHed { /* What: Page Header Header. Why: An inner page opens on a navy band that stands off the page. How: This fills the band with the navy, pads it by a section's tier above and by that plus the wave's height below, positions its drawings, starts a stacking context for them, and hands its links the light focus ring, which holds up on the navy. */
+.pagHeaHed { /* What: Page Header Header. Why: An inner page opens on a navy band that stands off the page. How: This fills the band with the navy, clips it at its sides, pads it by a section's tier above and by that plus the wave's height below, positions its drawings, starts a stacking context for them, and hands its links the light focus ring, which holds up on the navy. */
 
 
 	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Band Focus Ring Color. Why: The navy focus ring would sink into the band. How: This hands every link inside the pale lake blue instead. */
 
 	background : var( --acc-mai-col );                                                                             /* Accent Main Color = #12355b */
 	isolation  : isolate;                                                                                          /* What: Band Stacking Context. Why: The drawings and the words layer against each other only inside the band. How: This makes the band its own stacking context. */
+	overflow-x : clip;                                                                                             /* What: Band Side Clip. Why: The map's far contour lines run past its box, which would scroll the page sideways. How: This clips the band at its sides only, leaving the wave free to reach a hairline below it. */
 	padding    : var( --tie-ver-002 ) 0 calc( var( --tie-ver-002 ) + var( --ver-rhy-p04 ) * 1rem );                /* Tier Vertical 2 ~= 59.447px, Vertical Rhythm Base Plus 4 ~= 44.876px */
 	position   : relative;
 
 
 }
 
-
-/* #region heaMapSvg */
-
-.heaMapSvg { /* What: Header Map SVG. Why: The map is a backdrop that mustn't run behind the band's words. How: This covers the band, lets the pointer pass through, and fades the drawing out from the band's middle toward its left, where the words sit. */
+.heaMapSvg { /* What: Header Map SVG. Why: The map is a backdrop that mustn't run behind the band's words. How: This covers the band from its right edge, at least Vertical Rhythm Base Plus 14 wide so a narrow band doesn't shrink the lake, its left side running past a narrower band's edge, and fades the map out from its middle toward its left, where the words sit. */
 
 
 	-webkit-mask-image : linear-gradient( to right, transparent 30%, black 62% ); /* What: Map Fade. Why: Contour lines behind the words would tangle with them. How: This hides the drawing over the band's left third and brings it in by about three fifths across, the black only marking what shows, since a mask reads only transparency. */
 	height             : 100%;
-	inset              : 0;
+	inset              : 0 0 0 auto;
 	mask-image         : linear-gradient( to right, transparent 30%, black 62% ); /* What: Map Fade. Why: Contour lines behind the words would tangle with them. How: This hides the drawing over the band's left third and brings it in by about three fifths across, the black only marking what shows, since a mask reads only transparency. */
-	pointer-events     : none;
 	position           : absolute;
-	width              : 100%;
+	width              : max( 100%, var( --ver-rhy-p14 ) * 1rem );                 /* Vertical Rhythm Base Plus 14 ~= 746.866px */ /* What: Map Minimum Width. Why: The map fits its box's width as well as its height, so below about 750px the lake would shrink with the screen. How: This keeps the box at least that wide, which the band clips at its left. */
 
 
 }
-
-.mapConGro { /* What: Map Contours Group. Why: The contour lines should sit quietly on the navy. How: This strokes them thin in the raised navy, with no fill. */
-
-
-	fill         : none;
-	stroke       : var( --bac-inr-col ); /* Background Inverse Raised Color = #1c4a78 */
-	stroke-width : 1.5;                  /* What: Contour Stroke Width. Why: The line's width is in the SVG's own drawing space, which scales with the map. How: This sets it in drawing units, a thin line at any size. */
-
-
-}
-
-
-/* #region mapPinGro */
-
-@media ( max-width : 640px ) { /* What: Phone Map Pin Group. Why: On a phone the band's words cross the map's center, where the pin stands. How: This applies at 640px wide and below. */
-
-
-	.mapPinGro { /* What: Hidden Map Pin Group. Why: A pin behind the words would tangle with them. How: This leaves the pin out. */
-
-
-		display : none;
-
-
-	}
-
-
-}
-
-.pinBodPat { /* What: Pin Body Path. Why: The pin should stand out softly on the navy. How: This fills it with the light accent. */
-
-
-	fill : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
-
-
-}
-
-.pinDotCir { /* What: Pin Dot Circle. Why: The pin's dot is the brand's coral. How: This fills it with the secondary accent. */
-
-
-	fill : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
-
-
-}
-
-/* #endregion mapPinGro */
-
-/* #endregion heaMapSvg */
 
 
 

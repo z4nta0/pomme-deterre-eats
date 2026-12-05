@@ -3,24 +3,24 @@
 
 // #region Imports
 
-import cssModObj from './hero-map.module.css'; // What: CSS Module Object. Why: The map is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
+import cssModObj from './lake-map.module.css'; // What: CSS Module Object. Why: The map is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 // #endregion Imports
 
 
 
 /**
- * hero-map.tsx = Hero Map
+ * lake-map.tsx = Lake Map
  *
  * @summary
- * The home page hero's backdrop: a map of Lake Pomme de Terre, drawn as one
- * inline SVG covering the hero, with the lake's shape, traced by the site's
- * builder, in pale blue, contour lines ringing its shore, and a dotted coral
- * trail following the highway that crosses its east arm, past three navy
- * pins, which drop into place one after another as the page opens. The
- * trail and the pins show above 960px wide. It's decoration behind the
- * hero's words, so it's hidden from screen readers and takes no pointer
- * events.
+ * A map of Lake Pomme de Terre, drawn as one inline SVG for a navy band to
+ * set behind its words: the lake's shape, traced by the site's builder, as a
+ * faint pale blue, contour lines ringing its shore, and a dotted coral trail
+ * following the highway that crosses its east arm, past three pale blue
+ * pins, which drop into place one after another as the page opens, the
+ * trail and pins left out at 960px wide and below, where a band's words
+ * reach them. It's decoration, so it's hidden from screen readers and takes
+ * no pointer events, and the band that draws it places and sizes it.
  *
  * Sections:
  *  - Constants
@@ -52,7 +52,7 @@ const TRA_DAT_STR = 'M1261.7 -10.7C1266.5 21.3 1259.7 58.2 1232.3 78.5C1215.4 95
  * The contour lines around the lake, nearest first. Each is the shore's own
  * outline pushed outward by a set distance and smoothed, worked out ahead of
  * time from the tracing. One sits close to the shore and the rest spread
- * wider and wider, smoothing into broad curves that reach across the hero.
+ * wider and wider, smoothing into broad curves that reach across the band.
  * Each row is one line:
  *
  *  - `datStr` (string): the line's path data, in the map's drawing space.
@@ -96,7 +96,7 @@ const CON_REC_ARR = [ // What: Contour Record Array. Why: Contour lines read as 
 
 	},
 
-	{ // What: Fourth Contour Row. Why: The far lines sweep across the hero, behind its words. How: This is the shore's outline pushed 190 units out.
+	{ // What: Fourth Contour Row. Why: The far lines sweep across the band, behind its words. How: This is the shore's outline pushed 190 units out.
 
 
 		ideStr : 'fourth',
@@ -106,7 +106,7 @@ const CON_REC_ARR = [ // What: Contour Record Array. Why: Contour lines read as 
 
 	},
 
-	{ // What: Fifth Contour Row. Why: The far lines sweep across the hero, behind its words. How: This is the shore's outline pushed 290 units out.
+	{ // What: Fifth Contour Row. Why: The far lines sweep across the band, behind its words. How: This is the shore's outline pushed 290 units out.
 
 
 		ideStr : 'fifth',
@@ -116,7 +116,7 @@ const CON_REC_ARR = [ // What: Contour Record Array. Why: Contour lines read as 
 
 	},
 
-	{ // What: Sixth Contour Row. Why: The far lines sweep across the hero, behind its words. How: This is the shore's outline pushed 420 units out.
+	{ // What: Sixth Contour Row. Why: The far lines sweep across the band, behind its words. How: This is the shore's outline pushed 420 units out.
 
 
 		ideStr : 'sixth',
@@ -126,7 +126,7 @@ const CON_REC_ARR = [ // What: Contour Record Array. Why: Contour lines read as 
 
 	},
 
-	{ // What: Seventh Contour Row. Why: The far lines sweep across the hero, behind its words. How: This is the shore's outline pushed 580 units out.
+	{ // What: Seventh Contour Row. Why: The far lines sweep across the band, behind its words. How: This is the shore's outline pushed 580 units out.
 
 
 		ideStr : 'seventh',
@@ -136,7 +136,7 @@ const CON_REC_ARR = [ // What: Contour Record Array. Why: Contour lines read as 
 
 	},
 
-	{ // What: Eighth Contour Row. Why: The last line reaches the hero's left edge on a wide screen. How: This is the shore's outline pushed 760 units out.
+	{ // What: Eighth Contour Row. Why: The last line reaches farthest across the band. How: This is the shore's outline pushed 760 units out.
 
 
 		ideStr : 'eighth',
@@ -169,48 +169,51 @@ const PIN_REC_ARR = [ // What: Pin Record Array. Why: The pins sit along the tra
 
 // #region Components
 
-// #region HerMapCom
+type LmcProTyp = { className : string }; // What: Lake-Map-Component Props Type. Why: The band that draws the map decides where it sits and how large it is. How: This types the class the band hands in.
+
+// #region LakMapCom
 
 /**
- * HerMapCom = Hero Map Component
+ * LakMapCom = Lake Map Component
  *
  * @summary
- * Draws the map. Its drawing space is 1,280 by 520 units, sliced to cover
- * the hero at any shape and held to the hero's right edge above 640px wide,
- * where the lake, the trail, and the pins sit clear of the hero's text on a
- * wide screen. At 640px wide and below, its stylesheet centers the lake in
- * the hero instead.
+ * Draws the map. Its drawing space is 1,280 by 520 units, fitted whole to
+ * the height of the box the band gives it and held to that box's right
+ * edge, so the whole lake shows however short the band is, while the
+ * contour lines reaching past the drawing's edges show too, which the band
+ * clips.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props - This component does not use any props.
+ * @param props.className - Class Name: The band's own class for the map,
+ *                          which places and sizes it.
  *
  * @returns The map's SVG element.
  *
  * @example
  * ```tsx
- * HerMapCom() // => <HerMapCom />
+ * LakMapCom({ className }) // => <LakMapCom />
  * ```
  *
 */
 
-function HerMapCom () : React.JSX.Element {
+function LakMapCom ( { className } : LmcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<svg
-			className={ cssModObj.herMapSvg }
+			className={` ${ cssModObj.lakMapSvg }   ${ className } `}
 
-			preserveAspectRatio='xMaxYMid slice'
+			preserveAspectRatio='xMaxYMid meet'
 			viewBox='0 0 1280 520'
 
 			aria-hidden='true'
-		>{ /* What: Hero Map SVG Element. Why: The hero sits on a map of the lake. How: This covers the hero with the drawing, sliced to fill it from its right edge above 640px wide and centered on the lake at 640px and below, hidden from screen readers as decoration. */ }
+		>{ /* What: Lake Map SVG Element. Why: A band sits on a map of the lake. How: This fits the whole drawing to the box's height from its right edge, letting the far contour lines run past it, hidden from screen readers as decoration. */ }
 
 
-			<g className={ cssModObj.mapConGro }>{ /* What: Map Contours Group Element. Why: Contour lines read as a map at a glance. How: This strokes every line in the group in the strong border gray, with no fill. */ }
+			<g className={ cssModObj.mapConGro }>{ /* What: Map Contours Group Element. Why: Contour lines read as a map at a glance. How: This strokes every line in the group in the raised navy, with no fill. */ }
 
 
 				{ CON_REC_ARR.map( ( conRecObj ) => ( // What: Contour Map. Why: Each contour line gets a path. How: This renders one path per row of CON_REC_ARR.
@@ -235,47 +238,55 @@ function HerMapCom () : React.JSX.Element {
 
 				d={ LAK_DAT_STR }
 				fillRule='evenodd'
-			/>{ /* What: Map Lake Path Element. Why: The lake is the map's center. How: This fills the traced shape in a pale lake blue. */ }
-
-			<path
-				className={ cssModObj.mapTraPat }
-
-				d={ TRA_DAT_STR }
-			/>{ /* What: Map Trail Path Element. Why: A dotted trail ties the pins together, as on a trail map. How: This strokes a dotted coral line along the highway's course, from above the map's top edge to below its bottom edge. */ }
+			/>{ /* What: Map Lake Path Element. Why: The lake is the map's center. How: This fills the traced shape in a faint pale blue. */ }
 
 
 
-			{ PIN_REC_ARR.map( ( pinRecObj, pinIndNum ) => ( // What: Pin Map. Why: Each place along the trail gets a pin. How: This renders one pin group per row of PIN_REC_ARR, with its place in the drop.
+			<g className={ cssModObj.mapRouGro }>{ /* What: Map Route Group Element. Why: The trail and its pins go together, and a narrower band leaves both out. How: This groups the dotted trail and the pins along it. */ }
 
 
-				<g
-					key={ pinRecObj.ideStr }
+				<path
+					className={ cssModObj.mapTraPat }
 
-					className={ cssModObj.mapPinGro }
-
-					style={ { '--pin-ind' : pinIndNum } as React.CSSProperties } // What: Pin Index. Why: The pins drop in one after another. How: This hands each group its place, which the stylesheet multiplies into its delay. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The stylesheet reads this one by name.
-				>{ /* What: Map Pin Group Element. Why: A pin's body and its dot drop in together. How: This groups them, dropping into place once as the page opens. */ }
+					d={ TRA_DAT_STR }
+				/>{ /* What: Map Trail Path Element. Why: A dotted trail ties the pins together, as on a trail map. How: This strokes a dotted coral line along the highway's course, from above the map's top edge to below its bottom edge. */ }
 
 
-					<path
-						className={ cssModObj.pinBodPat }
 
-						d={ `M${ pinRecObj.xcoNum } ${ pinRecObj.ycoNum }c0 0-13-14-13-23a13 13 0 0 1 26 0c0 9-13 23-13 23z` } // What: Pin Shape Data. Why: Every pin is the same teardrop, standing on its own spot. How: This starts the shape at the row's tip and draws the teardrop up from it.
-					/>{ /* What: Pin Body Path Element. Why: The marker is the pin's teardrop shape. How: This fills it in navy. */ }
-
-					<circle
-						className={ cssModObj.pinDotCir }
-
-						cx={ pinRecObj.xcoNum }
-						cy={ pinRecObj.ycoNum - 23 } // What: Dot Height. Why: The dot sits at the center of the pin's round head. How: The head's center is 23 units above the tip.
-						r='5'
-					/>{ /* What: Pin Dot Circle Element. Why: Each pin's head carries a coral dot. How: This draws the dot at the head's center. */ }
+				{ PIN_REC_ARR.map( ( pinRecObj, pinIndNum ) => ( // What: Pin Map. Why: Each place along the trail gets a pin. How: This renders one pin group per row of PIN_REC_ARR, with its place in the drop.
 
 
-				</g>
+					<g
+						key={ pinRecObj.ideStr }
+
+						className={ cssModObj.mapPinGro }
+
+						style={ { '--pin-ind' : pinIndNum } as React.CSSProperties } // What: Pin Index. Why: The pins drop in one after another. How: This hands each group its place, which the stylesheet multiplies into its delay. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The stylesheet reads this one by name.
+					>{ /* What: Map Pin Group Element. Why: A pin's body and its dot drop in together. How: This groups them, dropping into place once as the page opens. */ }
 
 
-			))}
+						<path
+							className={ cssModObj.pinBodPat }
+
+							d={ `M${ pinRecObj.xcoNum } ${ pinRecObj.ycoNum }c0 0-13-14-13-23a13 13 0 0 1 26 0c0 9-13 23-13 23z` } // What: Pin Shape Data. Why: Every pin is the same teardrop, standing on its own spot. How: This starts the shape at the row's tip and draws the teardrop up from it.
+						/>{ /* What: Pin Body Path Element. Why: The marker is the pin's teardrop shape. How: This fills it in the pale lake blue. */ }
+
+						<circle
+							className={ cssModObj.pinDotCir }
+
+							cx={ pinRecObj.xcoNum }
+							cy={ pinRecObj.ycoNum - 23 } // What: Dot Height. Why: The dot sits at the center of the pin's round head. How: The head's center is 23 units above the tip.
+							r='5'
+						/>{ /* What: Pin Dot Circle Element. Why: Each pin's head carries a coral dot. How: This draws the dot at the head's center. */ }
+
+
+					</g>
+
+
+				))}
+
+
+			</g>
 
 
 		</svg>
@@ -286,7 +297,7 @@ function HerMapCom () : React.JSX.Element {
 
 }
 
-// #endregion HerMapCom
+// #endregion LakMapCom
 
 // #endregion Components
 
@@ -294,7 +305,7 @@ function HerMapCom () : React.JSX.Element {
 
 // #region Exports
 
-export { HerMapCom }; // What: Named Export. Why: The home page's hero draws the map behind its words. How: This exports HerMapCom.
+export { LakMapCom }; // What: Named Export. Why: A band draws the map behind its words. How: This exports LakMapCom.
 
 // #endregion Exports
 

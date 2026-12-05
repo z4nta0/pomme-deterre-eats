@@ -342,13 +342,12 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   real lake: the user chose to note that here only, not on the site, and
   its alt text is empty, since it's only a backdrop, so nothing claims it
   shows Pomme de Terre.
-- **From Trail Map**: the hero's old map of the lake (`pages/home/
-  hero-map.tsx`, no longer on the home page and kept for the page headers,
-  under Next steps; decided by the user 2026-11-27: the lake is the real
-  Lake Pomme de Terre, from the user's own tracing, with contour lines
-  ringing its shore, a dotted coral trail following the highway down its
-  east side and across the east arm at the bridge, and three pins along it
-  on land), map pins
+- **From Trail Map**: the map of the lake (`ui/lake-map.tsx`, the home
+  hero's backdrop until its sunrise and the page headers' since 2026-12-04;
+  decided by the user 2026-11-27: the lake is the real Lake Pomme de Terre,
+  from the user's own tracing, with contour lines ringing its shore, a
+  dotted coral trail following the highway down its east side and across
+  the east arm at the bridge, and three pins along it on land), map pins
   instead of circles for how it works (`ui/map-pin.tsx`, also beside each
   card's town), and the "Worth the drive" heading for the picks. The picks are four
   places (decided by the user 2026-11-28): three across above 960px, where
@@ -392,9 +391,13 @@ canvas: mostly "Harbor", with parts of "Trail Map".
 - **Page headers** (decided by the user 2026-11-28, from three options
   mocked up on the Places page): Places, About, and Contact open with a
   shared navy band (`ui/page-header.tsx`) holding the page's eyebrow, its
-  h1, its lead, and an optional note, over faint contour rings fading out
-  toward the words, one pale blue pin above 640px, and the footer's
-  two-layer wave as its bottom edge. Each page's own parts sit in a column
+  h1, its lead, and an optional note, over the map of the lake (decided by
+  the user 2026-12-04, replacing faint contour rings and one pin), fitted
+  to the band's height at its right and fading out toward the words, its
+  lake a faint pale blue, its contours the raised navy, and its trail and
+  pale blue pins, which drop in as the page opens, left out at 960px and
+  below, since up to about 720px the words reach them,
+  with the footer's two-layer wave as its bottom edge. Each page's own parts sit in a column
   div below it. The home page keeps its hero and the 404 page its apple
   pin.
 - **Phone menu** (decided by the user 2026-11-25, following the sibling
@@ -474,8 +477,9 @@ src/
                          content
   pages/                 home/, places/, place-detail/, about/, contact/,
                          not-found/
-  ui/                    the bar, the footer, the page header band, the
-                         mark, the map pin, the apple, the place card,
+  ui/                    the bar, the footer, the page header band and its
+                         lake map, the mark, the map pin, the apple, the
+                         place card,
                          the page description and scroll hooks, the section
                          link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
@@ -484,11 +488,6 @@ src/
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
-- **The old hero map on the page headers** (decided by the user
-  2026-12-04): `pages/home/hero-map.tsx`, the real lake's map that the home
-  hero used until its sunrise, is tried as the page header band's backdrop
-  on Places, About, and Contact, in place of its contour rings, starting
-  with Places.
 - **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
@@ -552,7 +551,7 @@ nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full
 - **A new place page** adds its rows to the shared states, the SEO suite's
   page table, and the sitemap in the same change.
 - **For the user to check by hand**: axe can't judge the contrast of text
-  over the hero's photo, the page header band's contours, or a select's arrow
+  over the hero's photo, the page header band's map, or a select's arrow
   image, and lists those as needing review in the accessibility run's log.
 
 ## Test server
