@@ -25,17 +25,18 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers th
  * The accessibility checks axe-core can't make, run on every page state in
  * whichever engine the project runs. Names: every link and button in the
  * accessibility tree has a name, and no name carries a decorative glyph such
- * as an arrow or an emoji, and a link that opens a new tab says so. Fields:
- * every shown text field has a label and placeholder text. Keyboard: no
- * element uses a positive tabindex, and a Tab walk from the top of the page
+ * as an arrow or an emoji, and a link that opens a new tab says so. Images: no
+ * image's alt text runs past 100 characters, where WAVE starts warning.
+ * Fields: every shown text field has a label and placeholder text. Keyboard:
+ * no element uses a positive tabindex, and a Tab walk from the top of the page
  * reaches its end without getting trapped, never moves backwards through the
  * document, and lands only on stops that are on screen, not covered by
  * anything else, and visibly changed by focus. Reflow: at 320px wide, WCAG's
  * narrowest reflow width, nothing scrolls sideways. Motion: with reduced
  * motion requested, nothing animates or transitions for longer than 1ms from
  * the moment the page starts loading, and nothing is left running or waiting
- * once the state has opened. A failing names, fields, keyboard, or motion
- * check lists the problems it found, most of them by element.
+ * once the state has opened. A failing names, images, fields, keyboard, or
+ * motion check lists the problems it found, most of them by element.
  *
  * Sections:
  *  - Constants
@@ -51,6 +52,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers th
 // #region Constants
 
 const ALL_STA_ARR = [ ...STA_REC_ARR, ...RES_STA_ARR, ...FIL_STA_ARR, ...INV_STA_ARR ]; // What: All State Array. Why: Every check runs on every page state, the Contact form's thank-you, error, and refused send and a listing narrowed to one town included. How: This joins the shared states with the result, filtered, and invalid states, in that order.
+const ALT_MAX_NUM = 100;                                                                // What: Alternative Maximum Number. Why: Alt text past 100 characters is read as a long passage, and WAVE flags it. How: This is the most characters an image's alt text may hold.
 const GLY_DEC_REG = /[←↑→↓·•]|\p{Extended_Pictographic}/u;                              // What: Glyph Decorative Regular Expression. Why: A decorative glyph inside a name is read aloud as noise, such as right arrow. How: This matches the arrows and dots a decorative glyph would add to a name, plus any emoji or pictograph.
 const REF_WID_NUM = 320;                                                                // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, the width of 1,280px at 400% zoom. How: This is the viewport width the reflow check opens each state at.
 const REF_STA_ARR = ALL_STA_ARR.map( ( staRecObj ) => ( { ...staRecObj, ideStr : staRecObj.ideStr.replace( /-(desktop|phone)/, '' ), widNum : REF_WID_NUM } ) ).filter( ( staRecObj, staIndNum, staLisArr ) => staLisArr.findIndex( ( othRecObj ) => othRecObj.ideStr === staRecObj.ideStr ) === staIndNum ); // What: Reflow State Array. Why: A state's desktop and phone rows open the same page once both are narrowed to the reflow width, and checking it twice only slows the run. How: This copies each state at the reflow width under its name without the width word, such as contact-sent, and keeps the first state of each name.
@@ -62,6 +64,63 @@ const TAB_HIN_REG = /in a new tab\)/;                                           
 
 
 // #region Helpers
+
+// #region altProFun
+
+/**
+ * altProFun = Alternative Problems Function
+ *
+ * @summary
+ * Reads the alt text of every image on the page and returns one line for
+ * each whose text runs past ALT_MAX_NUM characters, naming the image by its
+ * file and giving the count. It expects the state already open and settled.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose images are read.
+ *
+ * @returns A promise that resolves with one line per problem.
+ *
+ * @example
+ * ```ts
+ * altProFun(page) // => [ 'image "a.webp" has 141 characters of alt text' ]
+ * ```
+ *
+*/
+
+async function altProFun ( curPagObj : Page ) : Promise< string[] > {
+
+
+	return curPagObj.evaluate( ( altMaxNum ) => { // What: Alternative Problems Return. Why: The images have to be read where they're drawn, in the page. How: This runs the reading in the page with the limit and hands back its lines.
+
+
+		const proLisArr : string[] = []; // What: Problem List Array. Why: Every problem found should be reported together. How: This collects one line per problem.
+
+
+		for ( const imaCurEle of document.querySelectorAll( 'img' ) ) { // What: Image Loop. Why: Every image's alt text is checked, shown or not, since a screen reader may reach any of them. How: This walks the page's images.
+
+
+			const altLenNum = [ ...imaCurEle.alt ].length; // What: Alternative Length Number. Why: The limit counts characters as a reader sees them. How: This counts the alt text's characters, an emoji or a curly quote as one.
+
+
+			if ( altLenNum > altMaxNum ) proLisArr.push( `image "${ imaCurEle.src.split( '/' ).pop()!.split( '?' )[ 0 ] }" has ${ altLenNum } characters of alt text` ); // What: Long Alternative Push. Why: An image whose alt text runs past the limit is a problem. How: This adds a line naming its file and its count. // What: Non-Null Note. Why: Splitting a string always gives at least one part. How: The last part is the file's name.
+
+
+		}
+
+
+
+		return proLisArr;
+
+
+	}, ALT_MAX_NUM );
+
+
+}
+
+// #endregion altProFun
+
+
 
 // #region fieProFun
 
@@ -738,6 +797,18 @@ for ( const staRecObj of ALL_STA_ARR ) { // What: State Test Loop. Why: The name
 		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The tree should be read with the state settled. How: This loads and settles it.
 
 		expect( await namProFun( curPagObj ) ).toEqual( [] ); // What: No Name Problems Assertion. Why: The state passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
+
+
+	} );
+
+
+
+	test( `${ staRecObj.ideStr } keeps every image's alt text to ${ ALT_MAX_NUM } characters`, async ( { page : curPagObj } ) => { // What: Alt Text Test. Why: Long alt text is tiring to hear and flagged by WAVE, which the pages' checks by hand caught one at a time. How: This opens the state, reads its images' alt text, and fails on any over the limit.
+
+
+		await opeStaFun( curPagObj, staRecObj ); // What: State Open Call. Why: The check should see the state settled. How: This loads and settles it.
+
+		expect( await altProFun( curPagObj ) ).toEqual( [] ); // What: No Alt Text Problems Assertion. Why: The state passes only when every image's alt text fits. How: This compares the problem lines with an empty list, so a failure prints each one.
 
 
 	} );
