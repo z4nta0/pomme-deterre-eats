@@ -119,7 +119,12 @@ looks up. A slug with no detail shows the 404 page.
   far are JPEGs, so they're encoded lossy at 0.75 (decided by the user
   2026-12-03, down from 0.85), except where a photo's row keeps a higher
   quality because 0.75 smoothed fine texture that shows at 3x zoom (Hermitage
-  Coffee Shop's floor at 0.85). Every logo is an SVG from
+  Coffee Shop's floor at 0.85), or keeps a lower one to stay under 300 KB
+  (decided by the user 2026-12-04: The Preston Cafe at 0.55, Rural Sips &
+  Dips at 0.65, and Home Town Diner at 0.5, whose gravel smooths only a
+  touch). The Rustic Spoon's full-width copy is the one over 300 KB, 458
+  KB at 0.8, since the quality that would fit it smooths the texture its
+  illustration is made of. Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
   dropped and its viewBox cropped to the badge, at both sizes; a new place
   whose logo is only a raster image waits for one. The exception (decided
@@ -493,16 +498,6 @@ src/
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
   own branch, verified by the user first.
-- **Heavy images, once the pages are done** (decided by the user
-  2026-12-02): any image in `src/assets/places/` over 300 KB is listed
-  here as its page is built, and once every page is done, the user goes
-  through them one at a time to decide whether to shrink each (a heavy
-  logo drawing could become WebP, as Pomme de Ritas' is). Sizes are on
-  disk. Every logo is now under 300 KB, since the user simplified the seven
-  heaviest drawings (2026-12-04), so only photos are left:
-  - Hero photos, the full-width copy, after the drop to 0.75 quality: The
-    Rustic Spoon 458 KB (at 0.8), Home Town Diner 393 KB, The Preston Cafe
-    364 KB, and Rural Sips & Dips 318 KB.
 - **A new About page, once the pages are done** (decided by the user
   2026-12-03): the About page is redone, with the user deciding what it
   holds.

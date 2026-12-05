@@ -217,7 +217,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 1529,
 		outStr : 'assets/places/home-town-diner-front.webp',
 		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
-		widNum : 2048
+		widNum : 2048,
+		quaNum : 0.5 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.5, which only smooths its gravel a touch next to 0.75 at 3x zoom, a loss the user accepted.
 
 
 	},
@@ -229,7 +230,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 956,
 		outStr : 'assets/places/home-town-diner-front-small.webp',
 		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.5 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.5, which only smooths its gravel a touch next to 0.75 at 3x zoom, a loss the user accepted.
 
 
 	},
@@ -507,7 +509,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 1143,
 		outStr : 'assets/places/the-preston-cafe-front.webp',
 		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
-		widNum : 2048
+		widNum : 2048,
+		quaNum : 0.55 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.55, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
@@ -519,7 +522,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 714,
 		outStr : 'assets/places/the-preston-cafe-front-small.webp',
 		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.55 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.55, which shows no difference from 0.75 at 3x zoom.
 
 
 },
@@ -531,7 +535,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 869,
 		outStr : 'assets/places/rural-sips-and-dips-front.webp',
 		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
-		widNum : 2048
+		widNum : 2048,
+		quaNum : 0.65 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
@@ -543,7 +548,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 543,
 		outStr : 'assets/places/rural-sips-and-dips-front-small.webp',
 		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		quaNum : 0.65 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
@@ -604,7 +610,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		outStr : 'assets/places/the-rustic-spoon-front.webp',
 		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
 		widNum : 2752,
-		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
+		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom, and the user keeps the full-width copy over 300 KB rather than lose that texture.
 
 
 	},
