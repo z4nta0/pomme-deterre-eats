@@ -104,7 +104,7 @@ function PlaPagCom () : React.JSX.Element {
 	const setChoFun = ( keyNamStr : string, valTexStr : string ) => { // What: Set Choice Function. Why: Each control writes its own choice into the address. How: This sets the named key to the value, or drops it when the value is empty, replacing the current history entry.
 
 
-		const nexParObj = new URLSearchParams( seaParObj ); // What: Next Parameters Object. Why: The other choices have to stay as they are. How: This copies the current query.
+		const nexParObj = new URLSearchParams( window.location.search ); // What: Next Parameters Object. Why: The other choices have to stay as they are, even one made a moment ago, before the page drew again. How: This copies the query the address holds now, rather than the one this render read, which a quick second change would write back over the first.
 
 
 		if ( valTexStr === '' ) nexParObj.delete( keyNamStr ); // What: Empty Choice Branch. Why: An emptied choice shouldn't linger in the address. How: This drops the key.
