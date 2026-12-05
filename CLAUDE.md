@@ -214,7 +214,9 @@ looks up. A slug with no detail shows the 404 page.
   with Latte-Da Coffee Co., a drinks-only coffee trailer whose Facebook page
   gives only Wheatland): its detail's address leaves out the street, so the
   page, the map, and directions name the town alone, and the structured data
-  leaves out the street. Latte-Da's trailer stays in Wheatland while a
+  leaves out the street. Latte-Da itself gained the street Google gives,
+  19040 4th Ave, the same day, which the user will confirm on a visit.
+  Latte-Da's trailer stays in Wheatland while a
   second truck travels, so its hours line says to call for the closest stop,
   and its warning says it serves no food. Its menu lists flavors from its
   posts and the user's visits, without prices, until the user reads its

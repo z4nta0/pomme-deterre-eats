@@ -6,6 +6,7 @@
 	"scripts": {
 		"build": "tsc -b && vite build",
 		"dev": "vite",
+		"drives": "node scripts/place-drives.mts",
 		"icons": "node design/icons/render.mts",
 		"lint": "eslint .",
 		"listing-check": "node scripts/listing-check.mts",
