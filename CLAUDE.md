@@ -80,6 +80,8 @@ looks up. A slug with no detail shows the 404 page.
 - **Nothing is invented, and unread prices are left off**: a price the menu
   photo doesn't show clearly has no `priStr`, and the page shows the item
   without one. The page says which month its menu was read.
+- **254 Cafe's page is confirmed**: the user checked every price and that
+  its burgers are half-pound ones on 2026-11-29.
 - **Hours**: the regular hours, plus a dated notice (`notObj`) for temporary
   ones, with a line on where it came from. A notice is removed or updated by
   hand once its dates pass. A personal reason a place gives for a change is
@@ -494,18 +496,39 @@ src/
 ```
 
 ## Next steps
-- **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
+- **The road to launch** (planned by the user 2026-12-04), in this order:
+  1. **Finish `finishing-touches`**: a new About page, with the user
+     deciding what it holds, and a business card designed from the site's
+     own look, for the user to hand to owners and visitors. The user then
+     pushes and merges the branch.
+  2. **Go live, on a `go-live` branch** of steps for the user:
+     - **The domain**: name.com, Netlify, and Cloudflare set up so
+       https://pommedeterreeats.com/ serves the site, with `www` sending
+       visitors to the bare address, a certificate in place, and
+       Cloudflare's SSL mode set so the two hosts never bounce a visitor
+       between them.
+     - **Email**: contact@pommedeterreeats.com wired up to receive mail,
+       with the domain's mail records (SPF, DKIM, and DMARC) so replies
+       from it aren't marked as spam, and Netlify's form notification sent
+       to it.
+     - **Checked live**: a real submission of the Contact form arrives, a
+       mistyped address shows the 404 page, and `robots.txt` and
+       `sitemap.xml` load.
+  3. **Search and checks, once live**:
+     - Google Search Console and Bing Webmaster Tools, the site verified
+       and the sitemap submitted.
+     - The security headers checked live (securityheaders.com and
+       Mozilla's HTTP Observatory).
+     - The social preview checked through opengraph.xyz and Facebook's
+       Sharing Debugger.
+     - Each place's `Restaurant` data checked with Google's Rich Results
+       Test, and the pages' speed with PageSpeed Insights.
+     - On GitHub, Sponsorships checked under the repository's Settings,
+       General, Features, for the README's Ko-fi section.
+- **Places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
   own branch, verified by the user first.
-- **A new About page, once the pages are done** (decided by the user
-  2026-12-03): the About page is redone, with the user deciding what it
-  holds.
-- **A business card, once the pages are done** (decided by the user
-  2026-12-03): a business card designed from the site's own look, for the
-  user to hand to owners and visitors.
-- **254 Cafe's page is confirmed**: the user checked every price and that
-  its burgers are half-pound ones on 2026-11-29.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
