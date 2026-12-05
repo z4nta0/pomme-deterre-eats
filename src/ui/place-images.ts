@@ -3,6 +3,9 @@
 
 // #region Imports
 
+import caeFroUrl from '../assets/places/cashew-express-front.webp';                                         // What: Cashew-Express Front URL. Why: Cashew Express's hero shows a photo of its trailer. How: Vite resolves this to the photo's hashed address.
+import caeFrsUrl from '../assets/places/cashew-express-front-small.webp';                                   // What: Cashew-Express Front-Small URL. Why: A narrow screen gets a smaller copy of Cashew Express's photo. How: Vite resolves this to the smaller copy's hashed address.
+import caeLogUrl from '../assets/places/cashew-express-logo.svg';                                           // What: Cashew-Express Logo URL. Why: Cashew Express's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
 import chbFroUrl from '../assets/places/crappie-hole-bar-and-grill-front.webp';                             // What: Crappie-Hole Front URL. Why: Crappie Hole Bar & Grill's hero shows its brick building and sign. How: Vite resolves this to the hashed file.
 import chbFrsUrl from '../assets/places/crappie-hole-bar-and-grill-front-small.webp';                       // What: Crappie-Hole Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
 import chbLogUrl from '../assets/places/crappie-hole-bar-and-grill-logo.svg';                               // What: Crappie-Hole Logo URL. Why: Crappie Hole Bar & Grill's page and card show the logo made for the guide from its menu. How: Vite resolves this to the hashed file.
@@ -133,6 +136,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : tffLogUrl,
 		logWidNum : 2048,
 		losUrlStr : tffLogUrl
+
+
+	},
+
+	'cashew-express' : { // What: Cashew Express Images. Why: Cashew Express has a photo of its trailer and a badge made for the guide in place of a logo. How: This holds the photo in two sizes and the badge as one drawing at every size.
+
+
+		froHeiNum : 1011,
+		froUrlStr : caeFroUrl,
+		froWidNum : 2528,
+		frsUrlStr : caeFrsUrl,
+		logHeiNum : 1974,
+		logUrlStr : caeLogUrl,
+		logWidNum : 1974,
+		losUrlStr : caeLogUrl
 
 
 	},

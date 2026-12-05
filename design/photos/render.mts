@@ -134,6 +134,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Cashew Express Front Row. Why: Cashew Express's hero fills its band with its green trailer, its name painted beside a cartoon rooster in a chef's hat. How: This crops the user's upscaled photo to a wide band at its full 2,528px width, held a little above the middle, where the sign and the trailer sit.
+
+
+		focNum : 0.45,
+		heiNum : 1011,
+		outStr : 'assets/places/cashew-express-front.webp',
+		souStr : 'cashew-express/Cashew Express Banner Upscaled.jpg',
+		widNum : 2528
+
+
+	},
+
+	{ // What: Cashew Express Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.45,
+		heiNum : 512,
+		outStr : 'assets/places/cashew-express-front-small.webp',
+		souStr : 'cashew-express/Cashew Express Banner Upscaled.jpg',
+		widNum : 1280
+
+
+	},
+
 	{ // What: Hermitage Coffee Shop Front Row. Why: Hermitage Coffee Shop has no photo of its front, so its hero shows its dining room. How: This cuts the upright photo to a shape ten wide by seven tall at the upscaled original's full width, set low enough to keep the tables and the counter's stools.
 
 

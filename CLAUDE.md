@@ -103,9 +103,11 @@ looks up. A slug with no detail shows the 404 page.
   place without a page keeps the plain card.
 - **The bar**: its links become the page's section links ("Menu", "Visit",
   "About"), and its button calls the place when it has a phone number. A
-  place with no number keeps the owners' button until one comes up, when a
-  directions button takes its place. The brand still returns to the guide's
-  home page, and the phone menu keeps the guide's town chips and email.
+  place with no number (decided 2026-12-05, with Cashew Express, a food
+  truck reached only through Facebook) shows a "Get directions" button
+  there instead, and its hero leads with a filled directions button. The
+  brand still returns to the guide's home page, and the phone menu keeps
+  the guide's town chips and email.
 - **Section links** go through `ui/section-link.ts`, adapted from
   reese-roofing's: a section link only shows on the page that holds its
   section, so a plain click always scrolls in place and never navigates,
@@ -506,10 +508,8 @@ src/
 
 ## Next steps
 - **The road to launch** (planned by the user 2026-12-04), in this order:
-  1. **A new place**, found by the user 2026-12-05, on its own branch once
-     `finishing-touches` merges, built like the others.
-  2. **Distance and sorting** (planned by the user 2026-12-05), on their
-     own branch after `finishing-touches` merges:
+  1. **Distance and sorting** (planned by the user 2026-12-05), on their
+     own branch:
      - **Coordinates**: each listing gains its map position, looked up once
        from its address by a script and checked by the user against the
        map.
@@ -529,7 +529,7 @@ src/
        map, the Contact form's handling by Netlify, and that nothing is
        sold or stored), and `_headers`' Permissions-Policy allowing
        geolocation for the site itself, with the security suite following.
-  3. **Go live, on a `go-live` branch** of steps for the user:
+  2. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending
        visitors to the bare address, a certificate in place, and
@@ -542,7 +542,7 @@ src/
      - **Checked live**: a real submission of the Contact form arrives, a
        mistyped address shows the 404 page, and `robots.txt` and
        `sitemap.xml` load.
-  4. **Search and checks, once live**:
+  3. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
      - The security headers checked live (securityheaders.com and

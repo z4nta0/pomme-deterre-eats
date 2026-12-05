@@ -8,6 +8,7 @@ import cssModObj from './nav.module.css'; // What: CSS Module Object. Why: The b
 
 import { BraMarCom    } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The brand opens with the site's mark. How: This draws it beside the name.
 import { Link         } from 'react-router';      // What: Link. Why: The "Add your place" button moves to the Contact page without a full page load. How: This renders it as a router link.
+import { mapHreFun    } from '../utils/links.ts'; // What: Map Hypertext-Reference Function. Why: On the page of a place with no phone number, the bar's button gives directions instead. How: This builds the map search for the place's address.
 import { modCliFun    } from './section-link.ts'; // What: Modified Click Function. Why: A Ctrl, Cmd, Shift, or Alt click on the skip link belongs to the browser. How: The skip link's handler asks it before acting.
 import { NavLink      } from 'react-router';      // What: Navigation Link. Why: The bar's links move between routes without a full page load, and the one for the current page is marked. How: This renders each page link, marking the current one with aria-current.
 import { secCliFun    } from './section-link.ts'; // What: Section Click Function. Why: On a place's page the bar's links lead to that page's sections. How: Each section link's click goes through it.
@@ -366,7 +367,28 @@ function NavBarCom () : React.JSX.Element {
 
 
 
-						{ !plaRecObj?.phoStr && ( // What: Add Button Check. Why: The guide's own pages, and a place's page with no phone number, keep the owners' button. How: This renders it whenever the call button doesn't show.
+						{ plaRecObj && !plaRecObj.phoStr && plaRecObj.addStr && ( // What: Directions Button Check. Why: A place with no phone number can't be called, and getting there is the next most useful thing. How: This renders the directions button on such a place's page when its address is known.
+
+
+							<a
+								className={` ${ cssModObj.navAddAnc }   ${ cssModObj.navAddAncPlace } `}
+
+								style={ { '--nav-ite-ind' : linCouNum } as React.CSSProperties } // What: Navigation Item Index. Why: The button fades in after the last link. How: This hands it the next place in the list. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The key is a custom property's name, which React sets as written.
+
+								href={ mapHreFun( plaRecObj.addStr ) }
+								rel='noopener noreferrer'
+								target='_blank'
+
+								onAuxClick={ auxCloFun }
+								onClick={ cloMenFun }
+							>Get directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a> // What: Navigation Add Anchor Place Element. Why: A visitor on the page of a place with no phone number most wants to know how to get there. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers, and closes the phone menu on any click.
+
+
+						) }
+
+
+
+						{ !plaRecObj && ( // What: Add Button Check. Why: The guide's own pages keep the owners' button. How: This renders it on every page that isn't a place's.
 
 
 							<Link

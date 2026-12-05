@@ -620,12 +620,12 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 								<a
-									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncOutline } `}
+									className={` ${ cssModObj.butBasAnc }   ${ plaRecObj.phoStr ? cssModObj.butBasAncOutline : cssModObj.butBasAncSolid } `} // What: Directions Button Class. Why: Directions are the hero's main action when there's no number to call. How: This outlines the button beside a call button, and fills it in the place's second accent when it stands alone.
 
 									href={ mapHreFun( adrLinStr ) }
 									rel='noopener noreferrer'
 									target='_blank'
-								>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a> // What: Button Base Anchor Outline Element. Why: A visitor should get from the page to the road. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
+								>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a> // What: Button Base Anchor Element. Why: A visitor should get from the page to the road. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
 
 
 							) }

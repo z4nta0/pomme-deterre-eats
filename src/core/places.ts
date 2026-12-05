@@ -109,6 +109,22 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Cashew Express Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '23503 US-54, Hermitage, MO 65668',
+		cheStr : 'high',
+		namStr : 'Cashew Express',
+		sluStr : 'cashew-express',
+		tagArr : [ 'Chinese', 'Food Truck' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/profile.php?id=61579756747505',
+
+		desStr : 'A food truck on US-54 in Hermitage serving Springfield-style cashew chicken, with fried rice, egg rolls, and crab rangoon.'
+
+
+	},
+
 	{ // What: Crappie Hole Bar And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
