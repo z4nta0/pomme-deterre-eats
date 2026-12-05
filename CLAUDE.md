@@ -218,7 +218,11 @@ looks up. A slug with no detail shows the 404 page.
   second truck travels, so its hours line says to call for the closest stop,
   and its warning says it serves no food. Its menu lists flavors from its
   posts and the user's visits, without prices, until the user reads its
-  menu in person.
+  menu in person. Its colors (decided by the user 2026-12-05): mint is its
+  brand color, but white text can't sit on it and its hero would blend into
+  the mint trailer, so the logo's forest green is the main color, mint the
+  accent (its buttons a deep teal green that holds white text), and caramel
+  and cream the light touches.
 - **A place whose offerings change often** (decided by the user
   2026-12-02, with Rural Sips & Dips, a drive-thru drink and ice cream stop
   whose drinks change each season and day): its detail's `warStr` holds a
