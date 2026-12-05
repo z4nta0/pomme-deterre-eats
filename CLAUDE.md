@@ -111,7 +111,8 @@ looks up. A slug with no detail shows the 404 page.
   arrives with, flagged with `cleBoo` for the scroll hook.
 - **Photos**: each place's originals (logo, front, menu pictures) sit in
   `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
-  them. `npm run photos` renders the front photos into `src/assets/places/`
+  them, as does the home page's hero image in `design/photos/home/`.
+  `npm run photos` renders the front photos into `src/assets/places/`
   as WebP, each row of the script naming its size and how far down the
   original its crop sits: up to the original's full width, since the hero
   spans the screen, with a 1,280px copy for narrow screens. The originals so
@@ -330,20 +331,24 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   ringed in the same pale blue, the ring 1.5 units wide and drawn as a pale circle under a smaller navy disc so it stays even at the bar's size, and left off the favicon, where it
   would blur at 16 and 32px, and kept on larger icons), and Plus Jakarta Sans as the one font,
   self-hosted, headings extra bold.
-- **From Trail Map**: the hero (a map backdrop of the lake, contour lines,
-  a dotted coral trail, and pins, `pages/home/hero-map.tsx`; decided by the
-  user 2026-11-27: the lake is the real Lake Pomme de Terre, from the
-  user's own tracing, with contour lines ringing its shore (one close to
-  it, the rest spreading wider and smoother until they cross the whole
-  hero, each worked out ahead of time as a plain path), the trail
-  following the user's tracing of the highway down its east side, across
-  the east arm at the bridge, from the map's top edge to its bottom edge,
-  and three pins along it on land; the map is held to the hero's right above
-  640px and centers the lake at 640px and below; decided by the user
-  2026-11-27: the trail and pins stay at every width, and the words sit on a
-  frosted panel, the hero's tint at about three quarters strength over a
-  slight blur, as wide as the words need above 640px and across the column
-  at 640px and below), map pins
+- **The hero** (decided by the user 2026-12-04, replacing the map below):
+  a sunrise over a lake (`pages/home/lake-sunrise.webp`, rendered by
+  `npm run photos` at 0.7 quality from `design/photos/home/`), with the
+  words on a frosted panel, the hero's tint at about three quarters
+  strength over a slight blur, as wide as the words need above 640px and
+  across the column at 640px and below. Above 960px the image slides up so
+  the sun peeks over the panel, zooming in slightly below about 1,311px wide
+  so there's room to slide. The image is AI generated, not a photo of the
+  real lake: the user chose to note that here only, not on the site, and
+  its alt text is empty, since it's only a backdrop, so nothing claims it
+  shows Pomme de Terre.
+- **From Trail Map**: the hero's old map of the lake (`pages/home/
+  hero-map.tsx`, no longer on the home page and kept for the page headers,
+  under Next steps; decided by the user 2026-11-27: the lake is the real
+  Lake Pomme de Terre, from the user's own tracing, with contour lines
+  ringing its shore, a dotted coral trail following the highway down its
+  east side and across the east arm at the bridge, and three pins along it
+  on land), map pins
   instead of circles for how it works (`ui/map-pin.tsx`, also beside each
   card's town), and the "Worth the drive" heading for the picks. The picks are four
   places (decided by the user 2026-11-28): three across above 960px, where
@@ -355,8 +360,7 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   (`--bui-bra-col`, decided by the user 2026-11-27), white on hover. It reads only color tokens, so a place's own
   page can restyle it.
 - **Flourishes** (decided by the user 2026-11-25, each motif kept to one
-  place so none turns into wallpaper): the hero's pins drop in once on load;
-  a dotted coral trail links the How it works pins; the footer rises in a
+  place so none turns into wallpaper): a dotted coral trail links the How it works pins; the footer rises in a
   layered wave, with a small trail map beside its link columns (above
   960px) ending at a pin topped by an apple, a row of town links, and a
   sign-off on the name; faint contour fragments sit in the page's side
@@ -456,7 +460,7 @@ The-bernie-bears' layout for a site with routes:
 ```
 design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
-                         card, and each place's photos
+                         card, and the home page's and each place's photos
 scripts/                 listing-check.mts, which writes the monthly listing
                          check's checklist, and test-changed.mts, which
                          runs the tests a branch's changes can reach
@@ -480,6 +484,11 @@ src/
 
 ## Next steps
 - **The user's curation of the listings**, before launch.
+- **The old hero map on the page headers** (decided by the user
+  2026-12-04): `pages/home/hero-map.tsx`, the real lake's map that the home
+  hero used until its sunrise, is tried as the page header band's backdrop
+  on Places, About, and Contact, in place of its contour rings, starting
+  with Places.
 - **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
@@ -543,7 +552,7 @@ nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full
 - **A new place page** adds its rows to the shared states, the SEO suite's
   page table, and the sitemap in the same change.
 - **For the user to check by hand**: axe can't judge the contrast of text
-  over the hero's map, the page header band's contours, or a select's arrow
+  over the hero's photo, the page header band's contours, or a select's arrow
   image, and lists those as needing review in the accessibility run's log.
 
 ## Test server

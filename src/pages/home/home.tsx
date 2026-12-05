@@ -3,10 +3,11 @@
 
 // #region Imports
 
-import cssModObj from './home.module.css'; // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
+import cssModObj from './home.module.css';         // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
+import herPhoUrl from './lake-sunrise.webp';       // What: Hero Photo URL. Why: The hero opens on a sunrise over the lake. How: This is the full-width copy's address, which Vite fingerprints.
+import herSmaUrl from './lake-sunrise-small.webp'; // What: Hero Small URL. Why: A phone shouldn't download the full-width photo. How: This is the 1,280px copy's address, offered to narrow screens.
 
 
-import { HerMapCom   } from './hero-map.tsx';          // What: Hero Map Component. Why: The hero's backdrop is a map of the lake. How: This draws it behind the hero's text.
 import { Link        } from 'react-router';            // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
 import { MapPinCom   } from '../../ui/map-pin.tsx';    // What: Map Pin Component. Why: Each how it works step is marked with a numbered pin. How: This draws the large pin with its step's number.
 import { PLA_REC_ARR } from '../../core/places.ts';    // What: Place Record Array. Why: The picks are drawn from the guide's places. How: This is the table they're chosen from.
@@ -22,7 +23,7 @@ import { useState    } from 'react';                   // What: Use State. Why: 
  * home.tsx = Home Page
  *
  * @summary
- * The site's landing page: a hero over a map of the lake that
+ * The site's landing page: a hero over a sunrise on the lake that
  * says what the guide is and searches it, three steps on how to use it, a
  * few places chosen at random from the better confirmed, year-round ones
  * under "Worth the drive", and a navy band inviting owners to add their
@@ -224,17 +225,28 @@ function HomPagCom () : React.JSX.Element {
 				className={ cssModObj.homHerSec }
 
 				aria-labelledby='homHerHea'
-			>{ /* What: Home Hero Section Element. Why: The page opens by saying what the guide is and offering its search. How: This sets the trail map behind the hero's text on the pale navy tint, named by its heading. */ }
+			>{ /* What: Home Hero Section Element. Why: The page opens by saying what the guide is and offering its search. How: This sets the sunrise photo behind the hero's text on the pale navy tint, named by its heading. */ }
 
 
-				<HerMapCom />{ /* What: Hero Map Component. Why: The hero's backdrop is a map of the lake. How: This draws the lake, its contour lines, the dotted trail, and its pins behind the text. */ }
+				<img
+					className={ cssModObj.herPhoIma }
+
+					fetchPriority='high'
+					height={ 1536 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own height, which keeps its shape.
+					sizes='100vw'
+					src={ herPhoUrl }
+					srcSet={ `${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A narrow screen shouldn't download the full-width copy. How: This offers both copies by width, so the browser picks the smallest that fills the screen.
+					width={ 2752 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own width, which keeps its shape.
+
+					alt='' // What: Empty Alternative Text. Why: The photo only sets the scene behind the hero's words. How: This hides it from screen readers as decoration.
+				/>{ /* What: Hero Photo Image Element. Why: The hero opens on a sunrise over a lake like Pomme de Terre. How: This fills the hero behind its words, cropped to the hero's shape, fetched first since it's the first thing a visitor sees. */ }
 
 
 
-				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's text sits in the page's centered column, above the map. How: This holds the panel of words at the column's start. */ }
+				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's text sits in the page's centered column, above the photo. How: This holds the panel of words at the column's start. */ }
 
 
-					<div className={ cssModObj.herPanDiv }>{ /* What: Hero Panel Div Element. Why: The words read clearly on a frosted panel while the map shows around and through it. How: This stacks the eyebrow, the heading, the lead, and the search, as wide as they need above 640px wide and across the column at 640px and below. */ }
+					<div className={ cssModObj.herPanDiv }>{ /* What: Hero Panel Div Element. Why: The words read clearly on a frosted panel while the photo shows around and through it. How: This stacks the eyebrow, the heading, the lead, and the search, as wide as they need above 640px wide and across the column at 640px and below. */ }
 
 
 						<p className={ cssModObj.herEyePar }>Your guide to eating around the lake</p>{ /* What: Hero Eyebrow Paragraph Element. Why: A short label sets up the heading. How: This shows it small and bold in navy. */ }

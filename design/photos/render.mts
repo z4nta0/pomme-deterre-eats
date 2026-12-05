@@ -13,19 +13,20 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
 
 
 /**
- * render.mts = Place Photo Renderer
+ * render.mts = Photo Renderer
  *
  * @summary
- * Rebuilds the photos the places' pages show from the originals in
- * this folder, one folder per place, which git ignores since they're large.
- * Each row of PHO_REC_ARR names an original, where its copy goes under
- * src/assets/places, and the size the copy is cut to: the original is
- * cropped to that shape, across its middle and as far down as the row says,
- * scaled down to that size, three times the largest size the site shows it
- * at and never larger than the original, and encoded as WebP at 0.75
- * quality, or the higher quality a row sets where 0.75 would lose detail
- * that shows at 3x zoom. The originals are JPEGs, so each is encoded as a
- * photograph.
+ * Rebuilds the site's photos, the home page's hero and the places' pages,
+ * from the originals in this folder, one folder per place and one for the
+ * home page, which git ignores since they're large. Each row of
+ * PHO_REC_ARR names an original, where its copy goes under src, and the
+ * size the copy is cut to: the original is cropped to that shape, across
+ * its middle and as far down as the row says, scaled down to that size,
+ * three times the largest size the site shows it at and never larger than
+ * the original, and encoded as WebP at 0.75 quality, or a quality a row
+ * sets of its own, higher where 0.75 would lose detail that shows at 3x
+ * zoom, or lower where a lower one shows no difference there. The
+ * originals are JPEGs, so each is encoded as a photograph.
  * The places' logos are drawings, used as SVG files without this script,
  * except a logo built on a photograph, which is cropped here like any other
  * photo. Run it with npm run photos whenever a photo is added or replaced,
@@ -44,9 +45,9 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
 
 // #region Constants
 
-const OUT_DIR_STR = fileURLToPath( new URL( '../../src/assets/places/', import.meta.url ) ); // What: Output Directory String. Why: The pages import each copy from one folder. How: This resolves src/assets/places from this script's folder.
-const PHO_DIR_STR = fileURLToPath( new URL( './', import.meta.url ) );                       // What: Photo Directory String. Why: The originals live in folders beside this script. How: This resolves this script's own folder.
-const WEB_QUA_NUM = 0.75;                                                                    // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality a copy is encoded at, unless its row sets its own.
+const OUT_DIR_STR = fileURLToPath( new URL( '../../src/', import.meta.url ) ); // What: Output Directory String. Why: Each copy sits beside the code that imports it, all under src. How: This resolves src from this script's folder.
+const PHO_DIR_STR = fileURLToPath( new URL( './', import.meta.url ) );        // What: Photo Directory String. Why: The originals live in folders beside this script. How: This resolves this script's own folder.
+const WEB_QUA_NUM = 0.75;                                                     // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality a copy is encoded at, unless its row sets its own.
 
 type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number, quaNum? : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts, plus a quality where it needs its own. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, its original's path under this folder, and an optional quality.
 
@@ -64,8 +65,7 @@ type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : s
  *
  * - `heiNum` (Number): Height Number, the copy's height in pixels.
  *
- * - `outStr` (String): Output String, the copy's file name under
- *   src/assets/places.
+ * - `outStr` (String): Output String, the copy's path under src.
  *
  * - `souStr` (String): Source String, the original's path under this folder.
  *
@@ -74,8 +74,8 @@ type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : s
  *   the original.
  *
  * - `quaNum` (Number, optional): Quality Number, the WebP quality for a
- *   photo whose fine texture 0.75 would smooth away, in place of
- *   WEB_QUA_NUM.
+ *   photo whose fine texture 0.75 would smooth away, or one that shows no
+ *   difference at a lower quality, in place of WEB_QUA_NUM.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -84,12 +84,38 @@ type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : s
 const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every photo is rebuilt from one list. How: Each row names an original, its copy, and the size the copy is cut to.
 
 
+	{ // What: Home Hero Row. Why: The home page's hero fills its width with a sunrise over the lake, an AI illustration rather than a photo of the real lake. How: This keeps the whole image at its full width, which the hero crops to its own shape.
+
+
+		focNum : 0.5,
+		heiNum : 1536,
+		outStr : 'pages/home/lake-sunrise.webp',
+		souStr : 'home/Pomme de Terre at Sunrise.jpg',
+		widNum : 2752,
+		quaNum : 0.7 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
+
+
+	},
+
+	{ // What: Home Hero Small Row. Why: A phone shouldn't download the full-width image. How: This keeps the whole image at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 714,
+		outStr : 'pages/home/lake-sunrise-small.webp',
+		souStr : 'home/Pomme de Terre at Sunrise.jpg',
+		widNum : 1280,
+		quaNum : 0.7 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
+
+
+	},
+
 	{ // What: 254 Cafe Front Row. Why: 254 Cafe's hero fills its band with the front of the cafe. How: This cuts the photo to a band twice as wide as it's tall at the original's full width, set high enough to keep the whole sign.
 
 
 		focNum : 0.15,
 		heiNum : 1193,
-		outStr : '254-cafe-front.webp',
+		outStr : 'assets/places/254-cafe-front.webp',
 		souStr : '254-cafe/254 Cafe Banner Photo Upscaled.jpg',
 		widNum : 2386
 
@@ -101,7 +127,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.15,
 		heiNum : 640,
-		outStr : '254-cafe-front-small.webp',
+		outStr : 'assets/places/254-cafe-front-small.webp',
 		souStr : '254-cafe/254 Cafe Banner Photo Upscaled.jpg',
 		widNum : 1280
 
@@ -113,7 +139,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.65,
 		heiNum : 1142,
-		outStr : 'hermitage-coffee-shop-front.webp',
+		outStr : 'assets/places/hermitage-coffee-shop-front.webp',
 		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
 		widNum : 1632,
 		quaNum : 0.85 // What: Quality Note. Why: Lower qualities smooth away the speckle in its floor. How: This keeps it at 0.85, its quality before the rest dropped to 0.75.
@@ -126,7 +152,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.65,
 		heiNum : 896,
-		outStr : 'hermitage-coffee-shop-front-small.webp',
+		outStr : 'assets/places/hermitage-coffee-shop-front-small.webp',
 		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
 		widNum : 1280,
 		quaNum : 0.85 // What: Quality Note. Why: Lower qualities smooth away the speckle in its floor. How: This keeps it at 0.85, its quality before the rest dropped to 0.75.
@@ -139,7 +165,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1696,
-		outStr : 'hickamo-country-store-cafe-front.webp',
+		outStr : 'assets/places/hickamo-country-store-cafe-front.webp',
 		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
 		widNum : 2514,
 		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wooden sign. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
@@ -152,7 +178,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 864,
-		outStr : 'hickamo-country-store-cafe-front-small.webp',
+		outStr : 'assets/places/hickamo-country-store-cafe-front-small.webp',
 		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
 		widNum : 1280,
 		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wooden sign. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
@@ -165,7 +191,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1152,
-		outStr : 'hickory-ridge-hwy-83-resort-and-marina-front.webp',
+		outStr : 'assets/places/hickory-ridge-hwy-83-resort-and-marina-front.webp',
 		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -177,7 +203,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 720,
-		outStr : 'hickory-ridge-hwy-83-resort-and-marina-front-small.webp',
+		outStr : 'assets/places/hickory-ridge-hwy-83-resort-and-marina-front-small.webp',
 		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -189,7 +215,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1529,
-		outStr : 'home-town-diner-front.webp',
+		outStr : 'assets/places/home-town-diner-front.webp',
 		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -201,7 +227,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 956,
-		outStr : 'home-town-diner-front-small.webp',
+		outStr : 'assets/places/home-town-diner-front-small.webp',
 		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -213,7 +239,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 932,
-		outStr : 'hot-jos-and-cold-mos-front.webp',
+		outStr : 'assets/places/hot-jos-and-cold-mos-front.webp',
 		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
 		widNum : 2330
 
@@ -225,7 +251,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 512,
-		outStr : 'hot-jos-and-cold-mos-front-small.webp',
+		outStr : 'assets/places/hot-jos-and-cold-mos-front-small.webp',
 		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
 		widNum : 1280
 
@@ -237,7 +263,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 779,
-		outStr : 'marva-lous-day-donuts-front.webp',
+		outStr : 'assets/places/marva-lous-day-donuts-front.webp',
 		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Banner Flipped Upscaled.jpg',
 		widNum : 2048
 
@@ -249,7 +275,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 487,
-		outStr : 'marva-lous-day-donuts-front-small.webp',
+		outStr : 'assets/places/marva-lous-day-donuts-front-small.webp',
 		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Banner Flipped Upscaled.jpg',
 		widNum : 1280
 
@@ -261,7 +287,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 922,
-		outStr : 'memaws-shake-shack-front.webp',
+		outStr : 'assets/places/memaws-shake-shack-front.webp',
 		souStr : "memaws-shake-shack/Memaw's Shake Shack Banner Upscaled.jpg",
 		widNum : 2048
 
@@ -273,7 +299,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 576,
-		outStr : 'memaws-shake-shack-front-small.webp',
+		outStr : 'assets/places/memaws-shake-shack-front-small.webp',
 		souStr : "memaws-shake-shack/Memaw's Shake Shack Banner Upscaled.jpg",
 		widNum : 1280
 
@@ -285,7 +311,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.22,
 		heiNum : 717,
-		outStr : 'mikes-pomme-bbq-front.webp',
+		outStr : 'assets/places/mikes-pomme-bbq-front.webp',
 		souStr : "mikes-pomme-bbq/Mike's Pomme BBQ Banner Upscaled.jpg",
 		widNum : 1792
 
@@ -297,7 +323,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.22,
 		heiNum : 512,
-		outStr : 'mikes-pomme-bbq-front-small.webp',
+		outStr : 'assets/places/mikes-pomme-bbq-front-small.webp',
 		souStr : "mikes-pomme-bbq/Mike's Pomme BBQ Banner Upscaled.jpg",
 		widNum : 1280
 
@@ -309,7 +335,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1143,
-		outStr : 'nemo-lanes-and-sports-bar-cafe-front.webp',
+		outStr : 'assets/places/nemo-lanes-and-sports-bar-cafe-front.webp',
 		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
 		widNum : 2048,
 		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wall. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
@@ -322,7 +348,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 714,
-		outStr : 'nemo-lanes-and-sports-bar-cafe-front-small.webp',
+		outStr : 'assets/places/nemo-lanes-and-sports-bar-cafe-front-small.webp',
 		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
 		widNum : 1280,
 		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wall. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
@@ -335,7 +361,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1174,
-		outStr : 'paulie-ds-pizza-front.webp',
+		outStr : 'assets/places/paulie-ds-pizza-front.webp',
 		souStr : "paulie-ds-pizza/Paulie D's Pizza Banner Upscaled.jpg",
 		widNum : 2048
 
@@ -347,7 +373,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 734,
-		outStr : 'paulie-ds-pizza-front-small.webp',
+		outStr : 'assets/places/paulie-ds-pizza-front-small.webp',
 		souStr : "paulie-ds-pizza/Paulie D's Pizza Banner Upscaled.jpg",
 		widNum : 1280
 
@@ -359,7 +385,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 869,
-		outStr : 'petes-paradise-front.webp',
+		outStr : 'assets/places/petes-paradise-front.webp',
 		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
 		widNum : 2048
 
@@ -371,7 +397,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 543,
-		outStr : 'petes-paradise-front-small.webp',
+		outStr : 'assets/places/petes-paradise-front-small.webp',
 		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
 		widNum : 1280
 
@@ -383,7 +409,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0,
 		heiNum : 1017,
-		outStr : 'pollo-loco-mexican-restaurant-front.webp',
+		outStr : 'assets/places/pollo-loco-mexican-restaurant-front.webp',
 		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
 		widNum : 2542
 
@@ -395,7 +421,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0,
 		heiNum : 512,
-		outStr : 'pollo-loco-mexican-restaurant-front-small.webp',
+		outStr : 'assets/places/pollo-loco-mexican-restaurant-front-small.webp',
 		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
 		widNum : 1280
 
@@ -407,7 +433,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1143,
-		outStr : 'pomme-de-ritas-front.webp',
+		outStr : 'assets/places/pomme-de-ritas-front.webp',
 		souStr : 'pomme-de-ritas/Pomme de Ritas Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -419,7 +445,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 714,
-		outStr : 'pomme-de-ritas-front-small.webp',
+		outStr : 'assets/places/pomme-de-ritas-front-small.webp',
 		souStr : 'pomme-de-ritas/Pomme de Ritas Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -431,7 +457,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.44,
 		heiNum : 727,
-		outStr : 'pomme-de-ritas-logo.webp',
+		outStr : 'assets/places/pomme-de-ritas-logo.webp',
 		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
 		widNum : 727
 
@@ -443,7 +469,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.44,
 		heiNum : 178,
-		outStr : 'pomme-de-ritas-logo-small.webp',
+		outStr : 'assets/places/pomme-de-ritas-logo-small.webp',
 		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
 		widNum : 178
 
@@ -455,7 +481,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.6,
 		heiNum : 1152,
-		outStr : 'pomme-de-terre-state-park-marina-store-and-grill-front.webp',
+		outStr : 'assets/places/pomme-de-terre-state-park-marina-store-and-grill-front.webp',
 		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -467,7 +493,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.6,
 		heiNum : 720,
-		outStr : 'pomme-de-terre-state-park-marina-store-and-grill-front-small.webp',
+		outStr : 'assets/places/pomme-de-terre-state-park-marina-store-and-grill-front-small.webp',
 		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -479,7 +505,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 1143,
-		outStr : 'the-preston-cafe-front.webp',
+		outStr : 'assets/places/the-preston-cafe-front.webp',
 		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -491,7 +517,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 714,
-		outStr : 'the-preston-cafe-front-small.webp',
+		outStr : 'assets/places/the-preston-cafe-front-small.webp',
 		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -503,7 +529,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 869,
-		outStr : 'rural-sips-and-dips-front.webp',
+		outStr : 'assets/places/rural-sips-and-dips-front.webp',
 		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -515,7 +541,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 543,
-		outStr : 'rural-sips-and-dips-front-small.webp',
+		outStr : 'assets/places/rural-sips-and-dips-front-small.webp',
 		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -527,7 +553,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 818,
-		outStr : 'crappie-hole-bar-and-grill-front.webp',
+		outStr : 'assets/places/crappie-hole-bar-and-grill-front.webp',
 		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
 		widNum : 2048
 
@@ -539,7 +565,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.5,
 		heiNum : 511,
-		outStr : 'crappie-hole-bar-and-grill-front-small.webp',
+		outStr : 'assets/places/crappie-hole-bar-and-grill-front-small.webp',
 		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -551,7 +577,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.7,
 		heiNum : 956,
-		outStr : 'the-harbor-front.webp',
+		outStr : 'assets/places/the-harbor-front.webp',
 		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
 		widNum : 2390
 
@@ -563,7 +589,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.7,
 		heiNum : 512,
-		outStr : 'the-harbor-front-small.webp',
+		outStr : 'assets/places/the-harbor-front-small.webp',
 		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -575,7 +601,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.1,
 		heiNum : 1101,
-		outStr : 'the-rustic-spoon-front.webp',
+		outStr : 'assets/places/the-rustic-spoon-front.webp',
 		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
 		widNum : 2752,
 		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
@@ -588,7 +614,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.1,
 		heiNum : 512,
-		outStr : 'the-rustic-spoon-front-small.webp',
+		outStr : 'assets/places/the-rustic-spoon-front-small.webp',
 		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
 		widNum : 1280,
 		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
@@ -601,7 +627,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.4,
 		heiNum : 956,
-		outStr : 'turn-1-bar-and-grill-front.webp',
+		outStr : 'assets/places/turn-1-bar-and-grill-front.webp',
 		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
 		widNum : 2390
 
@@ -613,7 +639,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 		focNum : 0.4,
 		heiNum : 512,
-		outStr : 'turn-1-bar-and-grill-front-small.webp',
+		outStr : 'assets/places/turn-1-bar-and-grill-front-small.webp',
 		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
 		widNum : 1280
 
@@ -692,7 +718,7 @@ for ( const phoRecObj of PHO_REC_ARR ) { // What: Photo Loop. Why: Each photo is
 	const webBufObj = Buffer.from( webB64Str, 'base64' ); // What: WebP Buffer Object. Why: The file is written as bytes, not text. How: This decodes the base64 WebP into a buffer.
 
 
-	writeFileSync( OUT_DIR_STR + phoRecObj.outStr, webBufObj ); // What: Photo Write Call. Why: The page imports the copy from src. How: This writes it under src/assets/places.
+	writeFileSync( OUT_DIR_STR + phoRecObj.outStr, webBufObj ); // What: Photo Write Call. Why: The page imports the copy from src. How: This writes it at its path under src.
 
 	console.log( `Wrote ${ phoRecObj.outStr } (${ webBufObj.length.toLocaleString( 'en-US' ) } bytes).` ); // What: Result Log Call. Why: The run should say what it wrote. How: This prints the copy's name and size.
 
