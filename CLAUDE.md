@@ -510,11 +510,6 @@ src/
   user to hand to owners and visitors.
 - **254 Cafe's page is confirmed**: the user checked every price and that
   its burgers are half-pound ones on 2026-11-29.
-- **A Chromium test to look into, once every page is done** (decided by
-  the user 2026-12-02): the interaction suite's smooth scrolling check of
-  the bar's "Visit" link on 254 Cafe's page fails in Chromium, on `main`
-  too, ending about 8px short of the section, while the link lands right
-  when the user tries it by hand.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
