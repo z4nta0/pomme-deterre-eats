@@ -107,7 +107,7 @@ const FAC_REC_ARR = [ // What: Fact Record Array. Why: The sidebar sums the guid
 function AboPagCom () : React.JSX.Element {
 
 
-	usePagDesFun( 'What Lake Pomme de Terre Eats is, where its listings come from, and how owners can add or update their place in the guide.' ); // What: Page Description Call. Why: Search listings should describe this page, not repeat the home page. How: This swaps the one description tag's text for the page's own while it shows.
+	usePagDesFun( 'Who builds Lake Pomme de Terre Eats and why, where its listings come from, and how owners can add or update their place.' ); // What: Page Description Call. Why: Search listings should describe this page, not repeat the home page. How: This swaps the one description tag's text for the page's own while it shows.
 
 
 
@@ -143,25 +143,29 @@ function AboPagCom () : React.JSX.Element {
 					<div className={ cssModObj.aboBodDiv }>{ /* What: About Body Div Element. Why: The page's prose reads as one column of headed sections. How: This holds the headings and paragraphs, styled together as long-form prose, beside the sidebar above 960px wide. */ }
 
 
-						<h2>Why one guide</h2>{ /* What: Why Heading Element. Why: The first section explains the guide's idea. How: This names it. */ }
+						<h2>Who’s behind it</h2>{ /* What: Builder Heading Element. Why: An owner who finds their place here before hearing from the builder will first want to know who made the guide and why, so the page opens with it. How: This names the section, first in the prose. */ }
 
-						<p>Finding a place to eat at the lake usually means piecing it together from old directories, social pages, and word of mouth. This guide puts it all in one place, so you can see what's around you, what it serves, and how to reach it, then go eat.</p>{ /* What: Why Paragraph Element. Why: A visitor should know what problem the guide solves. How: This explains it. */ }
+						<p>The guide is designed and built by me, Scot, from <a className={ cssModObj.aboBodAnc } href={ BUI_URL_STR } rel='noopener noreferrer' target='_blank'>techgeek.dev<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span></a>. I live in Pittsburg, near the lake’s eastern arm. I spent most of my life near Kansas City and moved here a few years ago. It’s a rural area with no big cities, which means no big-name chains, just a lot of small, family-owned places.</p>{ /* What: Builder Paragraph Element. Why: Visitors and owners should know a neighbor builds the guide, and what eating here is like. How: This names the builder, Pittsburg, where the guide is built, and the Kansas City area the builder moved from, links to techgeek.dev in a new tab, its hidden note telling screen reader users so, and describes the area. */ }
+
+						<p>Almost none of them have a website, so finding out about them, especially their menus, isn’t easy. Every time I wanted to order something to eat, I had to go searching, since the details were scattered. Even when I found them, they were hard to make sense of, with bits that contradicted each other and photos of menus instead of text you can read. So I decided to gather them all in one place, each with the details you need and a menu that’s easy to read.</p>{ /* What: Reason Paragraph Element. Why: The builder's own reason for the guide makes it personal. How: This tells how hard the places were to look up and what the guide does about it. */ }
+
+						<p>I first meant to build it just for myself, then decided I may as well share it so others could use it too: people looking for something to eat, and the owners themselves. I hope it helps them find new customers, especially the weekend and holiday visitors who don’t know the area well yet.</p>{ /* What: Hope Paragraph Element. Why: The guide is meant to help the places as well as their visitors. How: This tells how a personal project became a shared one, and who it's for. */ }
+
+						<p>Building the guide cost me almost nothing, and I make no money from it. There are no ads, and nothing on the site tracks you apart from the Google map on each place’s page. It’s here purely to help people find a good meal.</p>{ /* What: Cost Paragraph Element. Why: An owner or visitor should be able to trust that the guide isn't selling anything or watching anyone. How: This says it earns nothing and carries no ads, and names the embedded Google map as the one thing that can track a visitor. */ }
+
+						<p>If your place has a website of its own, its page here isn’t meant to compete with it. The page sends visitors to your site and to your menu there, and it tells search engines your site is the official one, so a search for your place should still lead people to you.</p>{ /* What: Website Paragraph Element. Why: An owner with a website may worry that the guide's page draws searches away from it. How: This explains that the page links to their site and menu and names their site as the official one in its structured data. */ }
+
+						<h2>Why one guide</h2>{ /* What: Why Heading Element. Why: After who's behind it, the page explains the guide's idea. How: This names the section. */ }
+
+						<p>Finding a place to eat at the lake usually means piecing it together from old directories, social pages, and word of mouth. This guide puts it all in one place, so you can see what’s around you, what it serves, and how to reach it, then go eat.</p>{ /* What: Why Paragraph Element. Why: A visitor should know what problem the guide solves. How: This explains it. */ }
 
 						<h2>Where the listings come from</h2>{ /* What: Listings Heading Element. Why: Visitors should know how far to trust a listing. How: This names the section. */ }
 
-						<p>Each listing starts from public information, such as a place's own website or Facebook page and local directories. Hours and menus change, especially with the seasons, so it's always worth calling ahead. If you spot something out of date, or a place I missed, <Link className={ cssModObj.aboBodAnc } to='/contact?reason=tip'>let me know</Link>.</p>{ /* What: Listings Paragraph Element. Why: Visitors should know listings can go stale, and how to help. How: This explains where listings come from and links to the Contact page with a tip chosen. */ }
+						<p>Each listing starts from public information, such as a place’s own website or Facebook page and local directories. Hours and menus change, especially with the seasons, so it’s always worth calling ahead. If you spot something out of date, or a place I missed, <Link className={ cssModObj.aboBodAnc } to='/contact?reason=tip'>let me know</Link>.</p>{ /* What: Listings Paragraph Element. Why: Visitors should know listings can go stale, and how to help. How: This explains where listings come from and links to the Contact page with a tip chosen. */ }
 
 						<h2>For owners</h2>{ /* What: Owners Heading Element. Why: Owners are the guide's other audience. How: This names their section. */ }
 
 						<p>If you run a place to eat near the lake, you can ask to <Link className={ cssModObj.aboBodAnc } to='/contact?reason=add'>add your place</Link> or <Link className={ cssModObj.aboBodAnc } to='/contact?reason=update'>update your listing</Link> at any time. Each place also has a page of its own, styled like the business, with its menu, its hours, and its story.</p>{ /* What: Owners Paragraph Element. Why: Owners should know how to take part and what a listing includes. How: This links to the Contact page for adding or updating, and mentions each place's own page. */ }
-
-						<h2>Who's behind it</h2>{ /* What: Builder Heading Element. Why: Visitors may want to know who runs the guide. How: This names the section. */ }
-
-						<p>The guide is designed and built by me, Scot, from <a className={ cssModObj.aboBodAnc } href={ BUI_URL_STR } rel='noopener noreferrer' target='_blank'>techgeek.dev<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span></a>. I live here. It's a rural area with no big cities, which means no big-name chains, just a lot of small, family-owned places.</p>{ /* What: Builder Paragraph Element. Why: Visitors should know a neighbor builds the guide, and what eating here is like. How: This names the builder, links to techgeek.dev in a new tab, its hidden note telling screen reader users so, and describes the area. */ }
-
-						<p>Almost none of them have a website, and finding out about them, especially their menus, isn't easy. So I decided to gather them all in one place, each with the details you need and a menu that's easy to read.</p>{ /* What: Reason Paragraph Element. Why: The builder's own reason for the guide makes it personal. How: This says how hard the places are to look up and what the guide does about it. */ }
-
-						<p>I hope it helps them find new customers too, especially the weekend and holiday visitors who don't know the area well yet.</p>{ /* What: Hope Paragraph Element. Why: The guide is meant to help the places as well as their visitors. How: This says so. */ }
 
 						<p>Ready to start? <Link className={ cssModObj.aboBodAnc } to='/places'>Browse every place</Link>.</p>{ /* What: Start Paragraph Element. Why: The prose ends with a way into the guide. How: This links to the listing. */ }
 
@@ -251,7 +255,7 @@ function AboPagCom () : React.JSX.Element {
 								className={ cssModObj.sidTitHea }
 							>About the name</h2>{ /* What: Sidebar Title Heading Element. Why: Visitors may wonder what Pomme de Terre means. How: This shows it as a small heading in navy, naming the panel through its ID. */ }
 
-							<p className={ cssModObj.sidTexPar }>Pomme de terre is French for potato, but word for word it means "apple of the earth." The lake takes its name from the Pomme de Terre River, which feeds it. I like the word-for-word version best, and you'll spot a little apple here and there around the site.</p>{ /* What: Sidebar Text Paragraph Element. Why: The name is half the charm, and its literal meaning gives the site its apple. How: This gives the French, its word-for-word meaning, and where the lake's name comes from. */ }
+							<p className={ cssModObj.sidTexPar }>Pomme de terre is French for potato, but word for word it means “apple of the earth.” The lake takes its name from the Pomme de Terre River, which feeds it. I like the word-for-word version best, and you’ll spot a little apple here and there around the site.</p>{ /* What: Sidebar Text Paragraph Element. Why: The name is half the charm, and its literal meaning gives the site its apple. How: This gives the French, its word-for-word meaning, and where the lake's name comes from. */ }
 
 
 						</section>
@@ -271,7 +275,7 @@ function AboPagCom () : React.JSX.Element {
 								className={` ${ cssModObj.sidTitHea }   ${ cssModObj.sidTitHeaInverse } `}
 							>Run a place near the lake?</h2>{ /* What: Sidebar Title Heading Inverse Element. Why: The card asks owners directly. How: This shows the question as a small heading in white, naming the card through its ID. */ }
 
-							<p className={` ${ cssModObj.sidTexPar }   ${ cssModObj.sidTexParInverse } `}>Get it into the guide, or send me changes to a listing that's already here.</p>{ /* What: Sidebar Text Paragraph Inverse Element. Why: Owners should know both ways in. How: This names adding a place and updating a listing, in the pale blue. */ }
+							<p className={` ${ cssModObj.sidTexPar }   ${ cssModObj.sidTexParInverse } `}>Get it into the guide, or send me changes to a listing that’s already here.</p>{ /* What: Sidebar Text Paragraph Inverse Element. Why: Owners should know both ways in. How: This names adding a place and updating a listing, in the pale blue. */ }
 
 
 

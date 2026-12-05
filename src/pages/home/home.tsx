@@ -3,10 +3,11 @@
 
 // #region Imports
 
-import cssModObj from './home.module.css'; // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
+import cssModObj from './home.module.css';         // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
+import herPhoUrl from './lake-sunrise.webp';       // What: Hero Photo URL. Why: The hero opens on a sunrise over the lake. How: This is the full-width copy's address, which Vite fingerprints.
+import herSmaUrl from './lake-sunrise-small.webp'; // What: Hero Small URL. Why: A phone shouldn't download the full-width photo. How: This is the 1,280px copy's address, offered to narrow screens.
 
 
-import { HerMapCom   } from './hero-map.tsx';          // What: Hero Map Component. Why: The hero's backdrop is a map of the lake. How: This draws it behind the hero's text.
 import { Link        } from 'react-router';            // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
 import { MapPinCom   } from '../../ui/map-pin.tsx';    // What: Map Pin Component. Why: Each how it works step is marked with a numbered pin. How: This draws the large pin with its step's number.
 import { PLA_REC_ARR } from '../../core/places.ts';    // What: Place Record Array. Why: The picks are drawn from the guide's places. How: This is the table they're chosen from.
@@ -22,12 +23,12 @@ import { useState    } from 'react';                   // What: Use State. Why: 
  * home.tsx = Home Page
  *
  * @summary
- * The site's landing page: a hero over a map of the lake that
+ * The site's landing page: a hero over a sunrise on the lake that
  * says what the guide is and searches it, three steps on how to use it, a
- * few places chosen at random from the better confirmed ones under "Worth
- * the drive", and a navy band inviting owners to add their place or update its
- * listing. Its title and description are index.html's own, so it sets
- * neither.
+ * few places chosen at random from the better confirmed, year-round ones
+ * under "Worth the drive", and a navy band inviting owners to add their
+ * place or update its listing. Its title and description are index.html's
+ * own, so it sets neither.
  *
  * Sections:
  *  - Constants
@@ -116,10 +117,10 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
  *
  * @summary
  * Chooses the home page's picks: PIC_COU_NUM places at random from those
- * whose records are confirmed at the high or medium level, so a visitor's
- * first look at the guide shows places most likely to be open. It shuffles a
- * copy of those places and takes the first ones, leaving the table itself
- * untouched.
+ * whose records are confirmed at the high or medium level and that stay open
+ * all year, so a visitor's first look at the guide shows places most likely
+ * to be open whatever the season. It shuffles a copy of those places and
+ * takes the first ones, leaving the table itself untouched.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -138,8 +139,24 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
 function picPlaFun () {
 
 
-	const conPlaArr = PLA_REC_ARR.filter( ( plaRecObj ) => plaRecObj.cheStr === 'high' || plaRecObj.cheStr === 'medium' ); // What: Confirmed Place Array. Why: The picks should be places the sources agree on. How: This keeps the records checked at the high or medium level.
-	const shuPlaArr = conPlaArr.map( ( plaRecObj ) => ( { plaRecObj, sorNum : Math.random() } ) ).sort( ( oneEntObj, twoEntObj ) => oneEntObj.sorNum - twoEntObj.sorNum ).slice( 0, PIC_COU_NUM ).map( ( entCurObj ) => entCurObj.plaRecObj ); // What: Shuffled Place Array. Why: Each visit should show a different few. How: This pairs every place with a random number, sorts by it, keeps the first few, and unpairs them.
+	const eliPlaArr = PLA_REC_ARR.filter( ( plaRecObj ) => { // What: Eligible Place Array. Why: The picks should be places the sources agree on, open whatever the season. How: This keeps the records checked at the high or medium level that aren't marked seasonal.
+
+
+		const higCheBoo = plaRecObj.cheStr === 'high';   // What: High Check Boolean. Why: A place checked at the high level is well confirmed. How: This compares the record's check level.
+		const medCheBoo = plaRecObj.cheStr === 'medium'; // What: Medium Check Boolean. Why: A place checked at the medium level is confirmed well enough. How: This compares the record's check level.
+		const yeaRouBoo = !plaRecObj.seaBoo;             // What: Year-Round Boolean. Why: A place open only in the warm months would send a visitor to a closed door the rest of the year. How: This is true unless the record marks the place seasonal.
+
+		const picEliBoo = ( higCheBoo || medCheBoo ) && yeaRouBoo; // What: Pick Eligible Boolean. Why: A pick has to be both confirmed and open all year. How: This combines the three checks.
+
+
+
+		return picEliBoo; // What: Pick Eligible Return. Why: The filter keeps the places that pass. How: This hands back whether this one does.
+
+
+	} );
+
+
+	const shuPlaArr = eliPlaArr.map( ( plaRecObj ) => ( { plaRecObj, sorNum : Math.random() } ) ).sort( ( oneEntObj, twoEntObj ) => oneEntObj.sorNum - twoEntObj.sorNum ).slice( 0, PIC_COU_NUM ).map( ( entCurObj ) => entCurObj.plaRecObj ); // What: Shuffled Place Array. Why: Each visit should show a different few. How: This pairs every place with a random number, sorts by it, keeps the first few, and unpairs them.
 
 
 
@@ -208,17 +225,28 @@ function HomPagCom () : React.JSX.Element {
 				className={ cssModObj.homHerSec }
 
 				aria-labelledby='homHerHea'
-			>{ /* What: Home Hero Section Element. Why: The page opens by saying what the guide is and offering its search. How: This sets the trail map behind the hero's text on the pale navy tint, named by its heading. */ }
+			>{ /* What: Home Hero Section Element. Why: The page opens by saying what the guide is and offering its search. How: This sets the sunrise photo behind the hero's text on the pale navy tint, named by its heading. */ }
 
 
-				<HerMapCom />{ /* What: Hero Map Component. Why: The hero's backdrop is a map of the lake. How: This draws the lake, its contour lines, the dotted trail, and its pins behind the text. */ }
+				<img
+					className={ cssModObj.herPhoIma }
+
+					fetchPriority='high'
+					height={ 1536 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own height, which keeps its shape.
+					sizes='100vw'
+					src={ herPhoUrl }
+					srcSet={ `${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A narrow screen shouldn't download the full-width copy. How: This offers both copies by width, so the browser picks the smallest that fills the screen.
+					width={ 2752 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own width, which keeps its shape.
+
+					alt='' // What: Empty Alternative Text. Why: The photo only sets the scene behind the hero's words. How: This hides it from screen readers as decoration.
+				/>{ /* What: Hero Photo Image Element. Why: The hero opens on a sunrise over a lake like Pomme de Terre. How: This fills the hero behind its words, cropped to the hero's shape, fetched first since it's the first thing a visitor sees. */ }
 
 
 
-				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's text sits in the page's centered column, above the map. How: This holds the panel of words at the column's start. */ }
+				<div className={ cssModObj.herInnDiv }>{ /* What: Hero Inner Div Element. Why: The hero's text sits in the page's centered column, above the photo. How: This holds the panel of words at the column's start. */ }
 
 
-					<div className={ cssModObj.herPanDiv }>{ /* What: Hero Panel Div Element. Why: The words read clearly on a frosted panel while the map shows around and through it. How: This stacks the eyebrow, the heading, the lead, and the search, as wide as they need above 640px wide and across the column at 640px and below. */ }
+					<div className={ cssModObj.herPanDiv }>{ /* What: Hero Panel Div Element. Why: The words read clearly on a frosted panel while the photo shows around and through it. How: This stacks the eyebrow, the heading, the lead, and the search, as wide as they need above 640px wide and across the column at 640px and below. */ }
 
 
 						<p className={ cssModObj.herEyePar }>Your guide to eating around the lake</p>{ /* What: Hero Eyebrow Paragraph Element. Why: A short label sets up the heading. How: This shows it small and bold in navy. */ }

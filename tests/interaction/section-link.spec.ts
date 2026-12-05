@@ -361,6 +361,8 @@ test.describe( 'with smooth scrolling on', () => { // What: Smooth Scrolling Gro
 
 		expect( await curPagObj.evaluate( () => getComputedStyle( document.documentElement ).scrollBehavior ) ).toBe( 'smooth' ); // What: Smooth Scrolling Assertion. Why: The check is only meaningful with smooth scrolling in force. How: This reads the root's scroll behavior.
 
+		await curPagObj.evaluate( () => Promise.all( document.getAnimations().filter( ( aniCurObj ) => aniCurObj.effect?.getComputedTiming().endTime !== Infinity ).map( ( aniCurObj ) => aniCurObj.finished ) ) ); // What: Entrance Settle Wait. Why: A glide started while the page's entrance fade is still raising it aims at where the section sits mid-rise, so it ends a few pixels off once the rise finishes. How: This waits until every animation on the page that ends has finished.
+
 		await linCurObj.click(); // What: Link Click Call. Why: This is the action under test. How: This clicks the link plainly.
 
 		await expect.poll( async () => Math.abs( await secGapFun( curPagObj, 'visit' ) ) ).toBeLessThan( 1 ); // What: Section Position Assertion. Why: The glide should end with the section at the top of the screen. How: This waits until its top sits less than a pixel from where the jump should leave it.

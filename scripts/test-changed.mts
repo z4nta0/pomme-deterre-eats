@@ -102,7 +102,8 @@ for ( const tesFilStr of readdirSync( 'tests', { recursive : true, encoding : 'u
  * Finds the place a file is named for, such as a place's photo, logo, detail
  * file, or rendering baseline. A detail file and an image start with the
  * place's slug, while a baseline starts with its case name, which some specs
- * shorten, so a baseline is looked up through the case names the tests give.
+ * shorten, so a file under tests is looked up through the case names the
+ * tests give.
  * The longest slug that fits wins, so a slug that begins another place's
  * slug can't claim its files.
  *
@@ -128,7 +129,7 @@ function filSluFun ( filPatStr : string ) : string | null {
 
 
 
-	for ( const [ ideCurStr, patCurStr ] of [ ...IDE_PAT_MAP ].sort( ( entOneArr, entTwoArr ) => entTwoArr[ 0 ].length - entOneArr[ 0 ].length ) ) { // What: Case Name Loop. Why: A baseline is named for its case, longest names first so a shorter one can't claim a longer one's file. How: This returns the slug of the first case whose name begins the file's name.
+	for ( const [ ideCurStr, patCurStr ] of filPatStr.startsWith( 'tests/' ) ? [ ...IDE_PAT_MAP ].sort( ( entOneArr, entTwoArr ) => entTwoArr[ 0 ].length - entOneArr[ 0 ].length ) : [] ) { // What: Case Name Loop. Why: A baseline is named for its case, longest names first so a shorter one can't claim a longer one's file, while a place's image or detail file, whose slug can begin like a case's name (Home Town Diner's photos and Home's case), is never read as a baseline. How: This returns the slug of the first case whose name begins a test file's name, and skips the cases for any other file.
 
 
 		if ( basNamStr.startsWith( `${ ideCurStr }-` ) ) return patCurStr.startsWith( '/places/' ) ? patCurStr.slice( 8 ) : null; // What: Case Match Return. Why: A baseline belongs to its case's page. How: This returns the place's slug, or null for a page that isn't a place's.

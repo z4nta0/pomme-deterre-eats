@@ -80,6 +80,8 @@ looks up. A slug with no detail shows the 404 page.
 - **Nothing is invented, and unread prices are left off**: a price the menu
   photo doesn't show clearly has no `priStr`, and the page shows the item
   without one. The page says which month its menu was read.
+- **254 Cafe's page is confirmed**: the user checked every price and that
+  its burgers are half-pound ones on 2026-11-29.
 - **Hours**: the regular hours, plus a dated notice (`notObj`) for temporary
   ones, with a line on where it came from. A notice is removed or updated by
   hand once its dates pass. A personal reason a place gives for a change is
@@ -111,14 +113,20 @@ looks up. A slug with no detail shows the 404 page.
   arrives with, flagged with `cleBoo` for the scroll hook.
 - **Photos**: each place's originals (logo, front, menu pictures) sit in
   `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
-  them. `npm run photos` renders the front photos into `src/assets/places/`
+  them, as does the home page's hero image in `design/photos/home/`.
+  `npm run photos` renders the front photos into `src/assets/places/`
   as WebP, each row of the script naming its size and how far down the
   original its crop sits: up to the original's full width, since the hero
   spans the screen, with a 1,280px copy for narrow screens. The originals so
   far are JPEGs, so they're encoded lossy at 0.75 (decided by the user
   2026-12-03, down from 0.85), except where a photo's row keeps a higher
   quality because 0.75 smoothed fine texture that shows at 3x zoom (Hermitage
-  Coffee Shop's floor at 0.85). Every logo is an SVG from
+  Coffee Shop's floor at 0.85), or keeps a lower one to stay under 300 KB
+  (decided by the user 2026-12-04: The Preston Cafe at 0.55, Rural Sips &
+  Dips at 0.65, and Home Town Diner at 0.5, whose gravel smooths only a
+  touch). The Rustic Spoon's full-width copy is the one over 300 KB, 458
+  KB at 0.8, since the quality that would fit it smooths the texture its
+  illustration is made of. Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
   dropped and its viewBox cropped to the badge, at both sizes; a new place
   whose logo is only a raster image waits for one. The exception (decided
@@ -227,11 +235,14 @@ looks up. A slug with no detail shows the 404 page.
 Decided by the user 2026-11-25: the first listings come from research of
 public sources (each place's own site or page, official listings), drafted
 by Claude. Nothing is invented: a detail no source confirms is left out.
-- **All in for now**: every place the research found, those that may have
-  closed included, is in `src/core/places.ts`, each with a `cheStr` check
-  level (`high`, `medium`, `low`, or `maybe-closed`). The user will verify
-  and curate them, and search for places the research missed, well before
-  launch. The home page's picks draw only from `high` and `medium`.
+- **Curated** (closed out by the user 2026-12-04): every place the research
+  found went into `src/core/places.ts` with a `cheStr` check level (`high`,
+  `medium`, `low`, or `maybe-closed`), and the user then verified the list,
+  removed the closed and unverified places, and searched for any the
+  research missed. Every listing is now `high`, each with a page of its
+  own, and a new place starts at the level its sources support. The home
+  page's picks draw only from `high` and `medium`, and
+  never from a seasonal place (`seaBoo`), decided by the user 2026-12-04.
 - **Removed for now** (decided by the user 2026-11-30): Latte-Da Coffee Co
   is still open in Hermitage, but it serves only coffee and posts no real
   menu, so it's left out until it has one to show. Hickory House Bar &
@@ -329,20 +340,23 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   ringed in the same pale blue, the ring 1.5 units wide and drawn as a pale circle under a smaller navy disc so it stays even at the bar's size, and left off the favicon, where it
   would blur at 16 and 32px, and kept on larger icons), and Plus Jakarta Sans as the one font,
   self-hosted, headings extra bold.
-- **From Trail Map**: the hero (a map backdrop of the lake, contour lines,
-  a dotted coral trail, and pins, `pages/home/hero-map.tsx`; decided by the
-  user 2026-11-27: the lake is the real Lake Pomme de Terre, from the
-  user's own tracing, with contour lines ringing its shore (one close to
-  it, the rest spreading wider and smoother until they cross the whole
-  hero, each worked out ahead of time as a plain path), the trail
-  following the user's tracing of the highway down its east side, across
-  the east arm at the bridge, from the map's top edge to its bottom edge,
-  and three pins along it on land; the map is held to the hero's right above
-  640px and centers the lake at 640px and below; decided by the user
-  2026-11-27: the trail and pins stay at every width, and the words sit on a
-  frosted panel, the hero's tint at about three quarters strength over a
-  slight blur, as wide as the words need above 640px and across the column
-  at 640px and below), map pins
+- **The hero** (decided by the user 2026-12-04, replacing the map below):
+  a sunrise over a lake (`pages/home/lake-sunrise.webp`, rendered by
+  `npm run photos` at 0.7 quality from `design/photos/home/`), with the
+  words on a frosted panel, the hero's tint at about three quarters
+  strength over a slight blur, as wide as the words need above 640px and
+  across the column at 640px and below. Above 960px the image slides up so
+  the sun peeks over the panel, zooming in slightly below about 1,311px wide
+  so there's room to slide. The image is AI generated, not a photo of the
+  real lake: the user chose to note that here only, not on the site, and
+  its alt text is empty, since it's only a backdrop, so nothing claims it
+  shows Pomme de Terre.
+- **From Trail Map**: the map of the lake (`ui/lake-map.tsx`, the home
+  hero's backdrop until its sunrise and the page headers' since 2026-12-04;
+  decided by the user 2026-11-27: the lake is the real Lake Pomme de Terre,
+  from the user's own tracing, with contour lines ringing its shore, a
+  dotted coral trail following the highway down its east side and across
+  the east arm at the bridge, and three pins along it on land), map pins
   instead of circles for how it works (`ui/map-pin.tsx`, also beside each
   card's town), and the "Worth the drive" heading for the picks. The picks are four
   places (decided by the user 2026-11-28): three across above 960px, where
@@ -354,8 +368,7 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   (`--bui-bra-col`, decided by the user 2026-11-27), white on hover. It reads only color tokens, so a place's own
   page can restyle it.
 - **Flourishes** (decided by the user 2026-11-25, each motif kept to one
-  place so none turns into wallpaper): the hero's pins drop in once on load;
-  a dotted coral trail links the How it works pins; the footer rises in a
+  place so none turns into wallpaper): a dotted coral trail links the How it works pins; the footer rises in a
   layered wave, with a small trail map beside its link columns (above
   960px) ending at a pin topped by an apple, a row of town links, and a
   sign-off on the name; faint contour fragments sit in the page's side
@@ -387,9 +400,13 @@ canvas: mostly "Harbor", with parts of "Trail Map".
 - **Page headers** (decided by the user 2026-11-28, from three options
   mocked up on the Places page): Places, About, and Contact open with a
   shared navy band (`ui/page-header.tsx`) holding the page's eyebrow, its
-  h1, its lead, and an optional note, over faint contour rings fading out
-  toward the words, one pale blue pin above 640px, and the footer's
-  two-layer wave as its bottom edge. Each page's own parts sit in a column
+  h1, its lead, and an optional note, over the map of the lake (decided by
+  the user 2026-12-04, replacing faint contour rings and one pin), fitted
+  to the band's height at its right and fading out toward the words, its
+  lake a faint pale blue, its contours the raised navy, and its trail and
+  pale blue pins, which drop in as the page opens, left out at 960px and
+  below, since up to about 720px the words reach them,
+  with the footer's two-layer wave as its bottom edge. Each page's own parts sit in a column
   div below it. The home page keeps its hero and the 404 page its apple
   pin.
 - **Phone menu** (decided by the user 2026-11-25, following the sibling
@@ -444,6 +461,15 @@ lake finds the guide.
 - **Icons**: `npm run icons` renders the raster set from the mark, the plain
   disc (`public/favicon.svg`) at 16, 32, and 48px and the ringed mark
   (`design/icons/mark-ringed.svg`) at 180, 192, and 512px.
+- **Business card** (designed 2026-12-05): front and back SVGs in
+  `design/business-cards/`, kept out of git in `.git/info/exclude` since
+  the back carries the user's address and phone, for the user to upload to
+  Vistaprint. Every word is outlined from Plus Jakarta Sans, since custom
+  fonts don't survive the upload, and the back's QR code opens the site.
+  Each side is 3.75 by 2.25 inches, the card plus an eighth-inch bleed.
+  `make.mjs` beside them redraws both from `details.json`, using the
+  fontkit and qrcode packages installed in a scratch folder, never the
+  project, with the font's variable TTF from Google Fonts.
 - **For the user, off-site, after launch**: add the site to Google Search
   Console and Bing Webmaster Tools and submit the sitemap, and check the
   preview card through opengraph.xyz. A Google Business Profile belongs to
@@ -455,7 +481,7 @@ The-bernie-bears' layout for a site with routes:
 ```
 design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
-                         card, and each place's photos
+                         card, and the home page's and each place's photos
 scripts/                 listing-check.mts, which writes the monthly listing
                          check's checklist, and test-changed.mts, which
                          runs the tests a branch's changes can reach
@@ -469,8 +495,9 @@ src/
                          content
   pages/                 home/, places/, place-detail/, about/, contact/,
                          not-found/
-  ui/                    the bar, the footer, the page header band, the
-                         mark, the map pin, the apple, the place card,
+  ui/                    the bar, the footer, the page header band and its
+                         lake map, the mark, the map pin, the apple, the
+                         place card,
                          the page description and scroll hooks, the section
                          link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
@@ -478,34 +505,58 @@ src/
 ```
 
 ## Next steps
-- **The user's curation of the listings**, before launch.
-- **Pages for places added later**: with Turn 1 Bar & Grill and Pollo Loco
+- **The road to launch** (planned by the user 2026-12-04), in this order:
+  1. **A new place**, found by the user 2026-12-05, on its own branch once
+     `finishing-touches` merges, built like the others.
+  2. **Distance and sorting** (planned by the user 2026-12-05), on their
+     own branch after `finishing-touches` merges:
+     - **Coordinates**: each listing gains its map position, looked up once
+       from its address by a script and checked by the user against the
+       map.
+     - **Sorting** the listing by name or town, ascending by default with a
+       toggle for descending, kept in the address (`sort`, `dir`).
+     - **Distance from a starting point** the visitor picks: one of the
+       towns, using driving distances a script works out ahead of time from
+       each town to each place (the lake makes a straight line misleading),
+       or "My location", using the browser's position and a straight-line
+       distance labeled as one. The browser asks for the position only when
+       the visitor presses the button, and it never leaves their device or
+       goes into the address; a chosen town may. Each card then shows its
+       distance by the town pin, the filters gain a distance band
+       (`within`, its bands chosen once the spread is known), and sorting
+       gains distance.
+     - **Privacy**: a short privacy page (the location feature, the Google
+       map, the Contact form's handling by Netlify, and that nothing is
+       sold or stored), and `_headers`' Permissions-Policy allowing
+       geolocation for the site itself, with the security suite following.
+  3. **Go live, on a `go-live` branch** of steps for the user:
+     - **The domain**: name.com, Netlify, and Cloudflare set up so
+       https://pommedeterreeats.com/ serves the site, with `www` sending
+       visitors to the bare address, a certificate in place, and
+       Cloudflare's SSL mode set so the two hosts never bounce a visitor
+       between them.
+     - **Email**: contact@pommedeterreeats.com wired up to receive mail,
+       with the domain's mail records (SPF, DKIM, and DMARC) so replies
+       from it aren't marked as spam, and Netlify's form notification sent
+       to it.
+     - **Checked live**: a real submission of the Contact form arrives, a
+       mistyped address shows the 404 page, and `robots.txt` and
+       `sitemap.xml` load.
+  4. **Search and checks, once live**:
+     - Google Search Console and Bing Webmaster Tools, the site verified
+       and the sitemap submitted.
+     - The security headers checked live (securityheaders.com and
+       Mozilla's HTTP Observatory).
+     - The social preview checked through opengraph.xyz and Facebook's
+       Sharing Debugger.
+     - Each place's `Restaurant` data checked with Google's Rich Results
+       Test, and the pages' speed with PageSpeed Insights.
+     - On GitHub, Sponsorships checked under the repository's Settings,
+       General, Features, for the README's Ko-fi section.
+- **Places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
   own branch, verified by the user first.
-- **Heavy images, once the pages are done** (decided by the user
-  2026-12-02): any image in `src/assets/places/` over 300 KB is listed
-  here as its page is built, and once every page is done, the user goes
-  through them one at a time to decide whether to shrink each (a heavy
-  logo drawing could become WebP, as Pomme de Ritas' is). Sizes are on
-  disk. Every logo is now under 300 KB, since the user simplified the seven
-  heaviest drawings (2026-12-04), so only photos are left:
-  - Hero photos, the full-width copy, after the drop to 0.75 quality: The
-    Rustic Spoon 458 KB (at 0.8), Home Town Diner 393 KB, The Preston Cafe
-    364 KB, and Rural Sips & Dips 318 KB.
-- **A new About page, once the pages are done** (decided by the user
-  2026-12-03): the About page is redone, with the user deciding what it
-  holds.
-- **A business card, once the pages are done** (decided by the user
-  2026-12-03): a business card designed from the site's own look, for the
-  user to hand to owners and visitors.
-- **254 Cafe's page is confirmed**: the user checked every price and that
-  its burgers are half-pound ones on 2026-11-29.
-- **A Chromium test to look into, once every page is done** (decided by
-  the user 2026-12-02): the interaction suite's smooth scrolling check of
-  the bar's "Visit" link on 254 Cafe's page fails in Chromium, on `main`
-  too, ending about 8px short of the section, while the link lands right
-  when the user tries it by hand.
 
 ## Test suites
 Added 2026-11-28, adapted from tech-geek-dev: accessibility (the axe scan,
@@ -542,7 +593,7 @@ nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full
 - **A new place page** adds its rows to the shared states, the SEO suite's
   page table, and the sitemap in the same change.
 - **For the user to check by hand**: axe can't judge the contrast of text
-  over the hero's map, the page header band's contours, or a select's arrow
+  over the hero's photo, the page header band's map, or a select's arrow
   image, and lists those as needing review in the accessibility run's log.
 
 ## Test server

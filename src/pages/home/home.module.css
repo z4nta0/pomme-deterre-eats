@@ -5,13 +5,13 @@
  * home.module.css = Home Page Module
  *
  * @summary
- * Styles for HomPagCom: the hero on the pale navy tint over its map of the
- * lake, with a large navy heading and a search box beside its button, on a
- * frosted panel; the white how it works band with its numbered pins; the
- * "Worth the drive" picks in a grid of place cards; and the rounded navy
- * owners' band with its coral and outlined buttons. Each section's width and
- * side padding are the page's shared container values, and the space between
- * them reads the spacing tiers.
+ * Styles for HomPagCom: the hero over a sunrise on the lake, with a large
+ * navy heading and a search box beside its button, on a frosted panel the
+ * sun peeks over on a wide screen; the white how it works band with its
+ * numbered pins; the "Worth the drive" picks in a grid of place cards; and
+ * the rounded navy owners' band with its coral and outlined buttons. Each
+ * section's width and side padding are the page's shared container values,
+ * and the space between them reads the spacing tiers.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -47,14 +47,47 @@
 
 /* #region homHerSec */
 
-.homHerSec { /* What: Home Hero Section. Why: The hero opens the page on the lake country's map. How: This fills it with the pale navy tint, padded by the page frame's tier above and below, and holds the map, which it positions and clips. */
+.homHerSec { /* What: Home Hero Section. Why: The hero opens the page on a sunrise over the lake. How: This fills it with the pale navy tint until the photo arrives, padded by the page frame's tier above and below, and holds the photo, which it positions and clips and which measures the hero's width. */
 
 
-	background : var( --acc-tin-col );   /* Accent Tint Color = #eaf0f6 */
-	isolation  : isolate;                /* What: Hero Stacking Context. Why: The map and the text layer against each other only inside the hero. How: This makes the hero its own stacking context. */
-	overflow   : hidden;
-	padding    : var( --tie-ver-001 ) 0; /* Tier Vertical 1 ~= 104.323px */
-	position   : relative;
+	background     : var( --acc-tin-col );   /* Accent Tint Color = #eaf0f6 */
+	container-name : homHerSec;
+	container-type : inline-size;
+	isolation      : isolate;                /* What: Hero Stacking Context. Why: The photo and the text layer against each other only inside the hero. How: This makes the hero its own stacking context. */
+	overflow       : hidden;
+	padding        : var( --tie-ver-001 ) 0; /* Tier Vertical 1 ~= 104.323px */
+	position       : relative;
+
+
+}
+
+
+.herPhoIma { /* What: Hero Photo Image. Why: The sunrise fills the hero behind its words at every width. How: This stretches the photo over the whole hero, cropped to the hero's shape and held a little right of center, where the sun and the open water sit, one layer below the words. */
+
+
+	height          : 100%;
+	inset           : 0;
+	object-fit      : cover;
+	object-position : 65% 50%;
+	position        : absolute;
+	width           : 100%;
+	z-index         : -1;       /* What: Photo Layer. Why: The photo sits behind the hero's words. How: This is one below them, inside the hero's own stacking context. */
+
+
+}
+@container homHerSec ( min-width : 961px ) { /* What: Wide Hero Photo Image. Why: Beside the panel, the sun would hide behind the panel's right end. How: This applies only while the hero is wider than 960px. */
+
+
+	.herPhoIma { /* What: Raised Hero Photo Image. Why: The sun should peek over the panel rather than hide behind it. How: This keeps the photo at least Vertical Rhythm Base Plus 16 wide, about 1,311px, past the global image cap, zooming in a little on a narrower hero, held at the same point across as the crop, and slides it up until the sun lands in the middle of the hero's top padding. */
+
+
+		inset           : 0 auto auto calc( ( 100% - max( 100%, var( --ver-rhy-p16 ) * 1rem ) ) * 0.65 );        /* Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Zoomed Photo Offset. Why: A photo wider than the hero has to be shifted to show its right part. How: This moves it left by 65% of the width it overhangs, the same point across that its crop holds. */
+		max-width       : none;                                                                                    /* What: Uncapped Width. Why: The global sheet caps every image at its container's width, which would undo the zoom. How: This lifts that cap for the photo. */
+		object-position : 65% clamp( 100%, var( --tie-ver-001 ) / 2 - max( 100cqw, var( --ver-rhy-p16 ) * 1rem ) * 486 / 2752, 0% ); /* Tier Vertical 1 ~= 104.323px, at its half, Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Sunrise Position. Why: The sun should sit just above the panel. How: The photo's sun sits 486px down its 2,752px width, so this slides the photo up until the sun lands in the middle of the hero's top padding, never past the photo's foot (100%) or below its top (0%). */
+		width           : max( 100%, var( --ver-rhy-p16 ) * 1rem );                                                /* Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Photo Minimum Width. Why: Below about 1,311px the photo is too short to slide the sun above the panel. How: This keeps it at least that wide, so it's always tall enough. */
+
+
+	}
 
 
 }
@@ -62,7 +95,7 @@
 
 /* #region herInnDiv */
 
-.herInnDiv { /* What: Hero Inner Div. Why: The hero's words sit in the page's centered column, above the map. How: This holds their panel within the capped column and its side padding, layered over the map. */
+.herInnDiv { /* What: Hero Inner Div. Why: The hero's words sit in the page's centered column, above the photo. How: This holds their panel within the capped column and its side padding, layered over the photo. */
 
 
 	display   : grid;
@@ -87,11 +120,11 @@
 	position     : relative;
 	row-gap      : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
 	width        : fit-content;
-	z-index      : 0;                    /* What: Words Stacking Context. Why: The frosted panel sits behind the words but above the map. How: This makes the panel's div its own stacking context, so the panel's place below the words stays inside it. A literal, the lowest value that starts a context. */
+	z-index      : 0;                    /* What: Words Stacking Context. Why: The frosted panel sits behind the words but above the photo. How: This makes the panel's div its own stacking context, so the panel's place below the words stays inside it. A literal, the lowest value that starts a context. */
 
 
 }
-.herPanDiv::before { /* What: Hero Panel Div Panel. Why: The words should read clearly while the map stays whole around and behind them. How: This draws a frosted panel behind the words, the hero's tint at three quarters strength over a slight blur of the map, reaching half a gutter past the words at each side and a part's tier above and below, with rounded corners and a soft shadow. */
+.herPanDiv::before { /* What: Hero Panel Div Panel. Why: The words should read clearly while the photo shows around and behind them. How: This draws a frosted panel behind the words, the hero's tint at three quarters strength over a slight blur of the photo, reaching half a gutter past the words at each side and a part's tier above and below, with rounded corners and a soft shadow. */
 
 
 	-webkit-backdrop-filter : blur( calc( var( --ver-rhy-m07 ) * 1rem ) );                         /* Vertical Rhythm Base Minus 7 ~= 2.035px */
