@@ -24,6 +24,9 @@ import hjcLogUrl from '../assets/places/hot-jos-and-cold-mos-logo.svg';         
 import htdFroUrl from '../assets/places/home-town-diner-front.webp';                                        // What: Home-Town-Diner Front URL. Why: Home Town Diner's hero shows the diner's front. How: Vite resolves this to the photo's hashed address.
 import htdFrsUrl from '../assets/places/home-town-diner-front-small.webp';                                  // What: Home-Town-Diner Front-Small URL. Why: A narrow screen gets a smaller copy of the diner's photo. How: Vite resolves this to the smaller copy's hashed address.
 import htdLogUrl from '../assets/places/home-town-diner-logo.svg';                                          // What: Home-Town-Diner Logo URL. Why: Home Town Diner's page shows the round badge made for the guide. How: Vite resolves this to the badge's hashed address, which the card shows too, since a drawing stays sharp at any size.
+import ldcFroUrl from '../assets/places/latte-da-coffee-co-front.webp';                                     // What: Latte-Da-Coffee Front URL. Why: Latte-Da Coffee Co.'s hero shows a photo of its mint green trailer. How: Vite resolves this to the photo's hashed address.
+import ldcFrsUrl from '../assets/places/latte-da-coffee-co-front-small.webp';                               // What: Latte-Da-Coffee Front-Small URL. Why: A narrow screen gets a smaller copy of Latte-Da Coffee Co.'s photo. How: Vite resolves this to the smaller copy's hashed address.
+import ldcLogUrl from '../assets/places/latte-da-coffee-co-logo.svg';                                       // What: Latte-Da-Coffee Logo URL. Why: Latte-Da Coffee Co.'s page and card show its round logo, its name inside a ring of leaves. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import mddFroUrl from '../assets/places/marva-lous-day-donuts-front.webp';                                  // What: Marva-Day-Donuts Front URL. Why: Marva-Lous Day Donuts' hero shows its banner of a donut beside its sunflower logo. How: Vite resolves this to the banner's hashed address.
 import mddFrsUrl from '../assets/places/marva-lous-day-donuts-front-small.webp';                            // What: Marva-Day-Donuts Front-Small URL. Why: A narrow screen gets a smaller copy of the banner. How: Vite resolves this to the smaller copy's hashed address.
 import mddLogUrl from '../assets/places/marva-lous-day-donuts-logo.svg';                                    // What: Marva-Day-Donuts Logo URL. Why: Marva-Lous Day Donuts' page and card show its sunflower logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -248,6 +251,21 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : hjcLogUrl,
 		logWidNum : 1880,
 		losUrlStr : hjcLogUrl
+
+
+	},
+
+	'latte-da-coffee-co' : { // What: Latte-Da-Coffee Images. Why: Latte-Da Coffee Co. has a photo of its trailer and a round logo. How: This holds the photo in two sizes and the logo as a drawing, used at both sizes.
+
+
+		froHeiNum : 960,
+		froUrlStr : ldcFroUrl,
+		froWidNum : 2400,
+		frsUrlStr : ldcFrsUrl,
+		logHeiNum : 1865,
+		logUrlStr : ldcLogUrl,
+		logWidNum : 1865,
+		losUrlStr : ldcLogUrl
 
 
 	},

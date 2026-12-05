@@ -382,7 +382,8 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 	const adrObj    = plaDetObj.adrObj;                                                                             // What: Address Object. Why: The address is shown in several places and read in parts. How: This holds the place's address parts.
-	const adrLinStr = `${ adrObj.strStr }, ${ adrObj.locStr }, ${ adrObj.regStr } ${ adrObj.posStr }`;              // What: Address Line String. Why: The hero and the map link give the address on one line. How: This joins the street, the town, the state, and the ZIP code.
+	const adrTowStr = `${ adrObj.locStr }, ${ adrObj.regStr } ${ adrObj.posStr }`;                                   // What: Address Town String. Why: Every address ends in its town, and a place with no street gives only that. How: This joins the town, the state, and the ZIP code.
+	const adrLinStr = adrObj.strStr ? `${ adrObj.strStr }, ${ adrTowStr }` : adrTowStr;                             // What: Address Line String. Why: The hero and the map link give the address on one line. How: This puts the street before the town where the place gives one.
 	const canUrlStr = `${ LIV_URL_STR }/places/${ plaRecObj.sluStr }`;                                              // What: Canonical URL String. Why: Search engines should index the page at one address. How: This joins the live site, the listing's path, and the place's slug.
 	const houSumStr = plaDetObj.houArr.map( ( houRowObj ) => `${ houRowObj.labStr }, ${ houRowObj.timStr }` ).join( '; ' ); // What: Hours Summary String. Why: The hero says at a glance when the place is open. How: This joins each run of days with its times.
 	const kinLinStr = [ ...plaRecObj.tagArr, `${ adrObj.locStr }, ${ adrObj.regStr }` ].join( ' · ' );              // What: Kinds Line String. Why: The hero says what kind of place this is and where. How: This joins the place's kinds and its town and state with dots.
@@ -759,7 +760,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 								title={ `Map showing ${ plaRecObj.namStr }` }
 							/>{ /* What: Visit Map Iframe Element. Why: A map shows where the place sits better than an address alone. How: This embeds Google's map of the place, loaded only as it nears the screen, sending Google the page's address as its embed asks, and titled for screen readers. */ }
 
-							<address className={ cssModObj.visAdrAdd }>{ adrObj.strStr }<br />{ adrObj.locStr }, { adrObj.regStr } { adrObj.posStr }</address>{ /* What: Visit Address Address Element. Why: The address is the place's contact detail. How: This shows the street on one line and the town, state, and ZIP code on the next. */ }
+							<address className={ cssModObj.visAdrAdd }>{ adrObj.strStr && <>{ adrObj.strStr }<br /></> }{ adrObj.locStr }, { adrObj.regStr } { adrObj.posStr }</address>{ /* What: Visit Address Address Element. Why: The address is the place's contact detail. How: This shows the street on one line, where the place gives one, and the town, state, and ZIP code on the next. */ }
 
 
 

@@ -210,6 +210,19 @@ looks up. A slug with no detail shows the 404 page.
   panel shows only its `houStr` line saying to call before heading out, and
   the structured data leaves the hours out. A food truck carries the "Food
   Truck" kind.
+- **A place with no street address** (decided by the user 2026-12-05,
+  with Latte-Da Coffee Co., a drinks-only coffee trailer whose Facebook page
+  gives only Wheatland): its detail's address leaves out the street, so the
+  page, the map, and directions name the town alone, and the structured data
+  leaves out the street. Latte-Da's trailer stays in Wheatland while a
+  second truck travels, so its hours line says to call for the closest stop,
+  and its warning says it serves no food. Its menu lists flavors from its
+  posts and the user's visits, without prices, until the user reads its
+  menu in person. Its colors (decided by the user 2026-12-05): mint is its
+  brand color, but white text can't sit on it and its hero would blend into
+  the mint trailer, so the logo's forest green is the main color, mint the
+  accent (its buttons a deep teal green that holds white text), and caramel
+  and cream the light touches.
 - **A place whose offerings change often** (decided by the user
   2026-12-02, with Rural Sips & Dips, a drive-thru drink and ice cream stop
   whose drinks change each season and day): its detail's `warStr` holds a
@@ -245,9 +258,7 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   own, and a new place starts at the level its sources support. The home
   page's picks draw only from `high` and `medium`, and
   never from a seasonal place (`seaBoo`), decided by the user 2026-12-04.
-- **Removed for now** (decided by the user 2026-11-30): Latte-Da Coffee Co
-  is still open in Hermitage, but it serves only coffee and posts no real
-  menu, so it's left out until it has one to show. Hickory House Bar &
+- **Removed for now** (decided by the user 2026-11-30): Hickory House Bar &
   Grill and Lucky's Restaurant & Sports Bar have closed and are removed.
   Mule Lip Bar & Grill (removed 2026-12-01) seems open but has no official
   page or menu online, so it waits until the user can visit; its details

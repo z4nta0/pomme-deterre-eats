@@ -82,6 +82,14 @@
 
 	</url>
 
+	<url><!-- What: Latte-Da Coffee Co URL Element. Why: Each place's own page is worth indexing. How: This lists Latte-Da Coffee Co.'s page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/latte-da-coffee-co</loc><!-- What: Latte-Da Coffee Co Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Marva-Lous Day Donuts URL Element. Why: Each place's own page is worth indexing. How: This lists Marva-Lous Day Donuts' page by its canonical address. -->
 
 

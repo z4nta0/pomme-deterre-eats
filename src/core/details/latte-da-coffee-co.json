@@ -1,0 +1,65 @@
+{
+	"aboArr": [
+		"Latte-Da Coffee Co. opened in 2024, a mint green coffee trailer that stays parked in Wheatland, pouring hot and iced lattes, macchiatos, and energy drinks. It doesn’t serve food, so it’s a stop for a drink rather than a meal.",
+		"Its flavors go beyond the usual coffee shop list, with drinks such as a vanilla brown sugar latte and a toasted marshmallow vanilla macchiato, and most of them change with the seasons. A second truck travels to nearby towns and events, so call ahead to find out where it’s parked, since it may be closer to you."
+	],
+	"adrObj": {
+		"locStr": "Wheatland",
+		"posStr": "65779",
+		"regStr": "MO"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61558483534459",
+	"froStr": "Latte-Da Coffee Co.’s mint green trailer, its name painted in script among drawn leaves",
+	"houArr": [],
+	"houStr": "Latte-Da Coffee Co. doesn’t post set hours. Its trailer in Wheatland stays put, and a second truck travels to nearby towns and events, so call before heading out to check its hours and the stop closest to you.",
+	"logStr": "Latte-Da Coffee Co.’s logo, its name in script inside a green ring of leaves",
+	"menArr": [
+		{
+			"namStr": "Drinks",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Cinnamon Mocha Latte"
+						},
+						{
+							"namStr": "Toasted Marshmallow Vanilla Macchiato"
+						},
+						{
+							"namStr": "Vanilla Brown Sugar Latte"
+						}
+					],
+					"namStr": "Seasonal flavors",
+					"notStr": "A few it has poured, most of them for a season or as a drink of the day."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Energy drinks"
+						}
+					],
+					"namStr": "Also on the trailer"
+				}
+			]
+		}
+	],
+	"menStr": "Latte-Da Coffee Co. doesn’t post a menu online, and most of its drinks change with the seasons. These come from its Facebook posts and my own visits, as of December 2026, without prices.",
+	"seoStr": "Latte-Da Coffee Co. in Wheatland, MO: a coffee trailer near Lake Pomme de Terre pouring seasonal lattes and energy drinks.",
+	"tagStr": "A mint green coffee trailer in Wheatland pouring seasonal lattes, macchiatos, and energy drinks, with a second truck that travels.",
+	"theObj": {
+		"--acc-hov-col": "#174a2c",
+		"--acc-lig-col": "#e9c9a0",
+		"--acc-mai-col": "#1f5a37",
+		"--acc-sec-col": "#bbdec5",
+		"--acc-tin-col": "#fbf1e5",
+		"--acs-dar-col": "#1f7a66",
+		"--acs-lig-col": "#bbdec5",
+		"--acs-tin-col": "#eef7f1",
+		"--bac-inr-col": "#276843",
+		"--bac-inv-col": "#0f2d1b",
+		"--tex-inm-col": "#d3eadb"
+	},
+	"titStr": "Latte-Da Coffee Co. in Wheatland, MO | Coffee & Drinks",
+	"warStr": "Latte-Da Coffee Co. serves drinks only, with no food. Its flavors change with the seasons, so check its Facebook page or call before you go to see what’s pouring."
+}
