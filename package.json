@@ -13,6 +13,7 @@
 		"og-image": "node design/og-image/render.mts",
 		"photos": "node design/photos/render.mts",
 		"preview": "vite preview",
+		"previews": "node design/og-image/render-places.mts",
 		"test": "node scripts/test-changed.mts",
 		"test:accessibility": "playwright test --config tests/playwright.config.ts --project \"accessibility-*\"",
 		"test:full": "playwright test --config tests/playwright.config.ts",

@@ -35,8 +35,10 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The head helpe
  * required social preview tags all carry content, name a website and the large
  * image card, use absolute addresses, and match the home page's title and
  * description, and the theme color tag carries the lake navy; the card they
- * point at is a 1,200x630 PNG under 300 KB; and every icon the head links to
- * is served, the PNGs at the size their links promise. robots.txt lets every
+ * point at is a 1,200x630 PNG under 300 KB; each place's own raw page swaps
+ * in its own title, description, address, and card, a 1,200x630 JPEG under
+ * 300 KB; and every icon the head links to is served, the PNGs at the size
+ * their links promise. robots.txt lets every
  * crawler in and names the sitemap, which lists the indexed pages. Adapted
  * from tech-geek-dev.
  *
@@ -821,6 +823,50 @@ test( 'the social preview image is a 1,200x630 PNG under 300 KB', async ( { requ
 
 
 } );
+
+
+
+for ( const pagHeaObj of PAG_HEA_ARR.filter( ( pagCurObj ) => pagCurObj.patStr.startsWith( '/places/' ) && pagCurObj.canStr ) ) { // What: Place Preview Loop. Why: Every place's page needs its own link preview, read from its raw page, while an address with no place behind it shows the 404 page. How: This declares one test per indexed place page in the table, those with a canonical address.
+
+
+	const sluKeyStr = pagHeaObj.patStr.slice( '/places/'.length ); // What: Slug Key String. Why: The place's card is named for its slug. How: This reads the slug from the page's path.
+
+
+	test( `${ pagHeaObj.patStr } raw page carries its own link preview`, async ( { page : curPagObj, request : reqConObj } ) => { // What: Place Preview Test. Why: Link scrapers never run the site's script, so the raw page alone decides the card a shared place shows. How: This fetches the place's built page without a browser and checks its title, its summary against the loaded page's description, its address, and its image tags, then checks the image itself.
+
+
+		await curPagObj.goto( pagHeaObj.patStr ); // What: Place Load Call. Why: The raw page's summary is compared with the description the page itself sets. How: This opens the place's page.
+
+
+		const rawHtmStr = await ( await reqConObj.get( `${ PRE_URL_STR }${ pagHeaObj.patStr }` ) ).text();                                                                                                   // What: Raw HTML String. Why: The tags are read the way a link scraper reads what ships. How: This fetches the place's built page without a browser.
+		const decTexFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&#39;/g, "'" ).replace( /&amp;/g, '&' );                                                                                    // What: Decode Text Function. Why: The raw tags escape the characters that would break them. How: This turns the escapes back into text.
+		const socTagObj = Object.fromEntries( [ ...rawHtmStr.matchAll( /<meta\s+(?:property|name)='([^']+)'\s+content='([^']*)'/g ) ].map( ( tagMatArr ) => [ tagMatArr[ 1 ], decTexFun( tagMatArr[ 2 ] ) ] ) ); // What: Social Tag Object. Why: The tags are checked by key. How: This reads each raw meta tag as a key and its decoded content.
+		const titTexStr = decTexFun( rawHtmStr.match( /<title>([^<]*)<\/title>/ )?.[ 1 ] ?? '' );                                                                                                          // What: Title Text String. Why: The raw title names the place for scrapers. How: This reads and decodes it.
+		const desTexStr = await curPagObj.locator( 'meta[name="description"]' ).getAttribute( 'content' );                                                                                                  // What: Description Text String. Why: The preview's summary should match the place's search description. How: This reads the description the loaded page sets.
+		const imaUrlStr = `${ LIV_URL_STR }previews/${ sluKeyStr }.jpg`;                                                                                                                                     // What: Image URL String. Why: Each place shows its own card. How: This is its card's absolute address.
+
+
+		expect( SOC_KEY_ARR.filter( ( socKeyStr ) => !socTagObj[ socKeyStr ] ) ).toEqual( [] );                                                                                                      // What: Complete Tags Assertion. Why: A missing or empty tag leaves part of the card blank. How: This lists every required key that's absent or empty.
+		expect( [ titTexStr, socTagObj[ 'og:title' ], socTagObj[ 'twitter:title' ] ] ).toEqual( Array( 3 ).fill( pagHeaObj.titStr ) );                                                               // What: Title Assertion. Why: The raw title and both card titles should name the place as its tab does. How: This checks all three against the page's title.
+		expect( [ socTagObj.description, socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( Array( 3 ).fill( desTexStr ) );                                              // What: Description Assertion. Why: The raw summaries should match the place's search description. How: This checks all three against the loaded page's.
+		expect( [ socTagObj[ 'og:url' ], socTagObj[ 'og:image' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ pagHeaObj.canStr, imaUrlStr, imaUrlStr ] );                                           // What: Address Assertion. Why: The preview has to point at the place's page and its own card. How: This checks the page address and both image addresses.
+		expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ], socTagObj[ 'twitter:card' ] ] ).toEqual( [ 'image/jpeg', '1200', '630', 'summary_large_image' ] ); // What: Image Facts Assertion. Why: Apps lay a large preview out from the image's stated type and size. How: This checks them and the card kind.
+
+
+		const imaResObj = await reqConObj.get( `/previews/${ sluKeyStr }.jpg` ); // What: Image Response Object. Why: The card has to exist where the tags point. How: This fetches it from the site.
+		const jpgBufObj = await imaResObj.body();                                  // What: JPEG Buffer Object. Why: The card's size is written in its frame header. How: This reads the response bytes.
+		const sofIndNum = jpgBufObj.indexOf( Buffer.from( [ 0xff, 0xc0 ] ) );      // What: Start Of Frame Index Number. Why: A baseline JPEG stores its size in its start of frame marker. How: This finds the marker.
+
+
+		expect( imaResObj.headers()[ 'content-type' ] ).toBe( 'image/jpeg' );                                                // What: JPEG Type Assertion. Why: The tags promise a JPEG. How: This checks the served type.
+		expect( jpgBufObj.length ).toBeLessThan( 300 * 1024 );                                                               // What: JPEG Bytes Assertion. Why: The social preview rule keeps a card under 300 KB for WhatsApp. How: This checks the file's byte count.
+		expect( [ jpgBufObj.readUInt16BE( sofIndNum + 7 ), jpgBufObj.readUInt16BE( sofIndNum + 5 ) ] ).toEqual( [ 1200, 630 ] ); // What: JPEG Size Assertion. Why: The tags promise 1,200 by 630 pixels. How: This reads the width and height after the start of frame marker.
+
+
+	} );
+
+
+}
 
 
 
