@@ -559,6 +559,44 @@ lake finds the guide.
   each place, not to the guide, though an owner linking to their page here
   from their own profile helps both.
 
+## Hosting and DNS
+Set up with the user 2026-12-06, following TechGeek.dev's steps (see its
+CLAUDE.md, "Putting a new TechGeek domain behind Cloudflare").
+pommedeterreeats.com is registered at name.com and uses Cloudflare's
+nameservers (corey and khloe), on the Free plan, in front of Netlify, where
+the repository builds as `pomme-deterre-eats.netlify.app`.
+- **Records**: `@` and `www` are proxied CNAMEs to
+  `pomme-deterre-eats.netlify.app` (Cloudflare flattens the one on the bare
+  domain). name.com's three parking A records (`@`, `www`, and a `*`
+  wildcard) were deleted, with no wildcard in their place, so a mistyped
+  subdomain doesn't resolve. The mail records join in the email step.
+- **Settings**: SSL/TLS Full (strict), Automatic HTTPS Rewrites on, Always
+  Use HTTPS and HSTS off, and a minimum of TLS 1.2. Cloudflare Web Analytics
+  is off, so no script is injected into the pages, which the Privacy page
+  and the security policy both rely on; the zone's own traffic report comes
+  from Cloudflare's request logs and can't be turned off.
+- **Redirects and HSTS come from Netlify, not Cloudflare**: Netlify sends
+  `http` to `https` and `www` to the bare domain, and `public/_headers` sends
+  HSTS and every other security header. Cloudflare passes all of it through.
+- **DNSSEC** (turned on with the user 2026-12-06): Cloudflare signs the
+  zone, and its DS record (key tag 2371, algorithm 13, digest type 2) is
+  entered at name.com, with Max Sig Life left blank. No old Netlify DNS zone
+  existed to delete first. Before ever moving the domain off Cloudflare,
+  turn DNSSEC off there and remove the DS record at name.com, then wait a
+  day before changing nameservers.
+- **Checked through Cloudflare** on the day: the redirects, the security
+  headers and HSTS, a place's raw page and its preview tags, that TLS 1.0
+  and 1.1 are refused, that no analytics script is injected, and that
+  Google's and Cloudflare's resolvers both return verified answers.
+- **Netlify's certificate**: Netlify still issues the site's own
+  certificate, which Full (strict) requires, covering the bare domain and
+  `www`; the current one runs to March 6, 2027, so check the project's
+  Domain management, HTTPS section after its renewal (about early February
+  2027). If renewal fails, set `@` and `www` to DNS only for a few minutes,
+  renew, and proxy them again.
+
+
+
 ## Directory structure
 The-bernie-bears' layout for a site with routes:
 ```
@@ -602,11 +640,8 @@ src/
   2. **A preview per place** (planned by the user 2026-12-05): done, as
      the preview entry under "## SEO" describes.
   3. **Go live, on a `go-live` branch** of steps for the user:
-     - **The domain**: name.com, Netlify, and Cloudflare set up so
-       https://pommedeterreeats.com/ serves the site, with `www` sending
-       visitors to the bare address, a certificate in place, and
-       Cloudflare's SSL mode set so the two hosts never bounce a visitor
-       between them.
+     - **The domain**: done 2026-12-06, as "## Hosting and DNS"
+       describes.
      - **Email**: contact@pommedeterreeats.com wired up to receive mail,
        with the domain's mail records (SPF, DKIM, and DMARC) so replies
        from it aren't marked as spam, and Netlify's form notification sent
