@@ -574,7 +574,15 @@ src/
      - **Done**: coordinates for every listing (checked by the user against
        Google Maps), sorting, distance from a starting point, as the
        Listing entry under "## Pages" describes, and the privacy page.
-  2. **Go live, on a `go-live` branch** of steps for the user:
+  2. **A preview per place** (planned by the user 2026-12-05), on its own
+     branch: each place's page gets its own link preview, built the way
+     tech-geek-cards' cards are (its `vite.config.ts` `carPagFun`), a copy
+     of the built `index.html` per place with its title, description,
+     address, image, canonical link, and `Restaurant` data, served by a
+     rewrite rule ahead of the catch-all. Each place's preview image is
+     rendered from one template, but only one is rendered first, for the
+     user to check and settle its look before the rest are made.
+  3. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending
        visitors to the bare address, a certificate in place, and
@@ -587,7 +595,7 @@ src/
      - **Checked live**: a real submission of the Contact form arrives, a
        mistyped address shows the 404 page, and `robots.txt` and
        `sitemap.xml` load.
-  3. **Search and checks, once live**:
+  4. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
      - The security headers checked live (securityheaders.com and
