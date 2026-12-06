@@ -376,6 +376,48 @@ test( '"Clear" keeps the chosen order while it resets the search and both filter
 
 
 
+test( 'a choice and "Clear" leave the page where it is', async ( { page : curPagObj } ) => { // What: Kept Position Test. Why: Each choice rewrites the address, and the page jumping to its top on every one would lose the visitor's place in the panel. How: This scrolls the "Town" menu to the middle of a phone's screen, chooses a town, then presses "Clear", and checks the page hasn't moved after each.
+
+
+	await curPagObj.setViewportSize( { height : 844, width : 390 } ); // What: Phone Viewport Call. Why: On a phone the panel sits below the header, so the page has to scroll to reach it. How: This sets a phone's size.
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The panel lives on the Places page. How: This loads it.
+
+
+	const towSelObj = curPagObj.getByLabel( 'Town', { exact : true } ); // What: Town Select Object. Why: A choice in it rewrites the address. How: This finds the menu by its exact label, since the footer's "Towns" list holds the word "Town" too.
+
+
+	await towSelObj.evaluate( ( towSelEle ) => towSelEle.scrollIntoView( { behavior : 'instant', block : 'center' } ) ); // What: Center Scroll Call. Why: The page has to be scrolled down for a jump to the top to show. How: This brings the menu to the middle of the screen.
+
+	await curPagObj.evaluate( () => new Promise( ( resProFun ) => requestAnimationFrame( () => requestAnimationFrame( resProFun ) ) ) ); // What: Two Frame Wait. Why: The position is read once the scroll has settled. How: This waits two animation frames.
+
+
+	const scrTopNum = await curPagObj.evaluate( () => window.scrollY ); // What: Scroll Top Number. Why: The page should stay at this position. How: This reads how far down it is.
+
+
+	expect( scrTopNum ).toBeGreaterThan( 0 ); // What: Scrolled Assertion. Why: A page still at its top couldn't show a jump there. How: This checks the page is scrolled down.
+
+	await towSelObj.selectOption( { label : 'Wheatland' } ); // What: Town Select Call. Why: A choice is one of the actions under test. How: This chooses Wheatland.
+
+	await expect( curPagObj ).toHaveURL( ( curUrlObj ) => curUrlObj.searchParams.get( 'town' ) === 'Wheatland' ); // What: Town Address Assertion. Why: The position is read once the choice has reached the address. How: This waits until the address carries the town.
+
+	await curPagObj.evaluate( () => new Promise( ( resProFun ) => requestAnimationFrame( () => requestAnimationFrame( resProFun ) ) ) ); // What: Two Frame Wait. Why: A jump would land with the next frame. How: This waits two animation frames.
+
+	expect( await curPagObj.evaluate( () => window.scrollY ) ).toBe( scrTopNum ); // What: Choice Position Assertion. Why: A choice shouldn't move the page. How: This checks the page is where it was.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Clear' } ).click(); // What: Clear Click Call. Why: Clearing is the other action under test. How: This presses "Clear".
+
+	await expect( curPagObj ).toHaveURL( '/places' ); // What: Cleared Address Assertion. Why: The position is read once the clearing has reached the address. How: This waits until the address is the listing's plain path.
+
+	await curPagObj.evaluate( () => new Promise( ( resProFun ) => requestAnimationFrame( () => requestAnimationFrame( resProFun ) ) ) ); // What: Two Frame Wait. Why: A jump would land with the next frame. How: This waits two animation frames.
+
+	expect( await curPagObj.evaluate( () => window.scrollY ) ).toBe( scrTopNum ); // What: Clear Position Assertion. Why: Clearing shouldn't move the page either. How: This checks the page is where it was.
+
+
+} );
+
+
+
 test( "choosing a town shows each card's road distance, and the distance sort puts the nearest first", async ( { page : curPagObj } ) => { // What: Town Distance Test. Why: A visitor staying in one town wants to know how far each place is by road, nearest first. How: This chooses Wheatland in "From", checks the address, the status line, and that every card shows a distance, then sorts by distance and checks the distances never go down.
 
 

@@ -308,10 +308,10 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Mikes Pomme BBQ Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : 'Highways 54 and 83, Wheatland, MO 65779',
+		addStr : 'Wheatland, MO 65779',
 		cheStr : 'high',
-		latNum : 37.94616,
-		lonNum : -93.40099,
+		latNum : 37.94614,
+		lonNum : -93.40103,
 		namStr : "Mike's Pomme BBQ",
 		phoStr : '417-298-7776',
 		sluStr : 'mikes-pomme-bbq',

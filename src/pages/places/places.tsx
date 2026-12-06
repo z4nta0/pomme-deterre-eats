@@ -216,7 +216,7 @@ function PlaPagCom () : React.JSX.Element {
 
 
 
-		setSeaParObj( nexParObj, { replace : true } ); // What: Query Replace Call. Why: A choice shouldn't add a history entry for every letter typed. How: This writes the new query in place of the current one.
+		setSeaParObj( nexParObj, { replace : true, state : { keeBoo : true } } ); // What: Query Replace Call. Why: A choice shouldn't add a history entry for every letter typed, or move the page. How: This writes the new query in place of the current one, flagged with keeBoo so the scroll hook leaves the visitor where they are.
 
 
 	};
@@ -233,7 +233,7 @@ function PlaPagCom () : React.JSX.Element {
 
 
 
-		setSeaParObj( nexParObj, { replace : true } ); // What: Query Clear Call. Why: The address should keep only the order. How: This writes the trimmed query in place of the current one.
+		setSeaParObj( nexParObj, { replace : true, state : { keeBoo : true } } ); // What: Query Clear Call. Why: The address should keep only the order and the starting point, and the page shouldn't move. How: This writes the trimmed query in place of the current one, flagged with keeBoo so the scroll hook leaves the visitor where they are.
 
 		seaInpRef.current?.focus(); // What: Search Focus Call. Why: The clear button disables itself, and focus mustn't fall to the page. How: This moves focus into the search box, ready for a new search.
 

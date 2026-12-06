@@ -126,7 +126,9 @@ looks up. A slug with no detail shows the 404 page.
   reese-roofing's: a section link only shows on the page that holds its
   section, so a plain click always scrolls in place and never navigates,
   and its helpers are plain functions, not hooks. The page clears a hash it
-  arrives with, flagged with `cleBoo` for the scroll hook.
+  arrives with, flagged with `keeBoo` for the scroll hook, the flag the
+  listing's choices also send so the page stays where it is (fixed
+  2026-12-05, when every filter change jumped to the top).
 - **Photos**: each place's originals (logo, front, menu pictures) sit in
   `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
   them, as does the home page's hero image in `design/photos/home/`.
@@ -223,9 +225,12 @@ looks up. A slug with no detail shows the 404 page.
   lists no hours, so the hero says "Hours vary, so call ahead", the Hours
   panel shows only its `houStr` line saying to call before heading out, and
   the structured data leaves the hours out. A food truck carries the "Food
-  Truck" kind. Mike's address is the crossroads it parks at, "Highways 54
-  and 83" (decided 2026-12-05), since the street address Google gives looks
-  like the owner's home, while its map position is the trailer's own.
+  Truck" kind. A food truck that moves around one town (decided by the
+  user 2026-12-05, with Mike's, whose posts show it at a few spots around
+  Wheatland) gives only the town as its address, like a place with no
+  street address below, its map position the town's center, and its hours
+  line says to call for where it is. The street address Google gives Mike's
+  looks like the owner's home.
 - **A place with no street address** (decided by the user 2026-12-05,
   with Latte-Da Coffee Co., a drinks-only coffee trailer whose Facebook page
   gives only Wheatland): its detail's address leaves out the street, so the

@@ -371,7 +371,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 			document.getElementById( hasValStr.slice( 1 ) )?.scrollIntoView( { behavior : 'instant' } ); // What: Arrival Scroll Call. Why: The visitor should land on the section, as a normal link arrival would. How: This jumps to the element the hash names, without a smooth scroll.
 
-			void navRouFun( { hash : '' }, { replace : true, state : { cleBoo : true } } ); // What: Hash Clear Call. Why: The address should stay as clean as it does for a plain click. How: This replaces the current history entry with the same path and no hash, flagged with cleBoo so the scroll hook leaves the visitor on the section; void marks the returned promise as deliberately unawaited.
+			void navRouFun( { hash : '' }, { replace : true, state : { keeBoo : true } } ); // What: Hash Clear Call. Why: The address should stay as clean as it does for a plain click. How: This replaces the current history entry with the same path and no hash, flagged with keeBoo so the scroll hook leaves the visitor on the section; void marks the returned promise as deliberately unawaited.
 
 
 		} );

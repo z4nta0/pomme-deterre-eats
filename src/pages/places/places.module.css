@@ -240,12 +240,14 @@
 
 /* What: Filter Field Div Pointer. Why: The "From" and "Within" fields stack their labels like the filters do. How: Their rules sit in the filFieDiv region. */
 
-.disStaPar { /* What: Distance Status Paragraph. Why: How the distances are measured is a quiet note beside the fields. How: This sets it in the muted gray at the base size, centered on the fields' height, and takes it out of the layout while it's empty, so an empty line adds no gap on a phone. */
+.disStaPar { /* What: Distance Status Paragraph. Why: How the distances are measured is a note beside the fields, read at the body's size. How: This sets it in the muted gray at the body size, at least as tall as a field and its text centered in that height, so one line sits level with the fields' text, and takes it out of the layout while it's empty, so an empty line adds no gap on a phone. */
 
 
-	align-self : center;
-	color      : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
-	font-size  : var( --fon-siz-bas ); /* Font Size Base = 1rem */
+	align-items : center;
+	align-self  : end;
+	color       : var( --tex-mut-col );                                                                                                   /* Text Muted Color = #5b6778 */
+	display     : grid;
+	min-height  : calc( var( --fon-siz-p01 ) * var( --ver-rhy-p01 ) + var( --spa-ver-m01 ) * 2 + var( --bor-wid-bas ) * 2 ); /* Font Size Base Plus 1 ~= 14.572px, Vertical Rhythm Base Plus 1 ~= 1.755, Spacing Vertical Base Minus 1 = 11px, Border Width Base ~= 1.160px */ /* What: Field Height Note. Why: The line should share a field's height, so its text centers on the fields' text. How: This adds a field's line of body text, its padding, and its border, the sizes the field rule reads. */
 
 
 }
