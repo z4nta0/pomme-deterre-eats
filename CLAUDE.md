@@ -595,6 +595,12 @@ src/
      - **Checked live**: a real submission of the Contact form arrives, a
        mistyped address shows the 404 page, and `robots.txt` and
        `sitemap.xml` load.
+     - **The README** (decided by the user 2026-12-05): brought up to
+       date, its description covering the listing's filters, sorting,
+       distance, the Privacy page, and each place's preview, its scripts
+       list adding the content scripts (`photos`, `drives`, `icons`,
+       `og-image`, `listing-check`) and `npm run test:<suite>`, and its
+       "live at" line checked once the address serves the site.
   4. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
