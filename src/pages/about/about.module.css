@@ -8,7 +8,8 @@
  * Styles for AboPagCom: a column of headed prose
  * capped at the base text width, its links bold and underlined in navy,
  * beside a sidebar of three panels above 960px wide, and above it from
- * there down. They sit below the shared header band in the centered column.
+ * there down, then a closing panel inviting a tip. They sit below the shared
+ * header band in the centered column.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -179,7 +180,7 @@
 
 }
 
-.visHidSpa { /* What: Visually Hidden Span. Why: The builder link's new tab note is for screen reader users only. How: This shrinks the span to a clipped single pixel off to the side, out of view but still read aloud. */
+.visHidSpa { /* What: Visually Hidden Span. Why: A link's new tab note, such as the builder link's, is for screen reader users only. How: This shrinks the span to a clipped single pixel off to the side, out of view but still read aloud. */
 
 
 	clip-path   : inset( 50% );
@@ -476,6 +477,66 @@
 /* #endregion aboSidAsi */
 
 /* #endregion aboLayDiv */
+
+
+
+/* #region aboSupSec */
+
+.aboSupSec { /* What: About Support Section. Why: The invitation to tip closes the column on a card of its own, like the sidebar's panels. How: This centers its parts a part's tier apart on a white, bordered, rounded card padded by a section's tier. */
+
+
+	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
+	border        : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
+	border-radius : var( --rad-bor-med );                            /* Radius Border Medium = 11px */
+	display       : grid;
+	justify-items : center;
+	padding       : var( --tie-ver-002 ) var( --tie-hor-003 );       /* Tier Vertical 2 ~= 59.447px, Tier Horizontal 3, about 19.304px - 33.876px */
+	row-gap       : var( --tie-ver-004 );                            /* Tier Vertical 4 ~= 19.304px */
+	text-align    : center;
+
+
+}
+
+.supEyePar { /* What: Support Eyebrow Paragraph. Why: The eyebrow says what the panel is for without competing with the heading. How: This sets it small, extra bold, uppercase, and spaced in the coral's text shade. */
+
+
+	color          : var( --acs-dar-col );                   /* Accent-Secondary Dark Color = #b13d22 */
+	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 1rem */
+	font-weight    : 800;
+	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
+	text-transform : uppercase;
+
+
+}
+
+.supTitHea { /* What: Support Title Heading. Why: The panel's heading matches the page's other section headings. How: This sets it at Base Plus 4. */
+
+
+	font-size : var( --fon-siz-p04 ); /* Font Size Base Plus 4 ~= 33.876px */
+
+
+}
+
+.supTexPar { /* What: Support Text Paragraph. Why: The invitation reads quieter than its heading, at a comfortable line length. How: This sets it in slate at Base Plus 2, capped at the base text width. */
+
+
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+
+/* #region butBasAnc */
+
+/* What: Button Base Anchor Pointer. Why: The Ko-fi button shares the owners' coral button. How: Its rules sit in the ownActDiv region above. */
+
+/* What: Visually Hidden Span Pointer. Why: The button's new tab note is for screen reader users only. How: Its rule sits in the aboBodDiv region above. */
+
+/* #endregion butBasAnc */
+
+/* #endregion aboSupSec */
 
 /* #endregion aboColDiv */
 
