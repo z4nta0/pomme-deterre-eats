@@ -569,7 +569,17 @@ the repository builds as `pomme-deterre-eats.netlify.app`.
   `pomme-deterre-eats.netlify.app` (Cloudflare flattens the one on the bare
   domain). name.com's three parking A records (`@`, `www`, and a `*`
   wildcard) were deleted, with no wildcard in their place, so a mistyped
-  subdomain doesn't resolve. The mail records join in the email step.
+  subdomain doesn't resolve.
+- **Email** (set up with the user 2026-12-06): contact@pommedeterreeats.com
+  is a Titan mailbox, matching the user's other sites. Its records sit in
+  Cloudflare, every one DNS only: MX `mx1.titan.email` (10) and
+  `mx2.titan.email` (20), SPF `v=spf1 include:spf.titan.email ~all`, the
+  DKIM key at `titan1._domainkey`, copied from Titan, and DMARC at `_dmarc`,
+  `v=DMARC1; p=none; rua=mailto:contact@pommedeterreeats.com`. A reply sent
+  from the mailbox passed SPF, DKIM, and DMARC in Gmail. Netlify's form
+  notification goes to the same address, which had to confirm itself before
+  Netlify sent anything, and a real Contact form submission arrived. DMARC
+  can tighten to `p=quarantine` once its reports show nothing failing.
 - **Settings**: SSL/TLS Full (strict), Automatic HTTPS Rewrites on, Always
   Use HTTPS and HSTS off, and a minimum of TLS 1.2. Cloudflare Web Analytics
   is off, so no script is injected into the pages, which the Privacy page
@@ -642,12 +652,10 @@ src/
   3. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: done 2026-12-06, as "## Hosting and DNS"
        describes.
-     - **Email**: contact@pommedeterreeats.com wired up to receive mail,
-       with the domain's mail records (SPF, DKIM, and DMARC) so replies
-       from it aren't marked as spam, and Netlify's form notification sent
-       to it.
-     - **Checked live**: a real submission of the Contact form arrives, a
-       mistyped address shows the 404 page, and `robots.txt` and
+     - **Email**: done 2026-12-06, as "## Hosting and DNS" describes.
+     - **Checked live**: done 2026-12-06. A real Contact form submission
+       arrived, a mistyped address (on the root and under `/places/`)
+       shows the 404 page with its `noindex`, and `robots.txt` and
        `sitemap.xml` load.
      - **The README** (decided by the user 2026-12-05): brought up to
        date, its description covering the listing's filters, sorting,
