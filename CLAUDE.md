@@ -694,8 +694,15 @@ src/
      sitemap submitted, Mozilla's HTTP Observatory gives it an A+, and the
      previews, the Rich Results Test, PageSpeed Insights, and GitHub's
      Sponsorships are checked. The Rich Results Test's missing image and
-     price range and the place pages' slow largest paint were fixed on the
-     `launch-fixes` branch, as "## SEO" describes.
+     price range were fixed on the `launch-fixes` branch, and the place
+     pages' slow largest paint improved there, as "## SEO" describes.
+- **Place page speed, still to do** (put off by the user 2026-12-06): after
+  `launch-fixes`, some place pages still score low for performance in
+  PageSpeed on a phone. The next steps, on their own branch: rerun
+  PageSpeed on every place page to list the low ones and what each flags,
+  then split the app's one script (about 500 KB) so a place page loads only
+  its own page and detail, and look again at what the low pages share (a
+  large logo SVG, such as Memaw's at about 290 KB, is a likely suspect).
 - **Places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
