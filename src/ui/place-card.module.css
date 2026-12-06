@@ -327,6 +327,19 @@
 
 }
 
+.carDisPar { /* What: Card Distance Paragraph. Why: How far a place is should stand out from its address. How: This sets the pin beside the miles in a row, bold in the navy. */
+
+
+	align-items           : center;
+	color                 : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	column-gap            : var( --tie-hor-005 ); /* Tier Horizontal 5, about 6px - 11px */
+	display               : grid;
+	font-weight           : 700;
+	grid-template-columns : auto 1fr;
+
+
+}
+
 .carAddPar { /* What: Card Address Paragraph. Why: The address is a detail, quieter than the description. How: This sets it in the muted gray at the base size. */
 
 

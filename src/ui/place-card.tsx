@@ -56,7 +56,7 @@ const webLabFun = ( webUrlStr : string ) => webUrlStr.includes( 'facebook.com' )
 
 // #region Components
 
-type PccProTyp = { heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Card-Component Props Type. Why: A card shows one place, its name a heading at whatever level follows the page's own headings. How: This types the heading level and the place's record.
+type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Card-Component Props Type. Why: A card shows one place, its name a heading at whatever level follows the page's own headings, and how far away it is once the listing has a starting point. How: This types the distance in miles, left out with no starting point, the heading level, and the place's record.
 
 // #region PlaCarCom
 
@@ -71,10 +71,14 @@ type PccProTyp = { heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Ca
  * back to this one, each saying so to screen readers along with the place's
  * name, so every link reads apart from the other cards' links. The owner
  * link opens the Contact page with updating a listing chosen and the
- * place's name filled in.
+ * place's name filled in. Given a distance, the card says how far away the
+ * place is, beside a map pin, above its address.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.disMilNum - Distance Miles Number: How far the place is from
+ *                          the listing's starting point, in miles, or left
+ *                          out to show no distance.
  * @param props.heaLevNum - Heading Level Number: 2 where the card sits right
  *                          under the page's h1, 3 where a section's h2 leads
  *                          it.
@@ -85,12 +89,12 @@ type PccProTyp = { heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Ca
  *
  * @example
  * ```tsx
- * PlaCarCom({ heaLevNum: 3, plaRecObj }) // => <PlaCarCom />
+ * PlaCarCom({ disMilNum: 4.9, heaLevNum: 2, plaRecObj }) // => <PlaCarCom />
  * ```
  *
 */
 
-function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element {
+function PlaCarCom ( { disMilNum, heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element {
 
 
 	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or is undefined.
@@ -170,12 +174,34 @@ function PlaCarCom ( { heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element 
 
 
 
-			<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The rest of what the card says sits under its top. How: This stacks the description, any seasonal note, the address, the links, and the owner link. */ }
+			<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The rest of what the card says sits under its top. How: This stacks the description, any seasonal note, any distance, the address, the links, and the owner link. */ }
 
 
 				<p className={ cssModObj.carDesPar }>{ plaRecObj.desStr }</p>{ /* What: Card Description Paragraph Element. Why: A sentence says what the place is like. How: This shows the record's description. */ }
 
 				{ plaRecObj.seaBoo && <p className={ cssModObj.carSeaPar }>Open in the warm months</p> }{ /* What: Card Seasonal Paragraph Element. Why: A visitor shouldn't drive out to a place closed for the season. How: This shows a small note only when the record says the place is seasonal. */ }
+
+
+
+				{ disMilNum !== undefined && ( // What: Distance Check. Why: A distance only means something once the listing has a starting point. How: This renders the line when the card is given a distance.
+
+
+					<p className={ cssModObj.carDisPar }>{ /* What: Card Distance Paragraph Element. Why: A visitor choosing where to eat weighs how far each place is. How: This sets a small map pin beside the miles, under a tenth of a mile shown as such. */ }
+
+
+						<MapPinCom sizStr='small' />{ /* What: Map Pin Component. Why: The distance reads as a place on a map. How: This draws the small pin, hidden from screen readers. */ }
+
+
+
+						{ disMilNum < 0.1 ? 'Under 0.1 miles away' : `${ disMilNum.toFixed( 1 ) } miles away` }{ /* What: Distance Text. Why: A tenth of a mile is as close as the distances are measured. How: This shows the miles to one decimal place, or says it's under a tenth. */ }
+
+
+					</p>
+
+
+				) }
+
+
 
 				{ plaRecObj.addStr && <p className={ cssModObj.carAddPar }>{ plaRecObj.addStr }</p> }{ /* What: Card Address Paragraph Element. Why: A visitor needs to know where the place is. How: This shows the street address only when the record has one. */ }
 

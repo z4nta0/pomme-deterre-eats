@@ -26,14 +26,15 @@
 # strict-origin-when-cross-origin, so the places the guide links to see the
 # visits it sends them as coming from this site, never a page's full
 # address. Permissions-Policy turns off the powerful browser features the
-# site has no use for.
+# site has no use for, and allows location to the site itself alone, for
+# the listing's "My location", which asks only when a visitor chooses it.
 #
 # @author z4nta0 <https://github.com/z4nta0>
 
-# What: Security Headers Rule. Why: Every response should refuse framing, sniffing, plain HTTP, unused browser features, and anything loaded from another origin. How: This applies the Content-Security-Policy, the permissions and referrer policies, HSTS, a nosniff content type, and a deny on framing to every path.
+# What: Security Headers Rule. Why: Every response should refuse framing, sniffing, plain HTTP, unused browser features, and anything loaded from another origin. How: This applies the Content-Security-Policy, the permissions policy with location for the site alone, the referrer policy, HSTS, a nosniff content type, and a deny on framing to every path.
 /*
 	Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://www.google.com; object-src 'none'; script-src 'self'; style-src 'self'
-	Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
+	Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(self), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
 	Referrer-Policy: strict-origin-when-cross-origin
 	Strict-Transport-Security: max-age=63072000; includeSubDomains
 	X-Content-Type-Options: nosniff

@@ -33,6 +33,20 @@ Decided by the user 2026-11-25.
   - **Listing** (`/places`, confirmed by the user 2026-11-25): every eating
     place, with a search and town and kind filters kept in the address
     (`q`, `town`, `kind`), so the home page's search opens it searched.
+    - **Order** (added 2026-12-05): a "Sort by" menu (name, town, or
+      distance) and a "Reverse order" toggle, kept as `sort` and `dir` with
+      the defaults dropped. "Clear" keeps the order and the starting point.
+    - **Distance** (added 2026-12-05): a "From" menu picks a starting point,
+      a town (kept as `from`) or "My location". A town measures by road,
+      from `src/core/drives.json`, which `npm run drives` writes from each
+      town's center to each place through the public OSRM server, since the
+      lake makes a straight line misleading. "My location" asks the browser
+      only when chosen, measures in a straight line, says so, and never
+      puts the position in the address. With a starting point each card
+      shows its distance, a "Within" menu limits it to 5, 10, 15, or 30
+      miles (`within`, the user's choice, with Flemington's farthest place
+      just under 30), and "Sort by" gains distance. `_headers`'
+      Permissions-Policy allows location for the site itself alone.
   - **About** (`/about`) and **Contact** (`/contact`), plus the 404 page.
 - **Each eating place's own page, built later** (`/places/<slug>`, confirmed
   by the user 2026-11-25, each record's `sluStr`): it works like a small website of its own and is styled after
@@ -209,7 +223,9 @@ looks up. A slug with no detail shows the 404 page.
   lists no hours, so the hero says "Hours vary, so call ahead", the Hours
   panel shows only its `houStr` line saying to call before heading out, and
   the structured data leaves the hours out. A food truck carries the "Food
-  Truck" kind.
+  Truck" kind. Mike's address is the crossroads it parks at, "Highways 54
+  and 83" (decided 2026-12-05), since the street address Google gives looks
+  like the owner's home, while its map position is the trailer's own.
 - **A place with no street address** (decided by the user 2026-12-05,
   with Latte-Da Coffee Co., a drinks-only coffee trailer whose Facebook page
   gives only Wheatland): its detail's address leaves out the street, so the
@@ -498,8 +514,10 @@ design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
                          card, and the home page's and each place's photos
 scripts/                 listing-check.mts, which writes the monthly listing
-                         check's checklist, and test-changed.mts, which
-                         runs the tests a branch's changes can reach
+                         check's checklist; place-drives.mts, which writes
+                         the towns' road distances to each place; and
+                         test-changed.mts, which runs the tests a branch's
+                         changes can reach
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
@@ -507,7 +525,8 @@ src/
                          rendered photos)
   core/                  places.ts, the listings table and its filter lists;
                          place-details.ts and details/, each place's page
-                         content
+                         content; drives.json and distances.ts, the road
+                         distances and their lookup
   pages/                 home/, places/, place-detail/, about/, contact/,
                          not-found/
   ui/                    the bar, the footer, the page header band and its
@@ -516,32 +535,20 @@ src/
                          the page description and scroll hooks, the section
                          link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
-  utils/                 links.ts (map and phone addresses), motion.ts
+  utils/                 geo.ts (straight-line miles), links.ts (map and
+                         phone addresses), motion.ts
 ```
 
 ## Next steps
 - **The road to launch** (planned by the user 2026-12-04), in this order:
   1. **Distance and sorting** (planned by the user 2026-12-05), on their
      own branch:
-     - **Coordinates**: each listing gains its map position, looked up once
-       from its address by a script and checked by the user against the
-       map.
-     - **Sorting** the listing by name or town, ascending by default with a
-       toggle for descending, kept in the address (`sort`, `dir`).
-     - **Distance from a starting point** the visitor picks: one of the
-       towns, using driving distances a script works out ahead of time from
-       each town to each place (the lake makes a straight line misleading),
-       or "My location", using the browser's position and a straight-line
-       distance labeled as one. The browser asks for the position only when
-       the visitor presses the button, and it never leaves their device or
-       goes into the address; a chosen town may. Each card then shows its
-       distance by the town pin, the filters gain a distance band
-       (`within`, its bands chosen once the spread is known), and sorting
-       gains distance.
+     - **Done**: coordinates for every listing (checked by the user against
+       Google Maps), sorting, and distance from a starting point, as the
+       Listing entry under "## Pages" describes.
      - **Privacy**: a short privacy page (the location feature, the Google
        map, the Contact form's handling by Netlify, and that nothing is
-       sold or stored), and `_headers`' Permissions-Policy allowing
-       geolocation for the site itself, with the security suite following.
+       sold or stored).
   2. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending
@@ -595,8 +602,8 @@ nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full
     script doesn't run, such as an upgrade of a dependency, a change to how
     the tests open or settle a page, or before a release.
 - **Shared states** live in `tests/support/`: every page at phone and
-  desktop widths and the open phone menu (`states.ts`), a filtered listing
-  (`places.ts`), and the Contact form's sent, failed, and refused results
+  desktop widths, the listing measured from a town, and the open phone menu
+  (`states.ts`), a filtered and a sorted listing (`places.ts`), and the Contact form's sent, failed, and refused results
   (`contact.ts`), the server's answer faked.
 - **The feedback probe samples**: the listing repeats the same few kinds of
   control across its cards, so the probe reads the first two of each kind
