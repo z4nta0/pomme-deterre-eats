@@ -155,13 +155,65 @@ function detLooFun ( sluKeyStr : string | undefined ) : PlaDetTyp | undefined {
 
 // #endregion detLooFun
 
+
+
+// #region priRanFun
+
+/**
+ * priRanFun = Price Range Function
+ *
+ * @summary
+ * Works out a place's typical price range from its menu, for its structured
+ * data. It reads every price the menu's items show, each size of an item
+ * included, and leaves out add-ons, extras, and prices in cents. A few
+ * outliers, such as a single side or a family box, would stretch a plain
+ * lowest-to-highest range, so it takes the prices a tenth of the way in from
+ * each end and rounds each to the nearest dollar. A menu with no prices gives
+ * undefined, so the data leaves the range out rather than guess.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param menGroArr - Menu Group Array: The place's menu, by its parts.
+ *
+ * @returns The range, such as "$5–$14", or undefined.
+ *
+ * @example
+ * ```ts
+ * priRanFun(plaDetObj.menArr) // => '$2–$17'
+ * ```
+ *
+*/
+
+function priRanFun ( menGroArr : MenGroTyp[] ) : string | undefined {
+
+
+	const priNumArr = menGroArr.flatMap( ( menGroObj ) => menGroObj.secArr.flatMap( ( menSecObj ) => menSecObj.iteArr.flatMap( ( menIteObj ) => menIteObj.priStr?.startsWith( '$' ) ? ( menIteObj.priStr.match( /\d+(?:\.\d+)?/g ) ?? [] ).map( Number ) : [] ) ) ).sort( ( priOneNum, priTwoNum ) => priOneNum - priTwoNum ); // What: Price Number Array. Why: The range is read from the menu's own prices. How: This gathers every dollar price on the items, each size of an item as its own price, lowest first.
+
+
+
+	if ( priNumArr.length === 0 ) return undefined; // What: No Prices Guard. Why: A menu read without prices has no range to give. How: This returns undefined.
+
+
+
+	const higValNum = Math.round( priNumArr[ Math.ceil( ( priNumArr.length - 1 ) * 9 / 10 ) ] ); // What: High Value Number. Why: The dearest few items, such as a family box, would overstate a meal. How: This takes the price a tenth of the way down, rounded to the dollar.
+	const lowValNum = Math.round( priNumArr[ Math.floor( ( priNumArr.length - 1 ) / 10 ) ] );    // What: Low Value Number. Why: The cheapest few items, such as a single side, would understate a meal. How: This takes the price a tenth of the way up, rounded to the dollar.
+
+
+
+	return `$${ lowValNum }–$${ higValNum }`; // What: Range Return. Why: The data gives the range as text. How: This joins both ends with an en dash.
+
+
+}
+
+// #endregion priRanFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { detLooFun, type MenGroTyp, type PlaDetTyp, type PlaSouTyp }; // What: Named Exports. Why: The pages and the bar look a place's detail up and read its parts. How: This exports the lookup and the types they use.
+export { detLooFun, priRanFun, type MenGroTyp, type PlaDetTyp, type PlaSouTyp }; // What: Named Exports. Why: The pages and the bar look a place's detail up and read its parts, and a place's page gives its price range. How: This exports the lookup, the range, and the types they use.
 
 // #endregion Exports
 

@@ -10,12 +10,14 @@ import { imaLooFun    } from '../../ui/place-images.ts';      // What: Images Lo
 import { Link         } from 'react-router';                  // What: Link. Why: The page's links to the guide's own pages move without a full page load. How: This renders each as a router link.
 import { mapHreFun    } from '../../utils/links.ts';          // What: Map Hypertext-Reference Function. Why: The directions buttons open a map search. How: This builds that search's address from the place's address.
 import { NotFouCom    } from '../not-found/not-found.tsx';    // What: Not Found Component. Why: An address for a place with no page shouldn't show an empty one. How: The page renders the 404 page in its place.
+import { priRanFun    } from '../../core/place-details.ts';   // What: Price Range Function. Why: The structured data gives a place's typical prices. How: This works the range out from the place's menu.
 import { telHreFun    } from '../../utils/links.ts';          // What: Telephone Hypertext-Reference Function. Why: A tap on the place's number should call it. How: This builds the tel: address from the number.
-import { useEffect    } from 'react';                         // What: Use Effect. Why: The page handles a section's hash once it has rendered. How: This runs the hash arrival effect.
+import { useEffect    } from 'react';                         // What: Use Effect. Why: The page handles a section's hash once it has rendered, and lets the map load once the page has. How: This runs those effects.
 import { useLocation  } from 'react-router';                  // What: Use Location. Why: The page needs the hash a section link's address arrived with. How: This reads the current location.
 import { useNavigate  } from 'react-router';                  // What: Use Navigate. Why: The hash should leave the address once the page has scrolled to it. How: This returns the router's navigate function.
 import { usePagDesFun } from '../../ui/page-description.ts';  // What: Use Page Description Function. Why: Each place's page has its own search description. How: This swaps index.html's description tag while the page shows.
 import { usePlaDetFun } from '../../ui/place-theme.ts';       // What: Use Place Detail Function. Why: The page shows the place its address names. How: This hands back that place's detail and listing record, or neither.
+import { useState     } from 'react';                         // What: Use State. Why: The map waits for the page to finish loading. How: This holds whether it may load yet.
 
 
 import type { MenGroTyp } from '../../core/place-details.ts'; // What: Menu Group Type. Why: The menu renders one part at a time. How: This types the part a menu group component shows.
@@ -330,7 +332,8 @@ type DbcProTyp = { plaDetObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Deta
  *
  * When the address arrives with a section's ID as its hash, the page waits
  * for the fonts, jumps to that section, and replaces the address with the
- * same path and no hash, so the address stays clean.
+ * same path and no hash, so the address stays clean. The hero's photo loads
+ * first, and Google's map waits until the page has finished loading.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -352,6 +355,8 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const { hash : hasValStr } = useLocation(); // What: Hash Value String. Why: A section link opened in a new tab arrives with its section's ID as the hash. How: This reads the hash, such as #menu, or an empty string, renaming the router's hash key.
 
 	const navRouFun = useNavigate(); // What: Navigate Router Function. Why: The hash should be cleared once the page has used it. How: This is the router's navigate function.
+
+	const [ mapLoaBoo, setMapLoaBoo ] = useState( false ); // What: Map Load Boolean And Setter. Why: Google's map shouldn't load before the page has. How: This starts false and turns true once the page has finished loading.
 
 
 
@@ -381,6 +386,27 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 
+	useEffect( () => { // What: Map Load Effect. Why: Google's map pulls in over a megabyte of scripts, which on a slow connection held back the hero's photo, the page's largest paint. How: This lets the map load once the page, its photo included, has finished loading.
+
+
+		if ( document.readyState === 'complete' ) { setMapLoaBoo( true ); return; } // What: Loaded Guard. Why: A page reached from another one, or one whose load has already ended, gets no load event. How: This lets the map load at once and stops there.
+
+
+
+		const loaPagFun = () => setMapLoaBoo( true ); // What: Load Page Function. Why: The map may load once the page has. How: This turns the flag on.
+
+
+		window.addEventListener( 'load', loaPagFun, { once : true } ); // What: Load Listener Call. Why: The page's load event marks the photo as done. How: This runs loaPagFun once, when it fires.
+
+
+
+		return () => window.removeEventListener( 'load', loaPagFun ); // What: Load Listener Cleanup. Why: A visitor may leave the page before it finishes loading. How: This removes the listener when the page unmounts.
+
+
+	}, [] ); // What: Effect Dependency Array. Why: The page loads once. How: This is empty, so the effect runs only on mount.
+
+
+
 	const adrObj    = plaDetObj.adrObj;                                                                             // What: Address Object. Why: The address is shown in several places and read in parts. How: This holds the place's address parts.
 	const adrTowStr = `${ adrObj.locStr }, ${ adrObj.regStr } ${ adrObj.posStr }`;                                   // What: Address Town String. Why: Every address ends in its town, and a place with no street gives only that. How: This joins the town, the state, and the ZIP code.
 	const adrLinStr = adrObj.strStr ? `${ adrObj.strStr }, ${ adrTowStr }` : adrTowStr;                             // What: Address Line String. Why: The hero and the map link give the address on one line. How: This puts the street before the town where the place gives one.
@@ -396,7 +422,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const todNamStr = DAY_NAM_ARR[ ( new Date().getDay() + 6 ) % 7 ];                                                                // What: Today Name String. Why: The hours list marks today's row. How: This reads the visitor's day of the week, which counts from Sunday, and shifts it to the list's Monday-first order.
 	const weeRowArr = DAY_NAM_ARR.map( ( dayNamStr ) => ( { dayStr : dayNamStr, timStr : plaDetObj.houArr.find( ( houRowObj ) => houRowObj.dayArr.includes( dayNamStr ) )?.timStr ?? 'Closed' } ) ); // What: Week Row Array. Why: The hours list shows every day of the week, closed days included. How: This pairs each day with the times of the run that holds it, or with "Closed".
 
-	const ldjDatObj = { // What: Linked-Data-JSON Data Object. Why: Search engines read a restaurant's details from structured data, which ties the page to searches near the lake. How: This describes the place as a Restaurant with what the page itself shows: its name, address, phone, hours, menu, and Facebook page.
+	const ldjDatObj = { // What: Linked-Data-JSON Data Object. Why: Search engines read a restaurant's details from structured data, which ties the page to searches near the lake. How: This describes the place as a Restaurant with what the page itself shows: its name, address, phone, hours, menu and its price range, photo, and Facebook page.
 
 
 		'@context' : 'https://schema.org',
@@ -418,8 +444,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 		description               : plaDetObj.tagStr,
 		hasMenu                   : plaDetObj.menUrlStr ?? `${ canUrlStr }#menu`, // What: Has Menu. Why: A place's own menu page is its real menu. How: This names that page where the place has one, and the page's Menu section otherwise.
+		image                     : plaImaObj?.froUrlStr ? new URL( plaImaObj.froUrlStr, LIV_URL_STR ).href : `${ LIV_URL_STR }/previews/${ plaRecObj.sluStr }.jpg`, // What: Image. Why: Search engines show a restaurant's picture beside its details. How: This gives the absolute address of the photo the hero shows, or the place's preview card where it has no photo.
 		name                      : plaRecObj.namStr,
 		openingHoursSpecification : setHouBoo ? plaDetObj.houArr.filter( ( houRowObj ) => houRowObj.opeStr ).map( ( houRowObj ) => ( { '@type' : 'OpeningHoursSpecification', closes : houRowObj.cloStr, dayOfWeek : houRowObj.dayArr, opens : houRowObj.opeStr } ) ) : undefined, // What: Opening Hours Specification. Why: The data gives the regular hours the Visit section shows. How: This turns each run of days with a known opening time into one specification, leaving out a run whose opening time isn't known, and leaves the hours out for a place with no set hours.
+		priceRange                : priRanFun( plaDetObj.menArr ), // What: Price Range. Why: Search engines show a restaurant's typical prices. How: This gives the range the menu's prices span, its outliers left out, and is left out for a menu with no prices.
 		sameAs                    : plaDetObj.facStr ? [ plaDetObj.facStr ] : undefined, // What: Same As. Why: The place's Facebook page is the same business elsewhere. How: This lists it when the place has one, and is left out otherwise.
 		servesCuisine             : plaRecObj.tagArr,
 		telephone                 : plaRecObj.phoStr ? `+1-${ plaRecObj.phoStr }` : undefined,                                                                                                                       // What: Telephone. Why: The data gives the number the page shows. How: This adds the country code when the place has a number, and is left out otherwise.
@@ -466,6 +494,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 						style={ plaImaObj.froPosStr ? { objectPosition : plaImaObj.froPosStr } : undefined } // What: Front Image Position. Why: What matters in a photo isn't always where the page's own crop holds it. How: This sets the place's own object position where it has one.
 
+						fetchPriority='high' // What: Front Image Fetch Priority. Why: The photo is the page's largest paint. How: This asks the browser to fetch it ahead of other images.
 						height={ plaImaObj.froHeiNum } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real height.
 						sizes='100vw'
 						src={ plaImaObj.froUrlStr }
@@ -755,10 +784,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 								loading='lazy'
 								referrerPolicy='no-referrer-when-downgrade'
-								src={ mapUrlStr }
+								src={ mapLoaBoo ? mapUrlStr : undefined } // What: Map Source. Why: The map shouldn't compete with the hero's photo for the connection. How: This gives the frame its address once the page has loaded, and none before.
 
 								title={ `Map showing ${ plaRecObj.namStr }` }
-							/>{ /* What: Visit Map Iframe Element. Why: A map shows where the place sits better than an address alone. How: This embeds Google's map of the place, loaded only as it nears the screen, sending Google the page's address as its embed asks, and titled for screen readers. */ }
+							/>{ /* What: Visit Map Iframe Element. Why: A map shows where the place sits better than an address alone. How: This embeds Google's map of the place, loaded once the page has and as it nears the screen, sending Google the page's address as its embed asks, and titled for screen readers. */ }
 
 							<address className={ cssModObj.visAdrAdd }>{ adrObj.strStr && <>{ adrObj.strStr }<br /></> }{ adrObj.locStr }, { adrObj.regStr } { adrObj.posStr }</address>{ /* What: Visit Address Address Element. Why: The address is the place's contact detail. How: This shows the street on one line, where the place gives one, and the town, state, and ZIP code on the next. */ }
 

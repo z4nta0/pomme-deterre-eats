@@ -10,7 +10,8 @@ import { defineConfig } from 'vite';                        // What: Define Conf
 import { detLooFun    } from './src/core/place-details.ts'; // What: Detail Lookup Function. Why: A place's page carries its own title and description. How: This finds a place's detail by its slug.
 import { mkdir        } from 'node:fs/promises';            // What: Make Directory. Why: The place pages are written into a folder of the build. How: This creates it.
 import { PLA_REC_ARR  } from './src/core/places.ts';        // What: Place Record Array. Why: Each place with a page of its own gets a raw page carrying its preview. How: This reads the listings table.
-import { readFile     } from 'node:fs/promises';            // What: Read File. Why: The place pages are copies of the built page. How: This reads the built index.html and _redirects.
+import { readdir      } from 'node:fs/promises';            // What: Read Directory. Why: A place page preloads its hero's photo, whose built name carries a hash. How: This lists the built assets to find it.
+import { readFile     } from 'node:fs/promises';            // What: Read File. Why: The place pages are copies of the built page. How: This reads the built index.html and _redirects, and each place's built photo.
 import { resolve      } from 'node:path';                   // What: Resolve. Why: The place pages are written beside the built index.html. How: This joins the build folder with each file name.
 import { writeFile    } from 'node:fs/promises';            // What: Write File. Why: Each place page and the updated rules are files of the build. How: This writes them.
 
@@ -80,6 +81,24 @@ const PLA_PAG_ARR : PlaPagTyp[] = PLA_REC_ARR.flatMap( ( plaRecObj ) => { // Wha
 
 
 // #region Helpers
+
+const webWidFun = ( webBufObj : Buffer ) : number => { // What: WebP Width Function. Why: A preload has to offer the same widths as the hero's own sources, and the large photo's width varies. How: This reads the width from the file's header, which each WebP format stores in its own place.
+
+
+	const chuTypStr = webBufObj.toString( 'ascii', 12, 16 ); // What: Chunk Type String. Why: Extended, lossless, and plain lossy WebP files store the width differently. How: This reads the first chunk's type.
+
+
+
+	return chuTypStr === 'VP8X' // What: Width Return. Why: The width is read where the file's format keeps it. How: This picks the reader by the chunk type.
+		? 1 + webBufObj.readUIntLE( 24, 3 )                     // What: Extended Width. Why: An extended file stores the width less one in 3 bytes. How: This reads them and adds one.
+		: chuTypStr === 'VP8L'                                  // What: Lossless Check. Why: A lossless file packs the width into its first bits. How: This checks the chunk type.
+		? 1 + ( webBufObj.readUInt16LE( 21 ) & 0x3fff )         // What: Lossless Width. Why: A lossless file stores the width less one in 14 bits. How: This masks them and adds one.
+		: webBufObj.readUInt16LE( 26 ) & 0x3fff;                // What: Lossy Width. Why: A plain lossy file stores the width in 14 bits of its frame header. How: This masks them.
+
+
+};
+
+
 
 const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&amp;' ).replace( /'/g, '&#39;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ); // What: HTML Escape Function. Why: A place's text goes into single-quoted attributes and the title, and some names hold an ampersand. How: This escapes the characters that would break them.
 
@@ -153,6 +172,59 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
 
 
 
+// #region preTagFun
+
+/**
+ * preTagFun = Preload Tag Function
+ *
+ * @summary
+ * Builds the tag that has a place's raw page fetch its hero's photo while
+ * the app's script is still loading, rather than only once the script has
+ * rendered the page. The photo is the page's largest paint, so this is what
+ * a slow phone waits on. The tag offers the same two copies by width as the
+ * hero's own sources, with the same sizes, so the browser fetches the copy
+ * the hero will use. A place whose photos aren't in the build gets no tag.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param assFilArr - Asset Files Array: The names of the built assets.
+ * @param assDirStr - Asset Directory String: The built assets' folder.
+ * @param sluStr    - Slug String: The place's slug.
+ *
+ * @returns A promise that resolves with the preload tag, or an empty string.
+ *
+ * @example
+ * ```ts
+ * preTagFun(assFilArr, assDirStr, '254-cafe') // => "<link rel='preload' ...>"
+ * ```
+ *
+*/
+
+const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : string ) : Promise< string > => { // What: Preload Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the hero's photo. How: This builds the place's preload tag from its built photos.
+
+
+	const froFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-[\\w-]{8}\\.webp$` ).test( assFilStr ) );       // What: Front File String. Why: The full photo's built name carries a hash. How: This finds the name that adds only a hash to the place's front photo.
+	const frsFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-small-[\\w-]{8}\\.webp$` ).test( assFilStr ) ); // What: Front-Small File String. Why: The smaller copy's built name carries a hash too. How: This finds it the same way.
+
+
+
+	if ( !froFilStr || !frsFilStr ) return ''; // What: Missing Photo Guard. Why: A place without both copies has nothing to preload. How: This returns no tag.
+
+
+
+	const froWidNum = webWidFun( await readFile( resolve( assDirStr, froFilStr ) ) ); // What: Front Width Number. Why: The preload offers the full photo by its width, as the hero does. How: This reads it from the built file.
+
+
+
+	return `<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='100vw' fetchpriority='high'>`; // What: Tag Return. Why: The browser should choose the same copy the hero will. How: This offers both copies by width at the hero's full-width size, at high priority.
+
+
+};
+
+// #endregion preTagFun
+
+
+
 // #region plaPagFun
 
 /**
@@ -164,7 +236,8 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
  * serves for a place's address, so during development a place's raw page
  * carries its own tags, as the built site does. After a production build it
  * writes one copy of the built index.html per place, as
- * places/<slug>.html, through plaTagFun, and puts a rewrite rule for each
+ * places/<slug>.html, through plaTagFun, with a preload of the place's hero
+ * photo from preTagFun, and puts a rewrite rule for each
  * place's address ahead of the site's catch-all in _redirects, so Netlify
  * serves the place's own page at its address, while every other path still
  * loads index.html.
@@ -201,6 +274,8 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 
 
 
+			const assDirStr = resolve( buiRecObj.outStr, 'assets' );                                                                                                            // What: Asset Directory String. Why: Each place page preloads its photo from the built assets. How: This is their folder.
+			const assFilArr = await readdir( assDirStr );                                                                                                                         // What: Asset Files Array. Why: The photos' built names carry hashes. How: This lists the folder's files.
 			const indHtmStr = await readFile( resolve( buiRecObj.outStr, 'index.html' ), 'utf8' );                                                                                // What: Index HTML String. Why: Every place page starts from the built page, bundle tags and all. How: This reads it.
 			const redPatStr = resolve( buiRecObj.outStr, '_redirects' );                                                                                                          // What: Redirects Path String. Why: The rewrite rules go into the built copy of _redirects. How: This is its path.
 			const redTexStr = await readFile( redPatStr, 'utf8' );                                                                                                                // What: Redirects Text String. Why: The place rules go ahead of the site's existing rules. How: This reads the built copy.
@@ -209,7 +284,7 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 
 			await mkdir( resolve( buiRecObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
 
-			await Promise.all( PLA_PAG_ARR.map( ( plaPagObj ) => writeFile( resolve( buiRecObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page. How: This writes one tagged copy of the built page per place.
+			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( buiRecObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, plaPagObj.plaRecObj.sluStr ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo early. How: This writes one tagged copy of the built page per place, its photo's preload added at the end of its head.
 
 			await writeFile( redPatStr, `# What: Place Page Rules. Why: Each place's address serves its own raw page, which carries its link preview. How: These rewrite each place's address to its page, ahead of the catch-all.\n${ plaRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The place rules must come before the catch-all, which would otherwise answer every place's address. How: This writes them ahead of the existing rules.
 
