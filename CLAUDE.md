@@ -546,6 +546,8 @@ lake finds the guide.
   the back carries the user's address and phone, for the user to upload to
   Vistaprint. Every word is outlined from Plus Jakarta Sans, since custom
   fonts don't survive the upload, and the back's QR code opens the site.
+  The back ends with techgeek.dev in that site's orange (`#f26419`, added
+  by the user 2026-12-06), since owners won't be the only ones handed one.
   Each side is 3.75 by 2.25 inches, the card plus an eighth-inch bleed.
   `make.mjs` beside them redraws both from `details.json`, using the
   fontkit and qrcode packages installed in a scratch folder, never the
