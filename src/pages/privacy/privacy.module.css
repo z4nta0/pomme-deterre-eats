@@ -1,0 +1,425 @@
+
+
+
+/**
+ * privacy.module.css = Privacy Page Module
+ *
+ * @summary
+ * Styles for PriPagCom: a column of headed prose capped at the base text
+ * width, its links bold and underlined in navy, beside a sidebar of two cards
+ * (a white checklist and a navy card with a coral button) that drops below
+ * the prose at 960px wide and below, all under the shared header band in the
+ * centered column.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region priPagDiv */
+
+.priPagDiv { /* What: Privacy Page Div. Why: The page arrives gently, its band and its column together. How: This plays the shared page entrance fade on the page as a whole. */
+
+
+	animation : global( pageEnterFadeIn ) var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Privacy Page Div. Why: Someone who asked for less motion should see the page appear at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.priPagDiv { /* What: Still Privacy Page Div. Why: The page should simply be there. How: This turns the entrance off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+
+/* #region priColDiv */
+
+.priColDiv { /* What: Privacy Column Div. Why: Below the band, the page holds its parts in the centered column. How: This stacks the parts a section's tier apart within the capped column and its side padding, a section's tier below the band and the page frame's tier above the footer. */
+
+
+	align-content : start;
+	display       : grid;
+	margin        : 0 auto;
+	max-width     : var( --con-max-wid );                                           /* Container Maximum Width ~= 1,094.093px */
+	padding       : var( --tie-ver-002 ) var( --gut-sid-pad ) var( --tie-ver-001 ); /* Tier Vertical 2 ~= 59.447px, Gutter Side Padding, about 19.304px - 44.876px, Tier Vertical 1 ~= 104.323px */
+	row-gap       : var( --tie-ver-002 );                                           /* Tier Vertical 2 ~= 59.447px */
+	width         : 100%;
+
+
+}
+
+
+/* #region priLayDiv */
+
+.priLayDiv { /* What: Privacy Layout Div. Why: The prose and the sidebar share the page's width, each starting at the top. How: This sets the prose in the wide column beside a sidebar about 321px wide, a section's tier apart. */
+
+
+	align-items           : start;
+	column-gap            : var( --tie-hor-002 );                                 /* Tier Horizontal 2, about 33.876px - 59.447px */
+	display               : grid;
+	grid-template-areas   : 'priBodDiv priSidAsi';
+	grid-template-columns : minmax( 0, 1fr ) calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.280px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Privacy Layout Div. Why: The prose and the sidebar no longer fit side by side. How: This applies at 960px wide and below. */
+
+
+	.priLayDiv { /* What: Stacked Privacy Layout Div. Why: The sidebar reads best below the prose, the two centered in the column rather than hugging its left edge. How: This stacks them a section's tier apart, each centered at its own capped width. */
+
+
+		grid-template-areas   : 'priBodDiv' 'priSidAsi';
+		grid-template-columns : minmax( 0, 1fr );
+		justify-items         : center;
+		row-gap               : var( --tie-ver-002 );    /* Tier Vertical 2 ~= 59.447px */
+
+
+	}
+
+
+}
+
+
+/* #region priBodDiv */
+
+.priBodDiv { /* What: Privacy Body Div. Why: The page's prose reads as one column, each heading closer to its own paragraph than to the one before it. How: This stacks the headings and paragraphs a piece's tier apart. */
+
+
+	display   : grid;
+	grid-area : priBodDiv;
+	row-gap   : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Privacy Body Div. Why: Once the sidebar drops below, the prose is centered in the column. How: This applies at 960px wide and below. */
+
+
+	.priBodDiv { /* What: Capped Privacy Body Div. Why: The centered prose should be as wide as its paragraphs, so its headings line up with them and the sidebar below. How: This caps it at the base text width at the paragraphs' font size, written out since an em here would follow the column's own size, and fills it up to that width. */
+
+
+		max-width : calc( var( --cdn-pow-012 ) * var( --fon-siz-p02 ) ); /* Core-Design-Number to the Power of 12 ~= 29.207, Font Size Base Plus 2 ~= 19.304px */
+		width     : 100%;
+
+
+	}
+
+
+}
+
+.priBodDiv h2 { /* What: Privacy Body Headings. Why: Each section of the prose names itself, a heading's tier below the paragraph before it. How: This sets the headings at Base Plus 3 with room above; long-form prose keeps tag selectors on its container's class. */
+
+
+	font-size  : var( --fon-siz-p03 ); /* Font Size Base Plus 3 ~= 25.572px */
+	margin-top : var( --tie-ver-004 ); /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+.priBodDiv h2:first-child { /* What: First Privacy Body Heading. Why: The first heading starts the column, with nothing above it to clear. How: This drops its top margin. */
+
+
+	margin-top : 0;
+
+
+}
+
+.priBodDiv p { /* What: Privacy Body Paragraphs. Why: The prose reads at a comfortable line length. How: This sets the paragraphs in slate at Base Plus 2, capped at the base text width. */
+
+
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+
+.priBodAnc { /* What: Privacy Body Anchor. Why: The prose's links should read as links within their sentences. How: This sets them bold in navy with an underline, easing their hover color, press dim, and focus ring. */
+
+
+	color                 : var( --acc-mai-col );                   /* Accent Main Color = #12355b */
+	font-weight           : 700;
+	text-decoration       : underline;
+	text-underline-offset : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.priBodAnc:hover { /* What: Hovered Privacy Body Anchor. Why: A link should respond to the pointer. How: This shifts it to the coral's text shade. */
+
+
+	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.priBodAnc:active { /* What: Pressed Privacy Body Anchor. Why: A press should register before the page changes. How: This dims the link slightly while it's held, as every text link does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Privacy Body Anchor. Why: Someone who asked for less motion should see the links' looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.priBodAnc { /* What: Motionless Privacy Body Anchor. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.visHidSpa { /* What: Visually Hidden Span. Why: The policy links' new tab notes are for screen reader users only. How: This shrinks the span to a clipped single pixel off to the side, out of view but still read aloud. */
+
+
+	clip-path   : inset( 50% );
+	height      : 1px;
+	overflow    : hidden;
+	position    : absolute;
+	white-space : nowrap;
+	width       : 1px;
+
+
+}
+
+/* #endregion priBodDiv */
+
+
+
+/* #region priSidAsi */
+
+.priSidAsi { /* What: Privacy Sidebar Aside. Why: The two cards read as one column, no wider than the prose once they sit below it. How: This stacks them a heading's tier apart in the layout's sidebar, capped at the prose's width. */
+
+
+	display   : grid;
+	grid-area : priSidAsi;
+	max-width : calc( var( --cdn-pow-012 ) * var( --fon-siz-p02 ) ); /* Core-Design-Number to the Power of 12 ~= 29.207, Font Size Base Plus 2 ~= 19.304px */ /* What: Sidebar Width Cap. Why: Below the prose, the panels should line up with its paragraphs. How: This is the base text width at the paragraphs' font size, written out since an em here would follow the sidebar's own size. */
+	row-gap   : var( --tie-ver-003 );                                /* Tier Vertical 3 ~= 33.876px */
+	width     : 100%;
+
+
+}
+
+
+/* #region glaCarSec */
+
+.glaCarSec { /* What: Glance Card Section. Why: The checklist sits on a card of its own. How: This stacks the heading, the list, and the note a part's tier apart on a white, bordered, rounded card. */
+
+
+	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
+	border        : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = #e3e8ee */
+	border-radius : var( --rad-bor-med );                            /* Radius Border Medium = 11px */
+	display       : grid;
+	padding       : var( --tie-ver-003 ) var( --tie-hor-003 );       /* Tier Vertical 3 ~= 33.876px, Tier Horizontal 3, about 19.304px - 33.876px */
+	row-gap       : var( --tie-ver-004 );                            /* Tier Vertical 4 ~= 19.304px */
+
+
+}
+
+.sidTitHea { /* What: Sidebar Title Heading. Why: A panel's heading should sit below the prose's own headings in weight. How: This sets it at Base Plus 2. */
+
+
+	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+
+
+}
+.sidTitHea--inverse { /* What: Sidebar Title Heading Inverse. Why: The navy card's heading would sink in navy. How: This sets it in white. */
+
+
+	color : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+
+
+}
+
+
+
+/* #region glaLisUno */
+
+.glaLisUno { /* What: Glance List Unordered. Why: The promises read as one checklist. How: This stacks the rows a piece's tier apart, with no bullets or indent. */
+
+
+	display      : grid;
+	list-style   : none;
+	padding-left : 0;
+	row-gap      : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+
+
+/* #region glaIteIte */
+
+.glaIteIte { /* What: Glance Item Item. Why: A check mark and its promise read as one row. How: This sets the mark beside the words, a piece's tier apart, in bold main text at the body size. */
+
+
+	align-items           : start;
+	column-gap            : var( --tie-hor-005 );    /* Tier Horizontal 5, about 6.268px - 11px */
+	display               : grid;
+	font-size             : var( --fon-siz-p01 );    /* Font Size Base Plus 1 ~= 14.572px */
+	font-weight           : 700;
+	grid-template-columns : auto minmax( 0, 1fr );
+
+
+}
+
+
+/* #region glaCheSvg */
+
+.glaCheSvg { /* What: Glance Check SVG. Why: The mark should sit centered on the words' first line, however many lines they wrap to. How: This makes the drawing one line tall and about 19px wide, its round badge centered inside. */
+
+
+	height : 1lh;
+	width  : calc( var( --ver-rhy-p01 ) * 1rem ); /* Vertical Rhythm Base Plus 1 ~= 19.304px */
+
+
+}
+
+.glaCirCir { /* What: Glance Circle Circle. Why: The check sits on a soft disc. How: This fills it with the pale green. */
+
+
+	fill : var( --suc-tin-col ); /* Success Tint Color = #e3f3ea */
+
+
+}
+
+.glaPatPat { /* What: Glance Path Path. Why: The check should read clearly on its disc. How: This strokes it in the deep green, about 2.5 units wide with rounded ends and corners. */
+
+
+	fill            : none;
+	stroke          : var( --suc-dar-col ); /* Success Dark Color = #1d6b45 */
+	stroke-linecap  : round;
+	stroke-linejoin : round;
+	stroke-width    : 2.5;
+
+
+}
+
+/* #endregion glaCheSvg */
+
+/* #endregion glaIteIte */
+
+/* #endregion glaLisUno */
+
+
+
+.sidTexPar { /* What: Sidebar Text Paragraph. Why: A panel's text reads quieter than the prose beside it. How: This sets it in slate at the body size, its lines capped at the base text width. */
+
+
+	color     : var( --tex-sec-col ); /* Text Secondary Color = #4a5668 */
+	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	max-width : var( --tex-wid-bas ); /* Text Width Base ~= 29.207em */
+
+
+}
+.sidTexPar--inverse { /* What: Sidebar Text Paragraph Inverse. Why: Slate text would sink into the navy card. How: This sets it in the pale blue. */
+
+
+	color : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */
+
+
+}
+
+/* #endregion glaCarSec */
+
+
+
+/* #region queCarSec */
+
+.queCarSec { /* What: Questions Card Section. Why: The way to ask stands out on the brand's navy. How: This stacks the heading, the text, and the button a piece's tier apart on a rounded navy card, and hands its links a lighter focus ring. */
+
+
+	--foc-rin-col : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8 */ /* What: Card Focus Ring Color. Why: The navy focus ring would sink into the card. How: This hands every link inside the card the lighter ring. */
+
+	background    : var( --acc-mai-col );                      /* Accent Main Color = #12355b */
+	border-radius : var( --rad-bor-med );                      /* Radius Border Medium = 11px */
+	display       : grid;
+	padding       : var( --tie-ver-003 ) var( --tie-hor-003 ); /* Tier Vertical 3 ~= 33.876px, Tier Horizontal 3, about 19.304px - 33.876px */
+	row-gap       : var( --tie-ver-005 );                      /* Tier Vertical 5 = 11px */
+
+
+}
+
+/* What: Sidebar Title Heading Pointer. Why: This card's heading carries the class too. How: Its rule sits in the glaCarSec region. */
+
+/* What: Sidebar Text Paragraph Pointer. Why: This card's text carries the class too. How: Its rule sits in the glaCarSec region. */
+
+.butBasAnc { /* What: Button Base Anchor. Why: The card's link reads as a button as wide as the card. How: This sets it bold with rounded corners and padding, its words centered a little below the text, easing their hover fill and lift, their press, and their focus ring. */
+
+
+	border        : var( --bor-wid-lar ) solid transparent;    /* Border Width Large ~= 2.035px */
+	border-radius : var( --rad-bor-sma );                      /* Radius Border Small ~= 8.304px */
+	display       : inline-grid;
+	font-size     : var( --fon-siz-p02 );                      /* Font Size Base Plus 2 ~= 19.304px */
+	font-weight   : 800;
+	justify-items : center;
+	margin-top    : var( --tie-ver-005 );                      /* Tier Vertical 5 = 11px */
+	padding       : var( --spa-ver-bas ) var( --spa-hor-p02 ); /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 2 ~= 25.572px */
+	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.butBasAnc:hover { /* What: Hovered Button Base Anchor. Why: A button should respond to the pointer. How: This lifts it 2px, its variant changing its colors. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.butBasAnc:active { /* What: Pressed Button Base Anchor. Why: A press should register before the page changes. How: This presses the button in slightly, which also undoes its hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, which also undoes its hover lift, a literal since no scale step lands within 10%. */
+
+
+}
+.butBasAnc--coral { /* What: Button Base Anchor Coral. Why: Asking is the card's one action, so it takes the brand's bright coral. How: This fills it coral with the dark text, which reaches about 5.1:1 on it. */
+
+
+	background : var( --acc-sec-col ); /* Accent Secondary Color = #f26a4b */
+	color      : var( --tex-mai-col ); /* Text Main Color = #1b2533 */
+
+
+}
+.butBasAnc--coral:hover { /* What: Hovered Button Base Anchor Coral. Why: The coral button should respond to the pointer. How: This lightens its fill to the light coral. */
+
+
+	background : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Button Base Anchor. Why: Someone who asked for less motion should see the buttons' looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.butBasAnc { /* What: Motionless Button Base Anchor. Why: The hover, press, and focus looks should simply switch, the lift and press still applying at once. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion queCarSec */
+
+/* #endregion priSidAsi */
+
+/* #endregion priLayDiv */
+
+/* #endregion priColDiv */
+
+/* #endregion priPagDiv */
+
+

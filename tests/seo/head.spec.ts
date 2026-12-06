@@ -382,6 +382,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Privacy Head Row. Why: The Privacy page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }privacy`,
+		linStr : 'Privacy',
+		patStr : '/privacy',
+		titStr : 'Privacy | Lake Pomme de Terre Eats'
+
+
+	},
+
 	{ // What: Not Found Head Row. Why: Every unknown address shows the 404 page, which stays out of search. How: This pairs a missing path with its title, no footer link, and no canonical address.
 
 
@@ -582,7 +593,7 @@ test( 'moving between pages swaps their head tags', async ( { page : curPagObj }
 
 
 
-	expect( new Set( desTexArr ).size ).toBe( 3 ); // What: Distinct Descriptions Assertion. Why: Two pages sharing a description would compete for the same search listing. How: This checks the listing's, About's, and Contact's descriptions are all different.
+	expect( new Set( desTexArr ).size ).toBe( desTexArr.length ); // What: Distinct Descriptions Assertion. Why: Two pages sharing a description would compete for the same search listing. How: This checks every page the walk reached had a description of its own.
 
 	await curPagObj.getByRole( 'navigation', { name : 'Footer' } ).getByRole( 'link', { exact : true, name : 'Home' } ).click(); // What: Home Link Click. Why: Leaving a page with its own description has to put index.html's title and description back. How: This clicks the footer's "Home" link from Contact.
 

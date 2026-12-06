@@ -58,6 +58,14 @@ Decided by the user 2026-11-25.
       without a prompt. `ui/my-location.ts` holds the shared hook. A
       refusal leaves the buttons and a line pointing to the towns.
   - **About** (`/about`) and **Contact** (`/contact`), plus the 404 page.
+  - **Privacy** (`/privacy`, added 2026-12-05, linked from the footer's
+    Explore column and About's cost paragraph): what the guide does with a
+    visitor's location, Google's map, a Contact message, browser storage,
+    and the host's logs, dated by its last update, beside About's sidebar
+    layout with an "At a glance" checklist and a navy card whose "Ask me"
+    button opens the Contact form with a question chosen. A change to any
+    of those (a new outside service, analytics, a cookie) updates the page
+    and its date in the same change.
 - **Each eating place's own page, built later** (`/places/<slug>`, confirmed
   by the user 2026-11-25, each record's `sluStr`): it works like a small website of its own and is styled after
   the business. Most will have a hero, a menu section, and an about section,
@@ -434,7 +442,8 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   `--acc-lea-col`.
 - **About's sidebar** (decided by the user 2026-11-26, to fill the empty
   space beside the prose): three panels beside the prose above 960px, and
-  below it from there down: the guide's figures (places, towns, and kinds,
+  below it from there down, where the prose and the panels sit centered at
+  their capped widths (decided by the user 2026-12-05, as on Privacy): the guide's figures (places, towns, and kinds,
   counted from `src/core/places.ts` so they never drift), the note on the
   name with the apple (`ui/apple-shape.tsx`, shared with the 404 pin and
   the mark), and
@@ -547,7 +556,7 @@ src/
                          content; drives.json and distances.ts, the road
                          distances and their lookup
   pages/                 home/, places/, place-detail/, about/, contact/,
-                         not-found/
+                         privacy/, not-found/
   ui/                    the bar, the footer, the page header band and its
                          lake map, the mark, the map pin, the apple, the
                          place card,
@@ -563,11 +572,8 @@ src/
   1. **Distance and sorting** (planned by the user 2026-12-05), on their
      own branch:
      - **Done**: coordinates for every listing (checked by the user against
-       Google Maps), sorting, and distance from a starting point, as the
-       Listing entry under "## Pages" describes.
-     - **Privacy**: a short privacy page (the location feature, the Google
-       map, the Contact form's handling by Netlify, and that nothing is
-       sold or stored).
+       Google Maps), sorting, distance from a starting point, as the
+       Listing entry under "## Pages" describes, and the privacy page.
   2. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending

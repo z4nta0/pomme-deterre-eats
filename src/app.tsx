@@ -10,6 +10,7 @@ import { NavBarCom    } from './ui/nav.tsx';                          // What: N
 import { NotFouCom    } from './pages/not-found/not-found.tsx';       // What: Not Found Component. Why: Unknown addresses need a page of their own. How: The catch-all route renders it.
 import { PlaDetCom    } from './pages/place-detail/place-detail.tsx'; // What: Place Detail Component. Why: Each place with a page has an address of its own under the listing's. How: The place route renders it.
 import { PlaPagCom    } from './pages/places/places.tsx';             // What: Places Page Component. Why: The Places route lists every place to eat, with a search. How: The Places route renders it.
+import { PriPagCom    } from './pages/privacy/privacy.tsx';           // What: Privacy Page Component. Why: The Privacy route says what the guide does with a visitor's information. How: This renders that page.
 import { Route        } from 'react-router';                          // What: Route. Why: Each page is matched to its path. How: This declares one route per page.
 import { Routes       } from 'react-router';                          // What: Routes. Why: Only one page should render for any path. How: This renders the route whose path best matches the address.
 import { SitFooCom    } from './ui/footer.tsx';                       // What: Site Footer Component. Why: Every page ends with the shared footer. How: This renders below the routes.
@@ -150,6 +151,13 @@ function AppRooCom () : React.JSX.Element {
 						element={ <ConPagCom /> }
 						path='/contact'
 					/>{ /* What: Contact Route. Why: The way to get in touch has its own page. How: This renders ConPagCom at /contact. */ }
+
+
+
+					<Route
+						element={ <PriPagCom /> }
+						path='/privacy'
+					/>{ /* What: Privacy Route. Why: What the guide does with a visitor's information has its own page. How: This renders PriPagCom at /privacy. */ }
 
 
 
