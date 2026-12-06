@@ -27,7 +27,8 @@ import { usePagDesFun } from '../../ui/page-description.ts'; // What: Use Page D
  * keep them current, what owners can do, and who builds it. It reads as a
  * column of headed prose under the page's heading, with a sidebar beside it
  * above 960px wide, and below it from there down, holding the guide's
- * figures, a note on its name, and the owners' buttons.
+ * figures, a note on its name, and the owners' buttons, and it closes with
+ * an invitation to support the work with a tip on Ko-fi.
  *
  * Sections:
  *  - Constants
@@ -72,6 +73,8 @@ const FAC_REC_ARR = [ // What: Fact Record Array. Why: The sidebar sums the guid
 
 ];
 
+const TIP_URL_STR = 'https://ko-fi.com/techgeekdev'; // What: Tip URL String. Why: The Support panel's button opens z4nta0's Ko-fi page. How: This is the page's public address, written here since it never changes between builds.
+
 // #endregion Constants
 
 
@@ -89,7 +92,8 @@ const FAC_REC_ARR = [ // What: Fact Record Array. Why: The sidebar sums the guid
  * within the prose route to the listing and the Contact page, the builder
  * link opens techgeek.dev in a new tab that can't reach back to this one,
  * saying so to screen readers, and the owners' buttons open the Contact page
- * with adding or updating chosen.
+ * with adding or updating chosen. A closing panel invites a tip, its button
+ * opening Ko-fi in a new tab the same way.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -151,7 +155,7 @@ function AboPagCom () : React.JSX.Element {
 
 						<p>I first meant to build it just for myself, then decided I may as well share it so others could use it too: people looking for something to eat, and the owners themselves. I hope it helps them find new customers, especially the weekend and holiday visitors who don’t know the area well yet.</p>{ /* What: Hope Paragraph Element. Why: The guide is meant to help the places as well as their visitors. How: This tells how a personal project became a shared one, and who it's for. */ }
 
-						<p>Building the guide cost me almost nothing, and I make no money from it. There are no ads, and nothing on the site tracks you apart from the Google map on each place’s page, as <Link className={ cssModObj.aboBodAnc } to='/privacy'>the privacy page</Link> explains. It’s here purely to help people find a good meal.</p>{ /* What: Cost Paragraph Element. Why: An owner or visitor should be able to trust that the guide isn't selling anything or watching anyone. How: This says it earns nothing and carries no ads, and names the embedded Google map as the one thing that can track a visitor, linking to the Privacy page. */ }
+						<p>Building the guide cost me almost nothing, and it carries no ads or paid listings. Nothing on the site tracks you apart from the Google map on each place’s page, as <Link className={ cssModObj.aboBodAnc } to='/privacy'>the privacy page</Link> explains. It’s here purely to help people find a good meal.</p>{ /* What: Cost Paragraph Element. Why: An owner or visitor should be able to trust that the guide isn't selling anything or watching anyone. How: This says it cost almost nothing and carries no ads or paid listings, and names the embedded Google map as the one thing that can track a visitor, linking to the Privacy page. */ }
 
 						<p>If your place has a website of its own, its page here isn’t meant to compete with it. The page sends visitors to your site and to your menu there, and it tells search engines your site is the official one, so a search for your place should still lead people to you.</p>{ /* What: Website Paragraph Element. Why: An owner with a website may worry that the guide's page draws searches away from it. How: This explains that the page links to their site and menu and names their site as the official one in its structured data. */ }
 
@@ -307,6 +311,36 @@ function AboPagCom () : React.JSX.Element {
 
 
 				</div>
+
+
+
+				<section
+					className={ cssModObj.aboSupSec }
+
+					aria-labelledby='aboSupHea'
+				>{ /* What: About Support Section Element. Why: The page closes with a low-key invitation to tip, after the owners' way in. How: This centers the eyebrow, heading, sentence, and Ko-fi button on a white, bordered, rounded panel, named by its heading. */ }
+
+
+					<p className={ cssModObj.supEyePar }>Support my work</p>{ /* What: Support Eyebrow Paragraph Element. Why: A label says what the panel is for. How: This shows it in small, spaced coral capitals. */ }
+
+					<h2
+						className={ cssModObj.supTitHea }
+
+						id='aboSupHea'
+					>Buy me a coffee</h2>{ /* What: Support Title Heading Element. Why: The heading names the invitation and the panel. How: This shows the panel's h2, whose ID the section reads as its name. */ }
+
+					<p className={ cssModObj.supTexPar }>The guide is free, and it always will be. If it helped you find a good meal, you can support my work with a tip on Ko-fi. It’s never expected, and always appreciated.</p>{ /* What: Support Text Paragraph Element. Why: A visitor should know a tip is optional and the guide stays free either way. How: This states the invitation. */ }
+
+					<a
+						className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncCoral } `}
+
+						href={ TIP_URL_STR }
+						rel='noopener noreferrer'
+						target='_blank'
+					>Buy me a coffee<span className={ cssModObj.visHidSpa }> (opens Ko-fi in a new tab)</span></a>{ /* What: Button Base Anchor Coral Element. Why: The invitation ends with its one action. How: This opens the Ko-fi page in a new tab, cut off from this page, telling screen reader users where it goes through a visually hidden note. */ }
+
+
+				</section>
 
 
 			</div>

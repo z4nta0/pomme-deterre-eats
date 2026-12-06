@@ -58,6 +58,14 @@ Decided by the user 2026-11-25.
       without a prompt. `ui/my-location.ts` holds the shared hook. A
       refusal leaves the buttons and a line pointing to the towns.
   - **About** (`/about`) and **Contact** (`/contact`), plus the 404 page.
+  - **Ko-fi** (decided by the user 2026-12-06, following the tech-geek
+    sites): About closes with a white "Support my work" panel below the
+    prose and sidebar, its coral "Buy me a coffee" button opening
+    https://ko-fi.com/techgeekdev in a new tab from `TIP_URL_STR` in
+    `pages/about/about.tsx`. Its words say the guide is free and always will
+    be, and a tip is never expected, so the cost paragraph above it says the
+    guide carries no ads or paid listings rather than that it earns nothing.
+    `tests/interaction/ko-fi.spec.ts` checks the link.
   - **Privacy** (`/privacy`, added 2026-12-05, linked from the footer's
     Explore column and About's cost paragraph): what the guide does with a
     visitor's location, Google's map, a Contact message, browser storage,
@@ -512,6 +520,25 @@ lake finds the guide.
   It names no place to eat: the listings are unverified, and the shared page
   shows none. Each place's `Restaurant` data (name, address, phone, hours,
   menu), matching exactly what its page shows, comes with its own page.
+  - **Its image and price range** (decided by the user 2026-12-06, after
+    the Rich Results Test flagged both as missing): `image` is the photo
+    the place's hero shows, or its preview card where it has none, and
+    `priceRange` is worked out from its menu by `priRanFun` in
+    `core/place-details.ts`. It reads the items' own dollar prices, each
+    size included, and leaves out add-ons, extras, and cents, then takes the
+    prices a tenth of the way in from each end, so a single side or a family
+    box doesn't stretch it, each rounded to the dollar ("$2–$17"). A menu
+    with no prices gives none, and the test's warning for those stands.
+- **Speed** (fixed 2026-12-06, after PageSpeed gave Latte-Da a 5.8s largest
+  paint on a phone): a place page's largest paint is its hero photo, which
+  the browser found only once the app's script had run, while Google's map
+  scripts, over 1 MB, downloaded beside it, since Chrome's lazy loading
+  starts a frame about 2,500px early on a slow connection. Each place's raw
+  page now preloads its hero photo, offering both copies by width as the
+  hero does, at high priority, from `preTagFun` in `vite.config.ts`, which
+  finds the photos' built names by slug, and the map gets its address only
+  once the page has finished loading. The other pages scored fine. The app's
+  one script (about 500 KB) is the next thing to split if speed needs more.
 - **Social preview**: one card for every route (`public/og-image.png`, the
   ringed mark over contour lines on navy, the name, and "Where to eat around
   the lake"), rendered by `npm run og-image` from `design/og-image/`. The
@@ -662,17 +689,13 @@ src/
        place's page and preview, its scripts list adding `npm run
        test:<suite>` and the content scripts, and its "live at" line
        checked against the live address.
-  4. **Search and checks, once live**:
-     - Google Search Console and Bing Webmaster Tools, the site verified
-       and the sitemap submitted.
-     - The security headers checked live (securityheaders.com and
-       Mozilla's HTTP Observatory).
-     - The social preview checked through opengraph.xyz and Facebook's
-       Sharing Debugger.
-     - Each place's `Restaurant` data checked with Google's Rich Results
-       Test, and the pages' speed with PageSpeed Insights.
-     - On GitHub, Sponsorships checked under the repository's Settings,
-       General, Features, for the README's Ko-fi section.
+  4. **Search and checks, once live**: done 2026-12-06. The site is
+     verified in Google Search Console and Bing Webmaster Tools with its
+     sitemap submitted, Mozilla's HTTP Observatory gives it an A+, and the
+     previews, the Rich Results Test, PageSpeed Insights, and GitHub's
+     Sponsorships are checked. The Rich Results Test's missing image and
+     price range and the place pages' slow largest paint were fixed on the
+     `launch-fixes` branch, as "## SEO" describes.
 - **Places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
