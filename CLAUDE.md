@@ -546,6 +546,9 @@ lake finds the guide.
   the back carries the user's address and phone, for the user to upload to
   Vistaprint. Every word is outlined from Plus Jakarta Sans, since custom
   fonts don't survive the upload, and the back's QR code opens the site.
+  The back ends with techgeek.dev in that site's orange (`#f26419`, added
+  by the user 2026-12-06), since owners won't be the only ones handed one,
+  and the short line under the name wears the same orange.
   Each side is 3.75 by 2.25 inches, the card plus an eighth-inch bleed.
   `make.mjs` beside them redraws both from `details.json`, using the
   fontkit and qrcode packages installed in a scratch folder, never the
@@ -555,6 +558,54 @@ lake finds the guide.
   preview card through opengraph.xyz. A Google Business Profile belongs to
   each place, not to the guide, though an owner linking to their page here
   from their own profile helps both.
+
+## Hosting and DNS
+Set up with the user 2026-12-06, following TechGeek.dev's steps (see its
+CLAUDE.md, "Putting a new TechGeek domain behind Cloudflare").
+pommedeterreeats.com is registered at name.com and uses Cloudflare's
+nameservers (corey and khloe), on the Free plan, in front of Netlify, where
+the repository builds as `pomme-deterre-eats.netlify.app`.
+- **Records**: `@` and `www` are proxied CNAMEs to
+  `pomme-deterre-eats.netlify.app` (Cloudflare flattens the one on the bare
+  domain). name.com's three parking A records (`@`, `www`, and a `*`
+  wildcard) were deleted, with no wildcard in their place, so a mistyped
+  subdomain doesn't resolve.
+- **Email** (set up with the user 2026-12-06): contact@pommedeterreeats.com
+  is a Titan mailbox, matching the user's other sites. Its records sit in
+  Cloudflare, every one DNS only: MX `mx1.titan.email` (10) and
+  `mx2.titan.email` (20), SPF `v=spf1 include:spf.titan.email ~all`, the
+  DKIM key at `titan1._domainkey`, copied from Titan, and DMARC at `_dmarc`,
+  `v=DMARC1; p=none; rua=mailto:contact@pommedeterreeats.com`. A reply sent
+  from the mailbox passed SPF, DKIM, and DMARC in Gmail. Netlify's form
+  notification goes to the same address, which had to confirm itself before
+  Netlify sent anything, and a real Contact form submission arrived. DMARC
+  can tighten to `p=quarantine` once its reports show nothing failing.
+- **Settings**: SSL/TLS Full (strict), Automatic HTTPS Rewrites on, Always
+  Use HTTPS and HSTS off, and a minimum of TLS 1.2. Cloudflare Web Analytics
+  is off, so no script is injected into the pages, which the Privacy page
+  and the security policy both rely on; the zone's own traffic report comes
+  from Cloudflare's request logs and can't be turned off.
+- **Redirects and HSTS come from Netlify, not Cloudflare**: Netlify sends
+  `http` to `https` and `www` to the bare domain, and `public/_headers` sends
+  HSTS and every other security header. Cloudflare passes all of it through.
+- **DNSSEC** (turned on with the user 2026-12-06): Cloudflare signs the
+  zone, and its DS record (key tag 2371, algorithm 13, digest type 2) is
+  entered at name.com, with Max Sig Life left blank. No old Netlify DNS zone
+  existed to delete first. Before ever moving the domain off Cloudflare,
+  turn DNSSEC off there and remove the DS record at name.com, then wait a
+  day before changing nameservers.
+- **Checked through Cloudflare** on the day: the redirects, the security
+  headers and HSTS, a place's raw page and its preview tags, that TLS 1.0
+  and 1.1 are refused, that no analytics script is injected, and that
+  Google's and Cloudflare's resolvers both return verified answers.
+- **Netlify's certificate**: Netlify still issues the site's own
+  certificate, which Full (strict) requires, covering the bare domain and
+  `www`; the current one runs to March 6, 2027, so check the project's
+  Domain management, HTTPS section after its renewal (about early February
+  2027). If renewal fails, set `@` and `www` to DNS only for a few minutes,
+  renew, and proxy them again.
+
+
 
 ## Directory structure
 The-bernie-bears' layout for a site with routes:
@@ -599,24 +650,18 @@ src/
   2. **A preview per place** (planned by the user 2026-12-05): done, as
      the preview entry under "## SEO" describes.
   3. **Go live, on a `go-live` branch** of steps for the user:
-     - **The domain**: name.com, Netlify, and Cloudflare set up so
-       https://pommedeterreeats.com/ serves the site, with `www` sending
-       visitors to the bare address, a certificate in place, and
-       Cloudflare's SSL mode set so the two hosts never bounce a visitor
-       between them.
-     - **Email**: contact@pommedeterreeats.com wired up to receive mail,
-       with the domain's mail records (SPF, DKIM, and DMARC) so replies
-       from it aren't marked as spam, and Netlify's form notification sent
-       to it.
-     - **Checked live**: a real submission of the Contact form arrives, a
-       mistyped address shows the 404 page, and `robots.txt` and
+     - **The domain**: done 2026-12-06, as "## Hosting and DNS"
+       describes.
+     - **Email**: done 2026-12-06, as "## Hosting and DNS" describes.
+     - **Checked live**: done 2026-12-06. A real Contact form submission
+       arrived, a mistyped address (on the root and under `/places/`)
+       shows the 404 page with its `noindex`, and `robots.txt` and
        `sitemap.xml` load.
-     - **The README** (decided by the user 2026-12-05): brought up to
-       date, its description covering the listing's filters, sorting,
-       distance, the Privacy page, and each place's preview, its scripts
-       list adding the content scripts (`photos`, `drives`, `icons`,
-       `og-image`, `listing-check`) and `npm run test:<suite>`, and its
-       "live at" line checked once the address serves the site.
+     - **The README**: done 2026-12-06, its description covering the
+       listing's filters, sorting, distance, the Privacy page, and each
+       place's page and preview, its scripts list adding `npm run
+       test:<suite>` and the content scripts, and its "live at" line
+       checked against the live address.
   4. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
