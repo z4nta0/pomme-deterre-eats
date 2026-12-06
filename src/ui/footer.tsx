@@ -48,7 +48,7 @@ const BUI_URL_STR = 'https://techgeek.dev/'; // What: Builder URL String. Why: T
 const FOO_COL_ARR = [ // What: Footer Column Array. Why: The footer's links fall into two groups, each under its own heading. How: Each row names a column's heading and lists its links.
 
 
-	{ // What: Explore Column Row. Why: Visitors reach the guide's pages from the footer too. How: This lists the home, listing, and About pages.
+	{ // What: Explore Column Row. Why: Visitors reach the guide's pages from the footer too. How: This lists the home, listing, About, and Privacy pages.
 
 
 		heaStr : 'Explore',
@@ -56,9 +56,10 @@ const FOO_COL_ARR = [ // What: Footer Column Array. Why: The footer's links fall
 		linArr : [ // What: Link Array. Why: The column lists its pages in a set order. How: Each row names a path and a label.
 
 
-			{ labStr : 'Home',        patStr : '/'       }, // What: Home Link Row. Why: The home page is where a visitor starts. How: This links to the root path.
-			{ labStr : 'Every place', patStr : '/places' }, // What: Places Link Row. Why: The listing is the guide itself. How: This links to the Places page.
-			{ labStr : 'About',       patStr : '/about'  }  // What: About Link Row. Why: Visitors may want to know who runs the guide. How: This links to the About page.
+			{ labStr : 'Home',        patStr : '/'        }, // What: Home Link Row. Why: The home page is where a visitor starts. How: This links to the root path.
+			{ labStr : 'Every place', patStr : '/places'  }, // What: Places Link Row. Why: The listing is the guide itself. How: This links to the Places page.
+			{ labStr : 'About',       patStr : '/about'   }, // What: About Link Row. Why: Visitors may want to know who runs the guide. How: This links to the About page.
+			{ labStr : 'Privacy',     patStr : '/privacy' }  // What: Privacy Link Row. Why: Visitors should be able to find what the guide does with their information from any page. How: This links to the Privacy page.
 
 
 		]
@@ -328,7 +329,7 @@ function SitFooCom () : React.JSX.Element {
 
 						<p className={ cssModObj.fooTagPar }>Every place to eat around Lake Pomme de Terre in southwest Missouri, from Hermitage to Pittsburg to Wheatland, gathered in one guide.</p>{ /* What: Footer Tagline Paragraph Element. Why: The footer says in a line what the guide is. How: This shows the summary in a quiet pale blue. */ }
 
-						<p className={ cssModObj.fooSigPar }>Pomme de terre: French for potato, or, word for word, "apple of the earth."</p>{ /* What: Footer Sign-Off Paragraph Element. Why: The name is half the charm, and a visitor may wonder what it means. How: This gives the French and its word-for-word meaning in the light coral. */ }
+						<p className={ cssModObj.fooSigPar }>Pomme de terre: French for potato, or, word for word, “apple of the earth.”</p>{ /* What: Footer Sign-Off Paragraph Element. Why: The name is half the charm, and a visitor may wonder what it means. How: This gives the French and its word-for-word meaning in the light coral. */ }
 
 
 					</div>

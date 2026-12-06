@@ -40,7 +40,7 @@ import type { StaRecTyp } from './states.ts';      // What: State Record Type. W
 // #region Constants
 
 const CON_STA_ARR = STA_REC_ARR.filter( ( staRecObj ) => staRecObj.patStr === '/contact' );                     // What: Contact State Array. Why: Each result is opened at the Contact page's phone and desktop widths. How: This picks the Contact rows from the shared state list.
-const ERR_MES_STR = "Your message didn't send. Please try again, or email it to contact@pommedeterreeats.com."; // What: Error Message String. Why: A failed send has to put this message in the alert region. How: This is the error the page shows.
+const ERR_MES_STR = 'Your message didn’t send. Please try again, or email it to contact@pommedeterreeats.com.'; // What: Error Message String. Why: A failed send has to put this message in the alert region. How: This is the error the page shows.
 
 const INV_STA_ARR : StaRecTyp[] = CON_STA_ARR.map( ( staRecObj ) => ( { // What: Invalid State Array. Why: A send the browser stops for missing fields is a state a visitor reaches too. How: For each Contact state, this copies the state, presses "Send message" with the form empty in its action, and names it after the state.
 
@@ -144,7 +144,7 @@ async function senForFun ( curPagObj : Page, staCodNum : number ) : Promise< voi
 	await curPagObj.getByPlaceholder( 'John' ).fill( 'Test Visitor' );                   // What: Name Fill Call. Why: Every required field is filled. How: This fills in a name.
 	await curPagObj.getByPlaceholder( 'you@example.com' ).fill( 'visitor@example.com' ); // What: Email Fill Call. Why: Every required field is filled. How: This fills in a reserved example address.
 
-	await curPagObj.getByLabel( "What's this about?" ).selectOption( 'question' ); // What: Reason Select Call. Why: Every required field is filled, the reason menu included. How: This chooses "Ask a question".
+	await curPagObj.getByLabel( 'What’s this about?' ).selectOption( 'question' ); // What: Reason Select Call. Why: Every required field is filled, the reason menu included. How: This chooses "Ask a question".
 
 	await curPagObj.getByPlaceholder( 'For a new place' ).fill( 'Hello.' ); // What: Message Fill Call. Why: Every required field is filled. How: This fills in a message, finding its box by the opening words of its placeholder.
 

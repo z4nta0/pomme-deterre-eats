@@ -8,6 +8,7 @@ import { FIL_STA_ARR } from '../support/places.ts';  // What: Filtered State Arr
 import { INV_STA_ARR } from '../support/contact.ts'; // What: Invalid State Array. Why: The Contact form after a refused empty send is a state a visitor reaches. How: This lists the Contact states after that send, one per width.
 import { opeStaFun   } from '../support/states.ts';  // What: Open State Function. Why: Each check opens and settles its state first. How: This loads it and waits for it.
 import { RES_STA_ARR } from '../support/contact.ts'; // What: Result State Array. Why: The Contact form's thank-you and error are states a visitor reaches too. How: This lists the Contact states with the form sent, one per result and width.
+import { SOR_STA_ARR } from '../support/places.ts';  // What: Sorted State Array. Why: A chosen order reorders the listing's cards and fills its reverse toggle, a state a visitor reaches. How: This lists the sorted Places states.
 import { STA_REC_ARR } from '../support/states.ts';  // What: State Record Array. Why: Every page state is checked. How: This lists them.
 import { test        } from '@playwright/test';      // What: Test. Why: Each check of each state is its own test. How: This declares them.
 
@@ -51,7 +52,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers th
 
 // #region Constants
 
-const ALL_STA_ARR = [ ...STA_REC_ARR, ...RES_STA_ARR, ...FIL_STA_ARR, ...INV_STA_ARR ]; // What: All State Array. Why: Every check runs on every page state, the Contact form's thank-you, error, and refused send and a listing narrowed to one town included. How: This joins the shared states with the result, filtered, and invalid states, in that order.
+const ALL_STA_ARR = [ ...STA_REC_ARR, ...RES_STA_ARR, ...FIL_STA_ARR, ...SOR_STA_ARR, ...INV_STA_ARR ]; // What: All State Array. Why: Every check runs on every page state, the Contact form's thank-you, error, and refused send and a listing narrowed to one town included. How: This joins the shared states with the result, filtered, and invalid states, in that order.
 const ALT_MAX_NUM = 100;                                                                // What: Alternative Maximum Number. Why: Alt text past 100 characters is read as a long passage, and WAVE flags it. How: This is the most characters an image's alt text may hold.
 const GLY_DEC_REG = /[←↑→↓·•]|\p{Extended_Pictographic}/u;                              // What: Glyph Decorative Regular Expression. Why: A decorative glyph inside a name is read aloud as noise, such as right arrow. How: This matches the arrows and dots a decorative glyph would add to a name, plus any emoji or pictograph.
 const REF_WID_NUM = 320;                                                                // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, the width of 1,280px at 400% zoom. How: This is the viewport width the reflow check opens each state at.

@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/nemolanes/",
-	"froStr": "Nemo Lanes' banner: a red bowling ball scattering pins, beside its name and address",
+	"froStr": "Nemo Lanes’ banner: a red bowling ball scattering pins, beside its name and address",
 	"houArr": [
 		{
 			"cloStr": "22:00",
@@ -36,16 +36,16 @@
 			"timStr": "noon to 10 pm"
 		}
 	],
-	"houStr": "Hours from Nemo Lanes' own website and Facebook cover, December 2026.",
+	"houStr": "Hours from Nemo Lanes’ own website and Facebook cover, December 2026.",
 	"menArr": [
 		{
 			"namStr": "What it serves",
-			"notStr": "A short look at the sports bar and cafe's menu, without its prices, which change.",
+			"notStr": "A short look at the sports bar and cafe’s menu, without its prices, which change.",
 			"secArr": [
 				{
 					"iteArr": [
 						{
-							"desStr": "Homemade and baked fresh, from Nemo's original pizza to its specialty pizzas.",
+							"desStr": "Homemade and baked fresh, from Nemo’s original pizza to its specialty pizzas.",
 							"namStr": "Pizza"
 						},
 						{

@@ -163,9 +163,10 @@ function savPosFun () : void {
  * and again once its fonts have loaded, or are handled like any other
  * navigation when none was recorded, such as on a first visit. A navigation
  * whose address carries a hash scrolls that section into view instead, when
- * an element with that ID exists, following the stylesheet's scroll-behavior,
- * and the replace a page makes only to clear that hash afterwards, which it
- * marks with a cleBoo flag in its router state, is left where it is.
+ * an element with that ID exists, following the stylesheet's scroll-behavior.
+ * A replace a page makes without moving the visitor, such as clearing that
+ * hash afterwards or keeping a filter in the address, marks itself with a
+ * keeBoo flag in its router state and is left where it is.
  * The jumps to a saved position or the top are instant whatever the
  * stylesheet's scroll-behavior says, since a smooth scroll down a whole page
  * reads as motion rather than as arriving on a new page. Call it once, in a
@@ -236,10 +237,10 @@ function useScrTopFun () : void {
 
 
 
-		const cleHasBoo = ( locCurObj.state as { cleBoo? : boolean } | null )?.cleBoo === true; // What: Clear Hash Boolean. Why: A place's page clears a section's hash with a replace of its own, which must keep the visitor on the section it just jumped to. How: This reads the flag that page puts in that navigation's state. // What: Type Assertion Note. Why: The router types a location's state as unknown. How: This effect reads only the cleBoo flag, so it reads the state as an object that may carry it, or null.
+		const keePosBoo = ( locCurObj.state as { keeBoo? : boolean } | null )?.keeBoo === true; // What: Keep Position Boolean. Why: A page's replace that only tidies the address, such as clearing a section's hash or keeping a filter, must leave the visitor where they are. How: This reads the flag the page puts in that navigation's state. // What: Type Assertion Note. Why: The router types a location's state as unknown. How: This effect reads only the keeBoo flag, so it reads the state as an object that may carry it, or null.
 
 
-		if ( cleHasBoo ) return; // What: Cleared Hash Guard. Why: The visitor is already on the section the hash named. How: This leaves the scroll alone.
+		if ( keePosBoo ) return; // What: Kept Position Guard. Why: The visitor stays on the same page, where they already are. How: This leaves the scroll alone.
 
 
 
@@ -253,7 +254,7 @@ function useScrTopFun () : void {
 		window.scrollTo( { behavior : 'instant', left : 0, top : 0 } ); // What: Window Top Scroll Call. Why: Every other navigation should open the new page at its top. How: This jumps there at once, overriding the stylesheet's smooth scroll-behavior.
 
 
-	}, [ locCurObj.key, locCurObj.hash, locCurObj.state, navTypStr ] ); // What: Effect Dependency Array. Why: The scroll must run once per navigation. How: locCurObj.key changes on every navigation, even to the same address, locCurObj.hash changes which section is the target, locCurObj.state says whether a page only cleared its hash, and navTypStr says whether a recorded position should be restored.
+	}, [ locCurObj.key, locCurObj.hash, locCurObj.state, navTypStr ] ); // What: Effect Dependency Array. Why: The scroll must run once per navigation. How: locCurObj.key changes on every navigation, even to the same address, locCurObj.hash changes which section is the target, locCurObj.state says whether a page only tidied its address, and navTypStr says whether a recorded position should be restored.
 
 
 }

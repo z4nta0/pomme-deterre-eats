@@ -12,6 +12,8 @@ import { Link        } from 'react-router';            // What: Link. Why: The p
 import { MapPinCom   } from '../../ui/map-pin.tsx';    // What: Map Pin Component. Why: Each how it works step is marked with a numbered pin. How: This draws the large pin with its step's number.
 import { PLA_REC_ARR } from '../../core/places.ts';    // What: Place Record Array. Why: The picks are drawn from the guide's places. How: This is the table they're chosen from.
 import { PlaCarCom   } from '../../ui/place-card.tsx'; // What: Place Card Component. Why: Each pick shows as a place card. How: This renders one card per pick.
+import { posMilFun   } from '../../ui/my-location.ts'; // What: Position Miles Function. Why: A pick's distance runs in a straight line from the visitor. How: This returns the miles to a tenth.
+import { useMyLocFun } from '../../ui/my-location.ts'; // What: Use My Location Function. Why: A pick's "How far from me?" asks for the visitor's position, which a visitor who already granted it gets on load. How: This holds the position and how asking went.
 import { useNavigate } from 'react-router';            // What: Use Navigate. Why: The hero's search should open the listing inside the router. How: This returns the function the form's submit calls.
 import { useState    } from 'react';                   // What: Use State. Why: The picks are chosen once per visit, not on every render. How: This holds them, chosen by its initializer.
 
@@ -26,8 +28,9 @@ import { useState    } from 'react';                   // What: Use State. Why: 
  * The site's landing page: a hero over a sunrise on the lake that
  * says what the guide is and searches it, three steps on how to use it, a
  * few places chosen at random from the better confirmed, year-round ones
- * under "Worth the drive", and a navy band inviting owners to add their
- * place or update its listing. Its title and description are index.html's
+ * under "Worth the drive", each offering how far it is from the visitor,
+ * and a navy band inviting owners to add their place or update its
+ * listing. Its title and description are index.html's
  * own, so it sets neither.
  *
  * Sections:
@@ -74,7 +77,7 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
 		numStr : '1',
 		titStr : 'Search or browse',
 
-		texStr : "Look a place up by name, or narrow the list by town or by what you're hungry for."
+		texStr : 'Look a place up by name, or narrow the list by town or by what you’re hungry for.'
 
 
 	},
@@ -183,7 +186,11 @@ function picPlaFun () {
  * its query, inside the router, so the listing opens already searched; the
  * form still names the listing as its action, so it works the same before
  * the script loads. The picks are chosen once, when the page first renders,
- * so they hold still while the visitor reads. The owners' buttons open the
+ * so they hold still while the visitor reads. A pick's "How far from me?"
+ * asks for the visitor's position, also asked on load when the browser
+ * reports location already granted, and then every pick shows its
+ * straight-line distance, with a line under the heading saying how it's
+ * measured or why it couldn't be. The owners' buttons open the
  * Contact page with adding a place or updating a listing already chosen.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -203,6 +210,8 @@ function HomPagCom () : React.JSX.Element {
 
 
 	const [ picPlaArr ] = useState( picPlaFun ); // What: Picked Place Array. Why: The picks should hold still once shown. How: This chooses them once, through picPlaFun, and keeps them for the page's life.
+
+	const { askLocFun, locMesStr, posRecObj } = useMyLocFun( true, 'choose a town on the Places page' ); // What: Ask Location Function. Why: A pick's "How far from me?" asks for the visitor's position. How: This requests it. // What: Location Message String. Why: The line under the heading says how asking went. How: This holds its line, pointing a refused visitor to the listing's towns. // What: Position Record Object. Why: The picks measure from the visitor's own position, which never leaves the page. How: This holds it, or null, asked for on load when location is already granted.
 
 	const navRouFun = useNavigate(); // What: Navigate Route Function. Why: The search opens the listing inside the router. How: The form's submit calls it with the listing's address.
 
@@ -414,6 +423,14 @@ function HomPagCom () : React.JSX.Element {
 
 
 
+				<p
+					className={ cssModObj.picStaPar }
+
+					aria-live='polite'
+				>{ locMesStr }</p>{ /* What: Picks Status Paragraph Element. Why: The visitor should know how the distances are measured, and screen reader users should hear when the position is found or refused. How: This shows the line for the visitor's position as a polite live region, empty from the first render until there's something to say. */ }
+
+
+
 				<div className={ cssModObj.picGriDiv }>{ /* What: Picks Grid Div Element. Why: The picks read as full rows of cards. How: This sets the first three across above 960px wide, where the fourth is left out, all four two across from 960px down to 641px, and one across at 640px and below. */ }
 
 
@@ -423,8 +440,11 @@ function HomPagCom () : React.JSX.Element {
 						<PlaCarCom
 							key={ plaRecObj.sluStr }
 
+							disMilNum={ posRecObj ? posMilFun( posRecObj, plaRecObj ) : undefined } // What: Distance Miles Number. Why: Once the visitor's position is known, each pick shows how far away it is. How: This measures the straight-line miles to the place, or passes nothing before then.
 							heaLevNum={ 3 }
 							plaRecObj={ plaRecObj }
+
+							onAskFun={ posRecObj ? undefined : askLocFun } // What: On Ask Function. Why: A pick's "How far from me?" asks for the visitor's position, and has nothing to offer once it's known. How: This passes the ask, or nothing, which hides the button.
 						/> // What: Place Card Component. Why: Each pick shows as a place card. How: This renders the card for the place.
 
 
@@ -459,7 +479,7 @@ function HomPagCom () : React.JSX.Element {
 							className={ cssModObj.ownTitHea }
 						>Run a place to eat near the lake?</h2>{ /* What: Owners Title Heading Element. Why: The band asks owners directly. How: This shows the question in white, naming the owners section through its ID. */ }
 
-						<p className={ cssModObj.ownTexPar }>If it isn't listed yet, tell me and I'll add it. If it is, send me your changes, from new hours to a whole new menu, and I'll keep your listing current.</p>{ /* What: Owners Text Paragraph Element. Why: Owners should know both ways in. How: This explains adding a place and updating a listing, in the pale blue. */ }
+						<p className={ cssModObj.ownTexPar }>If it isn’t listed yet, tell me and I’ll add it. If it is, send me your changes, from new hours to a whole new menu, and I’ll keep your listing current.</p>{ /* What: Owners Text Paragraph Element. Why: Owners should know both ways in. How: This explains adding a place and updating a listing, in the pale blue. */ }
 
 
 					</div>

@@ -190,7 +190,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/hot-jos-and-cold-mos`,
 		linStr : null,
 		patStr : '/places/hot-jos-and-cold-mos',
-		titStr : "Hot Jo's & Cold Mo's in Hermitage, MO | Menu & Hours"
+		titStr : 'Hot Jo’s & Cold Mo’s in Hermitage, MO | Menu & Hours'
 
 
 	},
@@ -223,7 +223,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/memaws-shake-shack`,
 		linStr : null,
 		patStr : '/places/memaws-shake-shack',
-		titStr : "Memaw's Shake Shack in Hermitage, MO | Hours & Menu"
+		titStr : 'Memaw’s Shake Shack in Hermitage, MO | Hours & Menu'
 
 
 	},
@@ -234,7 +234,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/mikes-pomme-bbq`,
 		linStr : null,
 		patStr : '/places/mikes-pomme-bbq',
-		titStr : "Mike's Pomme BBQ in Wheatland, MO | Menu & Directions"
+		titStr : 'Mike’s Pomme BBQ in Wheatland, MO | Menu & Directions'
 
 
 	},
@@ -256,7 +256,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/paulie-ds-pizza`,
 		linStr : null,
 		patStr : '/places/paulie-ds-pizza',
-		titStr : "Paulie D's Pizza near Lake Pomme de Terre"
+		titStr : 'Paulie D’s Pizza near Lake Pomme de Terre'
 
 
 	},
@@ -267,7 +267,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/petes-paradise`,
 		linStr : null,
 		patStr : '/places/petes-paradise',
-		titStr : "Pete's Paradise in Wheatland, MO | Hours & Menu"
+		titStr : 'Pete’s Paradise in Wheatland, MO | Hours & Menu'
 
 
 	},
@@ -378,6 +378,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		linStr : 'Contact',
 		patStr : '/contact',
 		titStr : 'Contact Lake Pomme de Terre Eats'
+
+
+	},
+
+	{ // What: Privacy Head Row. Why: The Privacy page is indexed on its own. How: This pairs its path with its title, its footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }privacy`,
+		linStr : 'Privacy',
+		patStr : '/privacy',
+		titStr : 'Privacy | Lake Pomme de Terre Eats'
 
 
 	},
@@ -582,7 +593,7 @@ test( 'moving between pages swaps their head tags', async ( { page : curPagObj }
 
 
 
-	expect( new Set( desTexArr ).size ).toBe( 3 ); // What: Distinct Descriptions Assertion. Why: Two pages sharing a description would compete for the same search listing. How: This checks the listing's, About's, and Contact's descriptions are all different.
+	expect( new Set( desTexArr ).size ).toBe( desTexArr.length ); // What: Distinct Descriptions Assertion. Why: Two pages sharing a description would compete for the same search listing. How: This checks every page the walk reached had a description of its own.
 
 	await curPagObj.getByRole( 'navigation', { name : 'Footer' } ).getByRole( 'link', { exact : true, name : 'Home' } ).click(); // What: Home Link Click. Why: Leaving a page with its own description has to put index.html's title and description back. How: This clicks the footer's "Home" link from Contact.
 

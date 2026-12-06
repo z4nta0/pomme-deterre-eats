@@ -1,7 +1,7 @@
 {
 	"aboArr": [
-		"Memaw's Shake Shack is a retro roadside diner on Highway 254 in Hermitage, with pink walls lined with records and teal chairs, which calls itself a lifelong dream come true. It serves burgers, hot dogs and chili, baskets of chicken, fish, and shrimp, and its own specials piled high on tater tots and mac and cheese.",
-		"Its soft serve comes in cones, cups, and dipped cones, or as shakes, malts, sundaes, and concretes, alongside snow cones and dirty sodas. It doesn't take bills over $20."
+		"Memaw’s Shake Shack is a retro roadside diner on Highway 254 in Hermitage, with pink walls lined with records and teal chairs, which calls itself a lifelong dream come true. It serves burgers, hot dogs and chili, baskets of chicken, fish, and shrimp, and its own specials piled high on tater tots and mac and cheese.",
+		"Its soft serve comes in cones, cups, and dipped cones, or as shakes, malts, sundaes, and concretes, alongside snow cones and dirty sodas. It doesn’t take bills over $20."
 	],
 	"adrObj": {
 		"locStr": "Hermitage",
@@ -11,7 +11,7 @@
 	},
 	"cheStr": "November 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=100057264617282",
-	"froStr": "Memaw's dining room: pink walls lined with records, teal stools at the counter, and a checked floor",
+	"froStr": "Memaw’s dining room: pink walls lined with records, teal stools at the counter, and a checked floor",
 	"houArr": [
 		{
 			"cloStr": "15:00",
@@ -35,7 +35,7 @@
 			"timStr": "11 am to 7 pm"
 		}
 	],
-	"houStr": "Hours from the shack's Facebook page, from November 1. The grill closes 15 minutes before closing time.",
+	"houStr": "Hours from the shack’s Facebook page, from November 1. The grill closes 15 minutes before closing time.",
 	"menArr": [
 		{
 			"namStr": "Burgers and more",
@@ -149,7 +149,7 @@
 						},
 						{
 							"desStr": "One piece of fish, three shrimp, three hushpuppies, and French fries.",
-							"namStr": "Fisherman's Platter",
+							"namStr": "Fisherman’s Platter",
 							"priStr": "$13.99"
 						}
 					],
@@ -311,7 +311,7 @@
 							"priStr": "$3.49"
 						},
 						{
-							"namStr": "Chef's Salad",
+							"namStr": "Chef’s Salad",
 							"priStr": "$10.99"
 						},
 						{
@@ -383,7 +383,7 @@
 						}
 					],
 					"namStr": "Kids meals",
-					"notStr": "Served with fries or tater tots and a kids' drink."
+					"notStr": "Served with fries or tater tots and a kids’ drink."
 				},
 				{
 					"iteArr": [
@@ -494,7 +494,7 @@
 							"priStr": "$5.00 / $6.00 / $10.25"
 						},
 						{
-							"desStr": "In 20 or 32 ounces, with flavors such as Reese's, Butterfinger, banana, or Fruity Pebbles.",
+							"desStr": "In 20 or 32 ounces, with flavors such as Reese’s, Butterfinger, banana, or Fruity Pebbles.",
 							"namStr": "Memaw Special Shakes",
 							"priStr": "$6.25 / $10.25"
 						},
@@ -546,12 +546,12 @@
 							"priStr": "$8.25"
 						},
 						{
-							"desStr": "With M&M's, Reese's, Heath bar, Butterfinger, cookie dough, Oreo, or brownie.",
-							"namStr": "Memaw's Concretes",
+							"desStr": "With M&M’s, Reese’s, Heath bar, Butterfinger, cookie dough, Oreo, or brownie.",
+							"namStr": "Memaw’s Concretes",
 							"priStr": "$6.75"
 						},
 						{
-							"desStr": "M&M, chocolate chip, Reese's, Fruity Pebbles, or Oreo.",
+							"desStr": "M&M, chocolate chip, Reese’s, Fruity Pebbles, or Oreo.",
 							"namStr": "Ice Cream Sandwich",
 							"priStr": "$3.50"
 						}
@@ -579,7 +579,7 @@
 			]
 		}
 	],
-	"seoStr": "Memaw's Shake Shack in Hermitage, MO, near Lake Pomme de Terre: its burger and ice cream menus, its hours, and directions.",
+	"seoStr": "Memaw’s Shake Shack in Hermitage, MO, near Lake Pomme de Terre: its burger and ice cream menus, its hours, and directions.",
 	"tagStr": "A retro roadside diner on Highway 254 in Hermitage, serving burgers, chili dogs, and soft serve shakes, malts, and concretes.",
 	"theObj": {
 		"--acc-hov-col": "#0a4248",
@@ -594,5 +594,5 @@
 		"--bac-inv-col": "#062528",
 		"--tex-inm-col": "#d2ecee"
 	},
-	"titStr": "Memaw's Shake Shack in Hermitage, MO | Hours & Menu"
+	"titStr": "Memaw’s Shake Shack in Hermitage, MO | Hours & Menu"
 }

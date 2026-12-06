@@ -1,7 +1,7 @@
 {
 	"aboArr": [
-		"Home Town Diner sits on Highway 54 in Hermitage and calls itself a friendly place to eat with homemade food and a family atmosphere. It's open Wednesday to Sunday for breakfast and lunch, from omelets and biscuits and gravy made from scratch to burgers, catfish, and hand-breaded pork tenderloins.",
-		"On Sundays after 11 it serves a fried chicken dinner, and visitors' reviews single out its big portions, its rolls with flavored butters, and its homemade pies."
+		"Home Town Diner sits on Highway 54 in Hermitage and calls itself a friendly place to eat with homemade food and a family atmosphere. It’s open Wednesday to Sunday for breakfast and lunch, from omelets and biscuits and gravy made from scratch to burgers, catfish, and hand-breaded pork tenderloins.",
+		"On Sundays after 11 it serves a fried chicken dinner, and visitors’ reviews single out its big portions, its rolls with flavored butters, and its homemade pies."
 	],
 	"adrObj": {
 		"locStr": "Hermitage",
@@ -11,7 +11,7 @@
 	},
 	"cheStr": "November 2026",
 	"facStr": "https://www.facebook.com/p/Home-Town-Diner-100036275084144/",
-	"froStr": "Home Town Diner's front: a long building with a red roof and a Diner sign, cars parked before it",
+	"froStr": "Home Town Diner’s front: a long building with a red roof and a Diner sign, cars parked before it",
 	"houArr": [
 		{
 			"cloStr": "14:00",
@@ -47,13 +47,13 @@
 							"priStr": "$10.15"
 						},
 						{
-							"desStr": "Three eggs with ham, peppers, onions, and cheese. The diner's best seller.",
+							"desStr": "Three eggs with ham, peppers, onions, and cheese. The diner’s best seller.",
 							"namStr": "The Western Special",
 							"priStr": "$9.25"
 						},
 						{
 							"desStr": "Three eggs with your choice of bacon, sausage, or ham, and cheese.",
-							"namStr": "Ozark Mornin'",
+							"namStr": "Ozark Mornin’",
 							"priStr": "$8.75"
 						},
 						{

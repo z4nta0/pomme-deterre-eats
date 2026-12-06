@@ -11,7 +11,7 @@
 	},
 	"cheStr": "November 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=61572518097087",
-	"froStr": "The shop's banner: a glazed donut with chocolate drizzle beside its sunflower logo on sky blue",
+	"froStr": "The shop’s banner: a glazed donut with chocolate drizzle beside its sunflower logo on sky blue",
 	"houArr": [
 		{
 			"cloStr": "15:00",
@@ -35,7 +35,7 @@
 			"timStr": "8 am to 3 pm"
 		}
 	],
-	"houStr": "The summer hours from the shop's menu, from April 23. They may change with the season, so call ahead to check.",
+	"houStr": "The summer hours from the shop’s menu, from April 23. They may change with the season, so call ahead to check.",
 	"menArr": [
 		{
 			"namStr": "Donuts",
@@ -90,7 +90,7 @@
 				{
 					"iteArr": [
 						{
-							"desStr": "Rotating flavors, so ask about today's. A best seller.",
+							"desStr": "Rotating flavors, so ask about today’s. A best seller.",
 							"namStr": "Apple and Blueberry Fritters",
 							"priStr": "$3.49"
 						}

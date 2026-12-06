@@ -55,6 +55,7 @@ const MEA_CAS_ARR : MeaCasTyp[] = [ // What: Measure Case Array. Why: Every page
 	{ ideStr : 'place-254-cafe', menBoo : false, patStr : '/places/254-cafe' }, // What: Place 254 Cafe Case. Why: A place's own page holds paragraphs in several parts, such as its menu's item descriptions. How: This measures 254 Cafe's page as loaded.
 	{ ideStr : 'about',          menBoo : false, patStr : '/about'           }, // What: About Case. Why: The About page holds paragraphs in several parts, such as its prose. How: This measures it as loaded.
 	{ ideStr : 'contact',        menBoo : false, patStr : '/contact'         }, // What: Contact Case. Why: The Contact page holds paragraphs in several parts, such as the note cards. How: This measures it as loaded.
+	{ ideStr : 'privacy',        menBoo : false, patStr : '/privacy'         }, // What: Privacy Case. Why: The Privacy page holds headed paragraphs under the shared band. How: This opens it.
 	{ ideStr : 'not-found',      menBoo : false, patStr : '/missing'         }, // What: Not Found Case. Why: Every unknown address lands on the 404 page. How: This measures an address the site doesn't have.
 	{ ideStr : 'menu',           menBoo : true,  patStr : '/'                }  // What: Menu Case. Why: The open menu holds paragraphs of its own, such as its tagline. How: This measures the home page with the menu open.
 

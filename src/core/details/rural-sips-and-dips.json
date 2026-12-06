@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/people/Rural-Sips-Dips/61577094878722/",
-	"froStr": "Rural Sips & Dips' roadside sign on Highway 65, offering coffee, lemonade, and ice cream",
+	"froStr": "Rural Sips & Dips’ roadside sign on Highway 65, offering coffee, lemonade, and ice cream",
 	"houArr": [
 		{
 			"cloStr": "16:00",
@@ -52,7 +52,7 @@
 			"timStr": "7 am to 4 pm"
 		}
 	],
-	"houStr": "From Rural Sips & Dips' Facebook page, last updated around September 2026.",
+	"houStr": "From Rural Sips & Dips’ Facebook page, last updated around September 2026.",
 	"menArr": [
 		{
 			"namStr": "Everyday menu",
@@ -176,13 +176,13 @@
 						}
 					],
 					"namStr": "Snacks",
-					"notStr": "From the shop's whiteboard in December 2026, without prices."
+					"notStr": "From the shop’s whiteboard in December 2026, without prices."
 				}
 			]
 		},
 		{
 			"namStr": "Seasonal drinks",
-			"notStr": "Each season brings a new list of specialty drinks. The menus don't give prices, so they're left off here.",
+			"notStr": "Each season brings a new list of specialty drinks. The menus don’t give prices, so they’re left off here.",
 			"secArr": [
 				{
 					"iteArr": [
@@ -289,7 +289,7 @@
 							"namStr": "Honey Bun"
 						},
 						{
-							"desStr": "Witch's Brew Alani, caramel drizzle, white chocolate, and caramel cold foam.",
+							"desStr": "Witch’s Brew Alani, caramel drizzle, white chocolate, and caramel cold foam.",
 							"namStr": "Caramel Cauldron"
 						},
 						{
@@ -367,7 +367,7 @@
 			]
 		}
 	],
-	"menStr": "Prices from a price list in the shop and drinks from its seasonal menus, all posted on Rural Sips & Dips' Facebook page and read in December 2026.",
+	"menStr": "Prices from a price list in the shop and drinks from its seasonal menus, all posted on Rural Sips & Dips’ Facebook page and read in December 2026.",
 	"seoStr": "Rural Sips & Dips in Preston, MO, near Lake Pomme de Terre: coffee, sodas, lemonade, ice cream, seasonal drinks, and hours.",
 	"tagStr": "A drive-thru stop on Highway 65 in Preston for coffee, sodas, lemonade, and ice cream, with drinks that change each season.",
 	"theObj": {
@@ -384,5 +384,5 @@
 		"--tex-inm-col": "#cfcfd2"
 	},
 	"titStr": "Rural Sips & Dips in Preston, MO | Hours & Menu",
-	"warStr": "Rural Sips & Dips changes its drinks and treats often, with a new list each season and a sip and a dip of the day, so check its Facebook page or call before you go to see what's on today."
+	"warStr": "Rural Sips & Dips changes its drinks and treats often, with a new list each season and a sip and a dip of the day, so check its Facebook page or call before you go to see what’s on today."
 }

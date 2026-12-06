@@ -73,11 +73,12 @@
 @media ( max-width : 960px ) { /* What: Narrow About Layout Div. Why: The prose and the sidebar no longer fit side by side. How: This applies at 960px wide and below. */
 
 
-	.aboLayDiv { /* What: Stacked About Layout Div. Why: The sidebar reads best below the prose. How: This stacks them a section's tier apart. */
+	.aboLayDiv { /* What: Stacked About Layout Div. Why: The sidebar reads best below the prose, the two centered in the column rather than hugging its left edge. How: This stacks them a section's tier apart, each centered at its own capped width. */
 
 
 		grid-template-areas   : 'aboBodDiv' 'aboSidAsi';
 		grid-template-columns : minmax( 0, 1fr );
+		justify-items         : center;
 		row-gap               : var( --tie-ver-002 );    /* Tier Vertical 2 ~= 59.447px */
 
 
@@ -95,6 +96,20 @@
 	display   : grid;
 	grid-area : aboBodDiv;
 	row-gap   : var( --tie-ver-005 ); /* Tier Vertical 5 = 11px */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow About Body Div. Why: Once the sidebar drops below, the prose is centered in the column. How: This applies at 960px wide and below. */
+
+
+	.aboBodDiv { /* What: Capped About Body Div. Why: The centered prose should be as wide as its paragraphs, so its headings line up with them and the sidebar below. How: This caps it at the base text width at the paragraphs' font size, written out since an em here would follow the column's own size, and fills it up to that width. */
+
+
+		max-width : calc( var( --cdn-pow-012 ) * var( --fon-siz-p02 ) ); /* Core-Design-Number to the Power of 12 ~= 29.207, Font Size Base Plus 2 ~= 19.304px */
+		width     : 100%;
+
+
+	}
 
 
 }
@@ -190,6 +205,7 @@
 	grid-area : aboSidAsi;
 	max-width : calc( var( --cdn-pow-012 ) * var( --fon-siz-p02 ) ); /* Core-Design-Number to the Power of 12 ~= 29.207, Font Size Base Plus 2 ~= 19.304px */ /* What: Sidebar Width Cap. Why: Below the prose, the panels should line up with its paragraphs. How: This is the base text width at the paragraphs' font size, written out since an em here would follow the sidebar's own size. */
 	row-gap   : var( --tie-ver-003 );                                /* Tier Vertical 3 ~= 33.876px */
+	width     : 100%;
 
 
 }

@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=61559053642462",
-	"froStr": "The Preston Cafe's shingled building, with red CAFE signs and an OPEN sign, beside its gravel lot",
+	"froStr": "The Preston Cafe’s shingled building, with red CAFE signs and an OPEN sign, beside its gravel lot",
 	"houArr": [
 		{
 			"cloStr": "14:00",
@@ -37,7 +37,7 @@
 			"timStr": "7 am to 7:30 pm"
 		}
 	],
-	"houStr": "From a flyer on The Preston Cafe's Facebook page, posted October 2026. Breakfast is served all day.",
+	"houStr": "From a flyer on The Preston Cafe’s Facebook page, posted October 2026. Breakfast is served all day.",
 	"logStr": "A round coffee cup badge for The Preston Cafe, made for this guide",
 	"menArr": [
 		{
@@ -254,7 +254,7 @@
 							"priStr": "$13.85"
 						},
 						{
-							"desStr": "In the cafe's own breading.",
+							"desStr": "In the cafe’s own breading.",
 							"namStr": "Pork Tenderloin",
 							"priStr": "$13.85"
 						},

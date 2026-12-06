@@ -11,7 +11,7 @@
 	},
 	"cheStr": "November 2026",
 	"facStr": "https://www.facebook.com/people/254-Cafe/100090630271972/",
-	"froStr": "The front of 254 Cafe: a pale blue block building with the cafe's welcome sign between its windows.",
+	"froStr": "The front of 254 Cafe: a pale blue block building with the cafe’s welcome sign between its windows.",
 	"houArr": [
 		{
 			"cloStr": "15:00",
@@ -334,7 +334,7 @@
 						},
 						{
 							"desStr": "Burger topped with bacon, pepper jack cheese and jalapenos.",
-							"namStr": "The Hot \"Dam\" Burger",
+							"namStr": "The Hot “Dam” Burger",
 							"priStr": "$12.29"
 						},
 						{
@@ -776,7 +776,7 @@
 				"texStr": "Open Saturday, Sunday, and Monday only, 7 am to 2 pm, until further notice"
 			}
 		],
-		"souStr": "From the cafe's Facebook page, posted November 9, 2026.",
+		"souStr": "From the cafe’s Facebook page, posted November 9, 2026.",
 		"titStr": "Holiday and winter hours"
 	},
 	"seoStr": "254 Cafe in Wheatland, MO: a family-style diner near Lake Pomme de Terre with breakfast all day. Menu, hours, and directions.",

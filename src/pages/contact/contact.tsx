@@ -74,7 +74,7 @@ const REA_OPT_ARR = [ // What: Reason Option Array. Why: The reason menu offers 
  * place. A send runs only once the browser has passed the required fields
  * and the email format, posting the fields form-encoded to the site's root
  * under the contact form's name, which Netlify matches to the hidden copy
- * of the form in index.html. While it's out the button reads "Sending...";
+ * of the form in index.html. While it's out the button reads "Sending…";
  * an OK reply swaps the form for the thank-you and moves focus to its
  * heading, and a failure is logged and shown in the alert above the button,
  * focus returning to the button. "Send another message" brings back an
@@ -113,7 +113,7 @@ function ConPagCom () : React.JSX.Element {
 
 	const [ errMesStr, setErrMesStr ] = useState< string | null >( null ); // What: Error Message String And Setter. Why: A failed send has to say so above the button. How: This starts with no error.
 	const [ forDatObj, setForDatObj ] = useState( () => ( { ...EMP_FOR_OBJ, place : seaParObj.get( 'place' ) ?? '', reason : staReaStr } ) ); // What: Form Data Object And Setter. Why: The fields are controlled, so their values live here. How: This starts with every field blank but the reason and the place, which take the address's.
-	const [ isaLoaBoo, setIsaLoaBoo ] = useState( false ); // What: Is-A Loading Boolean And Setter. Why: The button reads "Sending..." while the message is on its way. How: This starts false.
+	const [ isaLoaBoo, setIsaLoaBoo ] = useState( false ); // What: Is-A Loading Boolean And Setter. Why: The button reads "Sending…" while the message is on its way. How: This starts false.
 	const [ isaSenBoo, setIsaSenBoo ] = useState( false ); // What: Is-A Sent Boolean And Setter. Why: A sent message swaps the form for a thank-you. How: This starts false.
 
 
@@ -207,7 +207,7 @@ function ConPagCom () : React.JSX.Element {
 
 		subEveObj.preventDefault(); // What: Default Submission Prevention Call. Why: The browser would otherwise reload the page to submit the form. How: This stops it, so the message is sent in the background.
 
-		setIsaLoaBoo( true ); // What: Loading Flag Set Call. Why: The button reads "Sending..." while the message is on its way. How: This sets the loading flag.
+		setIsaLoaBoo( true ); // What: Loading Flag Set Call. Why: The button reads "Sending…" while the message is on its way. How: This sets the loading flag.
 
 		setErrMesStr( null ); // What: Error Clear Call. Why: A new attempt shouldn't show the last one's error. How: This clears it.
 
@@ -254,7 +254,7 @@ function ConPagCom () : React.JSX.Element {
 
 			console.warn( errCatObj ); // What: Error Warning Call. Why: A failed send should stay visible to anyone debugging. How: This logs the error.
 
-			setErrMesStr( `Your message didn't send. Please try again, or email it to ${ CON_EMA_STR }.` ); // What: Error Message Set Call. Why: The visitor needs to know the message didn't go out and how else to send it. How: This shows the error above the button.
+			setErrMesStr( `Your message didn’t send. Please try again, or email it to ${ CON_EMA_STR }.` ); // What: Error Message Set Call. Why: The visitor needs to know the message didn't go out and how else to send it. How: This shows the error above the button.
 
 
 		}
@@ -291,8 +291,8 @@ function ConPagCom () : React.JSX.Element {
 
 			<PagHeaCom
 				eyeTexStr='Get in touch'
-				leaTexStr="Own a place to eat around Lake Pomme de Terre? Send me its details and I'll add it to the guide, or send changes to its listing. Visitors with a tip or a question are welcome too."
-				titTexStr="Add your place, or tell me what's changed"
+				leaTexStr='Own a place to eat around Lake Pomme de Terre? Send me its details and I’ll add it to the guide, or send changes to its listing. Visitors with a tip or a question are welcome too.'
+				titTexStr='Add your place, or tell me what’s changed'
 			/>{ /* What: Page Header Component. Why: The page opens by naming itself. How: This renders the shared band with the page's eyebrow, heading, and lead. */ }
 
 
@@ -430,7 +430,7 @@ function ConPagCom () : React.JSX.Element {
 										className={ cssModObj.forLabLab }
 
 										htmlFor='conReaSel'
-									>What's this about?</label>{ /* What: Form Label Label Element. Why: The menu needs a visible name. How: This labels the reason menu. */ }
+									>What’s this about?</label>{ /* What: Form Label Label Element. Why: The menu needs a visible name. How: This labels the reason menu. */ }
 
 
 									<select
@@ -465,7 +465,7 @@ function ConPagCom () : React.JSX.Element {
 										className={ cssModObj.forLabLab }
 
 										htmlFor='conPlaInp'
-									>Place name <span className={ cssModObj.forOptSpa }>(if it's about one)</span></label>{ /* What: Form Label Label Element. Why: The box needs a visible name, and should say it's optional. How: This labels the place field, its note in a quieter span. */ }
+									>Place name <span className={ cssModObj.forOptSpa }>(if it’s about one)</span></label>{ /* What: Form Label Label Element. Why: The box needs a visible name, and should say it's optional. How: This labels the place field, its note in a quieter span. */ }
 
 									<input
 										id='conPlaInp'
@@ -475,7 +475,7 @@ function ConPagCom () : React.JSX.Element {
 										name='place'
 
 										autoComplete='organization'
-										placeholder="The place's name"
+										placeholder='The place’s name'
 										type='text'
 										value={ forDatObj.place }
 
@@ -525,7 +525,7 @@ function ConPagCom () : React.JSX.Element {
 
 									disabled={ isaLoaBoo }
 									type='submit'
-								>{ isaLoaBoo ? 'Sending...' : 'Send message' }</button>{ /* What: Button Solid Button Element. Why: The form needs one clear way to send. How: This submits the form, reading "Sending..." and disabled while the message is out. */ }
+								>{ isaLoaBoo ? 'Sending…' : 'Send message' }</button>{ /* What: Button Solid Button Element. Why: The form needs one clear way to send. How: This submits the form, reading "Sending…" and disabled while the message is out. */ }
 
 
 							</form>
@@ -552,7 +552,7 @@ function ConPagCom () : React.JSX.Element {
 							<ul className={ cssModObj.notLisUno }>{ /* What: Note List Unordered Element. Why: The details an owner should send read as a checklist. How: This lists them. */ }
 
 
-								<li>The place's name and address</li>{ /* What: Note Item Element. Why: A listing starts with where the place is. How: This asks for its name and address. */ }
+								<li>The place’s name and address</li>{ /* What: Note Item Element. Why: A listing starts with where the place is. How: This asks for its name and address. */ }
 
 								<li>A phone number</li>{ /* What: Note Item Element. Why: Visitors like to call ahead. How: This asks for a number. */ }
 
@@ -572,7 +572,7 @@ function ConPagCom () : React.JSX.Element {
 
 							<h2 className={ cssModObj.notTitHea }>Rather email?</h2>{ /* What: Note Title Heading Element. Why: Each note names its subject. How: This shows the note's heading. */ }
 
-							<p className={ cssModObj.notTexPar }>Write to <a className={ cssModObj.notEmaAnc } href={ `mailto:${ CON_EMA_STR }` }>{ CON_EMA_STR }</a> and I'll reply from there.</p>{ /* What: Note Text Paragraph Element. Why: Some people would rather use their own email. How: This shows the guide's address as a mail link. */ }
+							<p className={ cssModObj.notTexPar }>Write to <a className={ cssModObj.notEmaAnc } href={ `mailto:${ CON_EMA_STR }` }>{ CON_EMA_STR }</a> and I’ll reply from there.</p>{ /* What: Note Text Paragraph Element. Why: Some people would rather use their own email. How: This shows the guide's address as a mail link. */ }
 
 
 						</div>

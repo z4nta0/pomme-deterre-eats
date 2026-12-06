@@ -371,7 +371,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 			document.getElementById( hasValStr.slice( 1 ) )?.scrollIntoView( { behavior : 'instant' } ); // What: Arrival Scroll Call. Why: The visitor should land on the section, as a normal link arrival would. How: This jumps to the element the hash names, without a smooth scroll.
 
-			void navRouFun( { hash : '' }, { replace : true, state : { cleBoo : true } } ); // What: Hash Clear Call. Why: The address should stay as clean as it does for a plain click. How: This replaces the current history entry with the same path and no hash, flagged with cleBoo so the scroll hook leaves the visitor on the section; void marks the returned promise as deliberately unawaited.
+			void navRouFun( { hash : '' }, { replace : true, state : { keeBoo : true } } ); // What: Hash Clear Call. Why: The address should stay as clean as it does for a plain click. How: This replaces the current history entry with the same path and no hash, flagged with keeBoo so the scroll hook leaves the visitor on the section; void marks the returned promise as deliberately unawaited.
 
 
 		} );
@@ -600,7 +600,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 									href={ plaDetObj.webStr }
 									rel='noopener noreferrer'
 									target='_blank'
-								>Visit their website<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }'s site in a new tab)</span></a> // What: Button Base Anchor Solid Element. Why: The place's own site is where its full menu and news live. How: This opens it in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
+								>Visit their website<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }’s site in a new tab)</span></a> // What: Button Base Anchor Solid Element. Why: The place's own site is where its full menu and news live. How: This opens it in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
 
 
 							) }
@@ -673,7 +673,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						href={ plaDetObj.menUrlStr }
 						rel='noopener noreferrer'
 						target='_blank'
-					>See their full menu<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }'s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu, with its prices, lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
+					>See their full menu<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }’s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu, with its prices, lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
 
 
 				) }

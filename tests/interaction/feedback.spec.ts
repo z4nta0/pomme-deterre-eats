@@ -190,6 +190,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		staArr : [ 'places-empty-desktop' ]
 
 
+	},
+
+	{ // What: Reverse Order Row. Why: The listing's "Reverse order" toggle fills navy while the order runs backward. How: This flips its aria-pressed, on the Places states, where it shows.
+
+
+		actStr : 'true',
+		attStr : 'aria-pressed',
+		inaStr : 'false',
+		selStr : '[class*="sorRevBut"]',
+		staArr : [ 'places-desktop', 'places-phone', 'places-empty-desktop' ]
+
+
 	}
 
 ];

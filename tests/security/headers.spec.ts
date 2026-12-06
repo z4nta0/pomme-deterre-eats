@@ -108,7 +108,7 @@ test( 'the content security policy allows only the site itself', () => { // What
 
 
 
-test( 'the other hardening headers are set', () => { // What: Hardening Headers Test. Why: Each header closes a different gap: plain HTTP, sniffed file types, framing, referrer leaks, and unused browser features. How: This reads the policy, checks HSTS's age and subdomain flag and the nosniff and DENY values, and checks that a referrer policy and a permissions policy are set.
+test( 'the other hardening headers are set', () => { // What: Hardening Headers Test. Why: Each header closes a different gap: plain HTTP, sniffed file types, framing, referrer leaks, and unused browser features. How: This reads the policy, checks HSTS's age and subdomain flag and the nosniff and DENY values, and checks that a referrer policy and a permissions policy are set, the latter allowing location to the site alone.
 
 
 	const heaAllObj = heaAllFun();                                    // What: Headers All Object. Why: Each header is looked up by name. How: This reads the /* block of public/_headers.
@@ -121,6 +121,7 @@ test( 'the other hardening headers are set', () => { // What: Hardening Headers 
 	expect( heaAllObj[ 'x-frame-options' ] ).toBe( 'DENY' );                                               // What: Frame Options Assertion. Why: Older browsers ignore frame-ancestors. How: This checks framing is refused the older way too.
 	expect( heaAllObj[ 'referrer-policy' ] ).toBeTruthy();                                                 // What: Referrer Policy Assertion. Why: A referrer policy states how much of the address other sites receive. How: This checks a policy is set.
 	expect( heaAllObj[ 'permissions-policy' ] ).toBeTruthy();                                              // What: Permissions Policy Assertion. Why: Browser features the site never uses shouldn't be available to injected code. How: This checks a policy is set.
+	expect( heaAllObj[ 'permissions-policy' ] ).toContain( 'geolocation=(self)' );                         // What: Location Policy Assertion. Why: The listing's "My location" needs the visitor's position, but no framed page, such as the map, should ask for it. How: This checks location is allowed to the site itself alone.
 
 
 } );

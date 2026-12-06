@@ -33,7 +33,39 @@ Decided by the user 2026-11-25.
   - **Listing** (`/places`, confirmed by the user 2026-11-25): every eating
     place, with a search and town and kind filters kept in the address
     (`q`, `town`, `kind`), so the home page's search opens it searched.
+    - **Order** (added 2026-12-05): a "Sort by" menu (name, town, or
+      distance) and a "Reverse order" toggle, kept as `sort` and `dir` with
+      the defaults dropped. "Clear" keeps the order and the starting point.
+    - **Distance** (added 2026-12-05): a "From" menu picks a starting point,
+      a town (kept as `from`) or "My location". A town measures by road,
+      from `src/core/drives.json`, which `npm run drives` writes from each
+      town's center to each place through the public OSRM server, since the
+      lake makes a straight line misleading. "My location" asks the browser
+      only when chosen, measures in a straight line, says so, and never
+      puts the position in the address. With a starting point each card
+      shows its distance, a "Within" menu limits it to 5, 10, 15, or 30
+      miles (`within`, the user's choice, with Flemington's farthest place
+      just under 30), and "Sort by" gains distance. `_headers`'
+      Permissions-Policy allows location for the site itself alone.
+    - **"How far from me?"** (decided by the user 2026-12-05): with no
+      starting point, each card, on the listing and the home page's picks,
+      offers the button where its distance will show, at that line's
+      height, so the card keeps its size. Pressing it does what "My
+      location" does, every card switching to its distance and focus
+      landing on the pressed card's. A visitor who has already granted the
+      site location gets the distances on load (the listing only when it
+      opens with no town), since the browser reports the grant and answers
+      without a prompt. `ui/my-location.ts` holds the shared hook. A
+      refusal leaves the buttons and a line pointing to the towns.
   - **About** (`/about`) and **Contact** (`/contact`), plus the 404 page.
+  - **Privacy** (`/privacy`, added 2026-12-05, linked from the footer's
+    Explore column and About's cost paragraph): what the guide does with a
+    visitor's location, Google's map, a Contact message, browser storage,
+    and the host's logs, dated by its last update, beside About's sidebar
+    layout with an "At a glance" checklist and a navy card whose "Ask me"
+    button opens the Contact form with a question chosen. A change to any
+    of those (a new outside service, analytics, a cookie) updates the page
+    and its date in the same change.
 - **Each eating place's own page, built later** (`/places/<slug>`, confirmed
   by the user 2026-11-25, each record's `sluStr`): it works like a small website of its own and is styled after
   the business. Most will have a hero, a menu section, and an about section,
@@ -112,7 +144,9 @@ looks up. A slug with no detail shows the 404 page.
   reese-roofing's: a section link only shows on the page that holds its
   section, so a plain click always scrolls in place and never navigates,
   and its helpers are plain functions, not hooks. The page clears a hash it
-  arrives with, flagged with `cleBoo` for the scroll hook.
+  arrives with, flagged with `keeBoo` for the scroll hook, the flag the
+  listing's choices also send so the page stays where it is (fixed
+  2026-12-05, when every filter change jumped to the top).
 - **Photos**: each place's originals (logo, front, menu pictures) sit in
   `design/photos/<slug>/`, which git ignores, so the user keeps a backup of
   them, as does the home page's hero image in `design/photos/home/`.
@@ -209,12 +243,19 @@ looks up. A slug with no detail shows the 404 page.
   lists no hours, so the hero says "Hours vary, so call ahead", the Hours
   panel shows only its `houStr` line saying to call before heading out, and
   the structured data leaves the hours out. A food truck carries the "Food
-  Truck" kind.
+  Truck" kind. A food truck that moves around one town (decided by the
+  user 2026-12-05, with Mike's, whose posts show it at a few spots around
+  Wheatland) gives only the town as its address, like a place with no
+  street address below, its map position the town's center, and its hours
+  line says to call for where it is. The street address Google gives Mike's
+  looks like the owner's home.
 - **A place with no street address** (decided by the user 2026-12-05,
   with Latte-Da Coffee Co., a drinks-only coffee trailer whose Facebook page
   gives only Wheatland): its detail's address leaves out the street, so the
   page, the map, and directions name the town alone, and the structured data
-  leaves out the street. Latte-Da's trailer stays in Wheatland while a
+  leaves out the street. Latte-Da itself gained the street Google gives,
+  19040 4th Ave, the same day, which the user will confirm on a visit.
+  Latte-Da's trailer stays in Wheatland while a
   second truck travels, so its hours line says to call for the closest stop,
   and its warning says it serves no food. Its menu lists flavors from its
   posts and the user's visits, without prices, until the user reads its
@@ -328,6 +369,10 @@ it" says so), so "Tell me about it", "I'll add it", "a place I missed".
   preview.
 - **A listed place's own page** speaks about the business, not as the
   guide, so this covers only the guide's own words there (its footer).
+- **Curly marks** (decided by the user 2026-12-05): all of the site's
+  copy, the listings' names and each place's detail file included, uses ’
+  and “ ” and …, never straight marks, which Plus Jakarta Sans has. A new
+  place's detail is written that way from the start.
 - **Check**: a search of `src/` and `index.html` for "we", "us", and "our"
   as whole words should find none in copy (a place's name, such as Our
   Kitchen Table, is fine).
@@ -397,7 +442,8 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   `--acc-lea-col`.
 - **About's sidebar** (decided by the user 2026-11-26, to fill the empty
   space beside the prose): three panels beside the prose above 960px, and
-  below it from there down: the guide's figures (places, towns, and kinds,
+  below it from there down, where the prose and the panels sit centered at
+  their capped widths (decided by the user 2026-12-05, as on Privacy): the guide's figures (places, towns, and kinds,
   counted from `src/core/places.ts` so they never drift), the note on the
   name with the apple (`ui/apple-shape.tsx`, shared with the 404 pin and
   the mark), and
@@ -496,8 +542,10 @@ design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
                          card, and the home page's and each place's photos
 scripts/                 listing-check.mts, which writes the monthly listing
-                         check's checklist, and test-changed.mts, which
-                         runs the tests a branch's changes can reach
+                         check's checklist; place-drives.mts, which writes
+                         the towns' road distances to each place; and
+                         test-changed.mts, which runs the tests a branch's
+                         changes can reach
 src/
   main.tsx, app.tsx      entry point; the routes, bar, and footer
   assets/                fonts/ (Plus Jakarta Sans), images/ (the select
@@ -505,42 +553,36 @@ src/
                          rendered photos)
   core/                  places.ts, the listings table and its filter lists;
                          place-details.ts and details/, each place's page
-                         content
+                         content; drives.json and distances.ts, the road
+                         distances and their lookup
   pages/                 home/, places/, place-detail/, about/, contact/,
-                         not-found/
+                         privacy/, not-found/
   ui/                    the bar, the footer, the page header band and its
                          lake map, the mark, the map pin, the apple, the
                          place card,
                          the page description and scroll hooks, the section
                          link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
-  utils/                 links.ts (map and phone addresses), motion.ts
+  utils/                 geo.ts (straight-line miles), links.ts (map and
+                         phone addresses), motion.ts
 ```
 
 ## Next steps
 - **The road to launch** (planned by the user 2026-12-04), in this order:
   1. **Distance and sorting** (planned by the user 2026-12-05), on their
      own branch:
-     - **Coordinates**: each listing gains its map position, looked up once
-       from its address by a script and checked by the user against the
-       map.
-     - **Sorting** the listing by name or town, ascending by default with a
-       toggle for descending, kept in the address (`sort`, `dir`).
-     - **Distance from a starting point** the visitor picks: one of the
-       towns, using driving distances a script works out ahead of time from
-       each town to each place (the lake makes a straight line misleading),
-       or "My location", using the browser's position and a straight-line
-       distance labeled as one. The browser asks for the position only when
-       the visitor presses the button, and it never leaves their device or
-       goes into the address; a chosen town may. Each card then shows its
-       distance by the town pin, the filters gain a distance band
-       (`within`, its bands chosen once the spread is known), and sorting
-       gains distance.
-     - **Privacy**: a short privacy page (the location feature, the Google
-       map, the Contact form's handling by Netlify, and that nothing is
-       sold or stored), and `_headers`' Permissions-Policy allowing
-       geolocation for the site itself, with the security suite following.
-  2. **Go live, on a `go-live` branch** of steps for the user:
+     - **Done**: coordinates for every listing (checked by the user against
+       Google Maps), sorting, distance from a starting point, as the
+       Listing entry under "## Pages" describes, and the privacy page.
+  2. **A preview per place** (planned by the user 2026-12-05), on its own
+     branch: each place's page gets its own link preview, built the way
+     tech-geek-cards' cards are (its `vite.config.ts` `carPagFun`), a copy
+     of the built `index.html` per place with its title, description,
+     address, image, canonical link, and `Restaurant` data, served by a
+     rewrite rule ahead of the catch-all. Each place's preview image is
+     rendered from one template, but only one is rendered first, for the
+     user to check and settle its look before the rest are made.
+  3. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending
        visitors to the bare address, a certificate in place, and
@@ -553,7 +595,7 @@ src/
      - **Checked live**: a real submission of the Contact form arrives, a
        mistyped address shows the 404 page, and `robots.txt` and
        `sitemap.xml` load.
-  3. **Search and checks, once live**:
+  4. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
      - The security headers checked live (securityheaders.com and
@@ -593,8 +635,8 @@ nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full
     script doesn't run, such as an upgrade of a dependency, a change to how
     the tests open or settle a page, or before a release.
 - **Shared states** live in `tests/support/`: every page at phone and
-  desktop widths and the open phone menu (`states.ts`), a filtered listing
-  (`places.ts`), and the Contact form's sent, failed, and refused results
+  desktop widths, the listing measured from a town, and the open phone menu
+  (`states.ts`), a filtered and a sorted listing (`places.ts`), and the Contact form's sent, failed, and refused results
   (`contact.ts`), the server's answer faked.
 - **The feedback probe samples**: the listing repeats the same few kinds of
   control across its cards, so the probe reads the first two of each kind

@@ -8,6 +8,7 @@ import { expect      } from '@playwright/test';      // What: Expect. Why: A sta
 import { FIL_STA_ARR } from '../support/places.ts';  // What: Filtered State Array. Why: A chosen town narrows the listing's cards and their count, a state a visitor reaches. How: This lists the Places states with a town chosen, one per width.
 import { INV_STA_ARR } from '../support/contact.ts'; // What: Invalid State Array. Why: The Contact form after a refused empty send is a state a visitor reaches. How: This lists the Contact states after that send, one per width.
 import { opeStaFun   } from '../support/states.ts';  // What: Open State Function. Why: Each state has to be opened and settled before it's scanned. How: This loads it and waits for it.
+import { SOR_STA_ARR } from '../support/places.ts';  // What: Sorted State Array. Why: A chosen order reorders the listing's cards and fills its reverse toggle, a state a visitor reaches. How: This lists the sorted Places states.
 import { STA_REC_ARR } from '../support/states.ts';  // What: State Record Array. Why: Every page state is scanned. How: This lists them.
 import { test        } from '@playwright/test';      // What: Test. Why: Each state is its own test. How: This declares them.
 
@@ -38,7 +39,7 @@ test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. W
 
 
 
-for ( const staRecObj of [ ...STA_REC_ARR, ...FIL_STA_ARR, ...INV_STA_ARR ] ) { // What: State Test Loop. Why: Every page state must pass the scan, a chosen filter and a refused send included. How: This declares one axe test per state, the shared states first, then the filtered and invalid states.
+for ( const staRecObj of [ ...STA_REC_ARR, ...FIL_STA_ARR, ...SOR_STA_ARR, ...INV_STA_ARR ] ) { // What: State Test Loop. Why: Every page state must pass the scan, a chosen filter and a refused send included. How: This declares one axe test per state, the shared states first, then the filtered and invalid states.
 
 
 	test( `${ staRecObj.ideStr } has no axe violations`, async ( { page : curPagObj }, tesInfObj ) => { // What: Axe Test. Why: A state passes only with zero axe violations. How: This opens the state, scans it, reports anything needing review, and fails on any violation.

@@ -34,6 +34,8 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
 	addStr? : string,    // What: Address String. Why: A visitor needs to know where the place is. How: This holds its street address, left out where no source gave one.
 	cheStr  : CheLevTyp, // What: Check String. Why: Curation needs to know how well each record is confirmed. How: This holds one of the check levels.
 	desStr  : string,    // What: Description String. Why: A card says in a sentence what the place is. How: This holds that sentence, written for the guide.
+	latNum  : number,    // What: Latitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's latitude in degrees, to five places.
+	lonNum  : number,    // What: Longitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's longitude in degrees, to five places.
 	namStr  : string,    // What: Name String. Why: Every place is listed by its name. How: This holds the name as the place writes it.
 	phoStr? : string,    // What: Phone String. Why: A visitor may want to call ahead. How: This holds the number as dashed digits, left out where no source gave one.
 	seaBoo? : boolean,   // What: Seasonal Boolean. Why: Some lakeside places open only for the warm months. How: This is true where a source says so.
@@ -70,6 +72,10 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
  *
  *  - `desStr` (string): one sentence about the place, for its card.
  *
+ *  - `latNum` and `lonNum` (number): the place's map position in degrees,
+ *    to five places, looked up from its address and checked against Google
+ *    Maps by the user.
+ *
  *  - `namStr` (string): the place's name.
  *
  *  - `phoStr` (string, optional): the phone number, as dashed digits.
@@ -97,6 +103,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '20254 Highway 254, Wheatland, MO 65779',
 		cheStr : 'high',
+		latNum : 37.89209,
+		lonNum : -93.38084,
 		namStr : '254 Cafe',
 		phoStr : '417-282-1520',
 		sluStr : '254-cafe',
@@ -114,6 +122,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23503 US-54, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.94274,
+		lonNum : -93.31790,
 		namStr : 'Cashew Express',
 		sluStr : 'cashew-express',
 		tagArr : [ 'Chinese', 'Food Truck' ],
@@ -130,6 +140,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '20774 CR 295, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.90986,
+		lonNum : -93.30221,
 		namStr : 'Crappie Hole Bar & Grill',
 		phoStr : '417-745-0220',
 		sluStr : 'crappie-hole-bar-and-grill',
@@ -147,6 +159,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '208 S Spring St, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.94124,
+		lonNum : -93.31648,
 		namStr : 'Hermitage Coffee Shop',
 		phoStr : '417-745-6448',
 		sluStr : 'hermitage-coffee-shop',
@@ -163,6 +177,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '18718 Highway 54, Wheatland, MO 65779',
 		cheStr : 'high',
+		latNum : 37.94645,
+		lonNum : -93.41032,
 		namStr : 'Hickamo Country Store Cafe',
 		phoStr : '417-282-1271',
 		sluStr : 'hickamo-country-store-cafe',
@@ -180,6 +196,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '26933 Lightfoot Park, Flemington, MO 65650',
 		cheStr : 'high',
+		latNum : 37.82246,
+		lonNum : -93.35950,
 		namStr : 'Hickory Ridge Hwy 83 Resort and Marina',
 		phoStr : '417-282-6341',
 		seaBoo : true,
@@ -197,6 +215,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '902 West Highway 54, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.94689,
+		lonNum : -93.33749,
 		namStr : 'Home Town Diner',
 		phoStr : '417-912-6704',
 		sluStr : 'home-town-diner',
@@ -214,7 +234,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '202 Spring Street, Hermitage, MO 65668',
 		cheStr : 'high',
-		namStr : "Hot Jo's & Cold Mo's",
+		latNum : 37.94129,
+		lonNum : -93.31648,
+		namStr : 'Hot Jo’s & Cold Mo’s',
 		phoStr : '417-594-6485',
 		sluStr : 'hot-jos-and-cold-mos',
 		tagArr : [ 'Coffee', 'Breakfast', 'Home Cooking' ],
@@ -229,8 +251,10 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Latte Da Coffee Co Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : 'Wheatland, MO 65779',
+		addStr : '19040 4th Ave, Wheatland, MO 65779',
 		cheStr : 'high',
+		latNum : 37.94554,
+		lonNum : -93.40079,
 		namStr : 'Latte-Da Coffee Co.',
 		phoStr : '417-912-5717',
 		sluStr : 'latte-da-coffee-co',
@@ -248,6 +272,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23503 US Hwy 54, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.94270,
+		lonNum : -93.31852,
 		namStr : 'Marva-Lous Day Donuts',
 		phoStr : '417-718-6930',
 		sluStr : 'marva-lous-day-donuts',
@@ -265,7 +291,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '24145 State Hwy 254, Hermitage, MO 65668',
 		cheStr : 'high',
-		namStr : "Memaw's Shake Shack",
+		latNum : 37.90811,
+		lonNum : -93.30827,
+		namStr : 'Memaw’s Shake Shack',
 		phoStr : '417-745-0053',
 		sluStr : 'memaws-shake-shack',
 		tagArr : [ 'Burgers', 'Ice Cream' ],
@@ -280,9 +308,11 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Mikes Pomme BBQ Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '22636 CR 205L, Wheatland, MO 65779',
+		addStr : 'Wheatland, MO 65779',
 		cheStr : 'high',
-		namStr : "Mike's Pomme BBQ",
+		latNum : 37.94614,
+		lonNum : -93.40103,
+		namStr : 'Mike’s Pomme BBQ',
 		phoStr : '417-298-7776',
 		sluStr : 'mikes-pomme-bbq',
 		tagArr : [ 'BBQ', 'Food Truck' ],
@@ -300,6 +330,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '26868 Highway NN, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.87663,
+		lonNum : -93.25800,
 		namStr : 'Nemo Lanes & Sports Bar Cafe',
 		phoStr : '417-993-4274',
 		sluStr : 'nemo-lanes-and-sports-bar-cafe',
@@ -317,7 +349,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '21062 MO 254 Highway, Galmey, MO 65779',
 		cheStr : 'high',
-		namStr : "Paulie D's Pizza",
+		latNum : 37.89396,
+		lonNum : -93.36552,
+		namStr : 'Paulie D’s Pizza',
 		phoStr : '417-406-0959',
 		sluStr : 'paulie-ds-pizza',
 		tagArr : [ 'Pizza' ],
@@ -335,7 +369,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '19998 Hwy 254, Wheatland, MO 65779',
 		cheStr : 'high',
-		namStr : "Pete's Paradise",
+		latNum : 37.89106,
+		lonNum : -93.38582,
+		namStr : 'Pete’s Paradise',
 		phoStr : '417-557-1015',
 		sluStr : 'petes-paradise',
 		tagArr : [ 'Bar & Grill', 'Live Music' ],
@@ -352,6 +388,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23776 County Road 277, Pittsburg, MO 65724',
 		cheStr : 'high',
+		latNum : 37.86578,
+		lonNum : -93.31381,
 		namStr : 'Pollo Loco Mexican Restaurant',
 		phoStr : '417-991-6660',
 		sluStr : 'pollo-loco-mexican-restaurant',
@@ -369,6 +407,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '24474 Hwy 254, Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.90669,
+		lonNum : -93.30321,
 		namStr : 'Pomme de Ritas',
 		phoStr : '417-745-6900',
 		sluStr : 'pomme-de-ritas',
@@ -386,6 +426,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23451 Park Entrance Road, Pittsburg, MO 65724',
 		cheStr : 'high',
+		latNum : 37.87621,
+		lonNum : -93.31551,
 		namStr : 'Pomme de Terre State Park Marina Store & Grill',
 		phoStr : '417-852-1031',
 		seaBoo : true,
@@ -394,7 +436,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		towStr : 'Pittsburg',
 		webStr : 'https://mofunparks.com/',
 
-		desStr : "The store and grill on the state park marina's dock near Pittsburg, serving burgers, tacos, nachos, baskets, and hand-dipped ice cream, in season."
+		desStr : 'The store and grill on the state park marina’s dock near Pittsburg, serving burgers, tacos, nachos, baskets, and hand-dipped ice cream, in season.'
 
 
 	},
@@ -404,6 +446,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '18314 US Hwy 65, Preston, MO 65732',
 		cheStr : 'high',
+		latNum : 37.94309,
+		lonNum : -93.20800,
 		namStr : 'Rural Sips & Dips',
 		phoStr : '417-718-9337',
 		sluStr : 'rural-sips-and-dips',
@@ -421,6 +465,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23140 Quarry Point Rd., Hermitage, MO 65668',
 		cheStr : 'high',
+		latNum : 37.89420,
+		lonNum : -93.32770,
 		namStr : 'The Harbor',
 		phoStr : '417-745-6865',
 		seaBoo : true,
@@ -439,6 +485,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : 'Highways 65 and 54, Preston, MO 65732',
 		cheStr : 'high',
+		latNum : 37.94182,
+		lonNum : -93.20763,
 		namStr : 'The Preston Cafe',
 		phoStr : '417-722-4227',
 		sluStr : 'the-preston-cafe',
@@ -456,6 +504,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '11446 US 54, Weaubleau, MO 65774',
 		cheStr : 'high',
+		latNum : 37.89079,
+		lonNum : -93.54354,
 		namStr : 'The Rustic Spoon',
 		phoStr : '417-428-3019',
 		sluStr : 'the-rustic-spoon',
@@ -473,6 +523,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '19502 State Highway 254, Wheatland, MO 65779',
 		cheStr : 'high',
+		latNum : 37.89503,
+		lonNum : -93.39505,
 		namStr : 'Turn 1 Bar & Grill',
 		phoStr : '417-282-1662',
 		sluStr : 'turn-1-bar-and-grill',

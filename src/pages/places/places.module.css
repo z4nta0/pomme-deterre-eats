@@ -7,9 +7,9 @@
  * @summary
  * Styles for PlaPagCom: the white filter panel with its search box, two
  * selects drawn with the site's own arrow, and its clear button, the match
- * count, and the grid of place cards, or the white note shown when nothing
- * matches. They sit below the shared header band in the centered column, a
- * section's or a heading's tier apart.
+ * count beside the sort menu and its toggle, and the grid of place cards, or
+ * the white note shown when nothing matches. They sit below the shared
+ * header band in the centered column, a section's or a heading's tier apart.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -60,7 +60,7 @@
 
 /* #region filPanFor */
 
-.filPanFor { /* What: Filter Panel Form. Why: The search and the filters read as one panel, the box widest. How: This sets them in a row on a white panel with a soft border, the box twice a filter's width and the clear button as wide as its word, aligned along their bottoms. */
+.filPanFor { /* What: Filter Panel Form. Why: The search and the filters read as one panel, the box widest. How: This sets them in a row on a white panel with a soft border, the box twice a filter's width, aligned along their bottoms, with the distance row across the panel below them. */
 
 
 	align-items           : end;
@@ -69,7 +69,7 @@
 	border-radius         : var( --rad-bor-med );                            /* Radius Border Medium = 11px */
 	display               : grid;
 	gap                   : var( --tie-ver-004 ) var( --tie-hor-004 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
-	grid-template-columns : 2fr 1fr 1fr auto;
+	grid-template-columns : 2fr 1fr 1fr;
 	padding               : var( --tie-ver-004 ) var( --tie-hor-004 );       /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
 
 
@@ -77,10 +77,10 @@
 @media ( max-width : 960px ) { /* What: Narrow Filter Panel Form. Why: The box gets too narrow beside both filters. How: This applies 960px wide and below. */
 
 
-	.filPanFor { /* What: Wrapped Filter Panel Form. Why: The box reads best across the panel, the filters and the button below it. How: This sets three columns, the search box's field spanning all of them. */
+	.filPanFor { /* What: Wrapped Filter Panel Form. Why: The box reads best across the panel, the filters below it. How: This sets two columns, the search box's field spanning both. */
 
 
-		grid-template-columns : 1fr 1fr auto;
+		grid-template-columns : 1fr 1fr;
 
 
 	}
@@ -115,7 +115,7 @@
 @media ( max-width : 960px ) { /* What: Narrow Filter Field Div. Why: The panel's search box takes a row of its own on a narrower screen. How: This applies 960px wide and below. */
 
 
-	.filFieDiv:first-child { /* What: Spanning First Filter Field Div. Why: The search box's field takes the whole first row. How: This spans it across the panel's three columns. */
+	.filPanFor > .filFieDiv:first-child { /* What: Spanning First Filter Field Div. Why: The search box's field takes the whole first row. How: This spans it across the panel's two columns, naming the panel as its parent so a field inside the distance row is never taken for it. */
 
 
 		grid-column : 1 / -1;
@@ -195,7 +195,99 @@
 
 /* #endregion filFieDiv */
 
-.filCleBut { /* What: Filter Clear Button. Why: Clearing is a quiet, secondary action beside the filters. How: This sets it as an outlined navy button, as tall as the fields beside it, easing its hover fill, its press, and its focus ring, and fades it back while it's disabled. */
+
+
+/* #region filDisDiv */
+
+.filDisDiv { /* What: Filter Distance Div. Why: The starting point, the distance limit, and how the distances are measured read as one row below the filters. How: This spans the panel's full width, setting the two fields at a filter's width, the status line in the room left, and the "Clear" button as wide as its word, aligned along their bottoms. */
+
+
+	align-items           : end;
+	display               : grid;
+	gap                   : var( --tie-ver-004 ) var( --tie-hor-004 ); /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	grid-column           : 1 / -1;
+	grid-template-columns : 1fr 1fr 2fr auto;
+	position              : relative;
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Filter Distance Div. Why: The status line gets too narrow beside the fields and the button. How: This applies 960px wide and below. */
+
+
+	.filDisDiv { /* What: Wrapped Filter Distance Div. Why: The fields and the button fit one row, and the status line reads best across the panel below them. How: This sets three columns, the button's as wide as its word. */
+
+
+		grid-template-columns : 1fr 1fr auto;
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Filter Distance Div. Why: The fields get too narrow side by side on a phone. How: This applies 640px wide and below. */
+
+
+	.filDisDiv { /* What: Stacked Filter Distance Div. Why: Each field and the status line read best across the panel. How: This sets a single column. */
+
+
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
+
+/* What: Filter Field Div Pointer. Why: The "From" and "Within" fields stack their labels like the filters do. How: Their rules sit in the filFieDiv region. */
+
+.disStaPar { /* What: Distance Status Paragraph. Why: How the distances are measured is a note beside the fields, read at the body's size. How: This sets it in the muted gray at the body size, at least as tall as a field and its text centered in that height, so one line sits level with the fields' text, and takes it out of the layout while it's empty, so an empty line adds no gap on a phone. */
+
+
+	align-items : center;
+	align-self  : end;
+	color       : var( --tex-mut-col );                                                                                                   /* Text Muted Color = #5b6778 */
+	display     : grid;
+	min-height  : calc( var( --fon-siz-p01 ) * var( --ver-rhy-p01 ) + var( --spa-ver-m01 ) * 2 + var( --bor-wid-bas ) * 2 ); /* Font Size Base Plus 1 ~= 14.572px, Vertical Rhythm Base Plus 1 ~= 1.755, Spacing Vertical Base Minus 1 = 11px, Border Width Base ~= 1.160px */ /* What: Field Height Note. Why: The line should share a field's height, so its text centers on the fields' text. How: This adds a field's line of body text, its padding, and its border, the sizes the field rule reads. */
+
+
+}
+@media ( max-width : 960px ) { /* What: Narrow Distance Status Paragraph. Why: The line moves below the fields and the button. How: This applies 960px wide and below. */
+
+
+	.disStaPar { /* What: Spanning Distance Status Paragraph. Why: The line reads best across the panel, after the fields and the button it explains. How: This places it on the row's second line across every column, so the button keeps its place beside the fields; it holds no focus, so the order a keyboard visits the controls is unchanged. */
+
+
+		grid-column : 1 / -1;
+		grid-row    : 2;
+
+
+	}
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Distance Status Paragraph. Why: Everything stacks on a phone, the line in its place in the markup. How: This applies 640px wide and below. */
+
+
+	.disStaPar { /* What: Stacked Distance Status Paragraph. Why: The line sits between the fields and the button, as it does in the markup. How: This returns it to the ordinary flow. */
+
+
+		grid-column : auto;
+		grid-row    : auto;
+
+
+	}
+
+
+}
+.disStaPar:empty { /* What: Empty Distance Status Paragraph. Why: An empty status region would still take a row, and a gap, in the stacked layout. How: This sets it out of the layout until its line arrives. */
+
+
+	position : absolute;
+
+
+}
+
+.filCleBut { /* What: Filter Clear Button. Why: Clearing is a quiet, secondary action at the end of the panel. How: This sets it as an outlined navy button, as tall as the fields beside it, easing its hover fill, its press, and its focus ring, and fades it back while it's disabled. */
 
 
 	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
@@ -203,6 +295,7 @@
 	border-radius : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
 	color         : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
 	font-weight   : 700;
+	grid-column   : -2 / -1;                                         /* What: Last Column Note. Why: The empty distance line leaves the layout, which would let the button take its column and stretch across it. How: This places the button in the row's last column at every width, by line number since the row's columns change with the width. */
 	padding       : var( --spa-ver-m01 ) var( --spa-hor-p01 );       /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
@@ -259,16 +352,145 @@
 
 }
 
+/* #endregion filDisDiv */
+
 /* #endregion filPanFor */
+
+
+
+/* #region resBarDiv */
+
+.resBarDiv { /* What: Results Bar Div. Why: The count and the sort controls share the line above the cards. How: This sets the count on the left and the controls on the right, centered on one line, a part's tier apart where they wrap. */
+
+
+	align-items           : center;
+	display               : grid;
+	gap                   : var( --tie-ver-004 ) var( --tie-hor-004 ); /* Tier Vertical 4 ~= 19.304px, Tier Horizontal 4, about 11px - 19.304px */
+	grid-template-areas   : 'resCouPar sorConDiv';
+	grid-template-columns : 1fr auto;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Results Bar Div. Why: The count and the controls get cramped side by side on a phone. How: This applies 640px wide and below. */
+
+
+	.resBarDiv { /* What: Stacked Results Bar Div. Why: The controls read best below the count, across the column. How: This sets a single column, the count above the controls. */
+
+
+		grid-template-areas   : 'resCouPar' 'sorConDiv';
+		grid-template-columns : 1fr;
+
+
+	}
+
+
+}
 
 .resCouPar { /* What: Results Count Paragraph. Why: The count is a quiet line above the cards. How: This sets it bold in the muted gray. */
 
 
 	color       : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
 	font-weight : 700;
+	grid-area   : resCouPar;
 
 
 }
+
+
+/* #region sorConDiv */
+
+.sorConDiv { /* What: Sort Controls Div. Why: The sort menu, its label, and the toggle read as one group. How: This sets them in a row a piece's tier apart, centered on one line. */
+
+
+	align-items           : center;
+	column-gap            : var( --tie-hor-005 ); /* Tier Horizontal 5, about 6px - 11px */
+	display               : grid;
+	grid-area             : sorConDiv;
+	grid-template-columns : auto auto auto;
+
+
+}
+@media ( max-width : 640px ) { /* What: Phone Sort Controls Div. Why: The menu should stretch across a phone's column. How: This applies 640px wide and below. */
+
+
+	.sorConDiv { /* What: Stretched Sort Controls Div. Why: A wide menu is easier to tap. How: This lets the menu's column take the room the label and the toggle leave. */
+
+
+		grid-template-columns : auto 1fr auto;
+
+
+	}
+
+
+}
+
+/* What: Filter Label Label Pointer. Why: The sort menu's label looks like the filters' labels. How: Its rule sits in the filFieDiv region. */
+
+/* What: Filter Control Select Pointer. Why: The sort menu looks like the filters' menus, its arrow included. How: Its rules sit in the filFieDiv region. */
+
+.sorRevBut { /* What: Sort Reverse Button. Why: Reversing the order is a quiet toggle beside the menu. How: This sets it as an outlined navy button on one line, as tall as the menu, easing its hover tint and lift, its press, its pressed fill, and its focus ring. */
+
+
+	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
+	border        : var( --bor-wid-bas ) solid var( --acc-mai-col ); /* Border Width Base ~= 1.160px, Accent Main Color = #12355b */
+	border-radius : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
+	color         : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
+	font-weight   : 700;
+	padding       : var( --spa-ver-m01 ) var( --spa-hor-p01 );       /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px */
+	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	white-space   : nowrap;                                          /* What: One Line Note. Why: A button's words read as one label, and a tight row shouldn't break them. How: This keeps them on one line. */
+
+
+}
+.sorRevBut:hover { /* What: Hovered Sort Reverse Button. Why: The toggle should respond to the pointer. How: This tints it the pale accent and lifts it 2px. */
+
+
+	background : var( --acc-tin-col );                            /* Accent Tint Color = #eaf0f6 */
+	transform  : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.sorRevBut[aria-pressed='true'] { /* What: Reversed Sort Reverse Button. Why: A reversed order should show at a glance. How: This fills the toggle navy with white text while the order runs backward. */
+
+
+	background : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	color      : var( --tex-acc-col ); /* Text Accent Color = #ffffff */
+
+
+}
+.sorRevBut[aria-pressed='true']:hover { /* What: Hovered Reversed Sort Reverse Button. Why: The filled toggle should still respond to the pointer. How: This deepens its navy. */
+
+
+	background : var( --acc-hov-col ); /* Accent Hover Color = #0b2340 */
+
+
+}
+.sorRevBut:active { /* What: Pressed Sort Reverse Button. Why: A press should register before the order flips. How: This presses the toggle in slightly, which also undoes its hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, which also undoes its hover lift, a literal since no scale step lands within 10%. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Sort Reverse Button. Why: Someone who asked for less motion should see the toggle's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.sorRevBut { /* What: Motionless Sort Reverse Button. Why: The hover, press, pressed, and focus looks should simply switch, the lift and press still applying at once. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion sorConDiv */
+
+/* #endregion resBarDiv */
+
+
 
 .resGriDiv { /* What: Results Grid Div. Why: The matches read as a grid of cards that never leaves a short row hanging. How: This sets them two across on four tracks an item's tier apart, each card spanning two, and starts an odd last card on the second track, so it sits centered below the others at their width. */
 

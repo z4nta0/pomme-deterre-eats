@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/pommedeterremarina/",
-	"froStr": "The State Park Marina's store on the dock, with picnic tables, red umbrellas, and the lake beyond",
+	"froStr": "The State Park Marina’s store on the dock, with picnic tables, red umbrellas, and the lake beyond",
 	"houArr": [
 		{
 			"cloStr": "18:00",
@@ -45,8 +45,8 @@
 			"timStr": "7 am to 6 pm"
 		}
 	],
-	"houStr": "In season. These are the marina's hours from its Facebook page, updated around July 2026, so call ahead to check the grill.",
-	"logStr": "Missouri in stars and stripes between crossed fishing rods, from the marina's menu",
+	"houStr": "In season. These are the marina’s hours from its Facebook page, updated around July 2026, so call ahead to check the grill.",
+	"logStr": "Missouri in stars and stripes between crossed fishing rods, from the marina’s menu",
 	"menArr": [
 		{
 			"namStr": "From the grill",
@@ -54,7 +54,7 @@
 				{
 					"iteArr": [
 						{
-							"namStr": "Kimmie's Brisket Burger",
+							"namStr": "Kimmie’s Brisket Burger",
 							"priStr": "$12.99"
 						},
 						{
@@ -104,7 +104,7 @@
 							"priStr": "$5.99"
 						},
 						{
-							"namStr": "Shawn's Patty Melt",
+							"namStr": "Shawn’s Patty Melt",
 							"priStr": "$12.99"
 						}
 					],
@@ -316,11 +316,11 @@
 				"texStr": "Closed for the season"
 			}
 		],
-		"souStr": "From the marina's Facebook page, posted October 2026.",
+		"souStr": "From the marina’s Facebook page, posted October 2026.",
 		"titStr": "The 2026 season"
 	},
 	"seoStr": "Pomme de Terre State Park Marina Store & Grill near Pittsburg, MO: its burger, taco, and basket menu with prices, and hours.",
-	"tagStr": "A store and grill on the state park marina's dock near Pittsburg, with burgers, tacos, baskets, and hand-dipped ice cream.",
+	"tagStr": "A store and grill on the state park marina’s dock near Pittsburg, with burgers, tacos, baskets, and hand-dipped ice cream.",
 	"theObj": {
 		"--acc-hov-col": "#142041",
 		"--acc-lig-col": "#d3dbee",

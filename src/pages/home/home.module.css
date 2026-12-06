@@ -587,6 +587,21 @@
 
 /* #endregion picHeaDiv */
 
+.picStaPar { /* What: Picks Status Paragraph. Why: How the picks' distances are measured is a quiet note under the heading. How: This sets it in the muted gray, and takes it out of the layout while it's empty, so an empty line adds no gap. */
+
+
+	color : var( --tex-mut-col ); /* Text Muted Color = #5b6778 */
+
+
+}
+.picStaPar:empty { /* What: Empty Picks Status Paragraph. Why: An empty status region would still take a row, and a gap, in the section. How: This sets it out of the layout until its line arrives. */
+
+
+	position : absolute;
+
+
+}
+
 .picGriDiv { /* What: Picks Grid Div. Why: The picks read as full rows of cards, never leaving a short row hanging. How: This sets them in three equal columns, an item's tier apart. */
 
 

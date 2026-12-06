@@ -327,6 +327,81 @@
 
 }
 
+.carDisPar { /* What: Card Distance Paragraph. Why: How far a place is should stand out from its address. How: This sets the pin beside the miles in a row, bold in the navy. */
+
+
+	align-items           : center;
+	color                 : var( --acc-mai-col ); /* Accent Main Color = #12355b */
+	column-gap            : var( --tie-hor-005 ); /* Tier Horizontal 5, about 6px - 11px */
+	display               : grid;
+	font-weight           : 700;
+	grid-template-columns : auto 1fr;
+
+
+}
+.carDisPar:focus { /* What: Focused Card Distance Paragraph. Why: The line takes focus by script, to be landed on after a press, not as a control, and a ring around it would read as one. How: This drops its focus outline. */
+
+
+	outline : none;
+
+
+}
+
+.carDisBut { /* What: Card Distance Button. Why: "How far from me?" sits where the distance will show, so the card keeps its height when one replaces the other. How: This sets the pin beside the words in a row, bold in the navy and underlined like a text link, with no box of its own, as wide as its words, easing its hover color, press dim, and focus ring. */
+
+
+	align-items           : center;
+	align-self            : start;
+	background            : none;
+	border                : 0;
+	color                 : var( --acc-mai-col );                   /* Accent Main Color = #12355b */
+	column-gap            : var( --tie-hor-005 );                   /* Tier Horizontal 5, about 6px - 11px */
+	display               : grid;
+	font-weight           : 700;
+	grid-template-columns : auto auto;
+	padding               : 0;
+	text-decoration       : underline;
+	text-underline-offset : calc( var( --cdn-pow-005-rec ) * 1em ); /* Core-Design-Number to the Power of 5 Reciprocal ~= 0.245em */
+	transition            : color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.carDisBut:hover { /* What: Hovered Card Distance Button. Why: The button should respond to the pointer, and a lift would nudge the card's lines. How: This shifts it to the second accent's text shade. */
+
+
+	color : var( --acs-dar-col ); /* Accent-Secondary Dark Color = #b13d22 */
+
+
+}
+.carDisBut:active { /* What: Pressed Card Distance Button. Why: A press should register before the browser answers. How: This dims the button slightly while it's held, as a text button does on press. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.plaCarArt--themed .carDisBut { /* What: Card Distance Button In Themed Card. Why: The button has to stay pressable over the page link's click area, which covers the card. How: This lifts it one layer above that area. */
+
+
+	position : relative;
+	z-index  : 1;        /* What: Button Layer. Why: The page link's click area covers the whole card. How: This lifts the button one layer above it, so it still takes its own clicks. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Distance Button. Why: Someone who asked for less motion should see the button's looks switch at once. How: This applies only when the reduced-motion preference is set. */
+
+
+	.carDisBut { /* What: Motionless Card Distance Button. Why: The hover, press, and focus looks should simply switch. How: This turns the transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
 .carAddPar { /* What: Card Address Paragraph. Why: The address is a detail, quieter than the description. How: This sets it in the muted gray at the base size. */
 
 
