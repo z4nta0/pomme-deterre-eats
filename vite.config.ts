@@ -6,10 +6,18 @@
 import reaPluFun from '@vitejs/plugin-react'; // What: React Plugin Function. Why: Vite needs the React plugin to compile JSX. How: This is called first in the plugins array.
 
 
-import { defineConfig } from 'vite'; // What: Define Config. Why: Vite's config helper passes the config through with its types. How: This wraps VIT_CON_OBJ.
+import { defineConfig } from 'vite';                        // What: Define Config. Why: Vite's config helper passes the config through with its types. How: This wraps VIT_CON_OBJ.
+import { detLooFun    } from './src/core/place-details.ts'; // What: Detail Lookup Function. Why: A place's page carries its own title and description. How: This finds a place's detail by its slug.
+import { mkdir        } from 'node:fs/promises';            // What: Make Directory. Why: The place pages are written into a folder of the build. How: This creates it.
+import { PLA_REC_ARR  } from './src/core/places.ts';        // What: Place Record Array. Why: Each place with a page of its own gets a raw page carrying its preview. How: This reads the listings table.
+import { readFile     } from 'node:fs/promises';            // What: Read File. Why: The place pages are copies of the built page. How: This reads the built index.html and _redirects.
+import { resolve      } from 'node:path';                   // What: Resolve. Why: The place pages are written beside the built index.html. How: This joins the build folder with each file name.
+import { writeFile    } from 'node:fs/promises';            // What: Write File. Why: Each place page and the updated rules are files of the build. How: This writes them.
 
 
-import type { Plugin } from 'vite'; // What: Plugin. Why: The page minifier is a Vite plugin. How: This types minHtmFun's return, which types its hook.
+import type { PlaDetTyp } from './src/core/place-details.ts'; // What: Place Detail Type. Why: A place page's preview reads the place's detail. How: This types the detail each page row holds.
+import type { PlaRecTyp } from './src/core/places.ts';        // What: Place Record Type. Why: A place page's preview reads the place's listing. How: This types the listing each page row holds.
+import type { Plugin    } from 'vite';                        // What: Plugin. Why: The page minifier and the place pages are Vite plugins. How: This types minHtmFun's and plaPagFun's returns, which type their hooks.
 
 // #endregion Imports
 
@@ -24,12 +32,16 @@ import type { Plugin } from 'vite'; // What: Plugin. Why: The page minifier is a
  * than a data URL, which the Content-Security-Policy would block, and, for
  * production builds only, compacts index.html, which Vite processes but never
  * minifies, so the page's comments, indentation, and JSON-LD whitespace stay
- * out of what visitors download. The dev server's file watcher leaves out
+ * out of what visitors download. It also gives each place with a page of its
+ * own a raw page carrying that place's link preview, served by the dev
+ * server and written into the build. The dev server's file watcher leaves out
  * logs, the build, the photo originals, and the test output. Every other
  * setting stays at Vite's default, including copying the files in public/
  * (such as Netlify's _headers) into the build untouched.
  *
  * Sections:
+ *  - Types
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
@@ -39,7 +51,208 @@ import type { Plugin } from 'vite'; // What: Plugin. Why: The page minifier is a
 
 
 
+// #region Types
+
+type PlaPagTyp = { detRecObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Place Page Type. Why: A place's raw page reads both its listing and its detail. How: This pairs them.
+
+// #endregion Types
+
+
+
+// #region Constants
+
+const LIV_URL_STR = 'https://pommedeterreeats.com/'; // What: Live URL String. Why: A link preview needs absolute addresses for the page and its image. How: This is the live site's root, with its closing slash.
+
+const PLA_PAG_ARR : PlaPagTyp[] = PLA_REC_ARR.flatMap( ( plaRecObj ) => { // What: Place Page Array. Why: Only a place with a page of its own gets a raw page of its own. How: This pairs each such place's listing with its detail.
+
+
+	const detRecObj = detLooFun( plaRecObj.sluStr ); // What: Detail Record Object. Why: A place without a detail has no page. How: This looks the place's detail up.
+
+
+
+	return detRecObj ? [ { detRecObj, plaRecObj } ] : []; // What: Pair Return. Why: flatMap drops a place with no page. How: This returns the pair, or nothing.
+
+
+} );
+
+// #endregion Constants
+
+
+
 // #region Helpers
+
+const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&amp;' ).replace( /'/g, '&#39;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ); // What: HTML Escape Function. Why: A place's text goes into single-quoted attributes and the title, and some names hold an ampersand. How: This escapes the characters that would break them.
+
+
+
+// #region plaTagFun
+
+/**
+ * plaTagFun = Place Tag Function
+ *
+ * @summary
+ * Rewrites the home page's raw HTML as a place's raw page, for link scrapers
+ * and crawlers that never run the site's script. It swaps the page's title,
+ * its description, and every Open Graph and Twitter tag that names the page,
+ * its address, or its image for the place's own: its page title, its search
+ * description, its address, and its preview image in public/previews. Every
+ * other tag, the bundle's included, stays as it was, so the page still loads
+ * the app, which renders the place as usual.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param htmTexStr - HTML Text String: The home page's HTML, as served or
+ *                    built.
+ * @param plaPagObj - Place Page Object: The place's listing and detail.
+ *
+ * @returns The place's raw page.
+ *
+ * @example
+ * ```ts
+ * plaTagFun(indHtmStr, plaPagObj) // => '<!doctype html>...'
+ * ```
+ *
+*/
+
+const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { // What: Place Tag Function. Why: Each place's raw page has to name the place to link scrapers. How: This swaps each of the home page's tags for the place's.
+
+
+	const plaAltStr = htmEscFun( `A photo of ${ plaPagObj.plaRecObj.namStr } behind its logo, its name, its town, and what it serves.` ); // What: Place Alternative String. Why: The preview image needs a description. How: This describes the card, naming the place without a possessive, which reads badly after a name such as Hot Jo’s & Cold Mo’s, and escapes it.
+	const plaDesStr = htmEscFun( plaPagObj.detRecObj.seoStr );                                                                            // What: Place Description String. Why: The place's search description is its preview's summary too. How: This escapes it.
+	const plaImaStr = `${ LIV_URL_STR }previews/${ plaPagObj.plaRecObj.sluStr }.jpg`;                                                     // What: Place Image String. Why: Each place's preview shows its own card. How: This is its card's absolute address.
+	const plaTitStr = htmEscFun( plaPagObj.detRecObj.titStr );                                                                            // What: Place Title String. Why: The raw title and the preview's title match the page's own title. How: This escapes it.
+	const plaUrlStr = `${ LIV_URL_STR }places/${ plaPagObj.plaRecObj.sluStr }`;                                                           // What: Place URL String. Why: The preview links to the place's own page. How: This is its absolute address.
+
+
+	const tagRowArr : [ string, string ][] = [ // What: Tag Row Array. Why: Every tag the place changes is found and replaced the same way. How: Each row pairs a tag's name or property with its place value.
+
+
+		[ 'description', plaDesStr ],         // What: Description Row. Why: Search listings and many previews read the plain description. How: This sets the place's.
+		[ 'og:description', plaDesStr ],      // What: Open Graph Description Row. Why: Most previews show this summary. How: This sets the place's.
+		[ 'og:image', plaImaStr ],            // What: Open Graph Image Row. Why: Most previews show this picture. How: This points at the place's own card.
+		[ 'og:image:alt', plaAltStr ],        // What: Open Graph Image Alt Row. Why: The picture needs a description. How: This sets the card's.
+		[ 'og:image:type', 'image/jpeg' ],    // What: Open Graph Image Type Row. Why: A place's card is a JPEG, since a photo makes a PNG too large. How: This names its type.
+		[ 'og:title', plaTitStr ],            // What: Open Graph Title Row. Why: Most previews lead with this title. How: This sets the place's.
+		[ 'og:url', plaUrlStr ],              // What: Open Graph URL Row. Why: The preview points at the place's page. How: This sets its address.
+		[ 'twitter:description', plaDesStr ], // What: Twitter Description Row. Why: X shows this summary. How: This sets the place's.
+		[ 'twitter:image', plaImaStr ],       // What: Twitter Image Row. Why: X shows this picture. How: This points at the place's own card.
+		[ 'twitter:image:alt', plaAltStr ],   // What: Twitter Image Alt Row. Why: X describes the picture with this. How: This sets the card's.
+		[ 'twitter:title', plaTitStr ]        // What: Twitter Title Row. Why: X leads with this title. How: This sets the place's.
+
+
+	];
+
+
+
+	return tagRowArr.reduce( ( curHtmStr, [ tagKeyStr, tagValStr ] ) => curHtmStr.replace( new RegExp( `(?<=<meta\\s+(?:name|property)='${ tagKeyStr }'\\s+content=)'[^']*'` ), () => `'${ tagValStr }'` ), htmTexStr.replace( /<title>[^<]*<\/title>/, () => `<title>${ plaTitStr }</title>` ) ); // What: Tagged Page Return. Why: Each tag is changed where it stands, so the page keeps its order and layout. How: This swaps the title, then each tag's single-quoted content value in turn, through replacer functions so a dollar sign in the text stays literal.
+
+
+};
+
+// #endregion plaTagFun
+
+
+
+// #region plaPagFun
+
+/**
+ * plaPagFun = Place Pages Function
+ *
+ * @summary
+ * Builds the Vite plugin that gives every place with a page of its own a raw
+ * page carrying its link preview. On the dev server it rewrites the page it
+ * serves for a place's address, so during development a place's raw page
+ * carries its own tags, as the built site does. After a production build it
+ * writes one copy of the built index.html per place, as
+ * places/<slug>.html, through plaTagFun, and puts a rewrite rule for each
+ * place's address ahead of the site's catch-all in _redirects, so Netlify
+ * serves the place's own page at its address, while every other path still
+ * loads index.html.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The plugin object, for the config's plugins array.
+ *
+ * @example
+ * ```ts
+ * plaPagFun() // => { closeBundle, configResolved, name, transformIndexHtml }
+ * ```
+ *
+*/
+
+const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scrapers read only a page's raw HTML, so each place needs a raw page of its own. How: This returns a plugin that serves and writes them.
+
+
+	let buiRecObj = { buiBoo : false, outStr : '' }; // What: Build Record Object. Why: The pages are written only after a production build, into its output folder. How: This holds whether the run is a build and where it writes, once Vite has resolved its config.
+
+
+
+	return { // What: Plugin Return. Why: Vite runs each hook at its own stage. How: This returns the plugin's hooks.
+
+
+		name : 'place-pages', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
+
+		closeBundle : async () => { // What: Close Bundle Hook. Why: The place pages copy the built page, which exists only once the build is written. How: This writes each place's page and its rewrite rules after the build.
+
+
+			if ( !buiRecObj.buiBoo ) return; // What: Build Guard. Why: The dev server writes nothing. How: This returns early outside a build.
+
+
+
+			const indHtmStr = await readFile( resolve( buiRecObj.outStr, 'index.html' ), 'utf8' );                                                                                // What: Index HTML String. Why: Every place page starts from the built page, bundle tags and all. How: This reads it.
+			const redPatStr = resolve( buiRecObj.outStr, '_redirects' );                                                                                                          // What: Redirects Path String. Why: The rewrite rules go into the built copy of _redirects. How: This is its path.
+			const redTexStr = await readFile( redPatStr, 'utf8' );                                                                                                                // What: Redirects Text String. Why: The place rules go ahead of the site's existing rules. How: This reads the built copy.
+			const plaRulStr = PLA_PAG_ARR.map( ( plaPagObj ) => `/places/${ plaPagObj.plaRecObj.sluStr }    /places/${ plaPagObj.plaRecObj.sluStr }.html    200` ).sort().join( '\n' ); // What: Place Rules String. Why: Each place's address has to serve its own page rather than index.html. How: This writes a rewrite rule per place, sorted by address, since each matches only its own.
+
+
+			await mkdir( resolve( buiRecObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
+
+			await Promise.all( PLA_PAG_ARR.map( ( plaPagObj ) => writeFile( resolve( buiRecObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page. How: This writes one tagged copy of the built page per place.
+
+			await writeFile( redPatStr, `# What: Place Page Rules. Why: Each place's address serves its own raw page, which carries its link preview. How: These rewrite each place's address to its page, ahead of the catch-all.\n${ plaRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The place rules must come before the catch-all, which would otherwise answer every place's address. How: This writes them ahead of the existing rules.
+
+
+		},
+
+		configResolved : ( conResObj ) => { // What: Config Resolved Hook. Why: The pages are written only after a build, into its output folder. How: This records both once Vite has resolved its config.
+
+
+			buiRecObj = { // What: Build Record Assignment. Why: closeBundle needs both. How: This stores whether this is a build and its output folder.
+
+
+				buiBoo : conResObj.command === 'build',                    // What: Build Boolean. Why: The dev server writes nothing. How: This is true only for a production build.
+				outStr : resolve( conResObj.root, conResObj.build.outDir ) // What: Output String. Why: The pages are written beside the built index.html. How: This is the build's resolved output folder.
+
+
+			};
+
+
+		},
+
+		transformIndexHtml : ( htmTexStr, cotIndObj ) => { // What: Transform Index HTML Hook. Why: On the dev server, a place's address should serve the place's own tags, as the built site does. How: This rewrites the page for a place's address and leaves every other page alone.
+
+
+			const reqPatStr = new URL( cotIndObj.originalUrl ?? '/', LIV_URL_STR ).pathname;                         // What: Requested Path String. Why: The requested address names the place, if any. How: This reads the path without its query.
+			const plaPagObj = PLA_PAG_ARR.find( ( plaCurObj ) => reqPatStr === `/places/${ plaCurObj.plaRecObj.sluStr }` ); // What: Place Page Object. Why: Only a place's address gets a place's tags. How: This finds the place, if the address names one.
+
+
+
+			return plaPagObj ? plaTagFun( htmTexStr, plaPagObj ) : htmTexStr; // What: Page Return. Why: Every other page keeps the home page's tags. How: This returns the place's page or the page as it was.
+
+
+		}
+
+
+	};
+
+
+};
+
+// #endregion plaPagFun
+
+
 
 // #region minHtmFun
 
@@ -111,7 +324,7 @@ const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads 
 
 	build   : { assetsInlineLimit : 0 },                                                                          // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file.
 	css     : { modules : { localsConvention : 'camelCaseOnly' } },                                               // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so a modifier class such as `.butBasAnc--primary` is read as cssModObj.butBasAncPrimary, per the CSS modules rules. How: This sets the locals convention.
-	plugins : [ reaPluFun(), minHtmFun() ],                                                                       // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React and the page minifier.
+	plugins : [ reaPluFun(), minHtmFun(), plaPagFun() ],                                                          // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the page minifier, and the place pages.
 	server  : { watch : { ignored : [ '**/*.log', '**/design/photos/**', '**/dist/**', '**/tests/output/**' ] } } // What: Server. Why: A test run writes hundreds of files a second into the test output, and the place photo originals are large, so watching them keeps every dev server busy for nothing. How: This leaves logs, the build, the photo originals, and the test output out of the dev server's file watcher.
 
 

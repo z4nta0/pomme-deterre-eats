@@ -42,11 +42,11 @@ import { spawnSync    } from 'node:child_process'; // What: Spawn Sync. Why: The
 
 // #region Constants
 
-const DET_DIR_STR = 'src/core/details/';                                   // What: Details Directory String. Why: Each place with a page has one detail file there. How: This is the folder's path from the project root.
-const IMA_FIL_STR = 'src/ui/place-images.ts';                              // What: Images File String. Why: The image map holds one entry per place. How: This is its path.
-const NON_SIT_REG = /^(?:[^/]+\.md|\.gitignore|design\/|scripts\/)/;       // What: Non-Site Regular Expression. Why: Notes, the design scripts, and the project's scripts never reach the built site. How: This matches their paths, which the run ignores.
-const PLA_FIL_STR = 'src/core/places.ts';                                  // What: Places File String. Why: The listings table holds one row per place. How: This is its path.
-const PLA_REC_REG = /^src\/(?:core\/details\/|assets\/places\/)|^tests\/rendering\/baselines\//; // What: Place Record Regular Expression. Why: A place's detail, images, and baselines are named for it. How: This matches the folders whose files name their place.
+const DET_DIR_STR = 'src/core/details/';                                                                                                                  // What: Details Directory String. Why: Each place with a page has one detail file there. How: This is the folder's path from the project root.
+const IMA_FIL_STR = 'src/ui/place-images.ts';                                                                                                             // What: Images File String. Why: The image map holds one entry per place. How: This is its path.
+const NON_SIT_REG = /^(?:[^/]+\.md|\.gitignore|design\/|scripts\/)/;                                                                                      // What: Non-Site Regular Expression. Why: Notes, the design scripts, and the project's scripts never reach the built site. How: This matches their paths, which the run ignores.
+const PLA_FIL_STR = 'src/core/places.ts';                                                                                                                 // What: Places File String. Why: The listings table holds one row per place. How: This is its path.
+const PLA_REC_REG = /^src\/(?:core\/details\/|assets\/places\/)|^public\/previews\/|^tests\/rendering\/baselines\//;                                      // What: Place Record Regular Expression. Why: A place's detail, images, preview card, and baselines are named for it. How: This matches the folders whose files name their place.
 const ROW_FIL_ARR = [ IMA_FIL_STR, PLA_FIL_STR, 'public/sitemap.xml', 'src/core/place-details.ts', 'tests/seo/head.spec.ts', 'tests/support/states.ts' ]; // What: Row File Array. Why: These files hold a row or entry per place, so a change to one place's row reaches only that place. How: This lists them for the row check.
 
 // #endregion Constants

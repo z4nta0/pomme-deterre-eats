@@ -517,6 +517,27 @@ lake finds the guide.
   the lake"), rendered by `npm run og-image` from `design/og-image/`. The
   guide has no X account, so there's no `twitter:site`. A changed card gets
   a new filename.
+- **A preview per place** (decided by the user 2026-12-05, built the way
+  tech-geek-cards builds its cards): each place's page has its own link
+  preview.
+  - **The card**: `public/previews/<slug>.jpg`, a 1,200x630 JPEG rendered
+    by `npm run previews` (`design/og-image/render-places.mts`, from
+    `place.html` beside it), which the user settled on 254 Cafe's before the
+    rest were made: the place's front photo, softened, under a shade of its
+    main color; its logo in the shape its page gives it (round, wide, or a
+    tile); its name, shrunk only when it would take three lines; its town;
+    its kinds, joined by dots, in its light accent; and a band in its main
+    color, under a stripe of its second accent, crediting the guide with
+    its mark. Every card wears the place's own colors. `npm run previews
+    <slug>` renders just one, for a new place or a changed look.
+  - **The raw page**: `vite.config.ts`'s `plaPagFun` writes
+    `places/<slug>.html` into the build, a copy of the built `index.html`
+    with the place's title, description, address, and card swapped into
+    its tags, and puts a rewrite rule for each place's address ahead of the
+    catch-all in the built `_redirects`; the dev server serves the same
+    tags. Its canonical link and `Restaurant` data stay rendered by the
+    page itself, since the app adds them on load and a copy in the raw page
+    would leave two of each.
 - **Icons**: `npm run icons` renders the raster set from the mark, the plain
   disc (`public/favicon.svg`) at 16, 32, and 48px and the ringed mark
   (`design/icons/mark-ringed.svg`) at 180, 192, and 512px.
@@ -540,7 +561,8 @@ The-bernie-bears' layout for a site with routes:
 ```
 design/                  icons/, og-image/, and photos/, the scripts and
                          sources that render the favicon set, the preview
-                         card, and the home page's and each place's photos
+                         cards (the guide's and each place's), and the home
+                         page's and each place's photos
 scripts/                 listing-check.mts, which writes the monthly listing
                          check's checklist; place-drives.mts, which writes
                          the towns' road distances to each place; and
@@ -574,14 +596,8 @@ src/
      - **Done**: coordinates for every listing (checked by the user against
        Google Maps), sorting, distance from a starting point, as the
        Listing entry under "## Pages" describes, and the privacy page.
-  2. **A preview per place** (planned by the user 2026-12-05), on its own
-     branch: each place's page gets its own link preview, built the way
-     tech-geek-cards' cards are (its `vite.config.ts` `carPagFun`), a copy
-     of the built `index.html` per place with its title, description,
-     address, image, canonical link, and `Restaurant` data, served by a
-     rewrite rule ahead of the catch-all. Each place's preview image is
-     rendered from one template, but only one is rendered first, for the
-     user to check and settle its look before the rest are made.
+  2. **A preview per place** (planned by the user 2026-12-05): done, as
+     the preview entry under "## SEO" describes.
   3. **Go live, on a `go-live` branch** of steps for the user:
      - **The domain**: name.com, Netlify, and Cloudflare set up so
        https://pommedeterreeats.com/ serves the site, with `www` sending
@@ -595,6 +611,12 @@ src/
      - **Checked live**: a real submission of the Contact form arrives, a
        mistyped address shows the 404 page, and `robots.txt` and
        `sitemap.xml` load.
+     - **The README** (decided by the user 2026-12-05): brought up to
+       date, its description covering the listing's filters, sorting,
+       distance, the Privacy page, and each place's preview, its scripts
+       list adding the content scripts (`photos`, `drives`, `icons`,
+       `og-image`, `listing-check`) and `npm run test:<suite>`, and its
+       "live at" line checked once the address serves the site.
   4. **Search and checks, once live**:
      - Google Search Console and Bing Webmaster Tools, the site verified
        and the sitemap submitted.
@@ -644,7 +666,8 @@ nine, and 18.4 at twelve, where load began timing tests out). `npm run test:full
 - **The rendering baselines** fix the page's clock and `Math.random`, since
   the footer shows the year and Home picks its places at random.
 - **A new place page** adds its rows to the shared states, the SEO suite's
-  page table, and the sitemap in the same change.
+  page table, and the sitemap in the same change, and renders its preview
+  card with `npm run previews <slug>`.
 - **For the user to check by hand**: axe can't judge the contrast of text
   over the hero's photo, the page header band's map, or a select's arrow
   image, and lists those as needing review in the accessibility run's log.

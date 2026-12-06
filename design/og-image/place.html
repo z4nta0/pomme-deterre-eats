@@ -1,0 +1,303 @@
+
+
+
+<!doctype html><!-- What: Document Type Declaration. Why: Browsers render the page in standards mode only with a doctype. How: This declares HTML5. -->
+
+
+
+<html lang='en'><!-- What: Root HTML Element. Why: The card is set in English text. How: This marks the document as English. -->
+
+
+	<head><!-- What: Document Head Element. Why: The card's fonts and layout load before it's captured. How: This holds them in the sections below. -->
+
+
+		<!-- #region Document -->
+
+		<meta charset='UTF-8' />                                          <!-- What: Character Set Meta. Why: The card's text has to decode as UTF-8. How: This sits first in the head. -->
+		<title>Lake Pomme de Terre Eats Place Preview Card</title>        <!-- What: Page Title Element. Why: The file should say what it is when opened in a browser. How: This names the card. -->
+
+		<!-- #endregion Document -->
+
+
+		<!-- #region Card Styles -->
+
+		<style>/* What: Card Style Element. Why: Each place's card is one fixed-size image, styled here from the site's own fonts and tokens, and worn in the place's own colors. How: This imports the site's font faces and global stylesheet, then lays out the card, which the render script fills in and recolors for each place. */
+
+
+			@import url( '../../src/styles/fonts.css' );  /* What: Site Fonts Import. Why: The card should be set in the site's own typeface. How: This loads the site's font faces, whose file paths resolve from that stylesheet's own folder. */
+			@import url( '../../src/styles/styles.css' ); /* What: Site Styles Import. Why: The card should read the site's colors and scale rather than copies of them. How: This loads the global tokens and base styles, including the 11px root the rem steps assume, which the render script then overrides with the place's own colors. */
+
+
+
+			/* #region carBodBod */
+
+			.carBodBod { /* What: Card Body Body. Why: The card fills the whole 1,200x630 capture, its place's details above a band crediting the guide. How: This sizes it in literal pixels, the image's own fixed size, paints the place's main color, and stacks the details over the band. */
+
+
+				background          : var( --acc-mai-col ); /* Accent Main Color = #12355b, or the place's own */
+				display             : grid;
+				grid-template-areas : 'carColDiv' 'carFooDiv';
+				grid-template-rows  : minmax( 0, 1fr ) auto;
+				height              : 630px;
+				overflow            : hidden;
+				position            : relative;
+				width               : 1200px;
+
+
+			}
+
+
+			.carFroIma { /* What: Card Front Image. Why: The card should look like the place's own page, which opens on its photo. How: This covers the whole card with the photo, softened slightly and scaled a touch past the edges so the softening doesn't fade them, behind everything else. */
+
+
+				filter     : blur( 3px );
+				height     : 100%;
+				inset      : 0;
+				object-fit : cover;
+				position   : absolute;
+				scale      : 1.04;
+				width      : 100%;
+
+
+			}
+
+			.carShaDiv { /* What: Card Shade Div. Why: The words have to read over any photo. How: This lays the place's main color over the photo, deepening toward the band. */
+
+
+				background : linear-gradient( oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-001-rec ) ), oklch( from var( --acc-mai-col ) l c h / 0.88 ) ); /* Accent Main Color, the place's own, Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */ /* What: Shade Strength. Why: The shade deepens toward the bottom, where the place's name and kinds sit. How: This runs from the first reciprocal power to a literal 0.88, since no power lands within 10% of it. */
+				inset      : 0;
+				position   : absolute;
+
+
+			}
+
+
+
+			/* #region carColDiv */
+
+			.carColDiv { /* What: Card Column Div. Why: Some apps crop the card to its center square, so everything that matters sits inside the middle 630px. How: This stacks the logo, the name, the town, and the kinds in one centered column, over the shade. */
+
+
+				align-content : center;
+				display       : grid;
+				grid-area     : carColDiv;
+				justify-items : center;
+				position      : relative;
+				text-align    : center;
+
+
+			}
+
+			.carLogIma { /* What: Card Logo Image. Why: The place's logo makes its card recognizable at a glance, as its round badge does on its page. How: This sets it as a round badge at a literal 210px, since no rhythm step lands within 10% of it, lifted off the photo by a large shadow. */
+
+
+				border-radius : 50%;
+				box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */
+				display       : block;
+				height        : 210px;
+				width         : 210px;
+
+
+			}
+			.carLogIma--tile { /* What: Card Logo Image Tile. Why: A square logo filled to its corners would lose them in a round badge. How: This rounds its corners only a little, as its page does. */
+
+
+				border-radius : var( --rad-bor-med ); /* Radius Border Medium = 11px */
+
+
+			}
+			.carLogIma--wide { /* What: Card Logo Image Wide. Why: A logo wider than it's tall, such as a sign, would be cut off by a round badge. How: This keeps its own shape at the badge's height, no wider than the center square, with slightly rounded corners, as its page does. */
+
+
+				border-radius : var( --rad-bor-med ); /* Radius Border Medium = 11px */
+				max-width     : 630px;
+				object-fit    : contain;
+				width         : auto;
+
+
+			}
+
+			.carNamPar { /* What: Card Name Paragraph. Why: The place's name is what the card is about. How: This sets it extra bold in white at Base Plus 7, tight, balanced across at most two lines within the center square, a part's tier below the logo, with a soft shadow off the photo; the render script shrinks a long name until it fits two lines. */
+
+
+				color          : var( --tex-inv-col );                                                                                               /* Text Inverse Color = #ffffff */
+				font-size      : var( --fon-siz-p07 );                                                                                               /* Font Size Base Plus 7 ~= 78.773px */
+				font-weight    : 800;
+				letter-spacing : -0.02em;
+				line-height    : var( --ver-rhy-m01 );                                                                                               /* Vertical Rhythm Base Minus 1 = 1 */
+				margin-top     : var( --spa-ver-p02 );                                                                                               /* Spacing Vertical Base Plus 2 ~= 25.572px */
+				max-width      : 630px;
+				text-shadow    : 0 calc( var( --ver-rhy-m07 ) * 1rem ) calc( var( --ver-rhy-m01 ) * 1rem ) oklch( 0 0 0 / var( --cdn-pow-004-rec ) ); /* Vertical Rhythm Base Minus 7 ~= 2.035px, Vertical Rhythm Base Minus 1 = 11px, Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
+				text-wrap      : balance;
+
+
+			}
+
+			.carTowPar { /* What: Card Town Paragraph. Why: The card says where the place is. How: This sets its town at a literal 40px, the smallest size a card's text may take, bold in the place's light shade, a piece's tier below the name. */
+
+
+				color       : var( --acc-lig-col ); /* Accent Light Color = #9fc3e8, or the place's own */
+				font-size   : 40px;
+				font-weight : 700;
+				line-height : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
+				margin-top  : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
+
+
+			}
+
+			.carKinPar { /* What: Card Kinds Paragraph. Why: The card says what the place serves. How: This sets its kinds at a literal 40px, bold in the place's light accent, which reads on its main color, a little below the town. */
+
+
+				color       : var( --acs-lig-col ); /* Accent-Secondary Light Color = #ffb29e, or the place's own */
+				font-size   : 40px;
+				font-weight : 700;
+				line-height : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
+				margin-top  : var( --spa-ver-bas ); /* Spacing Vertical Base ~= 14.572px */
+
+
+			}
+
+			/* #endregion carColDiv */
+
+
+
+			/* #region carFooDiv */
+
+			.carFooDiv { /* What: Card Footer Div. Why: The card credits the guide, in the place's colors so it stays the place's card. How: This sets the mark and the guide's name side by side, centered, on a band of the place's main color topped by a stripe of its second accent, like its card in the listing. */
+
+
+				align-items     : center;
+				background      : var( --acc-mai-col );                     /* Accent Main Color = #12355b, or the place's own */
+				border-top      : 8px solid var( --acc-sec-col );           /* Accent Secondary Color = #f26a4b, or the place's own */ /* What: Stripe Width. Why: The stripe has to read at thumbnail size. How: This is a literal 8px, wider than any border width step. */
+				column-gap      : var( --spa-hor-p01 );                     /* Spacing Horizontal Base Plus 1 ~= 19.304px */
+				display         : grid;
+				grid-area       : carFooDiv;
+				grid-auto-flow  : column;
+				justify-content : center;
+				padding         : var( --spa-ver-p01 ) 0;                   /* Spacing Vertical Base Plus 1 ~= 19.304px */
+				position        : relative;
+
+
+			}
+
+			.carMarIma { /* What: Card Mark Image. Why: The guide's mark leads its credit. How: This sizes the ringed mark at a rhythm step, square. */
+
+
+				display : block;
+				height  : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+				width   : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+
+
+			}
+
+
+			/* #region carGuiPar */
+
+			.carGuiPar { /* What: Card Guide Paragraph. Why: The credit names the guide in its wordmark's style. How: This sets it extra bold in white at a literal 40px, the smallest size a card's text may take. */
+
+
+				color          : var( --tex-inv-col ); /* Text Inverse Color = #ffffff */
+				font-size      : 40px;
+				font-weight    : 800;
+				letter-spacing : -0.01em;
+				line-height    : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
+
+
+			}
+
+			.carEatSpa { /* What: Card Eats Span. Why: The wordmark always sets "Eats" in the guide's coral, whatever the place's colors. How: This colors it in the guide's pale coral as a literal, since the place's colors replace the token. */
+
+
+				color : #ffb29e;
+
+
+			}
+
+			/* #endregion carGuiPar */
+
+			/* #endregion carFooDiv */
+
+			/* #endregion carBodBod */
+
+
+		</style>
+
+		<!-- #endregion Card Styles -->
+
+
+	</head>
+
+
+
+	<body class='carBodBod'><!-- What: Card Body Body Element. Why: This is the card itself. How: Its photo and shade sit behind the column of the place's details and the guide's band, which the render script fills in. -->
+
+
+		<img
+			class='carFroIma'
+
+			data-element-name-hook='carFroIma'
+
+			alt=''
+		/><!-- What: Card Front Image Element. Why: The card opens on the place's photo, as its page does. How: The render script sets its source and crop, and its empty alt leaves it to the card's own description. -->
+
+		<div class='carShaDiv'></div><!-- What: Card Shade Div Element. Why: The words need a shade over the photo. How: This lays the place's color over it. -->
+
+
+		<div class='carColDiv'><!-- What: Card Column Div Element. Why: The card's details sit in one centered column. How: This stacks the logo, the name, the town, and the kinds. -->
+
+
+			<img
+				class='carLogIma'
+
+				data-element-name-hook='carLogIma'
+
+				alt=''
+			/><!-- What: Card Logo Image Element. Why: The logo makes the card recognizable. How: The render script sets its source and shape. -->
+
+			<p
+				class='carNamPar'
+
+				data-element-name-hook='carNamPar'
+			></p><!-- What: Card Name Paragraph Element. Why: The card names the place. How: The render script fills in its name and shrinks it if needed. -->
+
+			<p
+				class='carTowPar'
+
+				data-element-name-hook='carTowPar'
+			></p><!-- What: Card Town Paragraph Element. Why: The card says where the place is. How: The render script fills in its town and state. -->
+
+			<p
+				class='carKinPar'
+
+				data-element-name-hook='carKinPar'
+			></p><!-- What: Card Kinds Paragraph Element. Why: The card says what the place serves. How: The render script fills in its kinds, joined by dots. -->
+
+
+		</div>
+
+
+
+		<div class='carFooDiv'><!-- What: Card Footer Div Element. Why: The card credits the guide. How: This sets the mark beside the guide's name. -->
+
+
+			<img
+				class='carMarIma'
+
+				src='../icons/mark-ringed.svg'
+
+				alt=''
+			/><!-- What: Card Mark Image Element. Why: The mark leads the credit. How: This loads the ringed mark the larger icons are drawn from. -->
+
+			<p class='carGuiPar'>Lake Pomme de Terre <span class='carEatSpa'>Eats</span></p><!-- What: Card Guide Paragraph Element. Why: The card credits the guide. How: This shows the wordmark, "Eats" in coral. -->
+
+
+		</div>
+
+
+	</body>
+
+
+
+</html>
+
+
