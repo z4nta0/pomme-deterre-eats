@@ -449,7 +449,7 @@ function NavBarCom () : React.JSX.Element {
 
 							<p className={ cssModObj.menEmaPar }>Questions? <a className={ cssModObj.menEmaAnc } href='mailto:contact@pommedeterreeats.com' onAuxClick={ auxCloFun } onClick={ cloMenFun }>contact@pommedeterreeats.com</a></p>{ /* What: Menu Email Paragraph Element. Why: Email is the quickest way to reach the guide without the form. How: This shows the address as a mail link that also closes the menu. */ }
 
-							<p className={ cssModObj.menTagPar }>Pomme de terre: word for word, "apple of the earth."</p>{ /* What: Menu Tagline Paragraph Element. Why: The menu ends on the name's note, as the footer does. How: This shows it small and quiet in the coral's text shade. */ }
+							<p className={ cssModObj.menTagPar }>Pomme de terre: word for word, “apple of the earth.”</p>{ /* What: Menu Tagline Paragraph Element. Why: The menu ends on the name's note, as the footer does. How: This shows it small and quiet in the coral's text shade. */ }
 
 
 						</div>

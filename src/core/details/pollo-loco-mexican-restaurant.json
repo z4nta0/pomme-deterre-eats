@@ -2,7 +2,7 @@
 	"aboArr": [
 		"Pollo Loco Mexican Restaurant opened in 2026 on County Road 277 near Pittsburg, on the Lake Pomme de Terre side of Hickory County, serving lunch and dinner every day in a wood-paneled dining room with a full bar.",
 		"Its menu runs from chips and dips, nachos, and salads to fajitas, enchiladas, burritos, and a long list of chicken specialties, the Pollo Loco itself among them, with shrimp and bacon under cheese sauce. Lunch specials are served every day from 11 am to 3 pm, and the bar pours margaritas by the glass or the pitcher, beer, and cocktails.",
-		"Its Facebook page posts its news, such as game day gatherings, its Wednesday night darts tournaments, and the days it's closed for a holiday."
+		"Its Facebook page posts its news, such as game day gatherings, its Wednesday night darts tournaments, and the days it’s closed for a holiday."
 	],
 	"adrObj": {
 		"locStr": "Pittsburg",
@@ -12,7 +12,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=61588626234065",
-	"froStr": "A basket of chips and a bowl of salsa beside Pollo Loco's menus, in its dining room",
+	"froStr": "A basket of chips and a bowl of salsa beside Pollo Loco’s menus, in its dining room",
 	"houArr": [
 		{
 			"cloStr": "21:00",
@@ -46,7 +46,7 @@
 			"timStr": "11 am to 9 pm"
 		}
 	],
-	"houStr": "From Pollo Loco Mexican Restaurant's Facebook page, December 2026.",
+	"houStr": "From Pollo Loco Mexican Restaurant’s Facebook page, December 2026.",
 	"menArr": [
 		{
 			"namStr": "Appetizers and salads",
@@ -670,7 +670,7 @@
 		},
 		{
 			"namStr": "À la carte",
-			"notStr": "The prices on this part of the menu are too small to read in the photo, so they're left off.",
+			"notStr": "The prices on this part of the menu are too small to read in the photo, so they’re left off.",
 			"secArr": [
 				{
 					"iteArr": [
@@ -745,8 +745,8 @@
 							"namStr": "Chicken chimichanga with rice"
 						}
 					],
-					"namStr": "Kids' plates",
-					"notStr": "Every kids' plate is $10.50, drink included."
+					"namStr": "Kids’ plates",
+					"notStr": "Every kids’ plate is $10.50, drink included."
 				},
 				{
 					"iteArr": [
@@ -948,7 +948,7 @@
 							"priStr": "$8.75"
 						},
 						{
-							"desStr": "J&B, Jack Daniel's, Johnnie Walker, Crown Royal, Seagram's 7, or Wild Turkey.",
+							"desStr": "J&B, Jack Daniel’s, Johnnie Walker, Crown Royal, Seagram’s 7, or Wild Turkey.",
 							"namStr": "Premium cocktail",
 							"priStr": "$9.75"
 						},
@@ -957,7 +957,7 @@
 							"namStr": "Imported beer"
 						},
 						{
-							"desStr": "Budweiser, Bud Light, Coors Light, Miller Lite, Busch Light, Michelob Ultra, O'Doul's, Busch, or Coors.",
+							"desStr": "Budweiser, Bud Light, Coors Light, Miller Lite, Busch Light, Michelob Ultra, O’Doul’s, Busch, or Coors.",
 							"namStr": "Domestic beer",
 							"priStr": "$3.85"
 						},
@@ -975,7 +975,7 @@
 			]
 		}
 	],
-	"menStr": "Pollo Loco Mexican Restaurant doesn't post its menu online. This is from photos of its printed menu, read in December 2026. A price the photos don't show clearly is left off, and prices may have changed, so call to check before you go.",
+	"menStr": "Pollo Loco Mexican Restaurant doesn’t post its menu online. This is from photos of its printed menu, read in December 2026. A price the photos don’t show clearly is left off, and prices may have changed, so call to check before you go.",
 	"seoStr": "Pollo Loco Mexican Restaurant near Pittsburg, MO, and Lake Pomme de Terre: its full menu with prices, hours, and directions.",
 	"tagStr": "A Mexican restaurant near Pittsburg with fajitas, enchiladas, chicken specialties, daily lunch specials, and margaritas.",
 	"theObj": {

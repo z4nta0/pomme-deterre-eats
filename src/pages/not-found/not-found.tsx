@@ -81,7 +81,7 @@ function NotFouCom () : React.JSX.Element {
 
 			<h1 className={ cssModObj.notTitHea }>This apple rolled off the map</h1>{ /* What: Not Found Title Heading Element. Why: The page's one heading says what happened, with a little of the site's fun and a nod to the name's "apple of the earth". How: This shows it large in navy. */ }
 
-			<p className={ cssModObj.notTexPar }>The page you're looking for isn't here. The address may be mistyped, or the page may have moved, but every place in the guide is still on the map.</p>{ /* What: Not Found Text Paragraph Element. Why: A visitor should know what went wrong and that the guide is fine. How: This says so in slate. */ }
+			<p className={ cssModObj.notTexPar }>The page you’re looking for isn’t here. The address may be mistyped, or the page may have moved, but every place in the guide is still on the map.</p>{ /* What: Not Found Text Paragraph Element. Why: A visitor should know what went wrong and that the guide is fine. How: This says so in slate. */ }
 
 
 

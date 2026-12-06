@@ -1,6 +1,6 @@
 {
 	"aboArr": [
-		"Paulie D's Pizza is a locally owned pizza place in a red building on MO 254 in Galmey, near Wheatland, that makes its dough fresh every day. Its pizzas come hand tossed or thin, topped with fresh-cut vegetables, premium meats, and whole milk mozzarella.",
+		"Paulie D’s Pizza is a locally owned pizza place in a red building on MO 254 in Galmey, near Wheatland, that makes its dough fresh every day. Its pizzas come hand tossed or thin, topped with fresh-cut vegetables, premium meats, and whole milk mozzarella.",
 		"It builds pizzas to order or from its specialty list, with cheese bread, breadsticks, and side salads, and a cheesecake pizza for dessert. It keeps its full menu, with prices, on its own website."
 	],
 	"adrObj": {
@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/PaulieDsPizza/",
-	"froStr": "Paulie D's red building with its script sign and big red PIZZA letters over the door",
+	"froStr": "Paulie D’s red building with its script sign and big red PIZZA letters over the door",
 	"houArr": [
 		{
 			"cloStr": "19:00",
@@ -34,7 +34,7 @@
 			"timStr": "2 to 8 pm"
 		}
 	],
-	"houStr": "Hours from Paulie D's own website, December 2026.",
+	"houStr": "Hours from Paulie D’s own website, December 2026.",
 	"menArr": [
 		{
 			"namStr": "What it serves",
@@ -47,7 +47,7 @@
 							"namStr": "Create your own"
 						},
 						{
-							"desStr": "Such as the Butcher's Cut, Garden D'lite, Pizza D'Taco, and Chickie D Bacon Alfredo.",
+							"desStr": "Such as the Butcher’s Cut, Garden D’lite, Pizza D’Taco, and Chickie D Bacon Alfredo.",
 							"namStr": "Specialty pizzas"
 						},
 						{
@@ -68,9 +68,9 @@
 			]
 		}
 	],
-	"menStr": "Paulie D's keeps its full menu, with prices, on its own website. This is a short look at what it serves, read in December 2026.",
+	"menStr": "Paulie D’s keeps its full menu, with prices, on its own website. This is a short look at what it serves, read in December 2026.",
 	"menUrlStr": "https://www.pauliedspizza.com/menu",
-	"seoStr": "Paulie D's Pizza in Galmey, near Wheatland, MO, and Lake Pomme de Terre: its hours, directions, and a link to its full menu.",
+	"seoStr": "Paulie D’s Pizza in Galmey, near Wheatland, MO, and Lake Pomme de Terre: its hours, directions, and a link to its full menu.",
 	"tagStr": "A locally owned pizza place on MO 254 near Wheatland, with dough made fresh every day and hand-tossed or thin crusts.",
 	"theObj": {
 		"--acc-hov-col": "#7c1020",
@@ -85,6 +85,6 @@
 		"--bac-inv-col": "#2a080d",
 		"--tex-inm-col": "#f7e0e3"
 	},
-	"titStr": "Paulie D's Pizza near Lake Pomme de Terre",
+	"titStr": "Paulie D’s Pizza near Lake Pomme de Terre",
 	"webStr": "https://www.pauliedspizza.com/menu"
 }

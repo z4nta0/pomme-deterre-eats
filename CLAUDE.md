@@ -351,6 +351,10 @@ it" says so), so "Tell me about it", "I'll add it", "a place I missed".
   preview.
 - **A listed place's own page** speaks about the business, not as the
   guide, so this covers only the guide's own words there (its footer).
+- **Curly marks** (decided by the user 2026-12-05): all of the site's
+  copy, the listings' names and each place's detail file included, uses ’
+  and “ ” and …, never straight marks, which Plus Jakarta Sans has. A new
+  place's detail is written that way from the start.
 - **Check**: a search of `src/` and `index.html` for "we", "us", and "our"
   as whole words should find none in copy (a place's name, such as Our
   Kitchen Table, is fine).

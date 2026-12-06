@@ -1,6 +1,6 @@
 {
 	"aboArr": [
-		"Mike's Pomme BBQ is a barbecue food truck, a trailer that parks at a few spots around Wheatland, where Mike hickory-smokes brisket, ham, baby back ribs, chicken, and burnt ends, and makes his own barbecue sauce. Its signature is the Hog and Dog, a bacon-wrapped hot dog rolled in his Pomme BBQ rub and smoked.",
+		"Mike’s Pomme BBQ is a barbecue food truck, a trailer that parks at a few spots around Wheatland, where Mike hickory-smokes brisket, ham, baby back ribs, chicken, and burnt ends, and makes his own barbecue sauce. Its signature is the Hog and Dog, a bacon-wrapped hot dog rolled in his Pomme BBQ rub and smoked.",
 		"Call your order in for pickup and pay with cash or Venmo. Its Facebook page posts the daily specials, along with smoked turkeys and sides for the holidays."
 	],
 	"adrObj": {
@@ -10,9 +10,9 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=61566395879275",
-	"froStr": "Mike's Pomme BBQ trailer under its awning, with its sign and a gingham-covered table out front",
+	"froStr": "Mike’s Pomme BBQ trailer under its awning, with its sign and a gingham-covered table out front",
 	"houArr": [],
-	"houStr": "Mike's doesn't post set hours, and its trailer parks at a few spots around Wheatland, so call 417-298-7776 before heading out to check it's open and where to find it. Its Facebook page posts the daily specials.",
+	"houStr": "Mike’s doesn’t post set hours, and its trailer parks at a few spots around Wheatland, so call 417-298-7776 before heading out to check it’s open and where to find it. Its Facebook page posts the daily specials.",
 	"menArr": [
 		{
 			"namStr": "Smoked meats, sandwiches, and sides",
@@ -47,7 +47,7 @@
 							"priStr": "$9.50"
 						},
 						{
-							"desStr": "A quarter-pound all-beef hot dog wrapped in bacon, rolled in Mike's secret Pomme BBQ rub, and smoked.",
+							"desStr": "A quarter-pound all-beef hot dog wrapped in bacon, rolled in Mike’s secret Pomme BBQ rub, and smoked.",
 							"namStr": "Hogs and Dogs",
 							"priStr": "$9.50"
 						}
@@ -136,7 +136,7 @@
 							"priStr": "$8.00"
 						},
 						{
-							"namStr": "Mike's Famous Potato Salad",
+							"namStr": "Mike’s Famous Potato Salad",
 							"priStr": "$8.00"
 						},
 						{
@@ -145,12 +145,12 @@
 						}
 					],
 					"namStr": "Sides",
-					"notStr": "By the pint, and each one is a sandwich's side too."
+					"notStr": "By the pint, and each one is a sandwich’s side too."
 				}
 			]
 		}
 	],
-	"seoStr": "Mike's Pomme BBQ, a barbecue food truck in Wheatland, MO, near Lake Pomme de Terre: its smoked meats menu and directions.",
+	"seoStr": "Mike’s Pomme BBQ, a barbecue food truck in Wheatland, MO, near Lake Pomme de Terre: its smoked meats menu and directions.",
 	"tagStr": "A barbecue food truck near Wheatland, hickory smoking brisket, ribs, burnt ends, and its bacon-wrapped Hogs and Dogs.",
 	"theObj": {
 		"--acc-hov-col": "#6b1212",
@@ -165,5 +165,5 @@
 		"--bac-inv-col": "#2a0909",
 		"--tex-inm-col": "#f0d3d3"
 	},
-	"titStr": "Mike's Pomme BBQ in Wheatland, MO | Menu & Directions"
+	"titStr": "Mike’s Pomme BBQ in Wheatland, MO | Menu & Directions"
 }

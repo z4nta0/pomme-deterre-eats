@@ -1,8 +1,8 @@
 {
 	"aboArr": [
 		"The Harbor is a campground, marina, restaurant, and bar on Lake Pomme de Terre near Hermitage, with a big covered deck that floats on the water. Boaters can tie up at its docks and walk straight in.",
-		"Its kitchen serves lake snacks, smashed burgers, wings, wraps, paninis, and pizza, and its bar pours beer, wine, frozen drinks, and house specials like the Harbor Breeze. In season there's something on every weekend, from live music to karaoke and bingo.",
-		"It opens in the warm months only, Thursday to Sunday, and posts its season's news on Facebook and its full menu, with prices, on its own website."
+		"Its kitchen serves lake snacks, smashed burgers, wings, wraps, paninis, and pizza, and its bar pours beer, wine, frozen drinks, and house specials like the Harbor Breeze. In season there’s something on every weekend, from live music to karaoke and bingo.",
+		"It opens in the warm months only, Thursday to Sunday, and posts its season’s news on Facebook and its full menu, with prices, on its own website."
 	],
 	"adrObj": {
 		"locStr": "Hermitage",
@@ -12,7 +12,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/theharborafloatinggoodtime/",
-	"froStr": "The Harbor's covered deck floating at the end of its dock, at sunset",
+	"froStr": "The Harbor’s covered deck floating at the end of its dock, at sunset",
 	"houArr": [
 		{
 			"cloStr": "21:00",
@@ -51,7 +51,7 @@
 			"timStr": "11 am to 6 pm"
 		}
 	],
-	"houStr": "The restaurant's hours in season, from The Harbor's own website, December 2026. The bar stays open later, until 10 pm on Thursday and 1:30 am on Friday and Saturday.",
+	"houStr": "The restaurant’s hours in season, from The Harbor’s own website, December 2026. The bar stays open later, until 10 pm on Thursday and 1:30 am on Friday and Saturday.",
 	"menArr": [
 		{
 			"namStr": "What it serves",
@@ -80,8 +80,8 @@
 							"namStr": "Pizza"
 						},
 						{
-							"desStr": "A side or chicken salad, and kids' meals with a drink, fries, and a scoop of ice cream.",
-							"namStr": "Salads and kids' meals"
+							"desStr": "A side or chicken salad, and kids’ meals with a drink, fries, and a scoop of ice cream.",
+							"namStr": "Salads and kids’ meals"
 						},
 						{
 							"desStr": "Beer on tap and by the can, wine, seltzers, frozen drinks like the Harbor Dreamsicle, and specials like the Harbor Breeze.",
@@ -103,10 +103,10 @@
 			},
 			{
 				"labStr": "Next season",
-				"texStr": "Its opening day isn't posted yet"
+				"texStr": "Its opening day isn’t posted yet"
 			}
 		],
-		"souStr": "From The Harbor's Facebook page, posted September 2026.",
+		"souStr": "From The Harbor’s Facebook page, posted September 2026.",
 		"titStr": "The 2026 season"
 	},
 	"seoStr": "The Harbor, a floating restaurant and bar on Lake Pomme de Terre near Hermitage, MO: its season, hours, and the way there.",

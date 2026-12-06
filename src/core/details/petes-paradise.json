@@ -1,6 +1,6 @@
 {
 	"aboArr": [
-		"Pete's Paradise is a bar and grill on Highway 254 near Wheatland, in a white building with a red and black sign and a big black star on its wall. It serves starters such as spicy cheese curds and potato bombs with queso, street tacos and nachos with a salsa bar, sandwiches, burgers, and sliders, each with fries or tots.",
+		"Pete’s Paradise is a bar and grill on Highway 254 near Wheatland, in a white building with a red and black sign and a big black star on its wall. It serves starters such as spicy cheese curds and potato bombs with queso, street tacos and nachos with a salsa bar, sandwiches, burgers, and sliders, each with fries or tots.",
 		"Inside, neon signs glow on the walls beside a pool table. Bands play some Saturday nights, the game is on the screens, and its Facebook page posts the daily specials, such as potato soup and chicken fried chicken."
 	],
 	"adrObj": {
@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/people/Petes-Paradise/61577450480116/",
-	"froStr": "Pete's Paradise: a white building with its red and black sign and a black star on the wall",
+	"froStr": "Pete’s Paradise: a white building with its red and black sign and a black star on the wall",
 	"houArr": [
 		{
 			"cloStr": "21:00",
@@ -35,7 +35,7 @@
 			"timStr": "noon to midnight"
 		}
 	],
-	"houStr": "Hours from Pete's Facebook page, last updated around June 2026.",
+	"houStr": "Hours from Pete’s Facebook page, last updated around June 2026.",
 	"menArr": [
 		{
 			"namStr": "Food",
@@ -279,7 +279,7 @@
 			]
 		}
 	],
-	"seoStr": "Pete's Paradise, a bar and grill near Wheatland, MO, and Lake Pomme de Terre: its menu with prices, hours, and directions.",
+	"seoStr": "Pete’s Paradise, a bar and grill near Wheatland, MO, and Lake Pomme de Terre: its menu with prices, hours, and directions.",
 	"tagStr": "A bar and grill on Highway 254 near Wheatland, serving burgers, sliders, street tacos, and wings, with live music some nights.",
 	"theObj": {
 		"--acc-hov-col": "#111113",
@@ -294,5 +294,5 @@
 		"--bac-inv-col": "#121214",
 		"--tex-inm-col": "#d4d4d8"
 	},
-	"titStr": "Pete's Paradise in Wheatland, MO | Hours & Menu"
+	"titStr": "Pete’s Paradise in Wheatland, MO | Hours & Menu"
 }

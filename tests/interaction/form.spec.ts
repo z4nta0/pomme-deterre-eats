@@ -120,7 +120,7 @@ for ( const reaIdeStr of [ 'add', 'update', 'tip', 'question' ] ) { // What: Rea
 
 		await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
 
-		await expect( curPagObj.getByLabel( "What's this about?" ) ).toHaveValue( reaIdeStr );           // What: Reason Chosen Assertion. Why: The reason in the address should be the one chosen. How: This checks the menu's value.
+		await expect( curPagObj.getByLabel( 'What’s this about?' ) ).toHaveValue( reaIdeStr );           // What: Reason Chosen Assertion. Why: The reason in the address should be the one chosen. How: This checks the menu's value.
 		await expect( curPagObj.getByLabel( 'Place name' ) ).toHaveValue( 'Test Diner & Grill' );        // What: Place Filled Assertion. Why: The place in the address should be typed in already. How: This checks the place field's value, decoded.
 		await expect( curPagObj.getByPlaceholder( 'John' ) ).toHaveValue( '' );                          // What: Name Empty Assertion. Why: The address fills only the reason and the place. How: This checks the name field is still empty.
 
@@ -139,7 +139,7 @@ test( "a reason the form doesn't offer leaves the menu unchosen", async ( { page
 
 	await curPagObj.evaluate( () => document.fonts.ready ); // What: Fonts Ready Wait. Why: Text set in a fallback font sits at a different height, so the fonts arriving can move a control out from under a click on its way. How: This waits until the fonts the page uses have loaded.
 
-	await expect( curPagObj.getByLabel( "What's this about?" ) ).toHaveValue( '' ); // What: Reason Unchosen Assertion. Why: The menu should fall back to its first option. How: This checks its value is empty, the value of "Choose one".
+	await expect( curPagObj.getByLabel( 'What’s this about?' ) ).toHaveValue( '' ); // What: Reason Unchosen Assertion. Why: The menu should fall back to its first option. How: This checks its value is empty, the value of "Choose one".
 	await expect( curPagObj.getByLabel( 'Place name' ) ).toHaveValue( '' );         // What: Place Empty Assertion. Why: No place was named. How: This checks the place field is empty.
 
 
@@ -174,7 +174,7 @@ test( 'a malformed email stays put and sends nothing', async ( { page : curPagOb
 	await curPagObj.getByPlaceholder( 'John' ).fill( 'Test Visitor' );            // What: Name Fill Call. Why: Only the email should be wrong. How: This fills in a name.
 	await curPagObj.getByPlaceholder( 'you@example.com' ).fill( 'not-an-email' ); // What: Bad Email Fill Call. Why: The address has no @, so it isn't an email. How: This fills it in.
 
-	await curPagObj.getByLabel( "What's this about?" ).selectOption( 'question' ); // What: Reason Select Call. Why: Only the email should be wrong. How: This chooses "Ask a question".
+	await curPagObj.getByLabel( 'What’s this about?' ).selectOption( 'question' ); // What: Reason Select Call. Why: Only the email should be wrong. How: This chooses "Ask a question".
 
 	await curPagObj.getByPlaceholder( 'For a new place' ).fill( 'Hello.' ); // What: Message Fill Call. Why: Only the email should be wrong. How: This fills in a message, finding its box by the opening words of its placeholder.
 
@@ -198,7 +198,7 @@ test( 'a filled-in form sends to Netlify and shows the thank-you with focus on i
 	await curPagObj.getByPlaceholder( 'John' ).fill( 'Test Visitor' );                   // What: Name Fill Call. Why: Every required field is filled. How: This fills in a name.
 	await curPagObj.getByPlaceholder( 'you@example.com' ).fill( 'visitor@example.com' ); // What: Email Fill Call. Why: Every required field is filled. How: This fills in a reserved example address.
 
-	await curPagObj.getByLabel( "What's this about?" ).selectOption( 'question' ); // What: Reason Select Call. Why: Every required field is filled, the reason menu included. How: This chooses "Ask a question".
+	await curPagObj.getByLabel( 'What’s this about?' ).selectOption( 'question' ); // What: Reason Select Call. Why: Every required field is filled, the reason menu included. How: This chooses "Ask a question".
 
 	await curPagObj.getByLabel( 'Place name' ).fill( 'Test Diner' );        // What: Place Fill Call. Why: The optional place should be sent when it's given. How: This fills in a place name.
 	await curPagObj.getByPlaceholder( 'For a new place' ).fill( 'Hello.' ); // What: Message Fill Call. Why: Every required field is filled. How: This fills in a message, finding its box by the opening words of its placeholder.
@@ -255,7 +255,7 @@ test( 'the "Send another message" button brings back an empty form with focus on
 
 	await expect( curPagObj.getByPlaceholder( 'John' ) ).toBeFocused();                                       // What: First Field Focus Assertion. Why: The button that held focus left with the thank-you, so focus has to move to the form's first field. How: This checks the name field holds focus.
 	await expect( curPagObj.getByPlaceholder( 'John' ) ).toHaveValue( '' );                                   // What: Name Empty Assertion. Why: The new message starts blank. How: This checks the name field is empty.
-	await expect( curPagObj.getByLabel( "What's this about?" ) ).toHaveValue( '' );                           // What: Reason Unchosen Assertion. Why: The new message starts with no reason chosen. How: This checks the menu's value is empty.
+	await expect( curPagObj.getByLabel( 'What’s this about?' ) ).toHaveValue( '' );                           // What: Reason Unchosen Assertion. Why: The new message starts with no reason chosen. How: This checks the menu's value is empty.
 	await expect( curPagObj.getByRole( 'heading', { name : 'Message sent. Thank you!' } ) ).toHaveCount( 0 ); // What: Thank-You Gone Assertion. Why: The form takes the thank-you's place. How: This checks its heading is gone.
 
 

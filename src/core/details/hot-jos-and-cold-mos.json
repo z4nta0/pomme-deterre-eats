@@ -1,6 +1,6 @@
 {
 	"aboArr": [
-		"Hot Jo's & Cold Mo's is a coffee shop and kitchen on Spring Street in Hermitage, on the square between Lightfoot Hardware and First Baptist Church. Two grandmothers opened it in 2026 to serve grandma's home cooking, made from scratch.",
+		"Hot Jo’s & Cold Mo’s is a coffee shop and kitchen on Spring Street in Hermitage, on the square between Lightfoot Hardware and First Baptist Church. Two grandmothers opened it in 2026 to serve grandma’s home cooking, made from scratch.",
 		"It serves breakfast, such as pancakes, French toast, and biscuits with sausage gravy, and homemade lunches like lasagna, hot roast beef, and stuffed peppers, with coffee, specialty coffee and teas, and lemonade. Its Facebook page shows pastries such as blueberry muffins and chocolate chip cookies.",
 		"Dinner is made to order for pickup: call at least an hour ahead, and a family of four eats for $35."
 	],
@@ -12,7 +12,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=61595633173766",
-	"froStr": "Hot Jo's & Cold Mo's name in glowing pink letters beside a ringed H",
+	"froStr": "Hot Jo’s & Cold Mo’s name in glowing pink letters beside a ringed H",
 	"houArr": [
 		{
 			"cloStr": "20:00",
@@ -35,7 +35,7 @@
 			"timStr": "6 am to 10:45 am and noon to 2:30 pm"
 		}
 	],
-	"houStr": "From Hot Jo's & Cold Mo's Facebook page, December 2026. It's closed Monday and Tuesday.",
+	"houStr": "From Hot Jo’s & Cold Mo’s Facebook page, December 2026. It’s closed Monday and Tuesday.",
 	"menArr": [
 		{
 			"namStr": "Breakfast",
@@ -184,8 +184,8 @@
 			]
 		}
 	],
-	"seoStr": "Hot Jo's & Cold Mo's, a coffee shop in Hermitage, MO, near Lake Pomme de Terre, with home cooking: its menu, hours, and map.",
-	"tagStr": "A coffee shop on the Hermitage square with grandma's home cooking, made from scratch, for breakfast, lunch, and dinner.",
+	"seoStr": "Hot Jo’s & Cold Mo’s, a coffee shop in Hermitage, MO, near Lake Pomme de Terre, with home cooking: its menu, hours, and map.",
+	"tagStr": "A coffee shop on the Hermitage square with grandma’s home cooking, made from scratch, for breakfast, lunch, and dinner.",
 	"theObj": {
 		"--acc-hov-col": "#5f2025",
 		"--acc-lig-col": "#f2dcdd",
@@ -199,5 +199,5 @@
 		"--bac-inv-col": "#3a1417",
 		"--tex-inm-col": "#ecd5d6"
 	},
-	"titStr": "Hot Jo's & Cold Mo's in Hermitage, MO | Menu & Hours"
+	"titStr": "Hot Jo’s & Cold Mo’s in Hermitage, MO | Menu & Hours"
 }

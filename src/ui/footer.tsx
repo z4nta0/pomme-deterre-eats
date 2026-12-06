@@ -328,7 +328,7 @@ function SitFooCom () : React.JSX.Element {
 
 						<p className={ cssModObj.fooTagPar }>Every place to eat around Lake Pomme de Terre in southwest Missouri, from Hermitage to Pittsburg to Wheatland, gathered in one guide.</p>{ /* What: Footer Tagline Paragraph Element. Why: The footer says in a line what the guide is. How: This shows the summary in a quiet pale blue. */ }
 
-						<p className={ cssModObj.fooSigPar }>Pomme de terre: French for potato, or, word for word, "apple of the earth."</p>{ /* What: Footer Sign-Off Paragraph Element. Why: The name is half the charm, and a visitor may wonder what it means. How: This gives the French and its word-for-word meaning in the light coral. */ }
+						<p className={ cssModObj.fooSigPar }>Pomme de terre: French for potato, or, word for word, “apple of the earth.”</p>{ /* What: Footer Sign-Off Paragraph Element. Why: The name is half the charm, and a visitor may wonder what it means. How: This gives the French and its word-for-word meaning in the light coral. */ }
 
 
 					</div>

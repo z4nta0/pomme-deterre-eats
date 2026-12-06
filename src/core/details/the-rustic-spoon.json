@@ -12,7 +12,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/therusticspoonweaubleau/",
-	"froStr": "The Rustic Spoon's banner, its name on a wooden sign over a burger and biscuits",
+	"froStr": "The Rustic Spoon’s banner, its name on a wooden sign over a burger and biscuits",
 	"houArr": [
 		{
 			"cloStr": "21:00",
@@ -38,7 +38,7 @@
 			"timStr": "7 am to 4 pm"
 		}
 	],
-	"houStr": "Hours from The Rustic Spoon's own website and menu, December 2026.",
+	"houStr": "Hours from The Rustic Spoon’s own website and menu, December 2026.",
 	"menArr": [
 		{
 			"namStr": "What it serves",
@@ -75,8 +75,8 @@
 							"namStr": "Desserts"
 						},
 						{
-							"desStr": "A kids' menu for breakfast and dinner, and coffee, cappuccino, teas, lemonades, and specialty drinks like a dirty Dr. Pepper.",
-							"namStr": "Kids' meals and drinks"
+							"desStr": "A kids’ menu for breakfast and dinner, and coffee, cappuccino, teas, lemonades, and specialty drinks like a dirty Dr. Pepper.",
+							"namStr": "Kids’ meals and drinks"
 						}
 					],
 					"namStr": "Highlights"

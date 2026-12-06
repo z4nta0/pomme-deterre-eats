@@ -236,7 +236,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		cheStr : 'high',
 		latNum : 37.94129,
 		lonNum : -93.31648,
-		namStr : "Hot Jo's & Cold Mo's",
+		namStr : 'Hot Jo’s & Cold Mo’s',
 		phoStr : '417-594-6485',
 		sluStr : 'hot-jos-and-cold-mos',
 		tagArr : [ 'Coffee', 'Breakfast', 'Home Cooking' ],
@@ -293,7 +293,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		cheStr : 'high',
 		latNum : 37.90811,
 		lonNum : -93.30827,
-		namStr : "Memaw's Shake Shack",
+		namStr : 'Memaw’s Shake Shack',
 		phoStr : '417-745-0053',
 		sluStr : 'memaws-shake-shack',
 		tagArr : [ 'Burgers', 'Ice Cream' ],
@@ -312,7 +312,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		cheStr : 'high',
 		latNum : 37.94614,
 		lonNum : -93.40103,
-		namStr : "Mike's Pomme BBQ",
+		namStr : 'Mike’s Pomme BBQ',
 		phoStr : '417-298-7776',
 		sluStr : 'mikes-pomme-bbq',
 		tagArr : [ 'BBQ', 'Food Truck' ],
@@ -351,7 +351,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		cheStr : 'high',
 		latNum : 37.89396,
 		lonNum : -93.36552,
-		namStr : "Paulie D's Pizza",
+		namStr : 'Paulie D’s Pizza',
 		phoStr : '417-406-0959',
 		sluStr : 'paulie-ds-pizza',
 		tagArr : [ 'Pizza' ],
@@ -371,7 +371,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		cheStr : 'high',
 		latNum : 37.89106,
 		lonNum : -93.38582,
-		namStr : "Pete's Paradise",
+		namStr : 'Pete’s Paradise',
 		phoStr : '417-557-1015',
 		sluStr : 'petes-paradise',
 		tagArr : [ 'Bar & Grill', 'Live Music' ],
@@ -436,7 +436,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		towStr : 'Pittsburg',
 		webStr : 'https://mofunparks.com/',
 
-		desStr : "The store and grill on the state park marina's dock near Pittsburg, serving burgers, tacos, nachos, baskets, and hand-dipped ice cream, in season."
+		desStr : 'The store and grill on the state park marina’s dock near Pittsburg, serving burgers, tacos, nachos, baskets, and hand-dipped ice cream, in season.'
 
 
 	},

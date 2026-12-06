@@ -1,6 +1,6 @@
 {
 	"aboArr": [
-		"Hickory Ridge is a campground, resort, and marina on Lake Pomme de Terre's Lightfoot arm, off Highway 83 near Flemington, with cabins, RV sites, boat rentals, and a gas dock.",
+		"Hickory Ridge is a campground, resort, and marina on Lake Pomme de Terre’s Lightfoot arm, off Highway 83 near Flemington, with cabins, RV sites, boat rentals, and a gas dock.",
 		"Its cafe sits on the dock and opens for the season, from spring into early October, serving breakfast on weekend mornings and 16-inch pizzas into the evening, with frozen cocktails to go with them."
 	],
 	"adrObj": {
@@ -40,7 +40,7 @@
 			"timStr": "7:30 am to about 3 pm"
 		}
 	],
-	"houStr": "In season, from spring to early October. Breakfast runs 7:30 to 11 am, from the cafe's menu, and the later hours are approximate, from its Facebook posts, so call ahead to check.",
+	"houStr": "In season, from spring to early October. Breakfast runs 7:30 to 11 am, from the cafe’s menu, and the later hours are approximate, from its Facebook posts, so call ahead to check.",
 	"menArr": [
 		{
 			"namStr": "Breakfast",
@@ -183,7 +183,7 @@
 					"iteArr": [
 						{
 							"desStr": "Mustard sauce base, andouille sausage, sauerkraut, onions, and cheese.",
-							"namStr": "Surfin' Sausage",
+							"namStr": "Surfin’ Sausage",
 							"priStr": "$23.99"
 						},
 						{
@@ -193,7 +193,7 @@
 						},
 						{
 							"desStr": "Chicken, bacon, ranch, and cheese.",
-							"namStr": "Fisherman's Favorite",
+							"namStr": "Fisherman’s Favorite",
 							"priStr": "$23.99"
 						},
 						{
@@ -264,10 +264,10 @@
 				"texStr": "Closed for the season"
 			}
 		],
-		"souStr": "From the marina's Facebook page, posted September 2026.",
+		"souStr": "From the marina’s Facebook page, posted September 2026.",
 		"titStr": "The 2026 season"
 	},
-	"seoStr": "Hickory Ridge Hwy 83 Resort and Marina near Flemington, MO: its dock cafe's breakfast and pizza menus, hours, and directions.",
+	"seoStr": "Hickory Ridge Hwy 83 Resort and Marina near Flemington, MO: its dock cafe’s breakfast and pizza menus, hours, and directions.",
 	"tagStr": "A dockside cafe at a lakeside resort and marina off Highway 83, with weekend breakfasts and pizza in the warm months.",
 	"theObj": {
 		"--acc-hov-col": "#1e2b20",

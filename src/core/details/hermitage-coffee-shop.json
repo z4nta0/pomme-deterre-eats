@@ -1,7 +1,7 @@
 {
 	"aboArr": [
 		"Hermitage Coffee Shop is a small-town cafe on South Spring Street in Hermitage, near Lake Pomme de Terre. It opens early on weekdays for breakfast and serves lunch until 2 pm.",
-		"Inside, it's a counter-and-stools cafe: red stools along a wood counter, navy wainscoting, and a letter board menu on the wall. Visitors' reviews mention the biscuits and sausage gravy most, along with the tacos it runs as a special."
+		"Inside, it’s a counter-and-stools cafe: red stools along a wood counter, navy wainscoting, and a letter board menu on the wall. Visitors’ reviews mention the biscuits and sausage gravy most, along with the tacos it runs as a special."
 	],
 	"adrObj": {
 		"locStr": "Hermitage",
@@ -26,11 +26,11 @@
 			"timStr": "6 am to 2 pm"
 		}
 	],
-	"logStr": "A breakfast badge made for this guide, ringed by the cafe's name",
+	"logStr": "A breakfast badge made for this guide, ringed by the cafe’s name",
 	"menArr": [
 		{
-			"namStr": "What it's known for",
-			"notStr": "From visitors' reviews.",
+			"namStr": "What it’s known for",
+			"notStr": "From visitors’ reviews.",
 			"secArr": [
 				{
 					"iteArr": [
@@ -53,7 +53,7 @@
 		},
 		{
 			"namStr": "From the menu board",
-			"notStr": "Read from a photo of the letter board on the cafe's wall. The photo isn't dated, so prices are left off and the board may have changed.",
+			"notStr": "Read from a photo of the letter board on the cafe’s wall. The photo isn’t dated, so prices are left off and the board may have changed.",
 			"secArr": [
 				{
 					"iteArr": [
@@ -105,7 +105,7 @@
 							"namStr": "Onion Rings"
 						},
 						{
-							"namStr": "Suzy Q's"
+							"namStr": "Suzy Q’s"
 						},
 						{
 							"namStr": "Mushrooms"
@@ -157,7 +157,7 @@
 			]
 		}
 	],
-	"menStr": "Hermitage Coffee Shop doesn't post its menu online. This is what its visitors mention and what a photo of its menu board shows, read in November 2026. Call to check before you go.",
+	"menStr": "Hermitage Coffee Shop doesn’t post its menu online. This is what its visitors mention and what a photo of its menu board shows, read in November 2026. Call to check before you go.",
 	"seoStr": "Hermitage Coffee Shop in Hermitage, MO: a weekday breakfast and lunch cafe near Lake Pomme de Terre. Hours, phone, and a map.",
 	"tagStr": "A small-town cafe serving breakfast and lunch on weekdays, known for its biscuits and gravy.",
 	"theObj": {

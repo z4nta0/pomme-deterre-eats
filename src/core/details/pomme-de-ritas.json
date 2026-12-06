@@ -1,6 +1,6 @@
 {
 	"aboArr": [
-		"Pomme de Ritas is a Tex-Mex and barbecue restaurant on Highway 254 in Hermitage, with cactus planters by the door and picnic tables and a stage beside it. Its menu runs from smoked brisket, ribs, and burnt ends to burritos, tacos, and sizzling platters, many of them smothered in its own Rita's Queso.",
+		"Pomme de Ritas is a Tex-Mex and barbecue restaurant on Highway 254 in Hermitage, with cactus planters by the door and picnic tables and a stage beside it. Its menu runs from smoked brisket, ribs, and burnt ends to burritos, tacos, and sizzling platters, many of them smothered in its own Rita’s Queso.",
 		"Its Facebook page posts live music on Saturday nights, Taco Tuesday specials, and Thursday night football, and it caters and sells smoked meats by the pound."
 	],
 	"adrObj": {
@@ -11,7 +11,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/profile.php?id=100076350699376",
-	"froStr": "Pomme de Ritas' long gray building with American flags, cactus planters, and motorcycles out front",
+	"froStr": "Pomme de Ritas’ long gray building with American flags, cactus planters, and motorcycles out front",
 	"houArr": [
 		{
 			"cloStr": "20:00",
@@ -53,7 +53,7 @@
 			"timStr": "8 am to 8 pm"
 		}
 	],
-	"houStr": "Hours from Pomme de Ritas' Facebook page, updated around October 2026.",
+	"houStr": "Hours from Pomme de Ritas’ Facebook page, updated around October 2026.",
 	"menArr": [
 		{
 			"namStr": "Starters, salads, and barbecue",
@@ -62,11 +62,11 @@
 					"iteArr": [
 						{
 							"desStr": "Creamy and delicious, served with fresh tortilla chips.",
-							"namStr": "Rita's House Queso",
+							"namStr": "Rita’s House Queso",
 							"priStr": "$7"
 						},
 						{
-							"desStr": "Tender grilled filet tips served with Rita's Queso and chips.",
+							"desStr": "Tender grilled filet tips served with Rita’s Queso and chips.",
 							"namStr": "Filet Tips & Queso",
 							"priStr": "$17"
 						},
@@ -86,8 +86,8 @@
 							"priStr": "$12"
 						},
 						{
-							"desStr": "Fresh tortilla chips covered with smoked pulled pork, Rita's Queso, and fresh pico, served with sour cream and jalapeños.",
-							"namStr": "Bob-O's Nachos",
+							"desStr": "Fresh tortilla chips covered with smoked pulled pork, Rita’s Queso, and fresh pico, served with sour cream and jalapeños.",
+							"namStr": "Bob-O’s Nachos",
 							"priStr": "$14"
 						}
 					],
@@ -142,26 +142,26 @@
 						},
 						{
 							"desStr": "Creamy white cheddar mac and cheese topped with mounds of pulled pork, BBQ sauce, shredded cheddar, and scallions.",
-							"namStr": "Wilbur's Cheesy Mac",
+							"namStr": "Wilbur’s Cheesy Mac",
 							"priStr": "$15"
 						},
 						{
 							"desStr": "Smoked, sliced brisket with grilled onions and homemade BBQ sauce on a bun.",
-							"namStr": "Clint's Brisket",
+							"namStr": "Clint’s Brisket",
 							"priStr": "$13"
 						},
 						{
 							"desStr": "A full rack of pork ribs, slow cooked and basted in BBQ sauce, served with fries and slaw.",
-							"namStr": "Big Poppa's Ribs",
+							"namStr": "Big Poppa’s Ribs",
 							"priStr": "$24"
 						},
 						{
 							"desStr": "A loaded baked potato topped with your choice of burnt ends, pulled pork, or brisket, and BBQ sauce.",
-							"namStr": "Joyce's Choice Potato",
+							"namStr": "Joyce’s Choice Potato",
 							"priStr": "$18"
 						},
 						{
-							"desStr": "Topped with smoked brisket, grilled onions, Rita's Queso, and BBQ sauce.",
+							"desStr": "Topped with smoked brisket, grilled onions, Rita’s Queso, and BBQ sauce.",
 							"namStr": "BBQ Queso Burger",
 							"priStr": "$17"
 						},
@@ -187,7 +187,7 @@
 				{
 					"iteArr": [
 						{
-							"desStr": "A giant flour tortilla filled with your choice of chicken, steak, pulled pork, pork carnitas, or shrimp, stuffed with black beans, cheese, grilled onions, peppers, and pico, and smothered in Rita's Queso.",
+							"desStr": "A giant flour tortilla filled with your choice of chicken, steak, pulled pork, pork carnitas, or shrimp, stuffed with black beans, cheese, grilled onions, peppers, and pico, and smothered in Rita’s Queso.",
 							"extArr": [
 								{
 									"namStr": "One meat",
@@ -235,13 +235,13 @@
 							"priStr": "$12"
 						}
 					],
-					"namStr": "Let's Taco 'Bout It!",
+					"namStr": "Let’s Taco ’Bout It!",
 					"notStr": "Three tacos, served with hickory or black beans and rice."
 				},
 				{
 					"iteArr": [
 						{
-							"desStr": "Sizzling steak, chicken, and shrimp with onions and peppers, served atop Rita's Queso.",
+							"desStr": "Sizzling steak, chicken, and shrimp with onions and peppers, served atop Rita’s Queso.",
 							"namStr": "Lake Time",
 							"priStr": "$22"
 						},
@@ -251,18 +251,18 @@
 							"priStr": "$15"
 						},
 						{
-							"desStr": "One pork, one chicken, and one steak enchilada, drizzled with Rita's Queso and salsa verde, served with black beans and rice.",
+							"desStr": "One pork, one chicken, and one steak enchilada, drizzled with Rita’s Queso and salsa verde, served with black beans and rice.",
 							"namStr": "Enchilada Trio",
 							"priStr": "$15"
 						},
 						{
 							"desStr": "Grilled ribeye steak and seasoned shrimp with onions and peppers, atop bubbling queso.",
-							"namStr": "Rip's Ranchero",
+							"namStr": "Rip’s Ranchero",
 							"priStr": "$22"
 						},
 						{
 							"desStr": "Chunks of marinated pork in a warm chile verde sauce.",
-							"namStr": "Earl's Carnitas",
+							"namStr": "Earl’s Carnitas",
 							"priStr": "$15"
 						},
 						{
@@ -283,12 +283,12 @@
 					"iteArr": [
 						{
 							"desStr": "Hawaiian rolls topped with smoked brisket.",
-							"namStr": "Kid's Brisket Sliders",
+							"namStr": "Kid’s Brisket Sliders",
 							"priStr": "$8"
 						},
 						{
 							"desStr": "Topped with cheddar on Hawaiian rolls.",
-							"namStr": "Kid's Burger Sliders",
+							"namStr": "Kid’s Burger Sliders",
 							"priStr": "$8"
 						},
 						{
@@ -327,7 +327,7 @@
 							"priStr": "$4"
 						},
 						{
-							"namStr": "Rita's Rice",
+							"namStr": "Rita’s Rice",
 							"priStr": "$4"
 						},
 						{

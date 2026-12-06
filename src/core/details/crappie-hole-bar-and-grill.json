@@ -1,7 +1,7 @@
 {
 	"aboArr": [
 		"Crappie Hole Bar & Grill is a brick bar and grill on County Road 295 near Hermitage, serving lunch and dinner Tuesday through Saturday, with takeout and curbside pickup.",
-		"Its menu runs from \"Crappetizers\" such as wings, steak bites, and fried pickles to half-pound burgers, hot beef, and sandwiches, and dinners such as a catfish basket and country fried steak with two sides and Texas toast. Its Facebook page posts specials for holidays, such as corned beef and cabbage on St. Patrick's Day."
+		"Its menu runs from “Crappetizers” such as wings, steak bites, and fried pickles to half-pound burgers, hot beef, and sandwiches, and dinners such as a catfish basket and country fried steak with two sides and Texas toast. Its Facebook page posts specials for holidays, such as corned beef and cabbage on St. Patrick’s Day."
 	],
 	"adrObj": {
 		"locStr": "Hermitage",
@@ -11,7 +11,7 @@
 	},
 	"cheStr": "August 2023",
 	"facStr": "https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/",
-	"froStr": "Crappie Hole Bar & Grill's brick building, with its sign over the front porch and an OPEN sign",
+	"froStr": "Crappie Hole Bar & Grill’s brick building, with its sign over the front porch and an OPEN sign",
 	"houArr": [
 		{
 			"cloStr": "20:00",
@@ -35,8 +35,8 @@
 			"timStr": "11 am to 9 pm"
 		}
 	],
-	"houStr": "From Crappie Hole Bar & Grill's Facebook page, matching the holiday hours it posted in 2026.",
-	"logStr": "Crappie Hole Bar & Grill's name over a crappie among cattails, made for this guide from its menu",
+	"houStr": "From Crappie Hole Bar & Grill’s Facebook page, matching the holiday hours it posted in 2026.",
+	"logStr": "Crappie Hole Bar & Grill’s name over a crappie among cattails, made for this guide from its menu",
 	"menArr": [
 		{
 			"namStr": "Appetizers and salads",
@@ -354,7 +354,7 @@
 							"priStr": "$10.99"
 						},
 						{
-							"desStr": "Ask your server what's available.",
+							"desStr": "Ask your server what’s available.",
 							"namStr": "Steaks"
 						}
 					],
@@ -441,13 +441,13 @@
 							"priStr": "$5.79"
 						}
 					],
-					"namStr": "Kids' menu",
+					"namStr": "Kids’ menu",
 					"notStr": "For 12 and under, with a soft drink and a choice of fries, applesauce, Jell-O, or pudding."
 				}
 			]
 		}
 	],
-	"menStr": "Crappie Hole Bar & Grill doesn't post its menu online. This is from a visitor's photo of its menu in August 2023, so prices may have gone up since. Call to check before you go.",
+	"menStr": "Crappie Hole Bar & Grill doesn’t post its menu online. This is from a visitor’s photo of its menu in August 2023, so prices may have gone up since. Call to check before you go.",
 	"seoStr": "Crappie Hole Bar & Grill near Hermitage, MO, and Lake Pomme de Terre: its menu of burgers and catfish, hours, and directions.",
 	"tagStr": "A bar and grill near Hermitage with Crappetizers, half-pound burgers, hot beef sandwiches, and catfish dinners.",
 	"theObj": {

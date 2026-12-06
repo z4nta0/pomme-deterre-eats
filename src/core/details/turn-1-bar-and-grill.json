@@ -1,8 +1,8 @@
 {
 	"aboArr": [
-		"Turn 1 Bar & Grill is a NASCAR-themed bar and grill on Highway 254 in Wheatland, with racing signs on its tin walls, pool, darts, cold drinks, and the game on its TVs. It's open for dine-in and takeout, with outdoor seating.",
+		"Turn 1 Bar & Grill is a NASCAR-themed bar and grill on Highway 254 in Wheatland, with racing signs on its tin walls, pool, darts, cold drinks, and the game on its TVs. It’s open for dine-in and takeout, with outdoor seating.",
 		"Its menu starts its engines with appetizers such as cheese curds, fried pickles, and loaded tater tots, then fuels up with handmade third-pound burgers, among them the Elvis burger with a peanut butter drizzle, plus Phillys, sliders, and sandwiches, all served with fries.",
-		"Its Facebook page posts the week's events and deals, such as Xtreme Bar Bingo, music bingo and karaoke on Friday nights, Saturday 8-ball tournaments, dart tournaments, and game night specials."
+		"Its Facebook page posts the week’s events and deals, such as Xtreme Bar Bingo, music bingo and karaoke on Friday nights, Saturday 8-ball tournaments, dart tournaments, and game night specials."
 	],
 	"adrObj": {
 		"locStr": "Wheatland",
@@ -12,7 +12,7 @@
 	},
 	"cheStr": "December 2026",
 	"facStr": "https://www.facebook.com/people/Turn-1-Bar-Grill/61550854203518/",
-	"froStr": "Turn 1 Bar & Grill's dining room, with racing signs on its tin walls",
+	"froStr": "Turn 1 Bar & Grill’s dining room, with racing signs on its tin walls",
 	"houArr": [
 		{
 			"cloStr": "23:00",
@@ -54,11 +54,11 @@
 			"timStr": "noon to 10 pm"
 		}
 	],
-	"houStr": "From Turn 1 Bar & Grill's Facebook page, December 2026. Its printed menu says it's open until midnight Monday to Thursday and until close Friday to Sunday, so call to check late in the evening.",
+	"houStr": "From Turn 1 Bar & Grill’s Facebook page, December 2026. Its printed menu says it’s open until midnight Monday to Thursday and until close Friday to Sunday, so call to check late in the evening.",
 	"menArr": [
 		{
 			"namStr": "From the printed menu",
-			"notStr": "Read from a visitor's photo of its printed menu. The photo isn't dated, so prices are left off.",
+			"notStr": "Read from a visitor’s photo of its printed menu. The photo isn’t dated, so prices are left off.",
 			"secArr": [
 				{
 					"iteArr": [
@@ -316,7 +316,7 @@
 			]
 		}
 	],
-	"menStr": "Turn 1 Bar & Grill doesn't post its menu online. This is from a visitor's photo of its printed menu and a menu listing on SelbyMenu, read in December 2026. The two give different prices and neither is dated, so prices are left off. Call to check before you go.",
+	"menStr": "Turn 1 Bar & Grill doesn’t post its menu online. This is from a visitor’s photo of its printed menu and a menu listing on SelbyMenu, read in December 2026. The two give different prices and neither is dated, so prices are left off. Call to check before you go.",
 	"seoStr": "Turn 1 Bar & Grill, a NASCAR-themed bar and grill in Wheatland, MO, near Lake Pomme de Terre: menu, hours, and directions.",
 	"souObj": {
 		"namStr": "SelbyMenu",

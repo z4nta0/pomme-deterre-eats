@@ -190,7 +190,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/hot-jos-and-cold-mos`,
 		linStr : null,
 		patStr : '/places/hot-jos-and-cold-mos',
-		titStr : "Hot Jo's & Cold Mo's in Hermitage, MO | Menu & Hours"
+		titStr : 'Hot Jo’s & Cold Mo’s in Hermitage, MO | Menu & Hours'
 
 
 	},
@@ -223,7 +223,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/memaws-shake-shack`,
 		linStr : null,
 		patStr : '/places/memaws-shake-shack',
-		titStr : "Memaw's Shake Shack in Hermitage, MO | Hours & Menu"
+		titStr : 'Memaw’s Shake Shack in Hermitage, MO | Hours & Menu'
 
 
 	},
@@ -234,7 +234,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/mikes-pomme-bbq`,
 		linStr : null,
 		patStr : '/places/mikes-pomme-bbq',
-		titStr : "Mike's Pomme BBQ in Wheatland, MO | Menu & Directions"
+		titStr : 'Mike’s Pomme BBQ in Wheatland, MO | Menu & Directions'
 
 
 	},
@@ -256,7 +256,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/paulie-ds-pizza`,
 		linStr : null,
 		patStr : '/places/paulie-ds-pizza',
-		titStr : "Paulie D's Pizza near Lake Pomme de Terre"
+		titStr : 'Paulie D’s Pizza near Lake Pomme de Terre'
 
 
 	},
@@ -267,7 +267,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/petes-paradise`,
 		linStr : null,
 		patStr : '/places/petes-paradise',
-		titStr : "Pete's Paradise in Wheatland, MO | Hours & Menu"
+		titStr : 'Pete’s Paradise in Wheatland, MO | Hours & Menu'
 
 
 	},

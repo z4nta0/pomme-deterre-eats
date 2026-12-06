@@ -600,7 +600,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 									href={ plaDetObj.webStr }
 									rel='noopener noreferrer'
 									target='_blank'
-								>Visit their website<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }'s site in a new tab)</span></a> // What: Button Base Anchor Solid Element. Why: The place's own site is where its full menu and news live. How: This opens it in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
+								>Visit their website<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }’s site in a new tab)</span></a> // What: Button Base Anchor Solid Element. Why: The place's own site is where its full menu and news live. How: This opens it in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
 
 
 							) }
@@ -673,7 +673,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						href={ plaDetObj.menUrlStr }
 						rel='noopener noreferrer'
 						target='_blank'
-					>See their full menu<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }'s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu, with its prices, lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
+					>See their full menu<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }’s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu, with its prices, lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
 
 
 				) }
