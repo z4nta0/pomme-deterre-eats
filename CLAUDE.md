@@ -47,6 +47,16 @@ Decided by the user 2026-11-25.
       miles (`within`, the user's choice, with Flemington's farthest place
       just under 30), and "Sort by" gains distance. `_headers`'
       Permissions-Policy allows location for the site itself alone.
+    - **"How far from me?"** (decided by the user 2026-12-05): with no
+      starting point, each card, on the listing and the home page's picks,
+      offers the button where its distance will show, at that line's
+      height, so the card keeps its size. Pressing it does what "My
+      location" does, every card switching to its distance and focus
+      landing on the pressed card's. A visitor who has already granted the
+      site location gets the distances on load (the listing only when it
+      opens with no town), since the browser reports the grant and answers
+      without a prompt. `ui/my-location.ts` holds the shared hook. A
+      refusal leaves the buttons and a line pointing to the towns.
   - **About** (`/about`) and **Contact** (`/contact`), plus the 404 page.
 - **Each eating place's own page, built later** (`/places/<slug>`, confirmed
   by the user 2026-11-25, each record's `sluStr`): it works like a small website of its own and is styled after

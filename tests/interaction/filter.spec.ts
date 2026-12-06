@@ -23,9 +23,10 @@ import { test   } from '@playwright/test'; // What: Test. Why: Each way of narro
  * a town or the visitor's shared position, shows each card's distance and
  * offers a distance limit and a distance sort, a refused position saying
  * so. "Clear" resets the search, both filters, and the limit, keeping the
- * order and the starting point, and stays disabled while there's nothing to
- * clear, and a search nothing
- * matches swaps the cards for a note whose button brings every place back.
+ * order and the starting point, stays disabled while there's nothing to
+ * clear, and, like every choice, leaves the page where it is. A search
+ * nothing matches swaps the cards for a note whose button brings every
+ * place back.
  * The checks read their search words, towns, and kinds from the page, so
  * they hold as the listings change.
  *
@@ -442,6 +443,33 @@ test( "choosing a town shows each card's road distance, and the distance sort pu
 	await expect( curPagObj ).toHaveURL( ( curUrlObj ) => curUrlObj.searchParams.get( 'sort' ) === 'distance' ); // What: Distance Sort Address Assertion. Why: The order should be kept in the address. How: This waits until the address carries distance as its sort.
 
 	await expect.poll( async () => ( await disLocObj.allTextContents() ).map( disMilFun ).filter( ( disMilNum, disIndNum, disMilArr ) => disIndNum > 0 && disMilNum < disMilArr[ disIndNum - 1 ] ) ).toEqual( [] ); // What: Nearest First Assertion. Why: Each card should be as far as the one before it or farther. How: This reads the distances until no card is nearer than the one before it.
+
+
+} );
+
+
+
+test( '"Distance" waits in "Sort by" for a starting point, and choosing a town after load keeps "Reverse order" on one line', async ( { page : curPagObj } ) => { // What: Distance Option Test. Why: The distance sort means nothing without a starting point, and Firefox wrapped "Reverse order" when the option was added after the page loaded. How: This checks the option starts disabled and the button's height, chooses a town, and checks the option is enabled and the button's height hasn't changed.
+
+
+	await curPagObj.goto( '/places' ); // What: Places Page Navigation. Why: The menu lives on the Places page. How: This loads it with no starting point.
+
+
+	const disOptObj = curPagObj.getByLabel( 'Sort by' ).locator( 'option[value="distance"]' ); // What: Distance Option Object. Why: The option's state is under test. How: This finds it by its value.
+	const revButObj = curPagObj.getByRole( 'button', { name : 'Reverse order' } );              // What: Reverse Button Object. Why: The button should keep its height. How: This finds it by its name.
+
+
+	await expect( disOptObj ).toBeDisabled(); // What: Waiting Option Assertion. Why: There's nothing to measure from yet. How: This checks the option is disabled.
+
+
+	const butHeiNum = ( await revButObj.boundingBox() )!.height; // What: Button Height Number. Why: The button's height before the choice is the one to keep. How: This reads it. // What: Non-Null Note. Why: The button is shown, so it has a box. How: The check above waited for the page.
+
+
+	await curPagObj.getByLabel( 'From' ).selectOption( { label : 'Wheatland' } ); // What: From Select Call. Why: This is the action under test. How: This chooses Wheatland after the page has loaded.
+
+	await expect( disOptObj ).toBeEnabled(); // What: Ready Option Assertion. Why: With a starting point, the distance sort can be chosen. How: This checks the option is enabled.
+
+	expect( ( await revButObj.boundingBox() )!.height ).toBe( butHeiNum ); // What: Kept Height Assertion. Why: The button's words should stay on one line. How: This checks its height hasn't changed. // What: Non-Null Note. Why: The button is still shown, so it has a box. How: Choosing a town doesn't hide it.
 
 
 } );

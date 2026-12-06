@@ -11,17 +11,17 @@ import { Link            } from 'react-router';                 // What: Link. W
 import { PagHeaCom       } from '../../ui/page-header.tsx';     // What: Page Header Component. Why: The listing opens with the shared header band. How: This renders the band with the page's eyebrow, heading, and lead.
 import { PLA_REC_ARR     } from '../../core/places.ts';         // What: Place Record Array. Why: The listing shows the guide's places. How: This is the table it searches.
 import { PlaCarCom       } from '../../ui/place-card.tsx';      // What: Place Card Component. Why: Each place shows as a card. How: This renders one card per match.
+import { posMilFun       } from '../../ui/my-location.ts';      // What: Position Miles Function. Why: "My location" measures each place in a straight line from the visitor. How: This returns the miles to a tenth.
 import { seaPlaFun       } from './search.ts';                  // What: Search Places Function. Why: The listing narrows to the visitor's choices. How: This returns the matching places.
 import { SOR_OPT_ARR     } from './sort.ts';                    // What: Sort Option Array. Why: The sort menu offers each way of ordering the cards. How: This lists its options.
 import { sorKeyFun       } from './sort.ts';                    // What: Sort Key Function. Why: The address's sort value has to be one the listing knows. How: This reads it, falling back to name.
 import { sorPlaFun       } from './sort.ts';                    // What: Sort Places Function. Why: The cards show in the visitor's chosen order. How: This sorts the matches.
-import { strMilFun       } from '../../utils/geo.ts';           // What: Straight Miles Function. Why: Distances from the visitor's own position have no road table. How: This measures them in a straight line.
 import { TAG_NAM_ARR     } from '../../core/places.ts';         // What: Tag Name Array. Why: The kind filter offers every kind some place carries. How: This lists its options.
 import { TOW_NAM_ARR     } from '../../core/places.ts';         // What: Town Name Array. Why: The town filter offers every town some place is in. How: This lists its options.
+import { useMyLocFun     } from '../../ui/my-location.ts';      // What: Use My Location Function. Why: The visitor's position is asked for when they choose it, or on load when they've already granted it. How: This holds the position and how asking went.
 import { usePagDesFun    } from '../../ui/page-description.ts'; // What: Use Page Description Function. Why: The listing has its own search description. How: This swaps index.html's description tag while the page shows.
 import { useRef          } from 'react';                        // What: Use Ref. Why: Clearing the filters moves focus back to the search box. How: This attaches a reference to the box.
 import { useSearchParams } from 'react-router';                 // What: Use Search Params. Why: The visitor's choices live in the address, so a search can be shared, bookmarked, or opened from the home page. How: This reads and writes the query string.
-import { useState        } from 'react';                        // What: Use State. Why: The visitor's position, and how asking for it went, stay in the page rather than the address. How: This holds them.
 
 
 import type { PlaRecTyp } from '../../core/places.ts'; // What: Place Record Type. Why: The distance lookup takes one place. How: This types it.
@@ -44,13 +44,13 @@ import type { PlaRecTyp } from '../../core/places.ts'; // What: Place Record Typ
  * visitor's own position, which stays out of the address, shows each card's
  * distance, by road from a town's center or in a straight line from the
  * visitor, and offers a distance limit (within) and a distance sort; a line
- * beside them says how the distances are measured. When nothing matches, a
- * note says so and offers to clear the choices. The cards sit two across
- * above 640px wide, an odd last card centered below the others, and one
- * across at 640px and below.
+ * beside them says how the distances are measured. Until there's a starting
+ * point, each card offers "How far from me?", which chooses the visitor's
+ * position. When nothing matches, a note says so and offers to clear the
+ * choices. The cards sit two across above 640px wide, an odd last card
+ * centered below the others, and one across at 640px and below.
  *
  * Sections:
- *  - Types
  *  - Constants
  *  - Components
  *  - Exports
@@ -61,26 +61,7 @@ import type { PlaRecTyp } from '../../core/places.ts'; // What: Place Record Typ
 
 
 
-// #region Types
-
-type LocStaTyp = '' | 'asking' | 'denied' | 'found' | 'unavailable'; // What: Location Status Type. Why: Asking for the visitor's position takes a moment and can fail, and the page says which. How: This names each state of the request, nothing asked yet included.
-
-// #endregion Types
-
-
-
 // #region Constants
-
-const LOC_MES_OBJ : Record< Exclude< LocStaTyp, '' >, string > = { // What: Location Message Object. Why: The visitor should hear how asking for their position went. How: This pairs each state of the request with the line the page shows.
-
-
-	asking      : 'Finding your location…',                                                       // What: Asking Message. Why: The browser may take a moment, or ask the visitor first. How: This says the page is waiting.
-	denied      : 'Your browser didn’t share your location, so choose a town instead.',           // What: Denied Message. Why: A visitor who said no, or whose browser blocks it, needs another way. How: This points them to the towns.
-	found       : 'Measuring in a straight line from your location, which stays on this device.', // What: Found Message. Why: A straight line runs shorter than the roads, and the visitor should know their position isn't sent anywhere. How: This says both.
-	unavailable : 'I couldn’t find your location, so choose a town instead.'                      // What: Unavailable Message. Why: A position that can't be found leaves the towns. How: This points the visitor to them.
-
-
-};
 
 const PLA_DES_STR = 'Search every place to eat around Lake Pomme de Terre by name, town, or kind of food, from Hermitage diners to marina grills.'; // What: Places Description String. Why: The listing has its own search description. How: usePagDesFun shows it while the page is open.
 const WIT_MIL_ARR = [ 5, 10, 15, 30 ];                                                                                                              // What: Within Miles Array. Why: The distance limit offers a few round reaches, doubling from 5, with 30 covering the farthest towns' places. How: This lists them in miles, each an option of the "Within" menu and a value of within in the address.
@@ -105,9 +86,11 @@ const WIT_MIL_ARR = [ 5, 10, 15, 30 ];                                          
  * clear button empties the search, both filters, and the distance limit,
  * keeping the order and the starting point, and puts focus back in the
  * search box, so focus never falls to the page when the button disables
- * itself. Choosing "My location" asks the browser for the visitor's
- * position only then; it stays in the page, and choosing a town while the
- * browser is still answering drops the answer when it comes.
+ * itself. Choosing "My location", or pressing a card's "How far from me?",
+ * asks the browser for the visitor's position, which stays in the page; a
+ * page that opens with no town asks on load too when the browser reports
+ * location already granted. Choosing a town while the browser is still
+ * answering drops the answer when it comes.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -129,11 +112,8 @@ function PlaPagCom () : React.JSX.Element {
 
 
 
-	const [ locStaStr, setLocStaStr ] = useState< LocStaTyp >( '' );                                     // What: Location Status String And Setter. Why: The page says how asking for the visitor's position went. How: This holds the request's state, nothing asked yet to start.
-	const [ posRecObj, setPosRecObj ] = useState< { latNum : number, lonNum : number } | null >( null ); // What: Position Record Object And Setter. Why: "My location" measures from the visitor's own position, which never goes into the address. How: This holds the latitude and longitude the browser shared, or null.
 	const [ seaParObj, setSeaParObj ] = useSearchParams();                                               // What: Search Parameters Object And Setter. Why: The visitor's choices live in the address. How: This reads the query string and replaces it.
 
-	const reqNumRef = useRef( 0 );                        // What: Request Number Reference. Why: A town chosen while the browser is still finding the position should win over its late answer. How: This counts the position requests, so an answer can tell whether it's still the latest.
 	const seaInpRef = useRef< HTMLInputElement >( null ); // What: Search Input Reference. Why: Clearing the filters puts focus back in the search box. How: This attaches to the box.
 
 	const froRawStr = seaParObj.get( 'from' ) ?? '';        // What: From Raw String. Why: The chosen town is kept in the address. How: This reads from, or nothing.
@@ -143,6 +123,8 @@ function PlaPagCom () : React.JSX.Element {
 	const tagNamStr = seaParObj.get( 'kind' ) ?? '';        // What: Tag Name String. Why: The kind filter shows and keeps its choice. How: This reads kind from the address, or nothing.
 	const towNamStr = seaParObj.get( 'town' ) ?? '';        // What: Town Name String. Why: The town filter shows and keeps its choice. How: This reads town from the address, or nothing.
 
+	const { askLocFun, forLocFun, locMesStr, locStaStr, posRecObj } = useMyLocFun( froRawStr === '', 'choose a town instead' ); // What: Ask Location Function. Why: "My location" and a card's "How far from me?" ask for the visitor's position. How: This requests it. // What: Forget Location Function. Why: A town or "Anywhere" replaces the position. How: This forgets it and drops any answer on its way. // What: Location Message String. Why: The status line says how asking went. How: This holds its line, pointing a refused visitor to the towns. // What: Location Status String. Why: The "From" menu shows "My location" while the browser answers. How: This holds the request's state. // What: Position Record Object. Why: "My location" measures from the visitor's own position, which never goes into the address. How: This holds it, or null, asked for on load when the page opens with no town and location is already granted.
+
 	const froTowStr = TOW_NAM_ARR.includes( froRawStr ) ? froRawStr : '';                                                             // What: From Town String. Why: Only a listed town can be a starting point, so a stale or mistyped one is ignored. How: This keeps the address's town when the listings name it, or nothing.
 	const staPoiBoo = froTowStr !== '' || posRecObj !== null;                                                                         // What: Starting Point Boolean. Why: The distances, their limit, and their sort only mean something with a starting point. How: This is true once a town is chosen or the visitor's position is known.
 	const witMilNum = staPoiBoo ? WIT_MIL_ARR.find( ( witOptNum ) => String( witOptNum ) === seaParObj.get( 'within' ) ) : undefined; // What: Within Miles Number. Why: The distance limit narrows the cards only when there's a starting point to measure from. How: This reads within from the address as one of the offered reaches, or is undefined.
@@ -150,7 +132,7 @@ function PlaPagCom () : React.JSX.Element {
 	const anyChoBoo = [ queTexStr, tagNamStr, towNamStr ].some( ( choValStr ) => choValStr !== '' ) || witMilNum !== undefined;       // What: Any Choice Boolean. Why: The clear button only means something once a choice that narrows the cards is made. How: This checks the search and the filters for a value, and the distance limit for one.
 
 	const disMesStr = locStaStr !== '' // What: Distance Message String. Why: The visitor should know how the distances are measured, or why there are none. How: This picks the position request's line, then the chosen town's, then nothing.
-		? LOC_MES_OBJ[ locStaStr ]                           // What: Location Branch. Why: A request for the visitor's position says how it went. How: This reads its line.
+		? locMesStr                                          // What: Location Branch. Why: A request for the visitor's position says how it went. How: This reads its line.
 		: froTowStr === ''                                   // What: No Town Branch. Why: With no starting point there's nothing to explain. How: This checks for a chosen town.
 		? ''                                                 // What: Empty Branch. Why: The status line stays empty until it has something to say. How: This is an empty string.
 		: `Measuring by road from ${ froTowStr }’s center.`; // What: Town Branch. Why: A town's distances follow the roads from its center. How: This names the town.
@@ -185,7 +167,7 @@ function PlaPagCom () : React.JSX.Element {
 	const disLooFun = ( plaRecObj : PlaRecTyp ) : number | undefined => { // What: Distance Lookup Function. Why: Each card's distance comes from whichever starting point is chosen. How: This measures from the position when there is one, and looks the road miles up otherwise.
 
 
-		if ( posRecObj !== null ) return Math.round( strMilFun( posRecObj.latNum, posRecObj.lonNum, plaRecObj.latNum, plaRecObj.lonNum ) * 10 ) / 10; // What: Position Guard. Why: A straight line from the visitor is shown and compared at a tenth of a mile, the same as the road miles. How: This measures it and rounds it to a tenth.
+		if ( posRecObj !== null ) return posMilFun( posRecObj, plaRecObj ); // What: Position Guard. Why: A straight line from the visitor is shown and compared at a tenth of a mile, the same as the road miles. How: This measures it to a tenth.
 
 
 
@@ -242,90 +224,6 @@ function PlaPagCom () : React.JSX.Element {
 
 
 
-	// #region askLocFun
-
-	/**
-	 * askLocFun = Ask Location Function
-	 *
-	 * @summary
-	 * Asks the browser for the visitor's position, which the browser may
-	 * first ask the visitor about. While it answers, the status says so; once
-	 * it does, the position is kept in the page and the cards measure from
-	 * it, or the status says it couldn't be had and the position is cleared.
-	 * An answer to a request that's no longer the latest is dropped. A
-	 * browser with no location support is told unavailable at once.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param void - This function takes no parameters.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * askLocFun() // => undefined
-	 * ```
-	 *
-	*/
-
-	const askLocFun = () => { // What: Ask Location Function. Why: "My location" needs the visitor's position. How: This requests it and records how the request went.
-
-
-		if ( !( 'geolocation' in navigator ) ) { setLocStaStr( 'unavailable' ); return; } // What: Support Guard. Why: A browser without location support can't answer. How: This says so and stops.
-
-
-
-		const reqNumNum = reqNumRef.current + 1; // What: Request Number Number. Why: The answer has to know whether it's still the latest request. How: This numbers the request one past the last.
-
-
-		reqNumRef.current = reqNumNum; // What: Request Number Assignment. Why: Any earlier request's answer should now be dropped. How: This records this request as the latest.
-
-
-		setLocStaStr( 'asking' ); // What: Asking Status Call. Why: The browser may take a moment, or ask first. How: This shows the waiting line.
-
-		navigator.geolocation.getCurrentPosition( // What: Position Request Call. Why: The position comes from the browser alone. How: This asks for it once, taking a reading up to 5 minutes old and giving up after 15 seconds.
-
-
-			( posGeoObj ) => { // What: Found Callback. Why: The cards can now measure from the visitor. How: This keeps the position and marks it found, unless a later choice replaced the request.
-
-
-				if ( reqNumNum !== reqNumRef.current ) return; // What: Stale Answer Guard. Why: A town chosen meanwhile should stand. How: This drops the answer when the request isn't the latest.
-
-
-
-				setPosRecObj( { latNum : posGeoObj.coords.latitude, lonNum : posGeoObj.coords.longitude } ); // What: Position Set Call. Why: The distances are measured from here. How: This keeps the latitude and longitude.
-
-				setLocStaStr( 'found' ); // What: Found Status Call. Why: The visitor should know the distances are now in a straight line from them. How: This shows the found line.
-
-
-			},
-
-			( errGeoObj ) => { // What: Error Callback. Why: A refused or failed request leaves the cards with no position to measure from. How: This clears the position and says why, unless a later choice replaced the request.
-
-
-				if ( reqNumNum !== reqNumRef.current ) return; // What: Stale Answer Guard. Why: A town chosen meanwhile should stand. How: This drops the answer when the request isn't the latest.
-
-
-
-				setPosRecObj( null ); // What: Position Clear Call. Why: No position came back. How: This clears it.
-
-				setLocStaStr( errGeoObj.code === errGeoObj.PERMISSION_DENIED ? 'denied' : 'unavailable' ); // What: Failed Status Call. Why: A visitor who said no and one whose position couldn't be found need different lines. How: This marks it denied for a refusal and unavailable otherwise.
-
-
-			},
-
-			{ maximumAge : 300000, timeout : 15000 } // What: Position Options Object. Why: A recent reading is close enough, and the page shouldn't wait forever. How: This accepts a reading up to 300,000ms old and stops after 15,000ms.
-
-
-		);
-
-
-	};
-
-	// #endregion askLocFun
-
-
-
 	const chaFroFun = ( valTexStr : string ) => { // What: Change From Function. Why: The "From" menu either names a town or asks for the visitor's position. How: For "My location" this drops any town and asks; for a town or "Anywhere" it forgets any position, cancels a pending request, and writes the choice back as from.
 
 
@@ -339,15 +237,10 @@ function PlaPagCom () : React.JSX.Element {
 
 		}
 
-		else { // What: Town Branch. Why: A town or "Anywhere" replaces any position. How: This cancels any pending request, clears the position and its status, and writes the choice back.
+		else { // What: Town Branch. Why: A town or "Anywhere" replaces any position. How: This forgets any position, cancels a pending request, and writes the choice back.
 
 
-			reqNumRef.current += 1; // What: Request Cancel Assignment. Why: A position still on its way shouldn't override the town. How: This makes any pending answer stale.
-
-
-			setPosRecObj( null ); // What: Position Clear Call. Why: The town is the starting point now. How: This forgets the position.
-
-			setLocStaStr( '' ); // What: Status Clear Call. Why: The town's own line takes over. How: This clears the request's state.
+			forLocFun(); // What: Location Forget Call. Why: The town is the starting point now, and a position still on its way shouldn't override it. How: This forgets the position and its status and drops any pending answer.
 
 			setChoFun( 'from', valTexStr ); // What: From Set Call. Why: The town belongs in the address, so the listing can be shared from it. How: This writes it as from, or drops from for "Anywhere".
 
@@ -620,7 +513,7 @@ function PlaPagCom () : React.JSX.Element {
 						>{ /* What: Filter Control Select Element. Why: A visitor may want the places by name or each town's together. How: This offers every sort that applies, showing the chosen one. */ }
 
 
-							{ SOR_OPT_ARR.filter( ( sorOptObj ) => sorOptObj.keyStr !== 'distance' || staPoiBoo ).map( ( sorOptObj ) => <option key={ sorOptObj.keyStr } value={ sorOptObj.keyStr }>{ sorOptObj.labStr }</option> ) }{ /* What: Sort Option Map. Why: Each sort gets an option, a distance sort only once there's a starting point. How: This renders one option per sort, its value the address's word for it. */ }
+							{ SOR_OPT_ARR.map( ( sorOptObj ) => <option key={ sorOptObj.keyStr } disabled={ sorOptObj.keyStr === 'distance' && !staPoiBoo } value={ sorOptObj.keyStr }>{ sorOptObj.labStr }</option> ) }{ /* What: Sort Option Map. Why: Each sort gets an option, and a distance sort needs a starting point. How: This renders one option per sort, its value the address's word for it, the distance one disabled until there's a starting point. */ }{ /* The options never change, only whether distance is disabled, since Firefox wrapped "Reverse order" without widening the menu when an option was added after load (measured 2026-12-05). */ }
 
 
 						</select>
@@ -659,6 +552,8 @@ function PlaPagCom () : React.JSX.Element {
 								disMilNum={ disLooFun( plaRecObj ) }
 								heaLevNum={ 2 }
 								plaRecObj={ plaRecObj }
+
+								onAskFun={ staPoiBoo ? undefined : () => chaFroFun( 'here' ) } // What: On Ask Function. Why: A card's "How far from me?" does what choosing "My location" does, and has nothing to offer once there's a starting point. How: This chooses the visitor's position, or passes nothing, which hides the button.
 							/> // What: Place Card Component. Why: Each match shows as a place card. How: This renders the card for the place.
 
 

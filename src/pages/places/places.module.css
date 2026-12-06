@@ -295,6 +295,7 @@
 	border-radius : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
 	color         : var( --acc-mai-col );                            /* Accent Main Color = #12355b */
 	font-weight   : 700;
+	grid-column   : -2 / -1;                                         /* What: Last Column Note. Why: The empty distance line leaves the layout, which would let the button take its column and stretch across it. How: This places the button in the row's last column at every width, by line number since the row's columns change with the width. */
 	padding       : var( --spa-ver-m01 ) var( --spa-hor-p01 );       /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
@@ -427,7 +428,7 @@
 
 /* What: Filter Control Select Pointer. Why: The sort menu looks like the filters' menus, its arrow included. How: Its rules sit in the filFieDiv region. */
 
-.sorRevBut { /* What: Sort Reverse Button. Why: Reversing the order is a quiet toggle beside the menu. How: This sets it as an outlined navy button, as tall as the menu, easing its hover tint and lift, its press, its pressed fill, and its focus ring. */
+.sorRevBut { /* What: Sort Reverse Button. Why: Reversing the order is a quiet toggle beside the menu. How: This sets it as an outlined navy button on one line, as tall as the menu, easing its hover tint and lift, its press, its pressed fill, and its focus ring. */
 
 
 	background    : var( --bac-sur-col );                            /* Background Surface Color = #ffffff */
@@ -437,6 +438,7 @@
 	font-weight   : 700;
 	padding       : var( --spa-ver-m01 ) var( --spa-hor-p01 );       /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 	transition    : background var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-width var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	white-space   : nowrap;                                          /* What: One Line Note. Why: A button's words read as one label, and a tight row shouldn't break them. How: This keeps them on one line. */
 
 
 }

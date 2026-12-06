@@ -45,7 +45,7 @@ const SOR_OPT_ARR : { keyStr : SorKeyTyp, labStr : string }[] = [ // What: Sort 
 
 	{ keyStr : 'name',     labStr : 'Name'     }, // What: Name Sort Row. Why: Sorting by name is the listing's default order. How: Its value is dropped from the address when chosen.
 	{ keyStr : 'town',     labStr : 'Town'     }, // What: Town Sort Row. Why: A visitor may want each town's places together. How: Its value is kept in the address when chosen.
-	{ keyStr : 'distance', labStr : 'Distance' }  // What: Distance Sort Row. Why: A visitor with a starting point may want the nearest places first. How: Its value is kept in the address when chosen, and the menu offers it only once a starting point is chosen.
+	{ keyStr : 'distance', labStr : 'Distance' }  // What: Distance Sort Row. Why: A visitor with a starting point may want the nearest places first. How: Its value is kept in the address when chosen, and the menu disables it until a starting point is chosen.
 
 
 ];

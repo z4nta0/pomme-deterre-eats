@@ -13,6 +13,8 @@ import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Ref
 import { MapPinCom } from './map-pin.tsx';            // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
 import { telHreFun } from '../utils/links.ts';        // What: Telephone Hypertext-Reference Function. Why: A tap on the card's number should call it. How: This builds the tel: address from the place's phone number.
 import { theStyFun } from './place-theme.ts';         // What: Theme Style Function. Why: A place with a page of its own wears its colors on its card too. How: This builds the style that applies them.
+import { useEffect } from 'react';                    // What: Use Effect. Why: Pressing "How far from me?" replaces the button with the distance, and focus mustn't fall to the page. How: This moves focus to the distance once it shows.
+import { useRef    } from 'react';                    // What: Use Ref. Why: The card remembers it was pressed and reaches its distance line. How: This holds the press flag and the line.
 
 
 import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. Why: The card shows one place's record. How: This types the card's one prop.
@@ -56,7 +58,7 @@ const webLabFun = ( webUrlStr : string ) => webUrlStr.includes( 'facebook.com' )
 
 // #region Components
 
-type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, plaRecObj : PlaRecTyp }; // What: Place-Card-Component Props Type. Why: A card shows one place, its name a heading at whatever level follows the page's own headings, and how far away it is once the listing has a starting point. How: This types the distance in miles, left out with no starting point, the heading level, and the place's record.
+type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, onAskFun? : () => void, plaRecObj : PlaRecTyp }; // What: Place-Card-Component Props Type. Why: A card shows one place, its name a heading at whatever level follows the page's own headings, and how far away it is once the listing has a starting point. How: This types the distance in miles, left out with no starting point, the heading level, and the place's record.
 
 // #region PlaCarCom
 
@@ -72,7 +74,11 @@ type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, plaRecObj : PlaRecTyp
  * name, so every link reads apart from the other cards' links. The owner
  * link opens the Contact page with updating a listing chosen and the
  * place's name filled in. Given a distance, the card says how far away the
- * place is, beside a map pin, above its address.
+ * place is, beside a map pin, above its address; given no distance but an
+ * ask function, it offers "How far from me?" in the same spot, at the same
+ * height, so the card keeps its size as one replaces the other. Once a press
+ * on it brings the distance, focus moves to the distance line, unless focus
+ * has moved to another control meanwhile.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -82,6 +88,8 @@ type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, plaRecObj : PlaRecTyp
  * @param props.heaLevNum - Heading Level Number: 2 where the card sits right
  *                          under the page's h1, 3 where a section's h2 leads
  *                          it.
+ * @param props.onAskFun  - On Ask Function: Asks for the visitor's position,
+ *                          or left out to offer no "How far from me?".
  * @param props.plaRecObj - Place Record Object: The place to show, one row of
  *                          {@link PLA_REC_ARR}.
  *
@@ -89,12 +97,12 @@ type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, plaRecObj : PlaRecTyp
  *
  * @example
  * ```tsx
- * PlaCarCom({ disMilNum: 4.9, heaLevNum: 2, plaRecObj }) // => <PlaCarCom />
+ * PlaCarCom({ disMilNum: 4.9, heaLevNum: 2, ... }) // => <PlaCarCom />
  * ```
  *
 */
 
-function PlaCarCom ( { disMilNum, heaLevNum, plaRecObj } : PccProTyp ) : React.JSX.Element {
+function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp ) : React.JSX.Element {
 
 
 	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or is undefined.
@@ -104,6 +112,26 @@ function PlaCarCom ( { disMilNum, heaLevNum, plaRecObj } : PccProTyp ) : React.J
 	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined;                  // What: Theme Style Object. Why: The card of a place with a page should look like a small copy of it. How: This builds the style from the place's colors, or is undefined for a place without a page.
 
 	const CarNamTag = heaLevNum === 2 ? 'h2' : 'h3'; // What: Card Name Tag. Why: The card's name has to follow the page's own heading order. How: This picks the h2 or h3 tag the name renders as.
+
+	const disParRef = useRef< HTMLParagraphElement >( null ); // What: Distance Paragraph Reference. Why: Focus moves to the distance once a press brings it. How: This attaches to the distance line.
+	const focPenRef = useRef( false );                        // What: Focus Pending Reference. Why: Only the card whose button was pressed should take focus. How: This is true from the press until the distance shows.
+
+
+
+	useEffect( () => { // What: Distance Focus Effect. Why: The pressed button leaves the page as its distance arrives, and focus mustn't fall to the page with it. How: Once the distance shows on a card whose button was pressed, this clears the flag and focuses the distance line, unless focus has gone to another control.
+
+
+		if ( disMilNum === undefined || !focPenRef.current ) return; // What: Pending Guard. Why: Only a distance this card's press asked for should take focus. How: This stops while there's no distance or no press.
+
+
+
+		focPenRef.current = false; // What: Focus Pending Clear. Why: The press has been answered. How: This lowers the flag.
+
+
+		if ( document.activeElement === null || document.activeElement === document.body ) disParRef.current?.focus(); // What: Distance Focus Call. Why: Focus fell to the page when the button left, and the visitor should land on what replaced it. How: This focuses the distance line only when nothing else has focus.
+
+
+	}, [ disMilNum ] ); // What: Effect Dependency Array. Why: Focus moves when the distance arrives. How: disMilNum changing from undefined to miles is that moment.
 
 
 
@@ -183,10 +211,16 @@ function PlaCarCom ( { disMilNum, heaLevNum, plaRecObj } : PccProTyp ) : React.J
 
 
 
-				{ disMilNum !== undefined && ( // What: Distance Check. Why: A distance only means something once the listing has a starting point. How: This renders the line when the card is given a distance.
+				{ disMilNum !== undefined && ( // What: Distance Check. Why: A distance only means something once there's a starting point. How: This renders the line when the card is given a distance.
 
 
-					<p className={ cssModObj.carDisPar }>{ /* What: Card Distance Paragraph Element. Why: A visitor choosing where to eat weighs how far each place is. How: This sets a small map pin beside the miles, under a tenth of a mile shown as such. */ }
+					<p
+						ref={ disParRef }
+
+						className={ cssModObj.carDisPar }
+
+						tabIndex={ -1 }
+					>{ /* What: Card Distance Paragraph Element. Why: A visitor choosing where to eat weighs how far each place is. How: This sets a small map pin beside the miles, under a tenth of a mile shown as such, focusable by script alone so a press on "How far from me?" can land here. */ }
 
 
 						<MapPinCom sizStr='small' />{ /* What: Map Pin Component. Why: The distance reads as a place on a map. How: This draws the small pin, hidden from screen readers. */ }
@@ -197,6 +231,41 @@ function PlaCarCom ( { disMilNum, heaLevNum, plaRecObj } : PccProTyp ) : React.J
 
 
 					</p>
+
+
+				) }
+
+
+
+				{ disMilNum === undefined && onAskFun && ( // What: Ask Check. Why: A card with no distance can offer to measure one, where the page allows it. How: This renders the button when the card has no distance and is given an ask function.
+
+
+					<button
+						className={ cssModObj.carDisBut }
+
+						type='button'
+
+						onClick={ () => { // What: On Click. Why: The press asks for the position, and the distance that answers it should take focus. How: This raises the card's focus flag, then asks.
+
+
+							focPenRef.current = true; // What: Focus Pending Assignment. Why: This card's distance should take focus when it arrives. How: This raises the flag the focus effect reads.
+
+
+							onAskFun(); // What: Ask Call. Why: The distance needs the visitor's position. How: This asks for it.
+
+
+						} }
+					>{ /* What: Card Distance Button Element. Why: A visitor should be able to see how far each place is from them without hunting for the "From" menu. How: This sets a small map pin beside "How far from me?" where the distance will show, at the distance line's height, asking for the visitor's position when pressed. */ }
+
+
+						<MapPinCom sizStr='small' />{ /* What: Map Pin Component. Why: The button reads as the distance it will become. How: This draws the small pin, hidden from screen readers. */ }
+
+
+
+						How far from me?
+
+
+					</button>
 
 
 				) }
