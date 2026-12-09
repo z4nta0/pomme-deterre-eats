@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import driTabObj from './drives.json'; // What: Drive Table Object. Why: The road distances from each town were worked out ahead of time. How: This reads the table npm run drives wrote.
+import driTabObj from './drives.json' with { type : 'json' }; // What: Drive Table Object. Why: The road distances from each town were worked out ahead of time. How: This reads the table npm run drives wrote.
 
 // #endregion Imports
 
