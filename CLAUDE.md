@@ -161,7 +161,9 @@ looks up. A slug with no detail shows the 404 page.
   `npm run photos` renders the front photos into `src/assets/places/`
   as WebP, each row of the script naming its size and how far down the
   original its crop sits: up to the original's full width, since the hero
-  spans the screen, with a 1,280px copy for narrow screens. The originals so
+  spans the screen, with a 1,280px copy for narrow screens and an 800px one
+  made from it for phones (added 2026-12-09, after PageSpeed's test phone
+  fetched the 1,280px copy for a 721px hero). The originals so
   far are JPEGs, so they're encoded lossy at 0.75 (decided by the user
   2026-12-03, down from 0.85), except where a photo's row keeps a higher
   quality because 0.75 smoothed fine texture that shows at 3x zoom (Hermitage
@@ -537,8 +539,31 @@ lake finds the guide.
   page now preloads its hero photo, offering both copies by width as the
   hero does, at high priority, from `preTagFun` in `vite.config.ts`, which
   finds the photos' built names by slug, and the map gets its address only
-  once the page has finished loading. The other pages scored fine. The app's
-  one script (about 500 KB) is the next thing to split if speed needs more.
+  once the page has finished loading.
+- **Page speed, one page a day** (started by the user 2026-12-09): the user
+  runs PageSpeed on one page at a time and shares its report, and every
+  finding is fixed or explained, scores over 90 included. The first round,
+  on 254 Cafe, fixed what every page shares, on the `page-speed` branch:
+  - **The script is split by page**: every page but Home loads its code as a
+    file of its own (`PAG_LOD_OBJ` in `app.tsx`), and each place's detail is
+    a file of its own (`detLodFun` in `core/place-details.ts`), while a
+    cut-down copy of every detail, its colors and Facebook page, comes with
+    the app through the `?slim` plugin in `vite.config.ts`. `main.tsx` waits
+    for the first page's code before rendering, and the router changes
+    pages in a transition, so the page before stays up while the next
+    loads. A file that fails to load, most likely one a new deploy removed,
+    reloads the site once (`utils/reload.ts`). The main script went from 145
+    KB to about 100 KB compressed, and a place page adds about 10 KB of its
+    own, which its raw page preloads.
+  - **The font is preloaded** from the page itself, and `_headers` lets
+    browsers keep `/assets/` for a year, without which WebKit fetched the
+    preloaded font twice.
+  - **llms.txt** is written by the build from the listings table, the SEO
+    suite checking it links every indexed page, and
+    `/.well-known/ard.json` answers 404. Source maps ship beside the
+    scripts, since the source is public anyway.
+  - **Left as is**: the stylesheet still blocks the first paint, since the
+    security policy rules out inlining it.
 - **Social preview**: one card for every route (`public/og-image.png`, the
   ringed mark over contour lines on navy, the name, and "Where to eat around
   the lake"), rendered by `npm run og-image` from `design/og-image/`. The
@@ -609,9 +634,15 @@ the repository builds as `pomme-deterre-eats.netlify.app`.
   can tighten to `p=quarantine` once its reports show nothing failing.
 - **Settings**: SSL/TLS Full (strict), Automatic HTTPS Rewrites on, Always
   Use HTTPS and HSTS off, and a minimum of TLS 1.2. Cloudflare Web Analytics
-  is off, so no script is injected into the pages, which the Privacy page
-  and the security policy both rely on; the zone's own traffic report comes
-  from Cloudflare's request logs and can't be turned off.
+  should stay off, so no script is injected into the pages, which the
+  Privacy page and the security policy both rely on; the zone's own traffic
+  report comes from Cloudflare's request logs and can't be turned off. On
+  2026-12-09 PageSpeed caught Cloudflare injecting its beacon anyway (the
+  policy blocked it), though the site wasn't in the Web Analytics list:
+  it came from the domain's real-user measurements (Speed, Real user
+  monitoring), which the user set to "Disable completely", and a live page
+  fetched as a browser no longer carries it. Netlify's "Powered by Netlify"
+  badge, which new free-plan projects get, was turned off the same day.
 - **Redirects and HSTS come from Netlify, not Cloudflare**: Netlify sends
   `http` to `https` and `www` to the bare domain, and `public/_headers` sends
   HSTS and every other security header. Cloudflare passes all of it through.
@@ -664,7 +695,9 @@ src/
                          link handler, the place theme helpers, and the place images
   styles/                fonts.css, styles.css
   utils/                 geo.ts (straight-line miles), links.ts (map and
-                         phone addresses), motion.ts
+                         phone addresses), motion.ts, promise.ts (a
+                         promise React's use() reads without waiting),
+                         reload.ts (one reload when a script has gone)
 ```
 
 ## Next steps
@@ -696,13 +729,10 @@ src/
      Sponsorships are checked. The Rich Results Test's missing image and
      price range were fixed on the `launch-fixes` branch, and the place
      pages' slow largest paint improved there, as "## SEO" describes.
-- **Place page speed, still to do** (put off by the user 2026-12-06): after
-  `launch-fixes`, some place pages still score low for performance in
-  PageSpeed on a phone. The next steps, on their own branch: rerun
-  PageSpeed on every place page to list the low ones and what each flags,
-  then split the app's one script (about 500 KB) so a place page loads only
-  its own page and detail, and look again at what the low pages share (a
-  large logo SVG, such as Memaw's at about 290 KB, is a likely suspect).
+- **Page speed, one page a day**: the user runs PageSpeed on each page in
+  turn, as "## SEO" describes. Still to look at as pages come up: what the
+  low scorers share, a large logo SVG most likely (Memaw's is about
+  290 KB).
 - **Places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its

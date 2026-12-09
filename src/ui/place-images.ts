@@ -104,6 +104,7 @@ import trsLogUrl from '../assets/places/the-rustic-spoon-logo.svg';             
 type PlaImaTyp = { // What: Place Images Type. Why: A place's page may show a photo in its hero and its logo, which its card shows smaller. How: This types the images' addresses and sizes and the hero photo's focus.
 
 
+	frmUrlStr? : string,  // What: Front-Medium URL String. Why: A phone a little over 400px wide at about twice its pixels needs less than the 1,280px copy. How: This holds the address of a copy 800px wide, where the place has a small copy too.
 	froHeiNum? : number,  // What: Front Height Number. Why: The page shouldn't shift while the hero photo loads. How: This holds the photo's height in pixels.
 	froLigBoo? : boolean, // What: Front Light Boolean. Why: A pale photo, such as a white wall, shows through the hero's usual shade enough to wash out the words over it. How: This is true for a pale photo, which the hero gives a heavier shade on wide screens.
 	froPosStr? : string,  // What: Front Position String. Why: What matters in a photo isn't always where the page's own crop holds it. How: This holds a CSS object position for the hero photo, used in place of the page's own.
@@ -124,6 +125,8 @@ type PlaImaTyp = { // What: Place Images Type. Why: A place's page may show a ph
 
 
 // #region Constants
+
+const FRM_URL_OBJ = import.meta.glob< string >( '../assets/places/*-front-medium.webp', { eager : true, import : 'default' } ); // What: Front-Medium URL Object. Why: Every place with a small hero copy has a medium one, rendered beside it by the photo script and named for its slug. How: This has Vite resolve each medium copy's built address, keyed by its path.
 
 const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object. Why: A place's page and card show its photo and logo where the guide has them. How: This maps a place's slug to its images.
 
@@ -502,9 +505,10 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
  * imaLooFun = Images Lookup Function
  *
  * @summary
- * Finds the images the guide holds for a place. The check is by the table's
- * own keys, so a slug that happens to match a built-in property name finds
- * nothing.
+ * Finds the images the guide holds for a place, with the address of its
+ * hero photo's medium copy added from the copies the photo script renders.
+ * The check is by the table's own keys, so a slug that happens to match a
+ * built-in property name finds nothing.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -520,7 +524,7 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
  *
 */
 
-const imaLooFun = ( sluKeyStr : string ) : PlaImaTyp | undefined => Object.hasOwn( PLA_IMA_OBJ, sluKeyStr ) ? PLA_IMA_OBJ[ sluKeyStr ] : undefined; // What: Images Lookup Function. Why: Only some places have a photo and a logo. How: This reads the place's images when the table has its slug, and is undefined otherwise.
+const imaLooFun = ( sluKeyStr : string ) : PlaImaTyp | undefined => Object.hasOwn( PLA_IMA_OBJ, sluKeyStr ) ? { ...PLA_IMA_OBJ[ sluKeyStr ], frmUrlStr : FRM_URL_OBJ[ `../assets/places/${ sluKeyStr }-front-medium.webp` ] } : undefined; // What: Images Lookup Function. Why: Only some places have a photo and a logo, and each small hero copy has a medium one beside it. How: This reads the place's row by the table's own keys and adds its medium copy's address, if it has one, or returns undefined.
 
 // #endregion imaLooFun
 

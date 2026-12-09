@@ -15,7 +15,7 @@ import { secCliFun    } from './section-link.ts'; // What: Section Click Functio
 import { telHreFun    } from '../utils/links.ts'; // What: Telephone Hypertext-Reference Function. Why: On a place's page the bar's button calls the place. How: This builds the tel: address from its phone number.
 import { TOW_NAM_ARR  } from '../core/places.ts'; // What: Town Name Array. Why: The phone menu offers a chip for each town with places in the guide. How: This lists the towns.
 import { useEffect    } from 'react';             // What: Use Effect. Why: The open menu locks the page behind it and listens for Escape and resizing. How: This applies those while the menu is open.
-import { usePlaDetFun } from './place-theme.ts';  // What: Use Place Detail Function. Why: The bar changes its links and button on a place's own page. How: This says which place's page is showing, if any.
+import { usePlaPagFun } from './place-theme.ts';  // What: Use Place Page Function. Why: The bar changes its links and button on a place's own page. How: This says which place's page is showing, if any.
 import { useRef       } from 'react';             // What: Use Ref. Why: The menu's effect needs the bar, the scrim, and the toggle themselves. How: This attaches a reference to each.
 import { useState     } from 'react';             // What: Use State. Why: The phone menu opens and closes from the toggle. How: This holds whether it's open.
 
@@ -124,7 +124,7 @@ function NavBarCom () : React.JSX.Element {
 	const scrDivRef = useRef< HTMLDivElement >( null );    // What: Scrim Div Reference. Why: The scrim has to stay tappable while the page behind it is inert. How: This attaches to the scrim.
 	const togButRef = useRef< HTMLButtonElement >( null ); // What: Toggle Button Reference. Why: Escape puts focus back on the toggle, and a hidden toggle means the menu no longer applies. How: This attaches to the toggle.
 
-	const { plaRecObj } = usePlaDetFun(); // What: Place Record Object. Why: On a place's own page the bar links to that page's sections and calls the place. How: This reads the place whose page is showing, or undefined on the guide's own pages, under its own name.
+	const { plaRecObj } = usePlaPagFun(); // What: Place Record Object. Why: On a place's own page the bar links to that page's sections and calls the place. How: This reads the place whose page is showing, or undefined on the guide's own pages, under its own name.
 
 	const linCouNum = plaRecObj ? SEC_LIN_ARR.length : NAV_LIN_ARR.length;         // What: Link Count Number. Why: The phone menu's rows fade in one after another, and the button and the panel follow the links. How: This counts the links showing, the section links on a place's page and the page links elsewhere.
 
