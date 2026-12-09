@@ -19,6 +19,7 @@ import { useLocation  } from 'react-router';                  // What: Use Locat
 import { useNavigate  } from 'react-router';                  // What: Use Navigate. Why: The hash should leave the address once the page has scrolled to it. How: This returns the router's navigate function.
 import { usePagDesFun } from '../../ui/page-description.ts';  // What: Use Page Description Function. Why: Each place's page has its own search description. How: This swaps index.html's description tag while the page shows.
 import { usePlaPagFun } from '../../ui/place-theme.ts';       // What: Use Place Page Function. Why: The page shows the place its address names. How: This hands back that place's listing record, or nothing.
+import { useRef       } from 'react';                         // What: Use Reference. Why: The map watches its own frame to load as it nears the screen. How: This holds the frame element.
 import { useState     } from 'react';                         // What: Use State. Why: The map waits for the page to finish loading. How: This holds whether it may load yet.
 
 
@@ -335,7 +336,8 @@ type DbcProTyp = { plaDetObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Deta
  * When the address arrives with a section's ID as its hash, the page waits
  * for the fonts, jumps to that section, and replaces the address with the
  * same path and no hash, so the address stays clean. The hero's photo loads
- * first, and Google's map waits until the page has finished loading.
+ * first, and Google's map waits until the page has finished loading and the
+ * map is within half a screen of view.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -358,7 +360,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 	const navRouFun = useNavigate(); // What: Navigate Router Function. Why: The hash should be cleared once the page has used it. How: This is the router's navigate function.
 
-	const [ mapLoaBoo, setMapLoaBoo ] = useState( false ); // What: Map Load Boolean And Setter. Why: Google's map shouldn't load before the page has. How: This starts false and turns true once the page has finished loading.
+	const [ mapLoaBoo, setMapLoaBoo ] = useState( false ); // What: Map Load Boolean And Setter. Why: Google's map shouldn't load before the page has, or for a visitor who never scrolls near it. How: This starts false and turns true once the page has finished loading and the map nears the screen.
+	const [ mapRdyBoo, setMapRdyBoo ] = useState( false ); // What: Map Ready Boolean And Setter. Why: Tab landing in a frame whose map is still arriving can be held there for a press. How: This starts false and turns true once the frame has finished loading its map.
+
+	const mapIfrRef = useRef< HTMLIFrameElement >( null ); // What: Map Iframe Reference. Why: The map's load waits on where its frame sits. How: This holds the frame element for the observer to watch.
 
 
 
@@ -388,24 +393,58 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 
-	useEffect( () => { // What: Map Load Effect. Why: Google's map pulls in over a megabyte of scripts, which on a slow connection held back the hero's photo, the page's largest paint. How: This lets the map load once the page, its photo included, has finished loading.
+	useEffect( () => { // What: Map Load Effect. Why: Google's map pulls in over a megabyte of scripts, which on a slow connection held back the hero's photo, and on a short page loaded before PageSpeed's test ended though no one had scrolled to it. How: This lets the map load once its frame comes within half a screen of view and the page, its photo included, has finished loading.
 
 
-		if ( document.readyState === 'complete' ) { setMapLoaBoo( true ); return; } // What: Loaded Guard. Why: A page reached from another one, or one whose load has already ended, gets no load event. How: This lets the map load at once and stops there.
+		const mapCurEle = mapIfrRef.current; // What: Map Current Element. Why: The observer watches the frame. How: This reads the frame from its ref.
+
+
+
+		if ( !mapCurEle ) return; // What: Missing Frame Guard. Why: There's nothing to watch before the frame renders. How: This stops when the ref is empty.
 
 
 
 		const loaPagFun = () => setMapLoaBoo( true ); // What: Load Page Function. Why: The map may load once the page has. How: This turns the flag on.
 
 
-		window.addEventListener( 'load', loaPagFun, { once : true } ); // What: Load Listener Call. Why: The page's load event marks the photo as done. How: This runs loaPagFun once, when it fires.
+
+		const intObsObj = new IntersectionObserver( ( entObjArr ) => { // What: Intersection Observer Object. Why: The map should load only as a visitor nears it. How: Once the frame comes within half a screen below view, this stops watching and lets the map load, at once if the page has finished loading, or else when it does.
+
+
+			if ( !entObjArr.some( ( entCurObj ) => entCurObj.isIntersecting ) ) return; // What: Out Of Range Guard. Why: The observer also reports when the frame is still far off. How: This ignores a report with no entry in range.
 
 
 
-		return () => window.removeEventListener( 'load', loaPagFun ); // What: Load Listener Cleanup. Why: A visitor may leave the page before it finishes loading. How: This removes the listener when the page unmounts.
+			intObsObj.disconnect(); // What: Observer Disconnect Call. Why: The map loads once. How: This stops watching the frame.
 
 
-	}, [] ); // What: Effect Dependency Array. Why: The page loads once. How: This is empty, so the effect runs only on mount.
+
+			if ( document.readyState === 'complete' ) { loaPagFun(); return; } // What: Loaded Guard. Why: A page whose load has already ended gets no load event. How: This lets the map load at once and stops there.
+
+
+
+			window.addEventListener( 'load', loaPagFun, { once : true } ); // What: Load Listener Call. Why: A visitor who jumps to Visit before the page has loaded shouldn't hold back the hero's photo. How: This runs loaPagFun once, when the page's load event fires.
+
+
+		}, { rootMargin : '0px 0px 50% 0px' } ); // What: Observer Options. Why: The map should be ready by the time a visitor scrolls to it. How: This widens the view by half a screen below it.
+
+
+		intObsObj.observe( mapCurEle ); // What: Observe Call. Why: The observer has to be told what to watch. How: This watches the frame.
+
+
+
+		return () => { // What: Effect Cleanup. Why: A visitor may leave the page before the map loads. How: This stops watching the frame and removes the load listener, if one was added.
+
+
+			intObsObj.disconnect(); // What: Cleanup Disconnect Call. Why: A frame that's gone needs no watching. How: This stops the observer.
+
+			window.removeEventListener( 'load', loaPagFun ); // What: Load Listener Cleanup. Why: The map of a page that's gone shouldn't load. How: This removes the listener, which does nothing if none was added.
+
+
+		};
+
+
+	}, [] ); // What: Effect Dependency Array. Why: The frame renders once with the page. How: This is empty, so the effect runs only on mount.
 
 
 
@@ -782,13 +821,18 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 
 							<iframe
+								ref={ mapIfrRef }
+
 								className={ cssModObj.visMapIfr }
 
 								loading='lazy'
 								referrerPolicy='no-referrer-when-downgrade'
-								src={ mapLoaBoo ? mapUrlStr : undefined } // What: Map Source. Why: The map shouldn't compete with the hero's photo for the connection. How: This gives the frame its address once the page has loaded, and none before.
+								src={ mapLoaBoo ? mapUrlStr : undefined } // What: Map Source. Why: The map shouldn't compete with the hero's photo for the connection. How: This gives the frame its address once the page has loaded and the frame nears the screen, and none before.
 
+								tabIndex={ mapRdyBoo ? undefined : -1 } // What: Map Tab-Index. Why: An empty frame has nothing for a keyboard user, and Tab landing in a frame whose map is still arriving can be held there for a press. How: This keeps the frame out of the Tab order until its map has loaded.
 								title={ `Map showing ${ plaRecObj.namStr }` }
+
+								onLoad={ () => { if ( mapLoaBoo ) setMapRdyBoo( true ); } } // What: Map Load Handler. Why: The frame also reports loading its blank page before it has an address. How: This marks the map ready only for a load that comes after its address is set.
 							/>{ /* What: Visit Map Iframe Element. Why: A map shows where the place sits better than an address alone. How: This embeds Google's map of the place, loaded once the page has and as it nears the screen, sending Google the page's address as its embed asks, and titled for screen readers. */ }
 
 							<address className={ cssModObj.visAdrAdd }>{ adrObj.strStr && <>{ adrObj.strStr }<br /></> }{ adrObj.locStr }, { adrObj.regStr } { adrObj.posStr }</address>{ /* What: Visit Address Address Element. Why: The address is the place's contact detail. How: This shows the street on one line, where the place gives one, and the town, state, and ZIP code on the next. */ }
