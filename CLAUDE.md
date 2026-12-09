@@ -539,7 +539,11 @@ lake finds the guide.
   page now preloads its hero photo, offering both copies by width as the
   hero does, at high priority, from `preTagFun` in `vite.config.ts`, which
   finds the photos' built names by slug, and the map gets its address only
-  once the page has finished loading.
+  once the page has finished loading. Since 2026-12-09 it also waits until
+  it's within half a screen of view, after PageSpeed's test of Cashew
+  Express, a short page, loaded about 418 KB of Google's map, and it joins
+  the Tab order only once its map has loaded, since Tab could be held in a
+  frame whose map was still arriving.
 - **Page speed, one page a day** (started by the user 2026-12-09): the user
   runs PageSpeed on one page at a time and shares its report, and every
   finding is fixed or explained, scores over 90 included. The first round,
@@ -644,6 +648,12 @@ the repository builds as `pomme-deterre-eats.netlify.app`.
   monitoring), which the user set to "Disable completely", and a live page
   fetched as a browser no longer carries it. Netlify's "Powered by Netlify"
   badge, which new free-plan projects get, was turned off the same day.
+- **The proxy's slow first response, kept for now** (decided by the user
+  2026-12-09): PageSpeed's "Document request latency" audit flags it,
+  since Cloudflare caches no page and forwards every request to Netlify,
+  which waited about 100 to 850 ms against Netlify's steady 100 ms
+  directly. Setting `@` and `www` to DNS only is the fix if it becomes a
+  real problem, keeping DNSSEC and the email records.
 - **Redirects and HSTS come from Netlify, not Cloudflare**: Netlify sends
   `http` to `https` and `www` to the bare domain, and `public/_headers` sends
   HSTS and every other security header. Cloudflare passes all of it through.
