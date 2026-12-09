@@ -559,9 +559,10 @@ lake finds the guide.
     browsers keep `/assets/` for a year, without which WebKit fetched the
     preloaded font twice.
   - **llms.txt** is written by the build from the listings table, the SEO
-    suite checking it links every indexed page, and
-    `/.well-known/ard.json` answers 404. Source maps ship beside the
-    scripts, since the source is public anyway.
+    suite checking it links every indexed page, and every address in
+    `/.well-known/` answers 404, since PageSpeed's agent audit also tries
+    the older `ai-catalog.json` there. Source maps ship beside the scripts,
+    since the source is public anyway.
   - **Left as is**: the stylesheet still blocks the first paint, since the
     security policy rules out inlining it.
 - **Social preview**: one card for every route (`public/og-image.png`, the
