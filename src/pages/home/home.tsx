@@ -3,9 +3,10 @@
 
 // #region Imports
 
-import cssModObj from './home.module.css';         // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
-import herPhoUrl from './lake-sunrise.webp';       // What: Hero Photo URL. Why: The hero opens on a sunrise over the lake. How: This is the full-width copy's address, which Vite fingerprints.
-import herSmaUrl from './lake-sunrise-small.webp'; // What: Hero Small URL. Why: A phone shouldn't download the full-width photo. How: This is the 1,280px copy's address, offered to narrow screens.
+import cssModObj from './home.module.css';          // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
+import herMedUrl from './lake-sunrise-medium.webp'; // What: Hero Medium URL. Why: A phone a little over 400px wide at about twice its pixels needs less than the 1,280px copy. How: This is the 800px copy's address, offered to the narrowest screens.
+import herPhoUrl from './lake-sunrise.webp';        // What: Hero Photo URL. Why: The hero opens on a sunrise over the lake. How: This is the full-width copy's address, which Vite fingerprints.
+import herSmaUrl from './lake-sunrise-small.webp';  // What: Hero Small URL. Why: A phone shouldn't download the full-width photo. How: This is the 1,280px copy's address, offered to narrow screens.
 
 
 import { Link        } from 'react-router';            // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
@@ -244,7 +245,7 @@ function HomPagCom () : React.JSX.Element {
 					height={ 1536 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own height, which keeps its shape.
 					sizes='100vw'
 					src={ herPhoUrl }
-					srcSet={ `${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A narrow screen shouldn't download the full-width copy. How: This offers both copies by width, so the browser picks the smallest that fills the screen.
+					srcSet={ `${ herMedUrl } 800w, ${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A narrow screen shouldn't download the full-width copy. How: This offers every copy by width, so the browser picks the smallest that fills the screen.
 					width={ 2752 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own width, which keeps its shape.
 
 					alt='' // What: Empty Alternative Text. Why: The photo only sets the scene behind the hero's words. How: This hides it from screen readers as decoration.

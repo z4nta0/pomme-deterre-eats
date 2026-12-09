@@ -498,7 +498,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						height={ plaImaObj.froHeiNum } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real height.
 						sizes='100vw'
 						src={ plaImaObj.froUrlStr }
-						srcSet={ plaImaObj.frsUrlStr ? `${ plaImaObj.frsUrlStr } 1280w, ${ plaImaObj.froUrlStr } ${ plaImaObj.froWidNum }w` : undefined } // What: Front Image Sources. Why: A narrow screen shouldn't download a large photo. How: This offers the smaller copy beside the full one by their widths, where the place has one.
+						srcSet={ plaImaObj.frsUrlStr ? `${ plaImaObj.frmUrlStr ? `${ plaImaObj.frmUrlStr } 800w, ` : '' }${ plaImaObj.frsUrlStr } 1280w, ${ plaImaObj.froUrlStr } ${ plaImaObj.froWidNum }w` : undefined } // What: Front Image Sources. Why: A narrow screen shouldn't download a large photo. How: This offers the smaller copies beside the full one by their widths, where the place has them.
 						width={ plaImaObj.froWidNum } // What: Front Image Width. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real width.
 
 						alt={ plaDetObj.froStr ?? '' } // What: Front Image Alt. Why: Anyone who can't see the photo should hear what it shows. How: This reads the place's description of it, or leaves the photo unannounced when it has none.

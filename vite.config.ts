@@ -183,7 +183,7 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
  * Builds the tag that has a place's raw page fetch its hero's photo while
  * the app's script is still loading, rather than only once the script has
  * rendered the page. The photo is the page's largest paint, so this is what
- * a slow phone waits on. The tag offers the same two copies by width as the
+ * a slow phone waits on. The tag offers the same copies by width as the
  * hero's own sources, with the same sizes, so the browser fetches the copy
  * the hero will use. A place whose photos aren't in the build gets no tag.
  *
@@ -205,8 +205,9 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
 const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : string ) : Promise< string > => { // What: Preload Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the hero's photo. How: This builds the place's preload tag from its built photos.
 
 
-	const froFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-[\\w-]{8}\\.webp$` ).test( assFilStr ) );       // What: Front File String. Why: The full photo's built name carries a hash. How: This finds the name that adds only a hash to the place's front photo.
-	const frsFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-small-[\\w-]{8}\\.webp$` ).test( assFilStr ) ); // What: Front-Small File String. Why: The smaller copy's built name carries a hash too. How: This finds it the same way.
+	const froFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-[\\w-]{8}\\.webp$` ).test( assFilStr ) );        // What: Front File String. Why: The full photo's built name carries a hash. How: This finds the name that adds only a hash to the place's front photo.
+	const frmFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-medium-[\\w-]{8}\\.webp$` ).test( assFilStr ) ); // What: Front-Medium File String. Why: The medium copy's built name carries a hash too. How: This finds it the same way, if the place has one.
+	const frsFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-small-[\\w-]{8}\\.webp$` ).test( assFilStr ) );  // What: Front-Small File String. Why: The smaller copy's built name carries a hash too. How: This finds it the same way.
 
 
 
@@ -218,7 +219,7 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : str
 
 
 
-	return `<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='100vw' fetchpriority='high'>`; // What: Tag Return. Why: The browser should choose the same copy the hero will. How: This offers both copies by width at the hero's full-width size, at high priority.
+	return `<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='${ frmFilStr ? `/assets/${ frmFilStr } 800w, ` : '' }/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='100vw' fetchpriority='high'>`; // What: Tag Return. Why: The browser should choose the same copy the hero will. How: This offers both copies by width at the hero's full-width size, at high priority.
 
 
 };

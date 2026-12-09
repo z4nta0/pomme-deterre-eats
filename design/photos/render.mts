@@ -25,7 +25,9 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
  * three times the largest size the site shows it at and never larger than
  * the original, and encoded as WebP at 0.75 quality, or a quality a row
  * sets of its own, higher where 0.75 would lose detail that shows at 3x
- * zoom, or lower where a lower one shows no difference there. The
+ * zoom, or lower where a lower one shows no difference there. Each
+ * 1,280px small copy also gets an 800px medium copy, cut and encoded the
+ * same way, for phones that need less than the small one. The
  * originals are JPEGs, so each is encoded as a photograph.
  * The places' logos are drawings, used as SVG files without this script,
  * except a logo built on a photograph, which is cropped here like any other
@@ -45,8 +47,10 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
 
 // #region Constants
 
+const MED_WID_NUM = 800;                                                      // What: Medium Width Number. Why: PageSpeed's test phone shows a hero about 721 pixels wide, between the small copy's 1,280 and nothing. How: This is the width of the in-between copy each small copy gets.
 const OUT_DIR_STR = fileURLToPath( new URL( '../../src/', import.meta.url ) ); // What: Output Directory String. Why: Each copy sits beside the code that imports it, all under src. How: This resolves src from this script's folder.
 const PHO_DIR_STR = fileURLToPath( new URL( './', import.meta.url ) );        // What: Photo Directory String. Why: The originals live in folders beside this script. How: This resolves this script's own folder.
+const SMA_WID_NUM = 1280;                                                     // What: Small Width Number. Why: Only the 1,280px small copies of a hero photo get a medium copy below them, not a logo's. How: This is the width that marks a small copy.
 const WEB_QUA_NUM = 0.75;                                                     // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality a copy is encoded at, unless its row sets its own.
 
 type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number, quaNum? : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts, plus a quality where it needs its own. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, its original's path under this folder, and an optional quality.
@@ -705,6 +709,10 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 // #endregion PHO_REC_ARR
 
+
+
+const PHO_ALL_ARR = PHO_REC_ARR.flatMap( ( phoRecObj ) => phoRecObj.widNum === SMA_WID_NUM ? [ phoRecObj, { ...phoRecObj, heiNum : Math.round( phoRecObj.heiNum * MED_WID_NUM / phoRecObj.widNum ), outStr : phoRecObj.outStr.replace( '-small.webp', '-medium.webp' ), widNum : MED_WID_NUM } ] : [ phoRecObj ] ); // What: Photo All Array. Why: A phone a little over 400px wide at about twice its pixels shouldn't download the 1,280px copy, and every hero photo needs the same in-between size. How: This adds, after each 1,280px small copy's row, a copy of it cut to the medium width with the same crop and quality.
+
 // #endregion Constants
 
 
@@ -715,7 +723,7 @@ const broInsObj = await chromium.launch();   // What: Browser Instance Object. W
 const draPagObj = await broInsObj.newPage(); // What: Draw Page Object. Why: The canvas work runs inside a page. How: This opens a blank one.
 
 
-for ( const phoRecObj of PHO_REC_ARR ) { // What: Photo Loop. Why: Each photo is rebuilt the same way. How: This reads, cuts, encodes, and writes each row's photo in turn, skipping one whose original isn't here.
+for ( const phoRecObj of PHO_ALL_ARR ) { // What: Photo Loop. Why: Each photo is rebuilt the same way. How: This reads, cuts, encodes, and writes each row's photo in turn, skipping one whose original isn't here.
 
 
 	let souB64Str = ''; // What: Source Base64 String. Why: The browser draws the original from data rather than a file path. How: This starts empty and gains the original's bytes as base64 when the file is here.
