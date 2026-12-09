@@ -7,11 +7,12 @@ import reaPluFun from '@vitejs/plugin-react'; // What: React Plugin Function. Wh
 
 
 import { defineConfig } from 'vite';                        // What: Define Config. Why: Vite's config helper passes the config through with its types. How: This wraps VIT_CON_OBJ.
-import { detLooFun    } from './src/core/place-details.ts'; // What: Detail Lookup Function. Why: A place's page carries its own title and description. How: This finds a place's detail by its slug.
+import { existsSync   } from 'node:fs';                     // What: Exists Sync. Why: A place without a detail file has no page. How: This checks for the file.
 import { mkdir        } from 'node:fs/promises';            // What: Make Directory. Why: The place pages are written into a folder of the build. How: This creates it.
 import { PLA_REC_ARR  } from './src/core/places.ts';        // What: Place Record Array. Why: Each place with a page of its own gets a raw page carrying its preview. How: This reads the listings table.
 import { readdir      } from 'node:fs/promises';            // What: Read Directory. Why: A place page preloads its hero's photo, whose built name carries a hash. How: This lists the built assets to find it.
 import { readFile     } from 'node:fs/promises';            // What: Read File. Why: The place pages are copies of the built page. How: This reads the built index.html and _redirects, and each place's built photo.
+import { readFileSync } from 'node:fs';                     // What: Read File Sync. Why: A place's raw page and the slim copies read its detail file, the list of pages before anything else runs. How: This reads a file whole.
 import { resolve      } from 'node:path';                   // What: Resolve. Why: The place pages are written beside the built index.html. How: This joins the build folder with each file name.
 import { writeFile    } from 'node:fs/promises';            // What: Write File. Why: Each place page and the updated rules are files of the build. How: This writes them.
 
@@ -19,6 +20,7 @@ import { writeFile    } from 'node:fs/promises';            // What: Write File.
 import type { PlaDetTyp } from './src/core/place-details.ts'; // What: Place Detail Type. Why: A place page's preview reads the place's detail. How: This types the detail each page row holds.
 import type { PlaRecTyp } from './src/core/places.ts';        // What: Place Record Type. Why: A place page's preview reads the place's listing. How: This types the listing each page row holds.
 import type { Plugin    } from 'vite';                        // What: Plugin. Why: The page minifier and the place pages are Vite plugins. How: This types minHtmFun's and plaPagFun's returns, which type their hooks.
+import type { Rollup    } from 'vite';                        // What: Rollup. Why: The place pages preload the scripts the build split out for them. How: This names the types of the bundle the build hands its plugins.
 
 // #endregion Imports
 
@@ -66,10 +68,30 @@ type PlaPagTyp = { detRecObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Plac
 
 const LIV_URL_STR = 'https://pommedeterreeats.com/'; // What: Live URL String. Why: A link preview needs absolute addresses for the page and its image. How: This is the live site's root, with its closing slash.
 
+// #endregion Constants
+
+
+
+// #region Helpers
+
+const detReaFun = ( sluStr : string ) : PlaDetTyp | undefined => { // What: Detail Read Function. Why: The config can't load the app's detail files the way the app does, since the app finds them through the bundler. How: This reads a place's detail file from disk, or gives undefined when the place has none.
+
+
+	const detUrlObj = new URL( `./src/core/details/${ sluStr }.json`, import.meta.url ); // What: Detail URL Object. Why: Each place's detail file is named for its slug. How: This builds the file's address beside this config.
+
+
+
+	return existsSync( detUrlObj ) ? JSON.parse( readFileSync( detUrlObj, 'utf8' ) ) as PlaDetTyp : undefined; // What: Detail Return. Why: A place without a file has no page. How: This parses the file, or gives undefined. // What: Type Assertion Note. Why: JSON.parse returns any. How: The file is a place's detail, which the app's own build types.
+
+
+};
+
+
+
 const PLA_PAG_ARR : PlaPagTyp[] = PLA_REC_ARR.flatMap( ( plaRecObj ) => { // What: Place Page Array. Why: Only a place with a page of its own gets a raw page of its own. How: This pairs each such place's listing with its detail.
 
 
-	const detRecObj = detLooFun( plaRecObj.sluStr ); // What: Detail Record Object. Why: A place without a detail has no page. How: This looks the place's detail up.
+	const detRecObj = detReaFun( plaRecObj.sluStr ); // What: Detail Record Object. Why: A place without a detail has no page. How: This reads the place's detail file, if it has one.
 
 
 
@@ -78,11 +100,7 @@ const PLA_PAG_ARR : PlaPagTyp[] = PLA_REC_ARR.flatMap( ( plaRecObj ) => { // Wha
 
 } );
 
-// #endregion Constants
 
-
-
-// #region Helpers
 
 const webWidFun = ( webBufObj : Buffer ) : number => { // What: WebP Width Function. Why: A preload has to offer the same widths as the hero's own sources, and the large photo's width varies. How: This reads the width from the file's header, which each WebP format stores in its own place.
 
@@ -228,6 +246,71 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : str
 
 
 
+// #region modTagFun
+
+/**
+ * modTagFun = Module Tag Function
+ *
+ * @summary
+ * Builds the tags that have a place's raw page fetch the scripts its page
+ * needs while the app's own script is still loading: the place page's code
+ * and the place's detail, each split out by the build, and the shared code
+ * they import. The scripts the built page already loads, the app's own and
+ * what it imports, are left out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param bunOutObj - Bundle Output Object: The bundle the build wrote.
+ * @param sluStr    - Slug String: The place's slug.
+ *
+ * @returns The modulepreload tags, joined, or an empty string.
+ *
+ * @example
+ * ```ts
+ * modTagFun(bunOutObj, '254-cafe') // => "<link rel='modulepreload' ...>"
+ * ```
+ *
+*/
+
+const modTagFun = ( bunOutObj : Rollup.OutputBundle, sluStr : string ) : string => { // What: Module Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the place page's own. How: This lists the place page's scripts as preload tags.
+
+
+	const chuOutArr = Object.values( bunOutObj ).filter( ( bunIteObj ) => bunIteObj.type === 'chunk' );                                                       // What: Chunk Output Array. Why: Only scripts are preloaded. How: This keeps the bundle's chunks.
+	const entChuObj = chuOutArr.find( ( chuIteObj ) => chuIteObj.isEntry );                                                                                     // What: Entry Chunk Object. Why: The built page already loads the app's own script. How: This finds it.
+	const fouSetObj = new Set< string >( [ entChuObj?.fileName ?? '', ...entChuObj?.imports ?? [] ] );                                                         // What: Found Set Object. Why: A script the page already loads, or one already listed, isn't listed again. How: This starts with the app's script and its imports.
+	const pagFilArr = chuOutArr.flatMap( ( chuIteObj ) => [ '/src/pages/place-detail/place-detail.tsx', `/src/core/details/${ sluStr }.json` ].some( ( modEndStr ) => chuIteObj.facadeModuleId?.endsWith( modEndStr ) ) ? [ chuIteObj.fileName ] : [] ); // What: Page Files Array. Why: The place page's code and the place's detail are the scripts its page loads. How: This finds the chunk built from each.
+
+	const tagFilArr : string[] = [];                                                                                                                             // What: Tag Files Array. Why: Each script the page needs gets one tag. How: This gathers their names.
+
+
+	while ( pagFilArr.length > 0 ) { // What: Import Walk Loop. Why: A split-out script may import shared code split out beside it. How: This takes each script in turn, lists it, and queues what it imports.
+
+
+		const chuFilStr = pagFilArr.pop()!; // What: Chunk File String. Why: Each script is handled once. How: This takes the next one. // What: Non-Null Note. Why: The loop runs only while the list holds a name. How: The list isn't empty here.
+
+
+		if ( fouSetObj.has( chuFilStr ) ) continue; // What: Seen Guard. Why: A script is listed once, and the app's own aren't listed. How: This skips one already found.
+
+
+
+		fouSetObj.add( chuFilStr );                                                                                                  // What: Found Add Call. Why: The script shouldn't be listed twice. How: This marks it found.
+		tagFilArr.push( chuFilStr );                                                                                                 // What: Tag File Push. Why: The script gets a tag. How: This lists it.
+		pagFilArr.push( ...chuOutArr.find( ( chuIteObj ) => chuIteObj.fileName === chuFilStr )?.imports ?? [] );                     // What: Imports Push. Why: What the script imports is needed too. How: This queues its imports.
+
+
+	}
+
+
+
+	return tagFilArr.map( ( tagFilStr ) => `<link rel='modulepreload' crossorigin href='/${ tagFilStr }'>` ).join( '' ); // What: Tags Return. Why: The tags go into the page's head. How: This builds a modulepreload tag for each script, in the CORS mode a module script loads in.
+
+
+};
+
+// #endregion modTagFun
+
+
+
 // #region llmTexFun
 
 /**
@@ -318,7 +401,7 @@ const llmTexFun = () : string => { // What: Large Language Model Text Function. 
  *
  * @example
  * ```ts
- * plaPagFun() // => { closeBundle, configResolved, name, transformIndexHtml }
+ * plaPagFun() // => { closeBundle, generateBundle, name, transformIndexHtml }
  * ```
  *
 */
@@ -326,7 +409,7 @@ const llmTexFun = () : string => { // What: Large Language Model Text Function. 
 const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scrapers read only a page's raw HTML, so each place needs a raw page of its own. How: This returns a plugin that serves and writes them.
 
 
-	let buiRecObj = { buiBoo : false, outStr : '' }; // What: Build Record Object. Why: The pages are written only after a production build, into its output folder. How: This holds whether the run is a build and where it writes, once Vite has resolved its config.
+	let bunRecObj : { bunOutObj : Rollup.OutputBundle, outStr : string } | undefined; // What: Bundle Record Object. Why: The pages are written only after a production build, into its output folder, and preload scripts whose built names carry hashes. How: This holds the build's bundle and output folder once a build has made them, and stays undefined on the dev server.
 
 
 
@@ -338,40 +421,37 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 		closeBundle : async () => { // What: Close Bundle Hook. Why: The place pages copy the built page, which exists only once the build is written. How: This writes each place's page and its rewrite rules after the build.
 
 
-			if ( !buiRecObj.buiBoo ) return; // What: Build Guard. Why: The dev server writes nothing. How: This returns early outside a build.
+			const bunCurObj = bunRecObj; // What: Bundle Current Object. Why: The place pages are written inside callbacks, where TypeScript can't see the build guard still holds. How: This keeps the record as it is now.
+
+
+			if ( !bunCurObj ) return; // What: Build Guard. Why: The dev server writes nothing, and nor does a build that failed before writing its bundle. How: This returns early without a bundle.
 
 
 
-			const assDirStr = resolve( buiRecObj.outStr, 'assets' );                                                                                                            // What: Asset Directory String. Why: Each place page preloads its photo from the built assets. How: This is their folder.
+			const assDirStr = resolve( bunCurObj.outStr, 'assets' );                                                                                                            // What: Asset Directory String. Why: Each place page preloads its photo from the built assets. How: This is their folder.
 			const assFilArr = await readdir( assDirStr );                                                                                                                         // What: Asset Files Array. Why: The photos' built names carry hashes. How: This lists the folder's files.
-			const indHtmStr = await readFile( resolve( buiRecObj.outStr, 'index.html' ), 'utf8' );                                                                                // What: Index HTML String. Why: Every place page starts from the built page, bundle tags and all. How: This reads it.
-			const redPatStr = resolve( buiRecObj.outStr, '_redirects' );                                                                                                          // What: Redirects Path String. Why: The rewrite rules go into the built copy of _redirects. How: This is its path.
+			const indHtmStr = await readFile( resolve( bunCurObj.outStr, 'index.html' ), 'utf8' );                                                                                // What: Index HTML String. Why: Every place page starts from the built page, bundle tags and all. How: This reads it.
+			const redPatStr = resolve( bunCurObj.outStr, '_redirects' );                                                                                                          // What: Redirects Path String. Why: The rewrite rules go into the built copy of _redirects. How: This is its path.
 			const redTexStr = await readFile( redPatStr, 'utf8' );                                                                                                                // What: Redirects Text String. Why: The place rules go ahead of the site's existing rules. How: This reads the built copy.
 			const plaRulStr = PLA_PAG_ARR.map( ( plaPagObj ) => `/places/${ plaPagObj.plaRecObj.sluStr }    /places/${ plaPagObj.plaRecObj.sluStr }.html    200` ).sort().join( '\n' ); // What: Place Rules String. Why: Each place's address has to serve its own page rather than index.html. How: This writes a rewrite rule per place, sorted by address, since each matches only its own.
 
 
-			await mkdir( resolve( buiRecObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
+			await mkdir( resolve( bunCurObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
 
-			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( buiRecObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, plaPagObj.plaRecObj.sluStr ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo early. How: This writes one tagged copy of the built page per place, its photo's preload added at the end of its head.
+			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( bunCurObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, plaPagObj.plaRecObj.sluStr ) }${ modTagFun( bunCurObj.bunOutObj, plaPagObj.plaRecObj.sluStr ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo and its page's scripts early. How: This writes one tagged copy of the built page per place, its photo's and its scripts' preloads added at the end of its head.
 
-			await writeFile( resolve( buiRecObj.outStr, 'llms.txt' ), llmTexFun() ); // What: AI Summary Call. Why: AI assistants look for llms.txt at the site's root. How: This writes the guide's summary into the build.
+			await writeFile( resolve( bunCurObj.outStr, 'llms.txt' ), llmTexFun() ); // What: AI Summary Call. Why: AI assistants look for llms.txt at the site's root. How: This writes the guide's summary into the build.
 
 			await writeFile( redPatStr, `# What: Place Page Rules. Why: Each place's address serves its own raw page, which carries its link preview. How: These rewrite each place's address to its page, ahead of the catch-all.\n${ plaRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The place rules must come before the catch-all, which would otherwise answer every place's address. How: This writes them ahead of the existing rules.
 
 
 		},
 
-		configResolved : ( conResObj ) => { // What: Config Resolved Hook. Why: The pages are written only after a build, into its output folder. How: This records both once Vite has resolved its config.
+
+		generateBundle : ( outOptObj, genBunObj ) => { // What: Generate Bundle Hook. Why: The place pages preload scripts the build names, and are written into its output folder. How: This keeps the bundle and the folder for closeBundle, which runs only for a build.
 
 
-			buiRecObj = { // What: Build Record Assignment. Why: closeBundle needs both. How: This stores whether this is a build and its output folder.
-
-
-				buiBoo : conResObj.command === 'build',                    // What: Build Boolean. Why: The dev server writes nothing. How: This is true only for a production build.
-				outStr : resolve( conResObj.root, conResObj.build.outDir ) // What: Output String. Why: The pages are written beside the built index.html. How: This is the build's resolved output folder.
-
-
-			};
+			bunRecObj = { bunOutObj : genBunObj, outStr : outOptObj.dir ?? '' }; // What: Bundle Record Assignment. Why: closeBundle needs both. How: This stores the bundle and the build's output folder.
 
 
 		},
@@ -396,6 +476,62 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 };
 
 // #endregion plaPagFun
+
+
+
+// #region detSliFun
+
+/**
+ * detSliFun = Detail Slim Function
+ *
+ * @summary
+ * Builds the Vite plugin that makes the cut-down copy of a place's detail
+ * file the app loads with every page: just the place's colors and its
+ * Facebook page, which the bar, the footer, and the cards read. The app asks
+ * for a detail file with a ?slim query, and this answers with a module
+ * whose default export holds only those two fields, so the rest of the
+ * file, its menu most of all, loads only on the place's own page. It runs
+ * before Vite's own handling of the file.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The plugin object, for the config's plugins array.
+ *
+ * @example
+ * ```ts
+ * detSliFun() // => { enforce, load, name }
+ * ```
+ *
+*/
+
+const detSliFun = () : Plugin => ({ // What: Detail Slim Function. Why: Every page needs each place's colors, but only a place's own page needs its menu. How: This returns a Vite plugin that answers a detail file's ?slim request with the colors and Facebook page alone.
+
+
+	enforce : 'pre',         // What: Enforce. Why: The cut-down copy has to be made before Vite reads the file as JSON. How: This runs the plugin ahead of Vite's own.
+	name    : 'detail-slim', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
+
+	load : ( modIdeStr ) => { // What: Load Hook. Why: The cut-down copy replaces the file's contents. How: This answers a ?slim detail request, and leaves every other file to Vite.
+
+
+		if ( !modIdeStr.endsWith( '.json?slim' ) ) return null; // What: Other File Guard. Why: Only a slim request is cut down. How: This leaves every other file to Vite.
+
+
+
+		const detRecObj = JSON.parse( readFileSync( modIdeStr.slice( 0, -'?slim'.length ), 'utf8' ) ) as PlaDetTyp; // What: Detail Record Object. Why: The cut-down copy is taken from the whole file. How: This reads and parses the file without its query. // What: Type Assertion Note. Why: JSON.parse returns any. How: The file is a place's detail.
+
+
+
+		return `export default ${ JSON.stringify( { facStr : detRecObj.facStr, theObj : detRecObj.theObj } ) };`; // What: Slim Return. Why: The app reads only these two fields from every page. How: This hands Vite a module whose default export is the cut-down detail, which leaves out a missing Facebook page.
+
+
+	}
+
+
+});
+
+// #endregion detSliFun
 
 
 
@@ -518,7 +654,7 @@ const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads 
 
 	build   : { assetsInlineLimit : 0, sourcemap : true },                                                        // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as, and a live error is easier to trace in readable source. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file, and writes a source map beside each script, which only a browser's developer tools download; the source is public on GitHub already.
 	css     : { modules : { localsConvention : 'camelCaseOnly' } },                                               // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so a modifier class such as `.butBasAnc--primary` is read as cssModObj.butBasAncPrimary, per the CSS modules rules. How: This sets the locals convention.
-	plugins : [ reaPluFun(), fonPreFun(), minHtmFun(), plaPagFun() ],                                             // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the font preload, the page minifier, and the place pages.
+	plugins : [ detSliFun(), reaPluFun(), fonPreFun(), minHtmFun(), plaPagFun() ],                                // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists the slim details, React, the font preload, the page minifier, and the place pages.
 	server  : { watch : { ignored : [ '**/*.log', '**/design/photos/**', '**/dist/**', '**/tests/output/**' ] } } // What: Server. Why: A test run writes hundreds of files a second into the test output, and the place photo originals are large, so watching them keeps every dev server busy for nothing. How: This leaves logs, the build, the photo originals, and the test output out of the dev server's file watcher.
 
 

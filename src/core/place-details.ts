@@ -3,29 +3,8 @@
 
 // #region Imports
 
-import caeDetObj from './details/cashew-express.json' with { type : 'json' };                                   // What: Cashew-Express Detail Object. Why: Cashew Express's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import chbDetObj from './details/crappie-hole-bar-and-grill.json' with { type : 'json' };                       // What: Crappie-Hole Detail Object. Why: Crappie Hole Bar & Grill's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import hcsDetObj from './details/hermitage-coffee-shop.json' with { type : 'json' };                            // What: Hermitage-Coffee-Shop Detail Object. Why: Hermitage Coffee Shop's page content lives in its own data file. How: This reads its menu notes, hours, text, and colors.
-import hicDetObj from './details/hickamo-country-store-cafe.json' with { type : 'json' };                       // What: Hickamo Detail Object. Why: Hickamo Country Store Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import hirDetObj from './details/hickory-ridge-hwy-83-resort-and-marina.json' with { type : 'json' };           // What: Hickory-Ridge Detail Object. Why: Hickory Ridge Hwy 83 Resort and Marina's page content lives in its own data file. How: This reads its menus, hours, season, text, and colors.
-import hjcDetObj from './details/hot-jos-and-cold-mos.json' with { type : 'json' };                             // What: Hot-Jos-Cold Detail Object. Why: Hot Jo's & Cold Mo's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import htdDetObj from './details/home-town-diner.json' with { type : 'json' };                                  // What: Home-Town-Diner Detail Object. Why: Home Town Diner's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import ldcDetObj from './details/latte-da-coffee-co.json' with { type : 'json' };                               // What: Latte-Da-Coffee Detail Object. Why: Latte-Da Coffee Co.'s page content lives in its own data file. How: This reads its drinks, text, and colors.
-import mddDetObj from './details/marva-lous-day-donuts.json' with { type : 'json' };                            // What: Marva-Day-Donuts Detail Object. Why: Marva-Lous Day Donuts' page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import mpbDetObj from './details/mikes-pomme-bbq.json' with { type : 'json' };                                  // What: Mikes-Pomme-BBQ Detail Object. Why: Mike's Pomme BBQ's page content lives in its own data file. How: This reads its menu, hours note, text, and colors.
-import mssDetObj from './details/memaws-shake-shack.json' with { type : 'json' };                               // What: Memaws-Shake-Shack Detail Object. Why: Memaw's Shake Shack's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import nlsDetObj from './details/nemo-lanes-and-sports-bar-cafe.json' with { type : 'json' };                   // What: Nemo-Lanes-Sports Detail Object. Why: Nemo Lanes Sports Bar & Cafe's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import pdpDetObj from './details/paulie-ds-pizza.json' with { type : 'json' };                                  // What: Paulie-Ds-Pizza Detail Object. Why: Paulie D's Pizza's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
-import pdrDetObj from './details/pomme-de-ritas.json' with { type : 'json' };                                   // What: Pomme-de-Ritas Detail Object. Why: Pomme de Ritas' page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import pepDetObj from './details/petes-paradise.json' with { type : 'json' };                                   // What: Petes-Paradise Detail Object. Why: Pete's Paradise's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import plmDetObj from './details/pollo-loco-mexican-restaurant.json' with { type : 'json' };                    // What: Pollo-Loco-Mexican Detail Object. Why: Pollo Loco Mexican Restaurant's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import rsdDetObj from './details/rural-sips-and-dips.json' with { type : 'json' };                              // What: Rural-Sips-Dips Detail Object. Why: Rural Sips & Dips' page content lives in its own data file. How: This reads its menus, warning, hours, text, and colors.
-import spmDetObj from './details/pomme-de-terre-state-park-marina-store-and-grill.json' with { type : 'json' }; // What: State-Park-Marina Detail Object. Why: Pomme de Terre State Park Marina Store & Grill's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import tbgDetObj from './details/turn-1-bar-and-grill.json' with { type : 'json' };                             // What: Turn-Bar-Grill Detail Object. Why: Turn 1 Bar & Grill's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import tffDetObj from './details/254-cafe.json' with { type : 'json' };                                         // What: Two-Five-Four Detail Object. Why: 254 Cafe's page content lives in its own data file. How: This reads its menu, hours, text, and colors.
-import thhDetObj from './details/the-harbor.json' with { type : 'json' };                                       // What: The-Harbor Detail Object. Why: The Harbor's page content lives in its own data file. How: This reads its menu highlights, hours, season notice, text, and colors.
-import tpcDetObj from './details/the-preston-cafe.json' with { type : 'json' };                                 // What: The-Preston-Cafe Detail Object. Why: The Preston Cafe's page content lives in its own data file. How: This reads its menus, hours, text, and colors.
-import trsDetObj from './details/the-rustic-spoon.json' with { type : 'json' };                                 // What: The-Rustic-Spoon Detail Object. Why: The Rustic Spoon's page content lives in its own data file. How: This reads its menu highlights, hours, text, and colors.
+import { relErrFun } from '../utils/reload.ts';  // What: Reload Error Function. Why: A detail's file may be gone once a new version of the site is live. How: The detail loader passes a failed load to it, which reloads the site.
+import { traProFun } from '../utils/promise.ts'; // What: Track Promise Function. Why: A place's page reads its detail through React's use(), which shouldn't wait on a detail already loaded. How: This marks each detail's promise with its outcome once it settles.
 
 // #endregion Imports
 
@@ -38,12 +17,16 @@ import trsDetObj from './details/the-rustic-spoon.json' with { type : 'json' }; 
  * The content of each place's own page, beyond what its listing record holds:
  * its menu, hours, address parts, text, and the colors its page wears. Each
  * place with a page has one JSON file in details/, named for its slug, and
- * this file types that content and looks a place's up by slug. A place
- * without a file has no page yet.
+ * this file types that content and finds a place's by slug. A place without
+ * a file has no page yet. Each file loads on its own, only when its place's
+ * page needs it, while a cut-down copy of every file, holding just the
+ * colors and the Facebook page the bar, the footer, and the cards read,
+ * loads with the app.
  *
  * Sections:
  *  - Types
  *  - Constants
+ *  - Module State
  *  - Helpers
  *  - Exports
  *
@@ -104,56 +87,83 @@ type PlaDetTyp = { // What: Place Detail Type. Why: A place's page reads everyth
 
 };
 
+type PlaSliTyp = Pick< PlaDetTyp, 'facStr' | 'theObj' >; // What: Place Slim Type. Why: The bar, the footer, and the cards need only a place's colors and Facebook page, not its whole detail. How: This picks those two parts of the detail's type.
+
 // #endregion Types
 
 
 
 // #region Constants
 
-const PLA_DET_OBJ : Record< string, PlaDetTyp > = { '254-cafe' : tffDetObj, 'cashew-express' : caeDetObj, 'crappie-hole-bar-and-grill' : chbDetObj, 'hermitage-coffee-shop' : hcsDetObj, 'hickamo-country-store-cafe' : hicDetObj, 'hickory-ridge-hwy-83-resort-and-marina' : hirDetObj, 'home-town-diner' : htdDetObj, 'hot-jos-and-cold-mos' : hjcDetObj, 'latte-da-coffee-co' : ldcDetObj, 'marva-lous-day-donuts' : mddDetObj, 'memaws-shake-shack' : mssDetObj, 'mikes-pomme-bbq' : mpbDetObj, 'nemo-lanes-and-sports-bar-cafe' : nlsDetObj, 'paulie-ds-pizza' : pdpDetObj, 'petes-paradise' : pepDetObj, 'pollo-loco-mexican-restaurant' : plmDetObj, 'pomme-de-ritas' : pdrDetObj, 'pomme-de-terre-state-park-marina-store-and-grill' : spmDetObj, 'rural-sips-and-dips' : rsdDetObj, 'the-harbor' : thhDetObj, 'the-preston-cafe' : tpcDetObj, 'the-rustic-spoon' : trsDetObj, 'turn-1-bar-and-grill' : tbgDetObj }; // What: Place Detail Object. Why: A place's page finds its content by the slug in its address. How: This maps each slug with a page to that place's detail.
+const DET_LOD_OBJ = import.meta.glob< PlaDetTyp >( './details/*.json', { import : 'default' } );                                  // What: Detail Load Object. Why: A place's page needs its whole detail, which no other page does. How: This maps each detail file's path to a function that loads it as a file of its own.
+const DET_SLI_OBJ = import.meta.glob< PlaSliTyp >( './details/*.json', { eager : true, import : 'default', query : '?slim' } ); // What: Detail Slim Object. Why: Every page's bar, footer, and cards need each place's colors and Facebook page, and whether it has a page at all. How: This maps each detail file's path to its cut-down copy, which the build's slim plugin makes, loaded with the app.
 
 // #endregion Constants
 
 
 
+// #region Module State
+
+const DET_PRO_MAP = new Map< string, Promise< PlaDetTyp > >(); // What: Detail Promise Map. Why: React's use() needs the same promise each time a page asks for the same detail. How: This keeps each slug's loading promise once it's asked for.
+
+// #endregion Module State
+
+
+
 // #region Helpers
 
-// #region detLooFun
+const detKeyFun = ( sluKeyStr : string ) : string => `./details/${ sluKeyStr }.json`; // What: Detail Key Function. Why: Both detail tables are keyed by each file's path. How: This builds the path for a slug.
+
+
+
+// #region detLodFun
 
 /**
- * detLooFun = Detail Lookup Function
+ * detLodFun = Detail Load Function
  *
  * @summary
- * Finds the detail for a place's slug. A slug with no page yet, or no slug at
- * all, gives undefined, which callers read as "this place has no page".
+ * Loads the whole detail for a place with a page, as a file of its own, the
+ * first time it's asked for, reloading the site if the file has gone, and
+ * hands back the same promise every time after, marked with its outcome once
+ * it settles, so React's use() reads a detail already loaded without
+ * waiting. It expects a slug that sliLooFun finds.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param sluKeyStr - Slug Key String: The place's slug, or undefined where
- *                    the address names none.
+ * @param sluKeyStr - Slug Key String: The slug of a place with a page.
  *
- * @returns The place's detail, or undefined.
+ * @returns A promise that resolves with the place's detail.
  *
  * @example
  * ```ts
- * detLooFun('254-cafe') // => 254 Cafe's detail
+ * detLodFun('254-cafe') // => 254 Cafe's detail
  * ```
  *
 */
 
-function detLooFun ( sluKeyStr : string | undefined ) : PlaDetTyp | undefined {
+function detLodFun ( sluKeyStr : string ) : Promise< PlaDetTyp > {
 
 
-	const hasOwnBoo = sluKeyStr !== undefined && Object.hasOwn( PLA_DET_OBJ, sluKeyStr ); // What: Has Own Boolean. Why: A slug such as "constructor" would otherwise find something on every object. How: This checks the slug is one of the table's own keys.
+	const oldProObj = DET_PRO_MAP.get( sluKeyStr ); // What: Old Promise Object. Why: A detail asked for before shouldn't load again. How: This reads the slug's promise, if there is one.
+
+
+	if ( oldProObj ) return oldProObj; // What: Loaded Guard. Why: React needs the same promise each time. How: This hands back the one already made.
 
 
 
-	return hasOwnBoo ? PLA_DET_OBJ[ sluKeyStr ] : undefined; // What: Detail Return. Why: A caller needs the detail or to know there's none. How: This hands back the slug's detail, or undefined.
+	const newProObj = traProFun( DET_LOD_OBJ[ detKeyFun( sluKeyStr ) ]().catch( relErrFun ) ); // What: New Promise Object. Why: The detail loads the first time it's asked for. How: This starts loading its file, reloading the site if the file has gone, and tracks the promise.
+
+
+	DET_PRO_MAP.set( sluKeyStr, newProObj ); // What: Promise Store Call. Why: The next request for the slug should find it. How: This keeps the promise under the slug.
+
+
+
+	return newProObj; // What: Promise Return. Why: The caller reads the detail from it. How: This hands back the new promise.
 
 
 }
 
-// #endregion detLooFun
+// #endregion detLodFun
 
 
 
@@ -207,13 +217,53 @@ function priRanFun ( menGroArr : MenGroTyp[] ) : string | undefined {
 
 // #endregion priRanFun
 
+
+
+// #region sliLooFun
+
+/**
+ * sliLooFun = Slim Lookup Function
+ *
+ * @summary
+ * Finds the cut-down detail for a place's slug: its colors and its Facebook
+ * page. A slug with no page yet, or no slug at all, gives undefined, which
+ * callers read as "this place has no page".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param sluKeyStr - Slug Key String: The place's slug, or undefined where
+ *                    the address names none.
+ *
+ * @returns The place's colors and Facebook page, or undefined.
+ *
+ * @example
+ * ```ts
+ * sliLooFun('254-cafe') // => { facStr, theObj }
+ * ```
+ *
+*/
+
+function sliLooFun ( sluKeyStr : string | undefined ) : PlaSliTyp | undefined {
+
+
+	const hasOwnBoo = sluKeyStr !== undefined && Object.hasOwn( DET_SLI_OBJ, detKeyFun( sluKeyStr ) ); // What: Has Own Boolean. Why: A slug such as "constructor" would otherwise find something on every object. How: This checks the slug's path is one of the table's own keys.
+
+
+
+	return hasOwnBoo ? DET_SLI_OBJ[ detKeyFun( sluKeyStr ) ] : undefined; // What: Slim Return. Why: A caller needs the cut-down detail or to know there's none. How: This hands back the slug's, or undefined.
+
+
+}
+
+// #endregion sliLooFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { detLooFun, priRanFun, type MenGroTyp, type PlaDetTyp, type PlaSouTyp }; // What: Named Exports. Why: The pages and the bar look a place's detail up and read its parts, and a place's page gives its price range. How: This exports the lookup, the range, and the types they use.
+export { detLodFun, priRanFun, sliLooFun, type MenGroTyp, type PlaDetTyp, type PlaSliTyp, type PlaSouTyp }; // What: Named Exports. Why: A place's page loads its detail and gives its price range, and the bar, the footer, and the cards look up a place's colors. How: This exports the loader, the range, the lookup, and the types they use.
 
 // #endregion Exports
 

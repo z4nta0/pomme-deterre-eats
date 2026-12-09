@@ -3,13 +3,12 @@
 
 // #region Imports
 
-import { detLooFun   } from '../core/place-details.ts'; // What: Detail Lookup Function. Why: A place's page content is found by its slug. How: usePlaDetFun looks the address's slug up with it.
-import { PLA_REC_ARR } from '../core/places.ts';        // What: Place Record Array. Why: A place's page also reads its listing record. How: usePlaDetFun finds the record with the address's slug.
+import { PLA_REC_ARR } from '../core/places.ts';        // What: Place Record Array. Why: A place's page also reads its listing record. How: usePlaPagFun finds the record with the address's slug.
+import { sliLooFun   } from '../core/place-details.ts'; // What: Slim Lookup Function. Why: A place's colors are found by its slug, and only a place with a page has them. How: usePlaPagFun looks the address's slug up with it.
 import { useMatch    } from 'react-router';             // What: Use Match. Why: The bar and the app root sit outside the routes, so they can't read a route's parameters. How: This matches the address against a place page's path.
 
 
-import type { PlaDetTyp } from '../core/place-details.ts'; // What: Place Detail Type. Why: The hook hands back a place's detail. How: This types it.
-import type { PlaRecTyp } from '../core/places.ts';        // What: Place Record Type. Why: The hook hands back a place's listing record. How: This types it.
+import type { PlaRecTyp } from '../core/places.ts'; // What: Place Record Type. Why: The hook hands back a place's listing record. How: This types it.
 
 // #endregion Imports
 
@@ -91,47 +90,48 @@ function theStyFun ( theTokObj : Record< string, string > ) : React.CSSPropertie
 
 // #region Hooks
 
-// #region usePlaDetFun
+// #region usePlaPagFun
 
 /**
- * usePlaDetFun = Use Place Detail Function
+ * usePlaPagFun = Use Place Page Function
  *
  * @summary
  * Says which place's own page is showing. When the address is a place page's
- * and that place has a page, it returns the place's detail and its listing
- * record; otherwise both are undefined, including for a place page address
- * whose slug has no page, which shows the 404 page.
+ * and that place has a page, it returns the place's listing record and its
+ * colors; otherwise both are undefined, including for a place page address
+ * whose slug has no page, which shows the 404 page. The page's whole detail
+ * loads apart from this, on the page itself.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param void - This function takes no parameters.
  *
- * @returns An object holding the place's detail as plaDetObj and its listing
- *          record as plaRecObj, both undefined off a place's page.
+ * @returns An object holding the place's listing record as plaRecObj and its
+ *          colors as theObj, both undefined off a place's page.
  *
  * @example
  * ```ts
- * usePlaDetFun() // => { plaDetObj, plaRecObj } on /places/254-cafe
+ * usePlaPagFun() // => { plaRecObj, theObj } on /places/254-cafe
  * ```
  *
 */
 
-function usePlaDetFun () : { plaDetObj : PlaDetTyp | undefined, plaRecObj : PlaRecTyp | undefined } {
+function usePlaPagFun () : { plaRecObj : PlaRecTyp | undefined, theObj : Record< string, string > | undefined } {
 
 
 	const sluKeyStr = useMatch( '/places/:sluStr' )?.params.sluStr; // What: Slug Key String. Why: A place page's address ends in the place's slug. How: This reads the slug when the address matches a place page's path, or undefined.
 
-	const plaDetObj = detLooFun( sluKeyStr );                                                                     // What: Place Detail Object. Why: Only a place with a detail has a page. How: This looks the slug's detail up, or holds undefined.
-	const plaRecObj = plaDetObj && PLA_REC_ARR.find( ( recCurObj ) => recCurObj.sluStr === sluKeyStr );           // What: Place Record Object. Why: The page also shows what the listing record holds. How: This finds the record with the slug, only when the place has a detail.
+	const plaSliObj = sliLooFun( sluKeyStr );                                                           // What: Place Slim Object. Why: Only a place with a detail has a page, and the page wears its colors. How: This looks the slug's cut-down detail up, or holds undefined.
+	const plaRecObj = plaSliObj && PLA_REC_ARR.find( ( recCurObj ) => recCurObj.sluStr === sluKeyStr ); // What: Place Record Object. Why: The page also shows what the listing record holds. How: This finds the record with the slug, only when the place has a detail.
 
 
 
-	return { plaDetObj : plaRecObj && plaDetObj, plaRecObj }; // What: Place Pair Return. Why: Callers need both parts or neither. How: This hands back the detail and the record, the detail undefined too if no record carries the slug.
+	return { plaRecObj, theObj : plaRecObj && plaSliObj?.theObj }; // What: Place Pair Return. Why: Callers need both parts or neither. How: This hands back the record and the colors, the colors undefined too if no record carries the slug.
 
 
 }
 
-// #endregion usePlaDetFun
+// #endregion usePlaPagFun
 
 // #endregion Hooks
 
@@ -139,7 +139,7 @@ function usePlaDetFun () : { plaDetObj : PlaDetTyp | undefined, plaRecObj : PlaR
 
 // #region Exports
 
-export { theStyFun, usePlaDetFun }; // What: Named Exports. Why: The shared parts of the site dress themselves for a place's page with these. How: This exports the helper and the hook.
+export { theStyFun, usePlaPagFun }; // What: Named Exports. Why: The shared parts of the site dress themselves for a place's page with these. How: This exports the helper and the hook.
 
 // #endregion Exports
 

@@ -6,11 +6,11 @@
 import cssModObj from './place-card.module.css'; // What: CSS Module Object. Why: The card is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
-import { detLooFun } from '../core/place-details.ts'; // What: Detail Lookup Function. Why: A place with a page of its own gets a link to it. How: The card looks the place's slug up to see whether it has one.
 import { imaLooFun } from './place-images.ts';        // What: Images Lookup Function. Why: A place with a page of its own shows its logo on its card. How: This finds the logo by the place's slug.
 import { Link      } from 'react-router';             // What: Link. Why: The card's links to the guide's own pages move without a full page load. How: This renders each as a router link.
 import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Reference Function. Why: The card's directions link opens a map search. How: This builds that search's address from the place's street address.
 import { MapPinCom } from './map-pin.tsx';            // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
+import { sliLooFun } from '../core/place-details.ts'; // What: Slim Lookup Function. Why: A place with a page of its own gets a link to it and wears its colors. How: The card looks the place's slug up to see whether it has one.
 import { telHreFun } from '../utils/links.ts';        // What: Telephone Hypertext-Reference Function. Why: A tap on the card's number should call it. How: This builds the tel: address from the place's phone number.
 import { theStyFun } from './place-theme.ts';         // What: Theme Style Function. Why: A place with a page of its own wears its colors on its card too. How: This builds the style that applies them.
 import { useEffect } from 'react';                    // What: Use Effect. Why: Pressing "How far from me?" replaces the button with the distance, and focus mustn't fall to the page. How: This moves focus to the distance once it shows.
@@ -105,11 +105,11 @@ type PccProTyp = { disMilNum? : number, heaLevNum : 2 | 3, onAskFun? : () => voi
 function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp ) : React.JSX.Element {
 
 
-	const plaDetObj = detLooFun( plaRecObj.sluStr ); // What: Place Detail Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's detail up by its slug, or is undefined.
+	const plaSliObj = sliLooFun( plaRecObj.sluStr ); // What: Place Slim Object. Why: A place with a page of its own gets a link to it and wears its colors. How: This looks the place's colors and Facebook page up by its slug, or is undefined.
 	const plaImaObj = imaLooFun( plaRecObj.sluStr ); // What: Place Images Object. Why: A place with a page of its own shows its logo on its card. How: This looks the place's images up by its slug, or is undefined.
 
-	const facUrlStr = plaDetObj?.facStr === plaRecObj.webStr ? undefined : plaDetObj?.facStr; // What: Facebook URL String. Why: A place with a website of its own often has a Facebook page too, which its card should offer beside the site. How: This takes the Facebook page from the place's detail, unless the listing's own link is already that page.
-	const theStyObj = plaDetObj ? theStyFun( plaDetObj.theObj ) : undefined;                  // What: Theme Style Object. Why: The card of a place with a page should look like a small copy of it. How: This builds the style from the place's colors, or is undefined for a place without a page.
+	const facUrlStr = plaSliObj?.facStr === plaRecObj.webStr ? undefined : plaSliObj?.facStr; // What: Facebook URL String. Why: A place with a website of its own often has a Facebook page too, which its card should offer beside the site. How: This takes the Facebook page from the place's detail, unless the listing's own link is already that page.
+	const theStyObj = plaSliObj ? theStyFun( plaSliObj.theObj ) : undefined;                  // What: Theme Style Object. Why: The card of a place with a page should look like a small copy of it. How: This builds the style from the place's colors, or is undefined for a place without a page.
 
 	const CarNamTag = heaLevNum === 2 ? 'h2' : 'h3'; // What: Card Name Tag. Why: The card's name has to follow the page's own heading order. How: This picks the h2 or h3 tag the name renders as.
 
@@ -139,7 +139,7 @@ function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp )
 
 
 		<article
-			className={` ${ cssModObj.plaCarArt }   ${ plaDetObj ? cssModObj.plaCarArtThemed : '' } `}
+			className={` ${ cssModObj.plaCarArt }   ${ plaSliObj ? cssModObj.plaCarArtThemed : '' } `}
 
 			style={ theStyObj }
 		>{ /* What: Place Card Article Element. Why: Each place reads as a card of its own. How: This stacks the card's top and body on a white panel that lifts on hover. A place with a page of its own wears its colors here, like a small copy of that page, and the whole card opens the page. */ }
@@ -151,7 +151,7 @@ function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp )
 				<p className={ cssModObj.carMetPar }>{ /* What: Card Meta Paragraph Element. Why: A visitor scans first for where a place is and what it serves. How: This sets the pin, the town, and the kinds in one line across the card's top. */ }
 
 
-					{ !plaDetObj && <MapPinCom sizStr='small' /> }{ /* What: Map Pin Component. Why: The town is marked with a pin, as on a map, except on a card whose logo already brands it. How: This draws the small pin with its coral dot for a place without a page. */ }
+					{ !plaSliObj && <MapPinCom sizStr='small' /> }{ /* What: Map Pin Component. Why: The town is marked with a pin, as on a map, except on a card whose logo already brands it. How: This draws the small pin with its coral dot for a place without a page. */ }
 
 
 
@@ -178,7 +178,7 @@ function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp )
 
 
 
-				{ plaDetObj && plaImaObj?.losUrlStr && ( // What: Logo Check. Why: Only a place with a page and a logo shows one. How: This renders the logo when the guide holds one for the place.
+				{ plaSliObj && plaImaObj?.losUrlStr && ( // What: Logo Check. Why: Only a place with a page and a logo shows one. How: This renders the logo when the guide holds one for the place.
 
 
 					<img
@@ -278,7 +278,7 @@ function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp )
 				<ul className={ cssModObj.carActUno }>{ /* What: Card Actions Unordered Element. Why: The ways to reach a place are a short list of links. How: This sets them in a row that wraps, showing only the ones the record has details for. */ }
 
 
-					{ plaDetObj && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place has a detail.
+					{ plaSliObj && ( // What: Page Item Check. Why: Only a place with a page of its own in the guide can link to it. How: This renders the link when the place has a detail.
 
 
 						<li>{ /* What: Card Page Item Element. Why: The page link is one item of the list. How: This holds it. */ }

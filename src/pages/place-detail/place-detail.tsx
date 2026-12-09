@@ -6,17 +6,19 @@
 import cssModObj from './place-detail.module.css'; // What: CSS Module Object. Why: The page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 
 
+import { detLodFun    } from '../../core/place-details.ts';   // What: Detail Load Function. Why: A place's whole detail loads as a file of its own. How: The page loads its place's detail with it.
 import { imaLooFun    } from '../../ui/place-images.ts';      // What: Images Lookup Function. Why: The page shows the place's photo and logo where the guide has them. How: This finds them by the place's slug.
 import { Link         } from 'react-router';                  // What: Link. Why: The page's links to the guide's own pages move without a full page load. How: This renders each as a router link.
 import { mapHreFun    } from '../../utils/links.ts';          // What: Map Hypertext-Reference Function. Why: The directions buttons open a map search. How: This builds that search's address from the place's address.
 import { NotFouCom    } from '../not-found/not-found.tsx';    // What: Not Found Component. Why: An address for a place with no page shouldn't show an empty one. How: The page renders the 404 page in its place.
 import { priRanFun    } from '../../core/place-details.ts';   // What: Price Range Function. Why: The structured data gives a place's typical prices. How: This works the range out from the place's menu.
 import { telHreFun    } from '../../utils/links.ts';          // What: Telephone Hypertext-Reference Function. Why: A tap on the place's number should call it. How: This builds the tel: address from the number.
+import { use          } from 'react';                         // What: Use. Why: The page waits for its place's detail the first time. How: This reads the detail's promise, suspending until it settles.
 import { useEffect    } from 'react';                         // What: Use Effect. Why: The page handles a section's hash once it has rendered, and lets the map load once the page has. How: This runs those effects.
 import { useLocation  } from 'react-router';                  // What: Use Location. Why: The page needs the hash a section link's address arrived with. How: This reads the current location.
 import { useNavigate  } from 'react-router';                  // What: Use Navigate. Why: The hash should leave the address once the page has scrolled to it. How: This returns the router's navigate function.
 import { usePagDesFun } from '../../ui/page-description.ts';  // What: Use Page Description Function. Why: Each place's page has its own search description. How: This swaps index.html's description tag while the page shows.
-import { usePlaDetFun } from '../../ui/place-theme.ts';       // What: Use Place Detail Function. Why: The page shows the place its address names. How: This hands back that place's detail and listing record, or neither.
+import { usePlaPagFun } from '../../ui/place-theme.ts';       // What: Use Place Page Function. Why: The page shows the place its address names. How: This hands back that place's listing record, or nothing.
 import { useState     } from 'react';                         // What: Use State. Why: The map waits for the page to finish loading. How: This holds whether it may load yet.
 
 
@@ -1053,8 +1055,10 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
  *
  * @summary
  * Renders the page for the place the address names. A place with a page
- * shows its body; any other slug shows the 404 page, with its own title and
- * noindex tag, since the address names a page the site doesn't have.
+ * shows its body, once its detail, a file of its own, has loaded, which
+ * suspends the page the first time; any other slug shows the 404 page, with
+ * its own title and noindex tag, since the address names a page the site
+ * doesn't have.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1072,11 +1076,15 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 function PlaDetCom () : React.JSX.Element {
 
 
-	const { plaDetObj, plaRecObj } = usePlaDetFun(); // What: Place Detail Object. Why: The page shows the place its address names. How: This reads that place's detail, or undefined when the slug has no page. // What: Place Record Object. Why: The page also shows the place's listing record. How: This reads it, or undefined when the slug has no page.
+	const { plaRecObj } = usePlaPagFun(); // What: Place Record Object. Why: The page shows the place its address names. How: This reads that place's listing record, or undefined when the slug has no page.
 
 
 
-	if ( !plaDetObj || !plaRecObj ) return <NotFouCom />; // What: No Page Guard. Why: An address for a place with no page names a page the site doesn't have. How: This shows the 404 page in its place.
+	if ( !plaRecObj ) return <NotFouCom />; // What: No Page Guard. Why: An address for a place with no page names a page the site doesn't have. How: This shows the 404 page in its place.
+
+
+
+	const plaDetObj = use( detLodFun( plaRecObj.sluStr ) ); // What: Place Detail Object. Why: The page shows everything its place's detail holds, which loads as a file of its own. How: This reads the detail, waiting for it the first time, which keeps the previous page on screen meanwhile.
 
 
 
