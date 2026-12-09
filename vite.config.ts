@@ -36,8 +36,9 @@ import type { Plugin    } from 'vite';                        // What: Plugin. W
  * out of what visitors download. It also gives each place with a page of its
  * own a raw page carrying that place's link preview, served by the dev
  * server and written into the build, writes the guide's llms.txt, writes
- * a source map beside each script, and preloads the font from the page. The dev server's file watcher leaves out
- * logs, the build, the photo originals, and the test output. Every other
+ * a source map beside each script, and preloads the font from the page.
+ * The dev server's file watcher leaves out logs, the build, the photo
+ * originals, and the test output. Every other
  * setting stays at Vite's default, including copying the files in public/
  * (such as Netlify's _headers) into the build untouched.
  *
