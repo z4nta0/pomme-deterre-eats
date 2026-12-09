@@ -1,2 +1,7 @@
+# What: ARD Manifest Rule. Why: AI tools look for an Agentic Resource Discovery manifest at this address, and the guide has none, so the catch-all below would answer with the app's page, which they read as a broken manifest. How: This answers the address with a 404 status, serving the app, which shows its 404 page.
+/.well-known/ard.json    /index.html    404
+
+
+
 # What: Single Page App Fallback Rule. Why: The site routes every page in the browser through React Router and has no server routes, so any path without a file of its own has to load the one page. How: This rewrites every such path to index.html with a 200 status rather than redirecting, while real files keep being served first.
 /*    /index.html   200

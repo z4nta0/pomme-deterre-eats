@@ -785,6 +785,20 @@ test( 'the sitemap lists every indexed page', async ( { request : reqConObj } ) 
 
 
 
+test( 'llms.txt sums up the guide and links every indexed page', async ( { request : reqConObj } ) => { // What: AI Summary Test. Why: AI assistants read llms.txt to learn what the guide holds, and a page it leaves out goes unread. How: This fetches the built file and checks its title line and that it links every indexed page by its canonical address.
+
+
+	const llmTexStr = await ( await reqConObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large Language Model Text String. Why: The file is written by the build, so it's read from what ships. How: This fetches it from the preview server.
+
+
+	expect( llmTexStr.startsWith( '# Lake Pomme de Terre Eats\n' ) ).toBe( true ); // What: Title Line Assertion. Why: The file's format asks for one top heading naming the site. How: This checks the file opens with it.
+	expect( [ ...llmTexStr.matchAll( /\]\(([^)]+)\)/g ) ].map( ( linMatArr ) => linMatArr[ 1 ] ).sort() ).toEqual( PAG_HEA_ARR.flatMap( ( heaRowObj ) => heaRowObj.canStr ?? [] ).sort() ); // What: Linked Pages Assertion. Why: Every indexed page should be listed, and nothing else. How: This checks the file's links equal the indexed pages' canonical addresses, sorted, since the file groups its pages differently from the table.
+
+
+} );
+
+
+
 test( 'the social preview tags are complete in the raw page', async ( { page : curPagObj, request : reqConObj } ) => { // What: Social Tags Test. Why: A link shared anywhere should show a full card that matches the page, and link scrapers read the raw page without running the site's script. How: This fetches the built root as raw HTML and checks every required social tag carries content, its card kinds, its absolute URLs, its image's type and size, and its copy against the loaded home page's title and description, then the theme color.
 
 

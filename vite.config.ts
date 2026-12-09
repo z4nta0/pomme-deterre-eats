@@ -35,7 +35,8 @@ import type { Plugin    } from 'vite';                        // What: Plugin. W
  * minifies, so the page's comments, indentation, and JSON-LD whitespace stay
  * out of what visitors download. It also gives each place with a page of its
  * own a raw page carrying that place's link preview, served by the dev
- * server and written into the build. The dev server's file watcher leaves out
+ * server and written into the build, writes the guide's llms.txt, and writes
+ * a source map beside each script. The dev server's file watcher leaves out
  * logs, the build, the photo originals, and the test output. Every other
  * setting stays at Vite's default, including copying the files in public/
  * (such as Netlify's _headers) into the build untouched.
@@ -225,6 +226,70 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : str
 
 
 
+// #region llmTexFun
+
+/**
+ * llmTexFun = Large Language Model Text Function
+ *
+ * @summary
+ * Builds the site's llms.txt, a Markdown summary of the guide for AI
+ * assistants, which read it to learn what a site holds before they read its
+ * pages. It opens with the guide's name and a one-line summary, then links
+ * each of the main pages with a line on what it holds, then each place with
+ * a page of its own, with the sentence its card shows. The places come from
+ * the listings table, so the file never falls behind it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The file's text.
+ *
+ * @example
+ * ```ts
+ * llmTexFun() // => '# Lake Pomme de Terre Eats\n\n> A guide to ...'
+ * ```
+ *
+*/
+
+const llmTexFun = () : string => { // What: Large Language Model Text Function. Why: AI assistants look for llms.txt to learn what a site holds. How: This writes the guide's summary and links as Markdown.
+
+
+	const pagLinArr = [ // What: Page Line Array. Why: Each main page gets a line saying what it holds. How: Each row is a Markdown link and its description.
+
+
+		`- [Home](${ LIV_URL_STR }): What the guide is, with a few places picked at random.`,
+		`- [Places](${ LIV_URL_STR }places): Every place to eat, with a search, town and kind filters, and distances from each town.`,
+		`- [About](${ LIV_URL_STR }about): Who’s behind the guide and how it’s kept current.`,
+		`- [Contact](${ LIV_URL_STR }contact): How an owner adds or updates a place, and how anyone sends a tip or a question.`,
+		`- [Privacy](${ LIV_URL_STR }privacy): What the guide does with a visitor’s information.`
+
+
+	];
+
+	const plaLinArr = PLA_PAG_ARR.map( ( plaPagObj ) => `- [${ plaPagObj.plaRecObj.namStr }](${ LIV_URL_STR }places/${ plaPagObj.plaRecObj.sluStr }): ${ plaPagObj.plaRecObj.desStr }` ); // What: Place Line Array. Why: Each place's page is worth reading on its own. How: This links each one with the sentence its card shows.
+
+
+
+	return [ // What: Text Return. Why: The file reads as one Markdown document. How: This joins the title, the summary, and both lists with blank lines between them.
+
+
+		'# Lake Pomme de Terre Eats',
+		'> A guide to every place to eat around Lake Pomme de Terre in southwest Missouri, with each place’s menu, hours, and directions.',
+		'The guide is one neighbor’s project, free to use, with no ads or paid listings. Each place below has a page of its own.',
+		`## Pages\n\n${ pagLinArr.join( '\n' ) }`,
+		`## Places\n\n${ plaLinArr.join( '\n' ) }`
+
+
+	].join( '\n\n' ) + '\n';
+
+
+};
+
+// #endregion llmTexFun
+
+
+
 // #region plaPagFun
 
 /**
@@ -240,7 +305,8 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : str
  * photo from preTagFun, and puts a rewrite rule for each
  * place's address ahead of the site's catch-all in _redirects, so Netlify
  * serves the place's own page at its address, while every other path still
- * loads index.html.
+ * loads index.html. It also writes llms.txt, the guide's summary for AI
+ * assistants, from llmTexFun.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -285,6 +351,8 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 			await mkdir( resolve( buiRecObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
 
 			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( buiRecObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, plaPagObj.plaRecObj.sluStr ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo early. How: This writes one tagged copy of the built page per place, its photo's preload added at the end of its head.
+
+			await writeFile( resolve( buiRecObj.outStr, 'llms.txt' ), llmTexFun() ); // What: AI Summary Call. Why: AI assistants look for llms.txt at the site's root. How: This writes the guide's summary into the build.
 
 			await writeFile( redPatStr, `# What: Place Page Rules. Why: Each place's address serves its own raw page, which carries its link preview. How: These rewrite each place's address to its page, ahead of the catch-all.\n${ plaRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The place rules must come before the catch-all, which would otherwise answer every place's address. How: This writes them ahead of the existing rules.
 
@@ -397,7 +465,7 @@ const minHtmFun = () : Plugin => ({ // What: Minify HTML Function. Why: index.ht
 const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads its whole configuration from this file's default export. How: This builds the config, including the minHtmFun plugin above.
 
 
-	build   : { assetsInlineLimit : 0 },                                                                          // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file.
+	build   : { assetsInlineLimit : 0, sourcemap : true },                                                        // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as, and a live error is easier to trace in readable source. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file, and writes a source map beside each script, which only a browser's developer tools download; the source is public on GitHub already.
 	css     : { modules : { localsConvention : 'camelCaseOnly' } },                                               // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so a modifier class such as `.butBasAnc--primary` is read as cssModObj.butBasAncPrimary, per the CSS modules rules. How: This sets the locals convention.
 	plugins : [ reaPluFun(), minHtmFun(), plaPagFun() ],                                                          // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the page minifier, and the place pages.
 	server  : { watch : { ignored : [ '**/*.log', '**/design/photos/**', '**/dist/**', '**/tests/output/**' ] } } // What: Server. Why: A test run writes hundreds of files a second into the test output, and the place photo originals are large, so watching them keeps every dev server busy for nothing. How: This leaves logs, the build, the photo originals, and the test output out of the dev server's file watcher.
