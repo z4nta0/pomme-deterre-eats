@@ -35,8 +35,8 @@ import type { Plugin    } from 'vite';                        // What: Plugin. W
  * minifies, so the page's comments, indentation, and JSON-LD whitespace stay
  * out of what visitors download. It also gives each place with a page of its
  * own a raw page carrying that place's link preview, served by the dev
- * server and written into the build, writes the guide's llms.txt, and writes
- * a source map beside each script. The dev server's file watcher leaves out
+ * server and written into the build, writes the guide's llms.txt, writes
+ * a source map beside each script, and preloads the font from the page. The dev server's file watcher leaves out
  * logs, the build, the photo originals, and the test output. Every other
  * setting stays at Vite's default, including copying the files in public/
  * (such as Netlify's _headers) into the build untouched.
@@ -397,6 +397,55 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 
 
 
+// #region fonPreFun
+
+/**
+ * fonPreFun = Font Preload Function
+ *
+ * @summary
+ * Builds the Vite plugin that has the shipped page fetch the site's font
+ * alongside its stylesheet. The font is named only inside the stylesheet,
+ * so the browser otherwise finds it only once the stylesheet has arrived,
+ * a step later, and the text waits on it. For production builds only, this
+ * adds a preload of every font file in the bundle to the page's head, in
+ * the CORS mode a font face fetches in, so the preload is the copy the
+ * page uses. The place pages are copies of this page, so they carry it too.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The plugin object, for the config's plugins array.
+ *
+ * @example
+ * ```ts
+ * fonPreFun() // => { apply, name, transformIndexHtml }
+ * ```
+ *
+*/
+
+const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The text shouldn't wait for the stylesheet before its font starts loading. How: This returns a build-only Vite plugin that preloads the font from the page itself.
+
+
+	apply : 'build',        // What: Apply. Why: Only a build knows the font's hashed name. How: This runs the plugin only during npm run build.
+	name  : 'font-preload', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
+
+	transformIndexHtml : ( htmTexStr, cotIndObj ) => ({ // What: Transform Index HTML Hook. Why: The preload belongs in the page's head. How: This keeps the page and adds a tag for each font in the bundle.
+
+
+		html : htmTexStr, // What: HTML. Why: The page itself stays as it is. How: This hands it back unchanged.
+		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => bunFilStr.endsWith( '.woff2' ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Each font the stylesheet loads should start loading with the page. How: This adds a preload link for each built font file, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+
+
+	})
+
+
+});
+
+// #endregion fonPreFun
+
+
+
 // #region minHtmFun
 
 /**
@@ -467,7 +516,7 @@ const VIT_CON_OBJ = defineConfig({ // What: Vite Config Object. Why: Vite reads 
 
 	build   : { assetsInlineLimit : 0, sourcemap : true },                                                        // What: Build. Why: The Content-Security-Policy in public/_headers allows images and fonts only from the site's own origin, which rules out the data URLs Vite would otherwise inline small files as, and a live error is easier to trace in readable source. How: This sets the inline limit to zero, so every imported asset ships as its own fingerprinted file, and writes a source map beside each script, which only a browser's developer tools download; the source is public on GitHub already.
 	css     : { modules : { localsConvention : 'camelCaseOnly' } },                                               // What: CSS. Why: CSS modules expose each class name as a camelCase key only, so a modifier class such as `.butBasAnc--primary` is read as cssModObj.butBasAncPrimary, per the CSS modules rules. How: This sets the locals convention.
-	plugins : [ reaPluFun(), minHtmFun(), plaPagFun() ],                                                          // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the page minifier, and the place pages.
+	plugins : [ reaPluFun(), fonPreFun(), minHtmFun(), plaPagFun() ],                                             // What: Plugins. Why: Vite builds the site through these plugins, in this order. How: This lists React, the font preload, the page minifier, and the place pages.
 	server  : { watch : { ignored : [ '**/*.log', '**/design/photos/**', '**/dist/**', '**/tests/output/**' ] } } // What: Server. Why: A test run writes hundreds of files a second into the test output, and the place photo originals are large, so watching them keeps every dev server busy for nothing. How: This leaves logs, the build, the photo originals, and the test output out of the dev server's file watcher.
 
 
