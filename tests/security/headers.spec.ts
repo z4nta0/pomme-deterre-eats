@@ -25,7 +25,8 @@ import { test          } from '@playwright/test';      // What: Test. Why: Each 
  * the Chromium project only, since a file reads the same in every engine. The
  * headers public/_headers sends have to hold the site to its own strict
  * policy, such as refusing framing, and public/_redirects has to hand every
- * unknown path to the app with a 200, so the 404 page shows on the live site.
+ * unknown path to the app with a 200, so the 404 page shows on the live site,
+ * except the folder AI tools read manifests from, which answers 404.
  * The production build, which the preview server builds before the run, has to
  * hold no private key or provider token. npm audit has to find no high or
  * critical advisory in the shipped dependencies, and skips with a message when
@@ -135,6 +136,19 @@ test( 'every unknown path falls back to the app, which shows the 404 page', () =
 
 
 	expect( rulLisArr.at( -1 )?.split( /\s+/ ) ).toEqual( [ '/*', '/index.html', '200' ] ); // What: Fallback Rule Assertion. Why: The catch-all has to come last, so the rules above it still match first, and has to rewrite with a 200 rather than redirect, so the address stays and the app's router shows the 404 page. How: This checks the last rule's three fields.
+
+
+} );
+
+
+
+test( 'every address in the well-known folder answers 404', () => { // What: Well-Known Rule Test. Why: AI tools read a manifest from /.well-known/, and the catch-all's app page there, with a 200, reads to them as a broken one. How: This reads public/_redirects and checks a rule above the catch-all answers the whole folder with a 404.
+
+
+	const rulLisArr = readFileSync( RED_FIL_STR, 'utf8' ).split( '\n' ).map( ( linCurStr ) => linCurStr.trim() ).filter( ( linCurStr ) => linCurStr && !linCurStr.startsWith( '#' ) ); // What: Rule List Array. Why: Netlify reads the file's rules top to bottom and ignores comments and blank lines. How: This keeps each rule line, trimmed.
+
+
+	expect( rulLisArr.map( ( rulCurStr ) => rulCurStr.split( /\s+/ ) ).slice( 0, -1 ) ).toContainEqual( [ '/.well-known/*', '/index.html', '404' ] ); // What: Well-Known Rule Assertion. Why: The rule only matches ahead of the catch-all, and a 404 tells a tool there's no manifest to read. How: This checks one of the rules before the last one covers the folder with a 404.
 
 
 } );

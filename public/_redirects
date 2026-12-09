@@ -1,5 +1,5 @@
-# What: ARD Manifest Rule. Why: AI tools look for an Agentic Resource Discovery manifest at this address, and the guide has none, so the catch-all below would answer with the app's page, which they read as a broken manifest. How: This answers the address with a 404 status, serving the app, which shows its 404 page.
-/.well-known/ard.json    /index.html    404
+# What: Well-Known Folder Rule. Why: AI tools look for manifests in /.well-known/, such as the Agentic Resource Discovery one at ard.json and its older ai-catalog.json, and the guide serves none, so the catch-all below would answer with the app's page, which they read as a broken manifest. How: This answers every address in the folder with a 404 status, serving the app, which shows its 404 page, while a real file put there later is still served first.
+/.well-known/*    /index.html    404
 
 
 
