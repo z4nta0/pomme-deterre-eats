@@ -9,7 +9,8 @@ import cssModObj from './place-detail.module.css'; // What: CSS Module Object. W
 import { detLodFun    } from '../../core/place-details.ts';   // What: Detail Load Function. Why: A place's whole detail loads as a file of its own. How: The page loads its place's detail with it.
 import { imaLooFun    } from '../../ui/place-images.ts';      // What: Images Lookup Function. Why: The page shows the place's photo and logo where the guide has them. How: This finds them by the place's slug.
 import { Link         } from 'react-router';                  // What: Link. Why: The page's links to the guide's own pages move without a full page load. How: This renders each as a router link.
-import { mapHreFun    } from '../../utils/links.ts';          // What: Map Hypertext-Reference Function. Why: The directions buttons open a map search. How: This builds that search's address from the place's address.
+import { mapHreFun    } from '../../utils/links.ts';          // What: Map Hypertext-Reference Function. Why: The directions buttons open a map search. How: This builds that search's address.
+import { mapQueFun    } from '../../core/places.ts';          // What: Map Query Function. Why: The map and the directions buttons should find the place's own listing. How: This builds the search text from the place's map name and address.
 import { NotFouCom    } from '../not-found/not-found.tsx';    // What: Not Found Component. Why: An address for a place with no page shouldn't show an empty one. How: The page renders the 404 page in its place.
 import { priRanFun    } from '../../core/place-details.ts';   // What: Price Range Function. Why: The structured data gives a place's typical prices. How: This works the range out from the place's menu.
 import { telHreFun    } from '../../utils/links.ts';          // What: Telephone Hypertext-Reference Function. Why: A tap on the place's number should call it. How: This builds the tel: address from the number.
@@ -459,8 +460,9 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const setHouBoo = plaDetObj.houArr.length > 0;                                   // What: Set Hours Boolean. Why: Some places post no set hours, so their page says to call ahead instead. How: This is true when the place's detail lists any hours.
 	const widLogBoo = ( plaImaObj?.logWidNum ?? 0 ) > ( plaImaObj?.logHeiNum ?? 0 ); // What: Wide Logo Boolean. Why: A logo wider than it's tall, such as a sign, would be cut off by a round badge. How: This is true when the place's logo is wider than its height.
 
-	const mapUrlStr = `https://www.google.com/maps?q=${ encodeURIComponent( `${ plaRecObj.namStr }, ${ adrLinStr }` ) }&output=embed`; // What: Map URL String. Why: The Visit section shows the place on a map. How: This builds the address of Google's embeddable map, searching for the place's name and address.
-	const todNamStr = DAY_NAM_ARR[ ( new Date().getDay() + 6 ) % 7 ];                                                                // What: Today Name String. Why: The hours list marks today's row. How: This reads the visitor's day of the week, which counts from Sunday, and shifts it to the list's Monday-first order.
+	const mapQueStr = mapQueFun( plaRecObj, adrLinStr );                                                 // What: Map Query String. Why: The map and the directions buttons should find the place's own listing on Google Maps. How: This pairs the name Google lists it under with its address, or gives the address alone where Google doesn't list it.
+	const mapUrlStr = `https://www.google.com/maps?q=${ encodeURIComponent( mapQueStr ) }&output=embed`; // What: Map URL String. Why: The Visit section shows the place on a map. How: This builds the address of Google's embeddable map from the search text.
+	const todNamStr = DAY_NAM_ARR[ ( new Date().getDay() + 6 ) % 7 ];                                    // What: Today Name String. Why: The hours list marks today's row. How: This reads the visitor's day of the week, which counts from Sunday, and shifts it to the list's Monday-first order.
 	const weeRowArr = DAY_NAM_ARR.map( ( dayNamStr ) => ( { dayStr : dayNamStr, timStr : plaDetObj.houArr.find( ( houRowObj ) => houRowObj.dayArr.includes( dayNamStr ) )?.timStr ?? 'Closed' } ) ); // What: Week Row Array. Why: The hours list shows every day of the week, closed days included. How: This pairs each day with the times of the run that holds it, or with "Closed".
 
 	const ldjDatObj = { // What: Linked-Data-JSON Data Object. Why: Search engines read a restaurant's details from structured data, which ties the page to searches near the lake. How: This describes the place as a Restaurant with what the page itself shows: its name, address, phone, hours, menu and its price range, photo, and Facebook page.
@@ -695,7 +697,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 								<a
 									className={` ${ cssModObj.butBasAnc }   ${ plaRecObj.phoStr ? cssModObj.butBasAncOutline : cssModObj.butBasAncSolid } `} // What: Directions Button Class. Why: Directions are the hero's main action when there's no number to call. How: This outlines the button beside a call button, and fills it in the place's second accent when it stands alone.
 
-									href={ mapHreFun( adrLinStr ) }
+									href={ mapHreFun( mapQueStr ) }
 									rel='noopener noreferrer'
 									target='_blank'
 								>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a> // What: Button Base Anchor Element. Why: A visitor should get from the page to the road. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers.
@@ -847,7 +849,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 								<a
 									className={` ${ cssModObj.butBasAnc }   ${ cssModObj.butBasAncSolid } `}
 
-									href={ mapHreFun( adrLinStr ) }
+									href={ mapHreFun( mapQueStr ) }
 									rel='noopener noreferrer'
 									target='_blank'
 								>Get directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Button Base Anchor Solid Element. Why: The way there is the panel's main action. How: This opens a map search for the address in a new tab that can't reach back to this one, saying so and naming the place to screen readers. */ }

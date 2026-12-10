@@ -8,8 +8,9 @@ import cssModObj from './place-card.module.css'; // What: CSS Module Object. Why
 
 import { imaLooFun } from './place-images.ts';        // What: Images Lookup Function. Why: A place with a page of its own shows its logo on its card. How: This finds the logo by the place's slug.
 import { Link      } from 'react-router';             // What: Link. Why: The card's links to the guide's own pages move without a full page load. How: This renders each as a router link.
-import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Reference Function. Why: The card's directions link opens a map search. How: This builds that search's address from the place's street address.
+import { mapHreFun } from '../utils/links.ts';        // What: Map Hypertext-Reference Function. Why: The card's directions link opens a map search. How: This builds that search's address.
 import { MapPinCom } from './map-pin.tsx';            // What: Map Pin Component. Why: The card's town is marked with a pin, as on a map. How: This draws the small pin before it.
+import { mapQueFun } from '../core/places.ts';        // What: Map Query Function. Why: The card's directions link should open the place's own map listing. How: This builds the search text from the place's map name and address.
 import { sliLooFun } from '../core/place-details.ts'; // What: Slim Lookup Function. Why: A place with a page of its own gets a link to it and wears its colors. How: The card looks the place's slug up to see whether it has one.
 import { telHreFun } from '../utils/links.ts';        // What: Telephone Hypertext-Reference Function. Why: A tap on the card's number should call it. How: This builds the tel: address from the place's phone number.
 import { theStyFun } from './place-theme.ts';         // What: Theme Style Function. Why: A place with a page of its own wears its colors on its card too. How: This builds the style that applies them.
@@ -328,7 +329,7 @@ function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp )
 							<a
 								className={ cssModObj.carActAnc }
 
-								href={ mapHreFun( plaRecObj.addStr ) }
+								href={ mapHreFun( mapQueFun( plaRecObj, plaRecObj.addStr ) ) }
 								rel='noopener noreferrer'
 								target='_blank'
 							>Directions<span className={ cssModObj.visHidSpa }> to { plaRecObj.namStr } (opens in a new tab)</span></a>{ /* What: Card Action Anchor Element. Why: A visitor should get from the card to the road. How: This opens the address in Google Maps in a new tab, its hidden note naming the place and the new tab for screen readers. */ }
