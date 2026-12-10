@@ -560,7 +560,9 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 							className={` ${ cssModObj.herLogIma }   ${ widLogBoo ? cssModObj.herLogImaWide : '' }   ${ plaImaObj.logTilBoo ? cssModObj.herLogImaTile : '' } `}
 
 							height={ plaImaObj.logHeiNum } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
+							sizes={ plaImaObj.logSetStr && '(max-width: 960px) 104px, 138px' } // What: Logo Sizes. Why: A browser choosing between copies needs to know how wide the badge is. How: This gives its width on each screen, only for a logo that has copies.
 							src={ plaImaObj.logUrlStr }
+							srcSet={ plaImaObj.logSetStr }
 							width={ plaImaObj.logWidNum } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 							alt={ plaDetObj.logStr ?? `${ plaRecObj.namStr } logo` } // What: Logo Image Alt. Why: A logo made for the guide mustn't be announced as the place's own. How: This reads the place's own description of its logo where it has one, and otherwise names the place's logo.
@@ -1028,7 +1030,9 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 							height={ plaImaObj.logHeiNum } // What: Logo Image Height. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 							loading='lazy'
+							sizes={ plaImaObj.logSetStr && '(max-width: 960px) 138px, 242px' } // What: Logo Sizes. Why: A browser choosing between copies needs to know how wide the badge is. How: This gives its width on each screen, only for a logo that has copies.
 							src={ plaImaObj.logUrlStr }
+							srcSet={ plaImaObj.logSetStr }
 							width={ plaImaObj.logWidNum } // What: Logo Image Width. Why: The page shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 							alt='' // What: Logo Image Alt. Why: The hero's logo already names itself, and the heading beside this one names the place. How: This leaves the second logo unannounced, as decoration.

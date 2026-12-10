@@ -186,7 +186,9 @@ function PlaCarCom ( { disMilNum, heaLevNum, onAskFun, plaRecObj } : PccProTyp )
 
 						height={ plaImaObj.logHeiNum } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the logo's own height, which keeps its shape.
 						loading='lazy'
+						sizes={ plaImaObj.losSetStr && '55px' } // What: Logo Sizes. Why: A browser choosing between copies needs to know how wide the badge is. How: This gives its width inside its ring, only for a logo that has copies.
 						src={ plaImaObj.losUrlStr }
+						srcSet={ plaImaObj.losSetStr }
 						width={ plaImaObj.logWidNum } // What: Intrinsic Size. Why: The card shouldn't shift while the logo loads. How: This gives the logo's own width, which keeps its shape.
 
 						alt='' // What: Empty Alternative Text. Why: The logo only repeats the name beside it. How: This hides it from screen readers as decoration.

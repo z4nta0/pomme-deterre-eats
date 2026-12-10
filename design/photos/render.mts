@@ -21,13 +21,15 @@ import { writeFileSync } from 'node:fs';          // What: Write File Sync. Why:
  * home page, which git ignores since they're large. Each row of
  * PHO_REC_ARR names an original, where its copy goes under src, and the
  * size the copy is cut to: the original is cropped to that shape, across
- * its middle and as far down as the row says, scaled down to that size,
+ * its middle unless the row says otherwise and as far down as the row says,
+ * scaled down to that size,
  * three times the largest size the site shows it at and never larger than
  * the original, and encoded as WebP at 0.75 quality, or a quality a row
  * sets of its own, higher where 0.75 would lose detail that shows at 3x
  * zoom, or lower where a lower one shows no difference there. Each
- * 1,280px small copy also gets an 800px medium copy, cut and encoded the
- * same way, for phones that need less than the small one. The
+ * 1,280px small copy also gets an 800px medium copy, cut the same way and
+ * encoded at the same quality unless the row gives it its own, for phones
+ * that need less than the small one. The
  * originals are JPEGs, so each is encoded as a photograph.
  * The places' logos are drawings, used as SVG files without this script,
  * except a logo built on a photograph, which is cropped here like any other
@@ -53,7 +55,7 @@ const PHO_DIR_STR = fileURLToPath( new URL( './', import.meta.url ) );        //
 const SMA_WID_NUM = 1280;                                                     // What: Small Width Number. Why: Only the 1,280px small copies of a hero photo get a medium copy below them, not a logo's. How: This is the width that marks a small copy.
 const WEB_QUA_NUM = 0.75;                                                     // What: WebP Quality Number. Why: Each copy should be as small as it can be with no visible loss. How: This is the quality a copy is encoded at, unless its row sets its own.
 
-type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number, quaNum? : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts, plus a quality where it needs its own. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, its original's path under this folder, and an optional quality.
+type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : string, widNum : number, acrNum? : number, medNum? : number, quaNum? : number }; // What: Photo Record Type. Why: Each photo is rebuilt from the same five facts, plus a place across or a quality where it needs its own. How: This names how far down the original its crop sits, its copy's height and width in pixels, its copy's file name, its original's path under this folder, and an optional place across the original, medium copy's quality, and quality.
 
 // #region PHO_REC_ARR
 
@@ -77,6 +79,14 @@ type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : s
  *   three times the largest width the site shows it at, and never wider than
  *   the original.
  *
+ * - `acrNum` (Number, optional): Across Number, where the crop sits across
+ *   the original, from 0 for its left to 1 for its right, in place of its
+ *   middle.
+ *
+ * - `medNum` (Number, optional): Medium Number, the WebP quality for a small
+ *   row's medium copy, where it shows no difference on a phone at a lower
+ *   quality than the small copy's.
+ *
  * - `quaNum` (Number, optional): Quality Number, the WebP quality for a
  *   photo whose fine texture 0.75 would smooth away, or one that shows no
  *   difference at a lower quality, in place of WEB_QUA_NUM.
@@ -97,6 +107,20 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		souStr : 'home/Pomme de Terre at Sunrise.jpg',
 		widNum : 2752,
 		quaNum : 0.7 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
+
+
+	},
+
+	{ // What: Home Hero Phone Row. Why: A phone's hero is taller than it's wide, so it shows only a narrow slice of the whole image, blown up until it blurs. How: This cuts a portrait piece from the image's full height, set as far across as the hero's styles hold the image, so a phone shows the same view of the lake more sharply.
+
+
+		focNum : 0.5,
+		heiNum : 960,
+		outStr : 'pages/home/lake-sunrise-phone.webp',
+		souStr : 'home/Pomme de Terre at Sunrise.jpg',
+		widNum : 720,
+		acrNum : 0.65, // What: Across Note. Why: The phone's view has to match the one cut from the whole image. How: This is the hero's own object position across.
+		quaNum : 0.7   // What: Quality Note. Why: The phone copy matches the full-width one. How: This encodes it at 0.7, like the other copies.
 
 
 	},
@@ -518,6 +542,31 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Pomme de Ritas Logo Medium Row. Why: A phone at three times its pixels needs less than the full badge. How: This crops the same square at three times the 138px badge the About section shows at 960px wide and below.
+
+
+		focNum : 0.44,
+		heiNum : 415,
+		outStr : 'assets/places/pomme-de-ritas-logo-medium.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
+		widNum : 415
+
+
+	},
+
+	{ // What: Pomme de Ritas Logo Phone Row. Why: Most phones need only twice the About section's small badge. How: This crops the same square at twice that 138px badge.
+
+
+		focNum : 0.44,
+		heiNum : 277,
+		outStr : 'assets/places/pomme-de-ritas-logo-phone.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
+		widNum : 277,
+		quaNum : 0.5 // What: Quality Note. Why: The badge's water and lettering make a small copy heavy for its size. How: This encodes it at 0.5, which shows no difference from 0.75 at the size a phone shows it.
+
+
+	},
+
 	{ // What: Pomme de Ritas Logo Small Row. Why: A card's badge is far smaller than the page's. How: This crops the same square at three times the card's 59px badge.
 
 
@@ -526,6 +575,18 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		outStr : 'assets/places/pomme-de-ritas-logo-small.webp',
 		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
 		widNum : 178
+
+
+	},
+
+	{ // What: Pomme de Ritas Logo Tiny Row. Why: A phone at about twice its pixels needs less than the card's small copy. How: This crops the same square at twice the card's 59px badge.
+
+
+		focNum : 0.44,
+		heiNum : 119,
+		outStr : 'assets/places/pomme-de-ritas-logo-tiny.webp',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Logo Upscaled.jpg',
+		widNum : 119
 
 
 	},
@@ -675,7 +736,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		outStr : 'assets/places/the-rustic-spoon-front-small.webp',
 		souStr : 'the-rustic-spoon/The Rustic Spoon Banner Upscaled.jpg',
 		widNum : 1280,
-		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
+		medNum : 0.45, // What: Medium Quality Note. Why: At 0.8 the texture made the medium copy over half again as heavy as any other place's. How: This encodes it at 0.45, which only softens the finest scratches at 3x zoom and shows no difference at the size a phone shows it.
+		quaNum : 0.8   // What: Quality Note. Why: 0.75 smooths the scratches in its sign's wood. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
 
 
 	},
@@ -699,7 +761,8 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		heiNum : 512,
 		outStr : 'assets/places/turn-1-bar-and-grill-front-small.webp',
 		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
-		widNum : 1280
+		widNum : 1280,
+		medNum : 0.7 // What: Medium Quality Note. Why: The tin walls' ridges made the medium copy a little heavy for its size. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
 
 
 	}
@@ -711,7 +774,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 
 
-const PHO_ALL_ARR = PHO_REC_ARR.flatMap( ( phoRecObj ) => phoRecObj.widNum === SMA_WID_NUM ? [ phoRecObj, { ...phoRecObj, heiNum : Math.round( phoRecObj.heiNum * MED_WID_NUM / phoRecObj.widNum ), outStr : phoRecObj.outStr.replace( '-small.webp', '-medium.webp' ), widNum : MED_WID_NUM } ] : [ phoRecObj ] ); // What: Photo All Array. Why: A phone a little over 400px wide at about twice its pixels shouldn't download the 1,280px copy, and every hero photo needs the same in-between size. How: This adds, after each 1,280px small copy's row, a copy of it cut to the medium width with the same crop and quality.
+const PHO_ALL_ARR = PHO_REC_ARR.flatMap( ( phoRecObj ) => phoRecObj.widNum === SMA_WID_NUM ? [ phoRecObj, { ...phoRecObj, heiNum : Math.round( phoRecObj.heiNum * MED_WID_NUM / phoRecObj.widNum ), outStr : phoRecObj.outStr.replace( '-small.webp', '-medium.webp' ), quaNum : phoRecObj.medNum ?? phoRecObj.quaNum, widNum : MED_WID_NUM } ] : [ phoRecObj ] ); // What: Photo All Array. Why: A phone a little over 400px wide at about twice its pixels shouldn't download the 1,280px copy, and every hero photo needs the same in-between size. How: This adds, after each 1,280px small copy's row, a copy of it cut to the medium width with the same crop, at the row's medium quality or else its own.
 
 // #endregion Constants
 
@@ -739,7 +802,7 @@ for ( const phoRecObj of PHO_ALL_ARR ) { // What: Photo Loop. Why: Each photo is
 
 
 
-	const webB64Str = await draPagObj.evaluate( async ( [ souDatStr, tarFocNum, tarHeiNum, tarWidNum, webQuaNum ] ) => { // What: WebP Base64 String. Why: The canvas lives in the page, so the finished photo comes back as text. How: This runs the drawing in the page and returns the WebP as base64.
+	const webB64Str = await draPagObj.evaluate( async ( [ souDatStr, tarAcrNum, tarFocNum, tarHeiNum, tarWidNum, webQuaNum ] ) => { // What: WebP Base64 String. Why: The canvas lives in the page, so the finished photo comes back as text. How: This runs the drawing in the page and returns the WebP as base64.
 
 
 		const souImaEle = new Image(); // What: Source Image Element. Why: The original has to be decoded before it's drawn. How: This loads it from its base64 data.
@@ -768,14 +831,14 @@ for ( const phoRecObj of PHO_ALL_ARR ) { // What: Photo Loop. Why: Each photo is
 		finCotObj.imageSmoothingQuality = 'high'; // What: Smoothing Quality Assignment. Why: A photo scaled down in one step should stay smooth. How: This asks for the browser's best resampling.
 
 
-		finCotObj.drawImage( souImaEle, ( souImaEle.naturalWidth - croWidNum ) / 2, ( souImaEle.naturalHeight - croHeiNum ) * tarFocNum, croWidNum, croHeiNum, 0, 0, tarWidNum, tarHeiNum ); // What: Photo Draw Call. Why: This draws the copy itself. How: This draws the crop of the original, centered across and set down it by the focus, over the whole canvas.
+		finCotObj.drawImage( souImaEle, ( souImaEle.naturalWidth - croWidNum ) * tarAcrNum, ( souImaEle.naturalHeight - croHeiNum ) * tarFocNum, croWidNum, croHeiNum, 0, 0, tarWidNum, tarHeiNum ); // What: Photo Draw Call. Why: This draws the copy itself. How: This draws the crop of the original, set across and down it by the row's two places, over the whole canvas.
 
 
 
 		return finCanEle.toDataURL( 'image/webp', webQuaNum ).split( ',' )[ 1 ]; // What: WebP Data Return. Why: The bytes have to leave the page as text. How: This encodes the canvas as WebP at the given quality and returns its base64 part.
 
 
-	}, [ souB64Str, phoRecObj.focNum, phoRecObj.heiNum, phoRecObj.widNum, phoRecObj.quaNum ?? WEB_QUA_NUM ] as const ); // What: Drawing Arguments. Why: The page can't read this script's variables. How: This hands the original's data, the crop's place, the copy's size, and the row's quality or the usual one into the page. // What: Type Assertion Note. Why: Without it the array widens to one mixed type, so the page function's destructured parameters lose their own types. How: as const keeps it a readonly tuple, so each parameter is typed by its position.
+	}, [ souB64Str, phoRecObj.acrNum ?? 0.5, phoRecObj.focNum, phoRecObj.heiNum, phoRecObj.widNum, phoRecObj.quaNum ?? WEB_QUA_NUM ] as const ); // What: Drawing Arguments. Why: The page can't read this script's variables. How: This hands the original's data, the crop's place across, its middle unless the row says otherwise, and down, the copy's size, and the row's quality or the usual one into the page. // What: Type Assertion Note. Why: Without it the array widens to one mixed type, so the page function's destructured parameters lose their own types. How: as const keeps it a readonly tuple, so each parameter is typed by its position.
 
 	const webBufObj = Buffer.from( webB64Str, 'base64' ); // What: WebP Buffer Object. Why: The file is written as bytes, not text. How: This decodes the base64 WebP into a buffer.
 

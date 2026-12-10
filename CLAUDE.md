@@ -178,8 +178,9 @@ looks up. A slug with no detail shows the 404 page.
   whose logo is only a raster image waits for one. The exception (decided
   by the user 2026-12-01, with Pomme de Ritas) is a logo built on a
   photograph, which a vector can't draw: the script crops it to a square
-  around its badge and renders it as WebP at two sizes, three times the
-  About section's badge and three times the card's. `ui/place-images.ts`
+  around its badge and renders it as WebP at five sizes, three for its page
+  and two for its card, each up to three times the badge it fills (more
+  sizes added 2026-12-10, so a phone gets one near its own). `ui/place-images.ts`
   maps a slug to its files.
 - **A place with no logo or posted menu** (decided 2026-11-29, with
   Hermitage Coffee Shop, which has no site or Facebook page): the logo is
@@ -569,6 +570,28 @@ lake finds the guide.
     since the source is public anyway.
   - **Left as is**: the stylesheet still blocks the first paint, since the
     security policy rules out inlining it.
+- **The last reports** (2026-12-10, on the `page-speed-images` branch): the
+  user sent the five pages that still had findings of their own, each
+  reproduced and checked with Lighthouse run locally on the build.
+  - **Every main page has a raw page**: `pages/about.html`, `contact.html`,
+    `places.html`, and `privacy.html` (`MAI_PAG_ARR` in `vite.config.ts`)
+    preload their own scripts and stylesheets, served through rewrite rules
+    the build writes, and a place's raw page preloads its stylesheets too.
+    `index.html`, which now serves only Home and unknown addresses, preloads
+    Home's photo. A new main page joins `MAI_PAG_ARR` and the rows in
+    `tests/seo/preloads.spec.ts`.
+  - **Home's hero has a portrait copy** for screens 480px wide and below
+    (`lake-sunrise-phone.webp`), cut where the hero's styles hold the image,
+    so a phone sees the same view more sharply: before, it showed a 259px
+    slice of the 800px copy. The page picks it in script, since a `<picture>`
+    made WebKit fetch both copies.
+  - **Phone copies can have a quality of their own** (`medNum` in the photo
+    script): The Rustic Spoon's is 0.45 and Turn 1's 0.7, which show no
+    difference at a phone's size, while the larger copies keep theirs.
+    PageSpeed flags a WebP more than 4 KB over a sixth of a byte per pixel.
+  - **Places runs slowest of the main pages**: as it opens it also fetches
+    about a dozen cards' logos, SVGs of up to 290 KB (about 110 KB
+    compressed). Lighter logo files would close the gap.
 - **Social preview**: one card for every route (`public/og-image.png`, the
   ringed mark over contour lines on navy, the name, and "Where to eat around
   the lake"), rendered by `npm run og-image` from `design/og-image/`. The
@@ -740,10 +763,9 @@ src/
      Sponsorships are checked. The Rich Results Test's missing image and
      price range were fixed on the `launch-fixes` branch, and the place
      pages' slow largest paint improved there, as "## SEO" describes.
-- **Page speed, one page a day**: the user runs PageSpeed on each page in
-  turn, as "## SEO" describes. Still to look at as pages come up: what the
-  low scorers share, a large logo SVG most likely (Memaw's is about
-  290 KB).
+- **Page speed**: the user rechecks the five pages fixed on 2026-12-10 once
+  they're live, as "## SEO" describes. Still open: lighter logo SVGs, which
+  slow Places most (Memaw's is about 290 KB).
 - **Places added later**: with Turn 1 Bar & Grill and Pollo Loco
   Mexican Restaurant (2026-12-03), every listed place has a page. A place
   added later (one waiting in `owner-questions.md`) gets its page on its
