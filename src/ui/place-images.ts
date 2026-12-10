@@ -45,7 +45,10 @@ import pdpLogUrl from '../assets/places/paulie-ds-pizza-logo.svg';              
 import pdrFroUrl from '../assets/places/pomme-de-ritas-front.webp';                                         // What: Pomme-de-Ritas Front URL. Why: Pomme de Ritas' hero shows its building with flags and motorcycles out front. How: Vite resolves this to the photo's hashed address.
 import pdrFrsUrl from '../assets/places/pomme-de-ritas-front-small.webp';                                   // What: Pomme-de-Ritas Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pdrLogUrl from '../assets/places/pomme-de-ritas-logo.webp';                                          // What: Pomme-de-Ritas Logo URL. Why: Pomme de Ritas' page shows its round logo, built on a sunset photo. How: Vite resolves this to the logo's hashed address.
+import pdrLomUrl from '../assets/places/pomme-de-ritas-logo-medium.webp';                                   // What: Pomme-de-Ritas Logo-Medium URL. Why: A phone at three times its pixels needs less than the full logo. How: Vite resolves this to the 415px copy's hashed address.
+import pdrLopUrl from '../assets/places/pomme-de-ritas-logo-phone.webp';                                    // What: Pomme-de-Ritas Logo-Phone URL. Why: Most phones need far less than the full logo. How: Vite resolves this to the 277px copy's hashed address.
 import pdrLosUrl from '../assets/places/pomme-de-ritas-logo-small.webp';                                    // What: Pomme-de-Ritas Logo-Small URL. Why: A card's badge only needs a small copy of the logo. How: Vite resolves this to the smaller copy's hashed address.
+import pdrLotUrl from '../assets/places/pomme-de-ritas-logo-tiny.webp';                                     // What: Pomme-de-Ritas Logo-Tiny URL. Why: A card's badge at twice its pixels needs less than the small copy. How: Vite resolves this to the 119px copy's hashed address.
 import pepFroUrl from '../assets/places/petes-paradise-front.webp';                                         // What: Petes-Paradise Front URL. Why: Pete's Paradise's hero shows its white building and sign. How: Vite resolves this to the photo's hashed address.
 import pepFrsUrl from '../assets/places/petes-paradise-front-small.webp';                                   // What: Petes-Paradise Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pepLogUrl from '../assets/places/petes-paradise-logo.svg';                                           // What: Petes-Paradise Logo URL. Why: Pete's Paradise's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -112,9 +115,11 @@ type PlaImaTyp = { // What: Place Images Type. Why: A place's page may show a ph
 	froWidNum? : number,  // What: Front Width Number. Why: The page shouldn't shift while the hero photo loads, and a browser choosing between copies needs each one's width. How: This holds the photo's width in pixels.
 	frsUrlStr? : string,  // What: Front-Small URL String. Why: A narrow screen shouldn't download a large photo. How: This holds the address of a copy 1,280px wide, where the photo is large enough to need one.
 	logHeiNum? : number,  // What: Logo Height Number. Why: The page shouldn't shift while the logo loads, and a logo wider than it's tall is set as a sign rather than a round badge. How: This holds the logo's height in pixels.
+	logSetStr? : string,  // What: Logo Set String. Why: A logo that's a photo weighs far more at its full size than a phone needs, while a drawing is one file at every size. How: This lists the page logo's copies by width, in an image's srcset form, for a logo that has them.
 	logTilBoo? : boolean, // What: Logo Tile Boolean. Why: A square logo filled to its corners, such as a tile, would lose its corners in a round badge. How: This is true for such a logo, which is set as a square with rounded corners.
 	logUrlStr? : string,  // What: Logo URL String. Why: A place's page shows its logo where it has one. How: This holds the logo's address.
 	logWidNum? : number,  // What: Logo Width Number. Why: The logo's shape decides how the page sets it. How: This holds the logo's width in pixels.
+	losSetStr? : string,  // What: Logo-Small Set String. Why: A card's badge needs an even smaller copy of a logo that's a photo. How: This lists the card logo's copies by width, in the same form.
 	losUrlStr? : string   // What: Logo-Small URL String. Why: A place's card shows its logo far smaller than its page does. How: This holds the smaller copy's address.
 
 
@@ -382,7 +387,7 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'pomme-de-ritas' : { // What: Pomme-de-Ritas Images. Why: Pomme de Ritas has a photo of its building and a round logo built on a photo. How: This holds the photo in two sizes and the logo as two cropped photos, since a photo can't be drawn as an SVG.
+	'pomme-de-ritas' : { // What: Pomme-de-Ritas Images. Why: Pomme de Ritas has a photo of its building and a round logo built on a photo. How: This holds the photo in two sizes and the logo as cropped photos, three sizes for its page and two for its card, since a photo can't be drawn as an SVG.
 
 
 		froHeiNum : 1143,
@@ -390,8 +395,10 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		froWidNum : 2048,
 		frsUrlStr : pdrFrsUrl,
 		logHeiNum : 727,
+		logSetStr : `${ pdrLopUrl } 277w, ${ pdrLomUrl } 415w, ${ pdrLogUrl } 727w`,
 		logUrlStr : pdrLogUrl,
 		logWidNum : 727,
+		losSetStr : `${ pdrLotUrl } 119w, ${ pdrLosUrl } 178w`,
 		losUrlStr : pdrLosUrl
 
 

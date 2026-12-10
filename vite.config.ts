@@ -37,8 +37,9 @@ import type { Rollup    } from 'vite';                        // What: Rollup. W
  * minifies, so the page's comments, indentation, and JSON-LD whitespace stay
  * out of what visitors download. It also gives each place with a page of its
  * own a raw page carrying that place's link preview, served by the dev
- * server and written into the build, writes the guide's llms.txt, writes
- * a source map beside each script, and preloads the font from the page.
+ * server and written into the build, has each main page's raw page preload
+ * what that page needs, writes the guide's llms.txt, writes a source map
+ * beside each script, and preloads the font from the page.
  * The dev server's file watcher leaves out logs, the build, the photo
  * originals, and the test output. Every other
  * setting stays at Vite's default, including copying the files in public/
@@ -66,7 +67,8 @@ type PlaPagTyp = { detRecObj : PlaDetTyp, plaRecObj : PlaRecTyp }; // What: Plac
 
 // #region Constants
 
-const LIV_URL_STR = 'https://pommedeterreeats.com/'; // What: Live URL String. Why: A link preview needs absolute addresses for the page and its image. How: This is the live site's root, with its closing slash.
+const LIV_URL_STR = 'https://pommedeterreeats.com/';              // What: Live URL String. Why: A link preview needs absolute addresses for the page and its image. How: This is the live site's root, with its closing slash.
+const MAI_PAG_ARR = [ 'about', 'contact', 'places', 'privacy' ]; // What: Main Pages Array. Why: Every main page but Home loads its own code after the app's, so each gets a raw page that asks for it early. How: Each entry is a page's address, its folder in src/pages, and its file's name.
 
 // #endregion Constants
 
@@ -198,38 +200,42 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
  * preTagFun = Preload Tag Function
  *
  * @summary
- * Builds the tag that has a place's raw page fetch its hero's photo while
- * the app's script is still loading, rather than only once the script has
- * rendered the page. The photo is the page's largest paint, so this is what
- * a slow phone waits on. The tag offers the same copies by width as the
- * hero's own sources, with the same sizes, so the browser fetches the copy
- * the hero will use. A place whose photos aren't in the build gets no tag.
+ * Builds the tags that have a raw page, a place's or Home's, fetch its
+ * hero's photo while the app's script is still loading, rather than only
+ * once the script has rendered the page. The photo is the page's largest
+ * paint, so this is what a slow phone waits on. The tag offers the same
+ * copies by width as the hero's own sources, with the same sizes, so the
+ * browser fetches the copy the hero will use. A photo with a portrait copy
+ * for phones gets a second tag for it, each tag limited to the widths its
+ * copies show at. A photo that isn't in the build gets no tag.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param assFilArr - Asset Files Array: The names of the built assets.
  * @param assDirStr - Asset Directory String: The built assets' folder.
- * @param sluStr    - Slug String: The place's slug.
+ * @param phoNamStr - Photo Name String: The photo's file name, without its
+ *                    size or extension.
  *
- * @returns A promise that resolves with the preload tag, or an empty string.
+ * @returns A promise that resolves with the preload tags, or an empty string.
  *
  * @example
  * ```ts
- * preTagFun(assFilArr, assDirStr, '254-cafe') // => "<link rel='preload' ...>"
+ * preTagFun(assFilArr, assDirStr, '254-cafe-front') // => '<link ...>'
  * ```
  *
 */
 
-const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : string ) : Promise< string > => { // What: Preload Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the hero's photo. How: This builds the place's preload tag from its built photos.
+const preTagFun = async ( assFilArr : string[], assDirStr : string, phoNamStr : string ) : Promise< string > => { // What: Preload Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the hero's photo. How: This builds the preload tags from the photo's built copies.
 
 
-	const froFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-[\\w-]{8}\\.webp$` ).test( assFilStr ) );        // What: Front File String. Why: The full photo's built name carries a hash. How: This finds the name that adds only a hash to the place's front photo.
-	const frmFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-medium-[\\w-]{8}\\.webp$` ).test( assFilStr ) ); // What: Front-Medium File String. Why: The medium copy's built name carries a hash too. How: This finds it the same way, if the place has one.
-	const frsFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ sluStr }-front-small-[\\w-]{8}\\.webp$` ).test( assFilStr ) );  // What: Front-Small File String. Why: The smaller copy's built name carries a hash too. How: This finds it the same way.
+	const froFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ phoNamStr }-[\\w-]{8}\\.webp$` ).test( assFilStr ) );        // What: Front File String. Why: The full photo's built name carries a hash. How: This finds the name that adds only a hash to the photo's own.
+	const frmFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ phoNamStr }-medium-[\\w-]{8}\\.webp$` ).test( assFilStr ) ); // What: Front-Medium File String. Why: The medium copy's built name carries a hash too. How: This finds it the same way, if the photo has one.
+	const frpFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ phoNamStr }-phone-[\\w-]{8}\\.webp$` ).test( assFilStr ) );  // What: Front-Phone File String. Why: Home's photo has a portrait copy for phones. How: This finds it the same way, if the photo has one.
+	const frsFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ phoNamStr }-small-[\\w-]{8}\\.webp$` ).test( assFilStr ) );  // What: Front-Small File String. Why: The smaller copy's built name carries a hash too. How: This finds it the same way.
 
 
 
-	if ( !froFilStr || !frsFilStr ) return ''; // What: Missing Photo Guard. Why: A place without both copies has nothing to preload. How: This returns no tag.
+	if ( !froFilStr || !frsFilStr ) return ''; // What: Missing Photo Guard. Why: A photo without both copies has nothing to preload. How: This returns no tag.
 
 
 
@@ -237,7 +243,12 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : str
 
 
 
-	return `<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='${ frmFilStr ? `/assets/${ frmFilStr } 800w, ` : '' }/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='100vw' fetchpriority='high'>`; // What: Tag Return. Why: The browser should choose the same copy the hero will. How: This offers both copies by width at the hero's full-width size, at high priority.
+	const porTagStr = frpFilStr ? `<link rel='preload' as='image' href='/assets/${ frpFilStr }' media='(max-width: 480px)' fetchpriority='high'>` : ''; // What: Portrait Tag String. Why: At 480px wide and below the hero shows the portrait copy. How: This preloads it there alone, or is empty for a photo without one.
+	const widMedStr = frpFilStr ? `media='not all and (max-width: 480px)' ` : '';                                                                        // What: Wide Media String. Why: A phone given the portrait copy shouldn't fetch the whole photo too. How: This limits the whole photo's tag to wider screens, where there's a portrait copy.
+
+
+
+	return `${ porTagStr }<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='${ frmFilStr ? `/assets/${ frmFilStr } 800w, ` : '' }/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='100vw' ${ widMedStr }fetchpriority='high'>`; // What: Tags Return. Why: The browser should choose the same copy the hero will. How: This offers every copy by width at the screen's full width, fetched first, after the portrait copy's tag.
 
 
 };
@@ -252,33 +263,38 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, sluStr : str
  * modTagFun = Module Tag Function
  *
  * @summary
- * Builds the tags that have a place's raw page fetch the scripts its page
- * needs while the app's own script is still loading: the place page's code
- * and the place's detail, each split out by the build, and the shared code
- * they import. The scripts the built page already loads, the app's own and
- * what it imports, are left out.
+ * Builds the tags that have a raw page fetch the scripts and stylesheets its
+ * page needs while the app's own script is still loading: the page's code,
+ * a place's detail on a place's page, each split out by the build, and the
+ * shared code they import. What the built page already loads, the app's own
+ * script, what it imports, and their stylesheets, is left out. A stylesheet
+ * is only fetched early here, not applied, so it never holds up the first
+ * paint, and the app applies it when it loads the page.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param bunOutObj - Bundle Output Object: The bundle the build wrote.
- * @param sluStr    - Slug String: The place's slug.
+ * @param modEndArr - Module Ends Array: The source files the page loads, each
+ *                    as the end of its path.
  *
- * @returns The modulepreload tags, joined, or an empty string.
+ * @returns The preload tags, joined, or an empty string.
  *
  * @example
  * ```ts
- * modTagFun(bunOutObj, '254-cafe') // => "<link rel='modulepreload' ...>"
+ * modTagFun(bunOutObj, ['/src/pages/about/about.tsx']) // => '<link ...>'
  * ```
  *
 */
 
-const modTagFun = ( bunOutObj : Rollup.OutputBundle, sluStr : string ) : string => { // What: Module Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the place page's own. How: This lists the place page's scripts as preload tags.
+const modTagFun = ( bunOutObj : Rollup.OutputBundle, modEndArr : string[] ) : string => { // What: Module Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the page's own. How: This lists the page's scripts and stylesheets as preload tags.
 
 
-	const chuOutArr = Object.values( bunOutObj ).filter( ( bunIteObj ) => bunIteObj.type === 'chunk' );                                                       // What: Chunk Output Array. Why: Only scripts are preloaded. How: This keeps the bundle's chunks.
-	const entChuObj = chuOutArr.find( ( chuIteObj ) => chuIteObj.isEntry );                                                                                     // What: Entry Chunk Object. Why: The built page already loads the app's own script. How: This finds it.
-	const fouSetObj = new Set< string >( [ entChuObj?.fileName ?? '', ...entChuObj?.imports ?? [] ] );                                                         // What: Found Set Object. Why: A script the page already loads, or one already listed, isn't listed again. How: This starts with the app's script and its imports.
-	const pagFilArr = chuOutArr.flatMap( ( chuIteObj ) => [ '/src/pages/place-detail/place-detail.tsx', `/src/core/details/${ sluStr }.json` ].some( ( modEndStr ) => chuIteObj.facadeModuleId?.endsWith( modEndStr ) ) ? [ chuIteObj.fileName ] : [] ); // What: Page Files Array. Why: The place page's code and the place's detail are the scripts its page loads. How: This finds the chunk built from each.
+	const chuOutArr = Object.values( bunOutObj ).filter( ( bunIteObj ) => bunIteObj.type === 'chunk' );                                                                                                        // What: Chunk Output Array. Why: Only the bundle's scripts are walked. How: This keeps its chunks, each of which lists its own stylesheets.
+	const entChuObj = chuOutArr.find( ( chuIteObj ) => chuIteObj.isEntry );                                                                                                                                    // What: Entry Chunk Object. Why: The built page already loads the app's own script. How: This finds it.
+	const fouSetObj = new Set< string >( [ entChuObj?.fileName ?? '', ...entChuObj?.imports ?? [] ] );                                                                                                         // What: Found Set Object. Why: A script the page already loads, or one already listed, isn't listed again. How: This starts with the app's script and its imports.
+	const appStySet = new Set( chuOutArr.flatMap( ( chuIteObj ) => fouSetObj.has( chuIteObj.fileName ) ? [ ...chuIteObj.viteMetadata?.importedCss ?? [] ] : [] ) );                                            // What: App Styles Set. Why: The built page already loads the app's own stylesheets. How: This gathers those of the app's script and its imports.
+	const pagFilArr = chuOutArr.flatMap( ( chuIteObj ) => modEndArr.some( ( modEndStr ) => chuIteObj.facadeModuleId?.endsWith( modEndStr ) ) ? [ chuIteObj.fileName ] : [] );                                  // What: Page Files Array. Why: The page's own files are where the walk starts. How: This finds the chunk built from each.
+	const styFilSet = new Set< string >();                                                                                                                                                                     // What: Style Files Set. Why: Two scripts can share a stylesheet, which needs one tag. How: This gathers the page's stylesheets once each.
 
 	const tagFilArr : string[] = [];                                                                                                                             // What: Tag Files Array. Why: Each script the page needs gets one tag. How: This gathers their names.
 
@@ -293,16 +309,30 @@ const modTagFun = ( bunOutObj : Rollup.OutputBundle, sluStr : string ) : string 
 
 
 
-		fouSetObj.add( chuFilStr );                                                                                                  // What: Found Add Call. Why: The script shouldn't be listed twice. How: This marks it found.
-		tagFilArr.push( chuFilStr );                                                                                                 // What: Tag File Push. Why: The script gets a tag. How: This lists it.
-		pagFilArr.push( ...chuOutArr.find( ( chuIteObj ) => chuIteObj.fileName === chuFilStr )?.imports ?? [] );                     // What: Imports Push. Why: What the script imports is needed too. How: This queues its imports.
+		const chuCurObj = chuOutArr.find( ( chuIteObj ) => chuIteObj.fileName === chuFilStr ); // What: Chunk Current Object. Why: The script's imports and stylesheets are needed too. How: This finds its chunk by its file name.
+
+
+		fouSetObj.add( chuFilStr ); // What: Found Add Call. Why: The script shouldn't be listed twice. How: This marks it found.
+
+		tagFilArr.push( chuFilStr );                    // What: Tag File Push. Why: The script gets a tag. How: This lists it.
+		pagFilArr.push( ...chuCurObj?.imports ?? [] ); // What: Imports Push. Why: What the script imports is needed too. How: This queues its imports.
+
+
+		for ( const styFilStr of chuCurObj?.viteMetadata?.importedCss ?? [] ) if ( !appStySet.has( styFilStr ) ) styFilSet.add( styFilStr ); // What: Style Files Loop. Why: The page can't show until its stylesheets load too. How: This lists each one the app's own page doesn't already load.
 
 
 	}
 
 
 
-	return tagFilArr.map( ( tagFilStr ) => `<link rel='modulepreload' crossorigin href='/${ tagFilStr }'>` ).join( '' ); // What: Tags Return. Why: The tags go into the page's head. How: This builds a modulepreload tag for each script, in the CORS mode a module script loads in.
+	return [ // What: Tags Return. Why: The tags go into the page's head. How: This builds a tag for each stylesheet and each script, in the CORS mode the app loads both in, so it reuses them.
+
+
+		...Array.from( styFilSet, ( styFilStr ) => `<link rel='preload' as='style' crossorigin href='/${ styFilStr }'>` ), // What: Style Tags Spread. Why: Each stylesheet is fetched early. How: This builds a preload tag for each.
+		...tagFilArr.map( ( tagFilStr ) => `<link rel='modulepreload' crossorigin href='/${ tagFilStr }'>` )                 // What: Script Tags Spread. Why: Each script is fetched early. How: This builds a modulepreload tag for each.
+
+
+	].join( '' );
 
 
 };
@@ -386,12 +416,14 @@ const llmTexFun = () : string => { // What: Large Language Model Text Function. 
  * serves for a place's address, so during development a place's raw page
  * carries its own tags, as the built site does. After a production build it
  * writes one copy of the built index.html per place, as
- * places/<slug>.html, through plaTagFun, with a preload of the place's hero
- * photo from preTagFun, and puts a rewrite rule for each
- * place's address ahead of the site's catch-all in _redirects, so Netlify
- * serves the place's own page at its address, while every other path still
- * loads index.html. It also writes llms.txt, the guide's summary for AI
- * assistants, from llmTexFun.
+ * places/<slug>.html, through plaTagFun, with preloads of the place's hero
+ * photo from preTagFun and of its page's scripts and styles from modTagFun.
+ * It writes one copy per page in MAI_PAG_ARR too, as pages/<name>.html, with
+ * that page's preloads, then adds the preloads of Home's photo to index.html
+ * itself. It puts a rewrite rule for each of those addresses ahead of the
+ * site's catch-all in _redirects, so Netlify serves each page's own raw page
+ * at its address, while every other path still loads index.html. It also
+ * writes llms.txt, the guide's summary for AI assistants, from llmTexFun.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -433,16 +465,22 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 			const indHtmStr = await readFile( resolve( bunCurObj.outStr, 'index.html' ), 'utf8' );                                                                                // What: Index HTML String. Why: Every place page starts from the built page, bundle tags and all. How: This reads it.
 			const redPatStr = resolve( bunCurObj.outStr, '_redirects' );                                                                                                          // What: Redirects Path String. Why: The rewrite rules go into the built copy of _redirects. How: This is its path.
 			const redTexStr = await readFile( redPatStr, 'utf8' );                                                                                                                // What: Redirects Text String. Why: The place rules go ahead of the site's existing rules. How: This reads the built copy.
+			const maiRulStr = MAI_PAG_ARR.map( ( pagNamStr ) => `/${ pagNamStr }    /pages/${ pagNamStr }.html    200` ).join( '\n' ); // What: Main Rules String. Why: Each main page's address has to serve its own raw page rather than index.html, which is Home's. How: This writes a rewrite rule per page.
 			const plaRulStr = PLA_PAG_ARR.map( ( plaPagObj ) => `/places/${ plaPagObj.plaRecObj.sluStr }    /places/${ plaPagObj.plaRecObj.sluStr }.html    200` ).sort().join( '\n' ); // What: Place Rules String. Why: Each place's address has to serve its own page rather than index.html. How: This writes a rewrite rule per place, sorted by address, since each matches only its own.
 
 
+			await mkdir( resolve( bunCurObj.outStr, 'pages' ), { recursive : true } );  // What: Pages Folder Call. Why: The main pages' raw pages sit in a folder of their own, apart from places/, which shares a name with an address. How: This creates it in the build.
 			await mkdir( resolve( bunCurObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
 
-			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( bunCurObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, plaPagObj.plaRecObj.sluStr ) }${ modTagFun( bunCurObj.bunOutObj, plaPagObj.plaRecObj.sluStr ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo and its page's scripts early. How: This writes one tagged copy of the built page per place, its photo's and its scripts' preloads added at the end of its head.
+			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( bunCurObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, `${ plaPagObj.plaRecObj.sluStr }-front` ) }${ modTagFun( bunCurObj.bunOutObj, [ '/src/pages/place-detail/place-detail.tsx', `/src/core/details/${ plaPagObj.plaRecObj.sluStr }.json` ] ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo and its page's scripts and styles early. How: This writes one tagged copy of the built page per place, its preloads added at the end of its head.
+
+			await Promise.all( MAI_PAG_ARR.map( ( pagNamStr ) => writeFile( resolve( bunCurObj.outStr, 'pages', `${ pagNamStr }.html` ), indHtmStr.replace( '</head>', `${ modTagFun( bunCurObj.bunOutObj, [ `/src/pages/${ pagNamStr }/${ pagNamStr }.tsx` ] ) }</head>` ) ) ) ); // What: Main Pages Write. Why: Without its own raw page, a main page's code and styles would be fetched only once the app's script had run. How: This writes a copy of the built page per main page, with preloads of what that page loads.
+
+			await writeFile( resolve( bunCurObj.outStr, 'index.html' ), indHtmStr.replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, 'lake-sunrise' ) }</head>` ) ); // What: Home Page Write. Why: Home's largest paint is its hero's photo, which the browser would otherwise find only once the app's script had run. How: This adds the photo's preloads to the built page itself, after the other pages' copies were taken from it, so of the real pages only Home fetches the photo.
 
 			await writeFile( resolve( bunCurObj.outStr, 'llms.txt' ), llmTexFun() ); // What: AI Summary Call. Why: AI assistants look for llms.txt at the site's root. How: This writes the guide's summary into the build.
 
-			await writeFile( redPatStr, `# What: Place Page Rules. Why: Each place's address serves its own raw page, which carries its link preview. How: These rewrite each place's address to its page, ahead of the catch-all.\n${ plaRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The place rules must come before the catch-all, which would otherwise answer every place's address. How: This writes them ahead of the existing rules.
+			await writeFile( redPatStr, `# What: Place Page Rules. Why: Each place's address serves its own raw page, which carries its link preview. How: These rewrite each place's address to its page, ahead of the catch-all.\n${ plaRulStr }\n\n\n\n# What: Main Page Rules. Why: Each main page but Home has a raw page that fetches its own scripts and styles early. How: These rewrite each page's address to its raw page, ahead of the catch-all.\n${ maiRulStr }\n\n\n\n${ redTexStr }` ); // What: Redirects Write. Why: The place and main page rules must come before the catch-all, which would otherwise answer every address. How: This writes them ahead of the existing rules.
 
 
 		},

@@ -6,17 +6,19 @@
 import cssModObj from './home.module.css';          // What: CSS Module Object. Why: The home page is styled in its own module, whose class names Vite hashes. How: Each class an element carries is read from this object.
 import herMedUrl from './lake-sunrise-medium.webp'; // What: Hero Medium URL. Why: A phone a little over 400px wide at about twice its pixels needs less than the 1,280px copy. How: This is the 800px copy's address, offered to the narrowest screens.
 import herPhoUrl from './lake-sunrise.webp';        // What: Hero Photo URL. Why: The hero opens on a sunrise over the lake. How: This is the full-width copy's address, which Vite fingerprints.
+import herPorUrl from './lake-sunrise-phone.webp';  // What: Hero Portrait URL. Why: A phone's hero is taller than it's wide, so the whole photo would show only a narrow slice of itself, blown up until it blurs. How: This is the portrait copy's address, offered to screens 480px wide and below.
 import herSmaUrl from './lake-sunrise-small.webp';  // What: Hero Small URL. Why: A phone shouldn't download the full-width photo. How: This is the 1,280px copy's address, offered to narrow screens.
 
 
-import { Link        } from 'react-router';            // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
-import { MapPinCom   } from '../../ui/map-pin.tsx';    // What: Map Pin Component. Why: Each how it works step is marked with a numbered pin. How: This draws the large pin with its step's number.
-import { PLA_REC_ARR } from '../../core/places.ts';    // What: Place Record Array. Why: The picks are drawn from the guide's places. How: This is the table they're chosen from.
-import { PlaCarCom   } from '../../ui/place-card.tsx'; // What: Place Card Component. Why: Each pick shows as a place card. How: This renders one card per pick.
-import { posMilFun   } from '../../ui/my-location.ts'; // What: Position Miles Function. Why: A pick's distance runs in a straight line from the visitor. How: This returns the miles to a tenth.
-import { useMyLocFun } from '../../ui/my-location.ts'; // What: Use My Location Function. Why: A pick's "How far from me?" asks for the visitor's position, which a visitor who already granted it gets on load. How: This holds the position and how asking went.
-import { useNavigate } from 'react-router';            // What: Use Navigate. Why: The hero's search should open the listing inside the router. How: This returns the function the form's submit calls.
-import { useState    } from 'react';                   // What: Use State. Why: The picks are chosen once per visit, not on every render. How: This holds them, chosen by its initializer.
+import { Link                 } from 'react-router';            // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
+import { MapPinCom            } from '../../ui/map-pin.tsx';    // What: Map Pin Component. Why: Each how it works step is marked with a numbered pin. How: This draws the large pin with its step's number.
+import { PLA_REC_ARR          } from '../../core/places.ts';    // What: Place Record Array. Why: The picks are drawn from the guide's places. How: This is the table they're chosen from.
+import { PlaCarCom            } from '../../ui/place-card.tsx'; // What: Place Card Component. Why: Each pick shows as a place card. How: This renders one card per pick.
+import { posMilFun            } from '../../ui/my-location.ts'; // What: Position Miles Function. Why: A pick's distance runs in a straight line from the visitor. How: This returns the miles to a tenth.
+import { useMyLocFun          } from '../../ui/my-location.ts'; // What: Use My Location Function. Why: A pick's "How far from me?" asks for the visitor's position, which a visitor who already granted it gets on load. How: This holds the position and how asking went.
+import { useNavigate          } from 'react-router';            // What: Use Navigate. Why: The hero's search should open the listing inside the router. How: This returns the function the form's submit calls.
+import { useState             } from 'react';                   // What: Use State. Why: The picks are chosen once per visit, not on every render. How: This holds them, chosen by its initializer.
+import { useSyncExternalStore } from 'react';                   // What: Use Sync External Store. Why: The hero's photo depends on the screen's width, which can change while the page shows. How: This reads whether the screen is phone-sized and renders again when that changes.
 
 // #endregion Imports
 
@@ -36,6 +38,7 @@ import { useState    } from 'react';                   // What: Use State. Why: 
  *
  * Sections:
  *  - Constants
+ *  - Module State
  *  - Helpers
  *  - Components
  *  - Exports
@@ -112,6 +115,14 @@ const STE_REC_ARR = [ // What: Step Record Array. Why: The how it works steps fo
 
 
 
+// #region Module State
+
+const POR_MED_OBJ = window.matchMedia( '(max-width: 480px)' ); // What: Portrait Media Object. Why: At 480px wide and below the hero is taller than it's wide, so it shows the photo's portrait copy. How: This watches for that width, the one the raw page's preload names too.
+
+// #endregion Module State
+
+
+
 // #region Helpers
 
 // #region picPlaFun
@@ -171,6 +182,20 @@ function picPlaFun () {
 
 // #endregion picPlaFun
 
+
+
+const subPorFun = ( onChaWidFun : () => void ) => { // What: Subscribe Portrait Function. Why: Turning a phone on its side can cross the hero's phone width. How: This calls back on each crossing, and returns the function that stops it.
+
+
+	POR_MED_OBJ.addEventListener( 'change', onChaWidFun ); // What: Width Change Listener. Why: React has to check the width again when it crosses 480px. How: This calls React's callback on each crossing.
+
+
+
+	return () => POR_MED_OBJ.removeEventListener( 'change', onChaWidFun ); // What: Unsubscribe Return. Why: A page that's gone shouldn't keep listening. How: This removes the listener when React unsubscribes.
+
+
+};
+
 // #endregion Helpers
 
 
@@ -214,7 +239,8 @@ function HomPagCom () : React.JSX.Element {
 
 	const { askLocFun, locMesStr, posRecObj } = useMyLocFun( true, 'choose a town on the Places page' ); // What: Ask Location Function. Why: A pick's "How far from me?" asks for the visitor's position. How: This requests it. // What: Location Message String. Why: The line under the heading says how asking went. How: This holds its line, pointing a refused visitor to the listing's towns. // What: Position Record Object. Why: The picks measure from the visitor's own position, which never leaves the page. How: This holds it, or null, asked for on load when location is already granted.
 
-	const navRouFun = useNavigate(); // What: Navigate Route Function. Why: The search opens the listing inside the router. How: The form's submit calls it with the listing's address.
+	const isaPorBoo = useSyncExternalStore( subPorFun, () => POR_MED_OBJ.matches ); // What: Is-A Portrait Boolean. Why: The hero's photo is cut to a phone's tall shape on a phone. How: This is true at 480px wide and below, and follows the screen as it changes.
+	const navRouFun = useNavigate();                                                // What: Navigate Route Function. Why: The search opens the listing inside the router. How: The form's submit calls it with the listing's address.
 
 
 
@@ -245,7 +271,7 @@ function HomPagCom () : React.JSX.Element {
 					height={ 1536 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own height, which keeps its shape.
 					sizes='100vw'
 					src={ herPhoUrl }
-					srcSet={ `${ herMedUrl } 800w, ${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A narrow screen shouldn't download the full-width copy. How: This offers every copy by width, so the browser picks the smallest that fills the screen.
+					srcSet={ isaPorBoo ? herPorUrl : `${ herMedUrl } 800w, ${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A phone's tall hero needs a piece of the photo cut to its shape, and a narrow screen shouldn't download the full-width copy. How: This gives a phone the portrait copy, and offers every other screen the whole photo's copies by width. A picture element would make WebKit fetch both, since React sets the image's sources before placing it inside.
 					width={ 2752 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own width, which keeps its shape.
 
 					alt='' // What: Empty Alternative Text. Why: The photo only sets the scene behind the hero's words. How: This hides it from screen readers as decoration.
