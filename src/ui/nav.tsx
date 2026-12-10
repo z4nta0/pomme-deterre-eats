@@ -8,7 +8,8 @@ import cssModObj from './nav.module.css'; // What: CSS Module Object. Why: The b
 
 import { BraMarCom    } from './brand-mark.tsx';  // What: Brand Mark Component. Why: The brand opens with the site's mark. How: This draws it beside the name.
 import { Link         } from 'react-router';      // What: Link. Why: The "Add your place" button moves to the Contact page without a full page load. How: This renders it as a router link.
-import { mapHreFun    } from '../utils/links.ts'; // What: Map Hypertext-Reference Function. Why: On the page of a place with no phone number, the bar's button gives directions instead. How: This builds the map search for the place's address.
+import { mapHreFun    } from '../utils/links.ts'; // What: Map Hypertext-Reference Function. Why: On the page of a place with no phone number, the bar's button gives directions instead. How: This builds the map search's address.
+import { mapQueFun    } from '../core/places.ts'; // What: Map Query Function. Why: The directions button should open the place's own map listing. How: This builds the search text from the place's map name and address.
 import { modCliFun    } from './section-link.ts'; // What: Modified Click Function. Why: A Ctrl, Cmd, Shift, or Alt click on the skip link belongs to the browser. How: The skip link's handler asks it before acting.
 import { NavLink      } from 'react-router';      // What: Navigation Link. Why: The bar's links move between routes without a full page load, and the one for the current page is marked. How: This renders each page link, marking the current one with aria-current.
 import { secCliFun    } from './section-link.ts'; // What: Section Click Function. Why: On a place's page the bar's links lead to that page's sections. How: Each section link's click goes through it.
@@ -375,7 +376,7 @@ function NavBarCom () : React.JSX.Element {
 
 								style={ { '--nav-ite-ind' : linCouNum } as React.CSSProperties } // What: Navigation Item Index. Why: The button fades in after the last link. How: This hands it the next place in the list. // What: Type Assertion Note. Why: React's style type doesn't list custom properties. How: The key is a custom property's name, which React sets as written.
 
-								href={ mapHreFun( plaRecObj.addStr ) }
+								href={ mapHreFun( mapQueFun( plaRecObj, plaRecObj.addStr ) ) }
 								rel='noopener noreferrer'
 								target='_blank'
 

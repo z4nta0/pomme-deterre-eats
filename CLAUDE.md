@@ -297,6 +297,25 @@ looks up. A slug with no detail shows the 404 page.
   `frame-src` names `https://www.google.com`, the one other origin in it,
   and the security suite allows that source there alone. The suites answer
   every request to Google with an empty page, so their checks repeat.
+- **Map links open the place's own listing** (fixed 2026-12-10, after the
+  user found the links marking only a pin near each address): every map
+  link and the Visit section's map search Google for the place's name and
+  address together, through `mapQueFun` in `core/places.ts`. A place Google
+  lists under another name carries it as `mapStr` (Hickamo, Marina Store,
+  Harbor Marina, Preston Cafe, and a few shorter or longer forms), and a
+  place Google doesn't list has an empty `mapStr`, so its links search the
+  address alone (Cashew Express, Hot Jo’s & Cold Mo’s, and Mike’s Pomme
+  BBQ). A place whose Google listing gives only its town, so a search with
+  its street lands on the address instead, is marked `mapTowBoo`, and its
+  links search its map name with the town alone (Harbor Marina, whose
+  listing's address looks like a post office box, and Marina Store). A
+  place's address is kept twice, as its listing's `addStr` (the card and the
+  bar) and its detail's `adrObj` (its page and structured data), written as
+  the place's own website or Facebook page writes it, and
+  `tests/seo/addresses.spec.ts` fails if the two differ. Each
+  place's coordinates are its pin on Google Maps, read from the
+  share links the user sent that day, which moved six of them 120 to 310m;
+  a new place's come from its share link the same way.
 
 ## Listings
 Decided by the user 2026-11-25: the first listings come from research of

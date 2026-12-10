@@ -6,7 +6,8 @@
  *
  * @summary
  * Every place to eat the guide lists, as one table of records, plus the town
- * and kind lists the listing's filters offer, worked out from the table. The
+ * and kind lists the listing's filters offer, worked out from the table, and
+ * the helper that turns a record into a Google Maps search. The
  * first records come from research of public sources (each place's own site
  * or page, and directory and lake guide listings) and are still to be
  * curated by hand before launch: each carries the level of confidence its
@@ -16,6 +17,7 @@
  * Sections:
  *  - Types
  *  - Constants
+ *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -31,18 +33,20 @@ type CheLevTyp = 'high' | 'low' | 'maybe-closed' | 'medium'; // What: Check Leve
 type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and the home page's picks all read the same record. How: This types one row of PLA_REC_ARR, whose shape block describes each field.
 
 
-	addStr? : string,    // What: Address String. Why: A visitor needs to know where the place is. How: This holds its street address, left out where no source gave one.
-	cheStr  : CheLevTyp, // What: Check String. Why: Curation needs to know how well each record is confirmed. How: This holds one of the check levels.
-	desStr  : string,    // What: Description String. Why: A card says in a sentence what the place is. How: This holds that sentence, written for the guide.
-	latNum  : number,    // What: Latitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's latitude in degrees, to five places.
-	lonNum  : number,    // What: Longitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's longitude in degrees, to five places.
-	namStr  : string,    // What: Name String. Why: Every place is listed by its name. How: This holds the name as the place writes it.
-	phoStr? : string,    // What: Phone String. Why: A visitor may want to call ahead. How: This holds the number as dashed digits, left out where no source gave one.
-	seaBoo? : boolean,   // What: Seasonal Boolean. Why: Some lakeside places open only for the warm months. How: This is true where a source says so.
-	sluStr  : string,    // What: Slug String. Why: Each place will have its own page at its own address. How: This holds the kebab-case name that address will use.
-	tagArr  : string[],  // What: Tag Array. Why: Visitors look for a kind of food or a kind of place. How: This lists the place's kinds, which the search and the kind filter read.
-	towStr  : string,    // What: Town String. Why: Visitors look for places near where they're staying. How: This holds the town the place's address names.
-	webStr? : string     // What: Website String. Why: A visitor may want the place's own site or page. How: This holds its address, left out where no source gave one.
+	addStr?    : string,    // What: Address String. Why: A visitor needs to know where the place is. How: This holds its street address, left out where no source gave one.
+	cheStr     : CheLevTyp, // What: Check String. Why: Curation needs to know how well each record is confirmed. How: This holds one of the check levels.
+	desStr     : string,    // What: Description String. Why: A card says in a sentence what the place is. How: This holds that sentence, written for the guide.
+	latNum     : number,    // What: Latitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's latitude in degrees, to five places.
+	lonNum     : number,    // What: Longitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's longitude in degrees, to five places.
+	mapStr?    : string,    // What: Map String. Why: A map link should open the place's own listing on Google Maps, which some places carry under another name. How: This holds the name Google lists it under where that differs, or is empty where Google doesn't list it.
+	mapTowBoo? : boolean,   // What: Map Town Boolean. Why: Some places' Google listings give only their town, so a search with the street address lands on the address instead. How: This is true where the map search should pair the place's map name with its town alone.
+	namStr     : string,    // What: Name String. Why: Every place is listed by its name. How: This holds the name as the place writes it.
+	phoStr?    : string,    // What: Phone String. Why: A visitor may want to call ahead. How: This holds the number as dashed digits, left out where no source gave one.
+	seaBoo?    : boolean,   // What: Seasonal Boolean. Why: Some lakeside places open only for the warm months. How: This is true where a source says so.
+	sluStr     : string,    // What: Slug String. Why: Each place will have its own page at its own address. How: This holds the kebab-case name that address will use.
+	tagArr     : string[],  // What: Tag Array. Why: Visitors look for a kind of food or a kind of place. How: This lists the place's kinds, which the search and the kind filter read.
+	towStr     : string,    // What: Town String. Why: Visitors look for places near where they're staying. How: This holds the town the place's address names.
+	webStr?    : string     // What: Website String. Why: A visitor may want the place's own site or page. How: This holds its address, left out where no source gave one.
 
 
 };
@@ -73,8 +77,16 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
  *  - `desStr` (string): one sentence about the place, for its card.
  *
  *  - `latNum` and `lonNum` (number): the place's map position in degrees,
- *    to five places, looked up from its address and checked against Google
- *    Maps by the user.
+ *    to five places, read from the place's pin on Google Maps, or from its
+ *    address's pin where Google doesn't list it.
+ *
+ *  - `mapStr` (string, optional): the name Google Maps lists the place
+ *    under, where it differs from `namStr`, or empty where Google doesn't
+ *    list the place, so its map links search the address alone.
+ *
+ *  - `mapTowBoo` (boolean, optional): true where Google's listing gives
+ *    only the place's town, so its map links search the map name with the
+ *    town rather than the street address.
  *
  *  - `namStr` (string): the place's name.
  *
@@ -103,8 +115,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '20254 Highway 254, Wheatland, MO 65779',
 		cheStr : 'high',
-		latNum : 37.89209,
-		lonNum : -93.38084,
+		latNum : 37.89176,
+		lonNum : -93.38071,
 		namStr : '254 Cafe',
 		phoStr : '417-282-1520',
 		sluStr : '254-cafe',
@@ -120,10 +132,11 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Cashew Express Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23503 US-54, Hermitage, MO 65668',
+		addStr : '18565 Museum St, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.94274,
-		lonNum : -93.31790,
+		latNum : 37.94268,
+		lonNum : -93.31789,
+		mapStr : '',
 		namStr : 'Cashew Express',
 		sluStr : 'cashew-express',
 		tagArr : [ 'Chinese', 'Food Truck' ],
@@ -140,8 +153,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '20774 CR 295, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.90986,
-		lonNum : -93.30221,
+		latNum : 37.91013,
+		lonNum : -93.30274,
+		mapStr : 'The Crappie Hole',
 		namStr : 'Crappie Hole Bar & Grill',
 		phoStr : '417-745-0220',
 		sluStr : 'crappie-hole-bar-and-grill',
@@ -159,8 +173,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '208 S Spring St, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.94124,
-		lonNum : -93.31648,
+		latNum : 37.94094,
+		lonNum : -93.31659,
 		namStr : 'Hermitage Coffee Shop',
 		phoStr : '417-745-6448',
 		sluStr : 'hermitage-coffee-shop',
@@ -177,8 +191,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '18718 Highway 54, Wheatland, MO 65779',
 		cheStr : 'high',
-		latNum : 37.94645,
-		lonNum : -93.41032,
+		latNum : 37.94588,
+		lonNum : -93.40701,
+		mapStr : 'Hickamo',
 		namStr : 'Hickamo Country Store Cafe',
 		phoStr : '417-282-1271',
 		sluStr : 'hickamo-country-store-cafe',
@@ -196,8 +211,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '26933 Lightfoot Park, Flemington, MO 65650',
 		cheStr : 'high',
-		latNum : 37.82246,
-		lonNum : -93.35950,
+		latNum : 37.82220,
+		lonNum : -93.35949,
+		mapStr : 'Hickory Ridge Hwy 83 Marina',
 		namStr : 'Hickory Ridge Hwy 83 Resort and Marina',
 		phoStr : '417-282-6341',
 		seaBoo : true,
@@ -215,7 +231,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '902 West Highway 54, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.94689,
+		latNum : 37.94669,
 		lonNum : -93.33749,
 		namStr : 'Home Town Diner',
 		phoStr : '417-912-6704',
@@ -232,10 +248,11 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Hot Jos And Cold Mos Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '202 Spring Street, Hermitage, MO 65668',
+		addStr : '202 S Spring St, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.94129,
-		lonNum : -93.31648,
+		latNum : 37.94126,
+		lonNum : -93.31662,
+		mapStr : '',
 		namStr : 'Hot Jo’s & Cold Mo’s',
 		phoStr : '417-594-6485',
 		sluStr : 'hot-jos-and-cold-mos',
@@ -253,7 +270,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '19040 4th Ave, Wheatland, MO 65779',
 		cheStr : 'high',
-		latNum : 37.94554,
+		latNum : 37.94553,
 		lonNum : -93.40079,
 		namStr : 'Latte-Da Coffee Co.',
 		phoStr : '417-912-5717',
@@ -272,8 +289,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23503 US Hwy 54, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.94270,
-		lonNum : -93.31852,
+		latNum : 37.94252,
+		lonNum : -93.31853,
 		namStr : 'Marva-Lous Day Donuts',
 		phoStr : '417-718-6930',
 		sluStr : 'marva-lous-day-donuts',
@@ -291,8 +308,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '24145 State Hwy 254, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.90811,
-		lonNum : -93.30827,
+		latNum : 37.90836,
+		lonNum : -93.30841,
+		mapStr : 'Memaw’s',
 		namStr : 'Memaw’s Shake Shack',
 		phoStr : '417-745-0053',
 		sluStr : 'memaws-shake-shack',
@@ -312,6 +330,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		cheStr : 'high',
 		latNum : 37.94614,
 		lonNum : -93.40103,
+		mapStr : '',
 		namStr : 'Mike’s Pomme BBQ',
 		phoStr : '417-298-7776',
 		sluStr : 'mikes-pomme-bbq',
@@ -330,8 +349,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '26868 Highway NN, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.87663,
-		lonNum : -93.25800,
+		latNum : 37.87637,
+		lonNum : -93.26059,
 		namStr : 'Nemo Lanes & Sports Bar Cafe',
 		phoStr : '417-993-4274',
 		sluStr : 'nemo-lanes-and-sports-bar-cafe',
@@ -349,8 +368,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '21062 MO 254 Highway, Galmey, MO 65779',
 		cheStr : 'high',
-		latNum : 37.89396,
-		lonNum : -93.36552,
+		latNum : 37.89375,
+		lonNum : -93.36563,
 		namStr : 'Paulie D’s Pizza',
 		phoStr : '417-406-0959',
 		sluStr : 'paulie-ds-pizza',
@@ -369,8 +388,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '19998 Hwy 254, Wheatland, MO 65779',
 		cheStr : 'high',
-		latNum : 37.89106,
-		lonNum : -93.38582,
+		latNum : 37.89091,
+		lonNum : -93.38593,
+		mapStr : 'Pete’s Paradise LLC',
 		namStr : 'Pete’s Paradise',
 		phoStr : '417-557-1015',
 		sluStr : 'petes-paradise',
@@ -388,8 +408,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '23776 County Road 277, Pittsburg, MO 65724',
 		cheStr : 'high',
-		latNum : 37.86578,
-		lonNum : -93.31381,
+		latNum : 37.86685,
+		lonNum : -93.31392,
 		namStr : 'Pollo Loco Mexican Restaurant',
 		phoStr : '417-991-6660',
 		sluStr : 'pollo-loco-mexican-restaurant',
@@ -407,8 +427,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '24474 Hwy 254, Hermitage, MO 65668',
 		cheStr : 'high',
-		latNum : 37.90669,
-		lonNum : -93.30321,
+		latNum : 37.90633,
+		lonNum : -93.30297,
 		namStr : 'Pomme de Ritas',
 		phoStr : '417-745-6900',
 		sluStr : 'pomme-de-ritas',
@@ -424,17 +444,19 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: Pomme De Terre State Park Marina Store And Grill Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23451 Park Entrance Road, Pittsburg, MO 65724',
-		cheStr : 'high',
-		latNum : 37.87621,
-		lonNum : -93.31551,
-		namStr : 'Pomme de Terre State Park Marina Store & Grill',
-		phoStr : '417-852-1031',
-		seaBoo : true,
-		sluStr : 'pomme-de-terre-state-park-marina-store-and-grill',
-		tagArr : [ 'Marina', 'Burgers', 'Ice Cream' ],
-		towStr : 'Pittsburg',
-		webStr : 'https://mofunparks.com/',
+		addStr    : 'Highway 64 B 23451 Park Entrance Rd., Pittsburg, MO 65724',
+		cheStr    : 'high',
+		latNum    : 37.87607,
+		lonNum    : -93.31562,
+		mapStr    : 'Marina Store',
+		mapTowBoo : true,
+		namStr    : 'Pomme de Terre State Park Marina Store & Grill',
+		phoStr    : '417-852-1031',
+		seaBoo    : true,
+		sluStr    : 'pomme-de-terre-state-park-marina-store-and-grill',
+		tagArr    : [ 'Marina', 'Burgers', 'Ice Cream' ],
+		towStr    : 'Pittsburg',
+		webStr    : 'https://mofunparks.com/',
 
 		desStr : 'The store and grill on the state park marina’s dock near Pittsburg, serving burgers, tacos, nachos, baskets, and hand-dipped ice cream, in season.'
 
@@ -446,8 +468,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '18314 US Hwy 65, Preston, MO 65732',
 		cheStr : 'high',
-		latNum : 37.94309,
-		lonNum : -93.20800,
+		latNum : 37.94432,
+		lonNum : -93.20884,
 		namStr : 'Rural Sips & Dips',
 		phoStr : '417-718-9337',
 		sluStr : 'rural-sips-and-dips',
@@ -463,17 +485,19 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 	{ // What: The Harbor Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 
-		addStr : '23140 Quarry Point Rd., Hermitage, MO 65668',
-		cheStr : 'high',
-		latNum : 37.89420,
-		lonNum : -93.32770,
-		namStr : 'The Harbor',
-		phoStr : '417-745-6865',
-		seaBoo : true,
-		sluStr : 'the-harbor',
-		tagArr : [ 'Marina', 'Bar & Grill', 'Live Music' ],
-		towStr : 'Hermitage',
-		webStr : 'https://www.theharboratpomme.com/eating',
+		addStr    : '23140 Quarry Point Rd., Hermitage, MO 65668',
+		cheStr    : 'high',
+		latNum    : 37.89472,
+		lonNum    : -93.32419,
+		mapStr    : 'Harbor Marina',
+		mapTowBoo : true,
+		namStr    : 'The Harbor',
+		phoStr    : '417-745-6865',
+		seaBoo    : true,
+		sluStr    : 'the-harbor',
+		tagArr    : [ 'Marina', 'Bar & Grill', 'Live Music' ],
+		towStr    : 'Hermitage',
+		webStr    : 'https://www.theharboratpomme.com/eating',
 
 		desStr : 'A restaurant and bar on a floating deck at a lakeside campground and marina, with smashed burgers, pizza, frozen drinks, and weekend music.'
 
@@ -485,8 +509,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : 'Highways 65 and 54, Preston, MO 65732',
 		cheStr : 'high',
-		latNum : 37.94182,
-		lonNum : -93.20763,
+		latNum : 37.94164,
+		lonNum : -93.20760,
+		mapStr : 'Preston Cafe',
 		namStr : 'The Preston Cafe',
 		phoStr : '417-722-4227',
 		sluStr : 'the-preston-cafe',
@@ -504,8 +529,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '11446 US 54, Weaubleau, MO 65774',
 		cheStr : 'high',
-		latNum : 37.89079,
-		lonNum : -93.54354,
+		latNum : 37.89073,
+		lonNum : -93.54353,
 		namStr : 'The Rustic Spoon',
 		phoStr : '417-428-3019',
 		sluStr : 'the-rustic-spoon',
@@ -523,8 +548,8 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 		addStr : '19502 State Highway 254, Wheatland, MO 65779',
 		cheStr : 'high',
-		latNum : 37.89503,
-		lonNum : -93.39505,
+		latNum : 37.89453,
+		lonNum : -93.39209,
 		namStr : 'Turn 1 Bar & Grill',
 		phoStr : '417-282-1662',
 		sluStr : 'turn-1-bar-and-grill',
@@ -550,9 +575,59 @@ const TOW_NAM_ARR = [ ...new Set( PLA_REC_ARR.map( ( plaRecObj ) => plaRecObj.to
 
 
 
+// #region Helpers
+
+// #region mapQueFun
+
+/**
+ * mapQueFun = Map Query Function
+ *
+ * @summary
+ * Builds the text a map search or a map frame looks for, so a search opens
+ * the place's own listing on Google Maps rather than a pin on its address.
+ * It pairs the name Google lists the place under (its `mapStr`, or else its
+ * own name) with its address, or with only the town for a place whose
+ * listing gives no street (`mapTowBoo`), and gives the address alone for a
+ * place Google doesn't list.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param plaRecObj - Place Record Object: The place's listing record.
+ * @param addTexStr - Address Text String: The place's address, as the link
+ *                    shows it, its street before the first comma.
+ *
+ * @returns The search text.
+ *
+ * @example
+ * ```ts
+ * mapQueFun(plaRecObj, '20254 Highway 254, Wheatland, MO 65779')
+ * // => '254 Cafe, 20254 Highway 254, Wheatland, MO 65779'
+ * ```
+ *
+*/
+
+function mapQueFun ( plaRecObj : PlaRecTyp, addTexStr : string ) : string {
+
+
+	const mapNamStr = plaRecObj.mapStr ?? plaRecObj.namStr;                                               // What: Map Name String. Why: Google's name for a place can differ from the guide's. How: This takes the place's map name where it has one, or else its own name.
+	const seaAddStr = plaRecObj.mapTowBoo ? addTexStr.slice( addTexStr.indexOf( ', ' ) + 2 ) : addTexStr; // What: Search Address String. Why: A listing with no street address isn't found by one. How: This drops the street, everything up to the first comma, where the place's listing gives only its town.
+
+
+
+	return mapNamStr === '' ? addTexStr : `${ mapNamStr }, ${ seaAddStr }`; // What: Search Text Return. Why: Google finds a business by its name and address, while a place it doesn't list is found only by address. How: This joins the name and the search address, or gives the full address alone when the map name is empty.
+
+
+}
+
+// #endregion mapQueFun
+
+// #endregion Helpers
+
+
+
 // #region Exports
 
-export { PLA_REC_ARR, type PlaRecTyp, TAG_NAM_ARR, TOW_NAM_ARR }; // What: Named Exports. Why: The pages read the places and the filter lists, and type the records they pass around. How: This exports the table, its record type, and the two lists.
+export { mapQueFun, PLA_REC_ARR, type PlaRecTyp, TAG_NAM_ARR, TOW_NAM_ARR }; // What: Named Exports. Why: The pages read the places and the filter lists, type the records they pass around, and link each place to its map listing. How: This exports the table, its record type, the two lists, and the map search helper.
 
 // #endregion Exports
 
