@@ -674,11 +674,14 @@ the repository builds as `pomme-deterre-eats.netlify.app`.
   Cloudflare, every one DNS only: MX `mx1.titan.email` (10) and
   `mx2.titan.email` (20), SPF `v=spf1 include:spf.titan.email ~all`, the
   DKIM key at `titan1._domainkey`, copied from Titan, and DMARC at `_dmarc`,
-  `v=DMARC1; p=none; rua=mailto:contact@pommedeterreeats.com`. A reply sent
+  `v=DMARC1; p=quarantine; rua=mailto:contact@pommedeterreeats.com`. A reply sent
   from the mailbox passed SPF, DKIM, and DMARC in Gmail. Netlify's form
   notification goes to the same address, which had to confirm itself before
   Netlify sent anything, and a real Contact form submission arrived. DMARC
-  can tighten to `p=quarantine` once its reports show nothing failing.
+  moved from `p=none` to `p=quarantine` on 2026-12-11, and the user plans to
+  move it to `p=reject` about a month later if its reports show nothing
+  failing. It judges only mail sent as the domain, and Netlify's form
+  notifications come from Netlify's own address, so it never touches them.
 - **Settings**: SSL/TLS Full (strict), Automatic HTTPS Rewrites on, Always
   Use HTTPS and HSTS off, and a minimum of TLS 1.2. Cloudflare Web Analytics
   should stay off, so no script is injected into the pages, which the
