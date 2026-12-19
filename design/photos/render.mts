@@ -138,14 +138,14 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: 254 Cafe Front Row. Why: 254 Cafe's hero fills its band with the front of the cafe. How: This cuts the photo to a band twice as wide as it's tall at the original's full width, set high enough to keep the whole sign.
+	{ // What: 254 Cafe Front Row. Why: 254 Cafe's hero fills its band with the front of the cafe, the welcome and hours painted in its windows. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the gravel.
 
 
-		focNum : 0.15,
-		heiNum : 1193,
+		focNum : 0.2,
+		heiNum : 1024,
 		outStr : 'assets/places/254-cafe-front.webp',
-		souStr : '254-cafe/254 Cafe Banner Photo Upscaled.jpg',
-		widNum : 2386
+		souStr : '254-cafe/254 Cafe Storefront.jpg',
+		widNum : 2048
 
 
 	},
@@ -153,10 +153,10 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 	{ // What: 254 Cafe Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.15,
+		focNum : 0.2,
 		heiNum : 640,
 		outStr : 'assets/places/254-cafe-front-small.webp',
-		souStr : '254-cafe/254 Cafe Banner Photo Upscaled.jpg',
+		souStr : '254-cafe/254 Cafe Storefront.jpg',
 		widNum : 1280
 
 
@@ -238,25 +238,25 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Hickory Ridge Front Row. Why: Hickory Ridge's hero fills its band with an aerial view of the resort on its point. How: This keeps the user's upscaled photo whole at 2,048px wide, since the upscale adds no detail past that and the full width came to 836,742 bytes.
+	{ // What: Hickory Ridge Front Row. Why: Hickory Ridge's hero fills its band with its teal dock building at the end of its walkway. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set low enough to leave out the figure hanging in the top corner.
 
 
-		focNum : 0.5,
-		heiNum : 1152,
+		focNum : 0.35,
+		heiNum : 1024,
 		outStr : 'assets/places/hickory-ridge-hwy-83-resort-and-marina-front.webp',
-		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Banner Upscaled.jpg',
+		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Storefront.jpg',
 		widNum : 2048
 
 
 	},
 
-	{ // What: Hickory Ridge Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Hickory Ridge Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 720,
+		focNum : 0.35,
+		heiNum : 640,
 		outStr : 'assets/places/hickory-ridge-hwy-83-resort-and-marina-front-small.webp',
-		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Banner Upscaled.jpg',
+		souStr : 'hickory-ridge-hwy-83-resort-and-marina/Hickory Ridge Hwy 83 Resort and Marina Storefront.jpg',
 		widNum : 1280
 
 
@@ -360,26 +360,28 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Memaw's Shake Shack Front Row. Why: Memaw's Shake Shack's hero fills its band with its pink and teal dining room. How: This keeps the user's upscaled photo, its specials board redrawn and its mirror removed, whole at 2,048px wide.
+	{ // What: Memaw's Shake Shack Front Row. Why: Memaw's Shake Shack's hero fills its band with its wide gabled front, picnic tables, and ice cream cone cutout. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, held at the top, where the roof's peak sits.
 
 
-		focNum : 0.5,
-		heiNum : 922,
+		focNum : 0,
+		heiNum : 1024,
 		outStr : 'assets/places/memaws-shake-shack-front.webp',
-		souStr : "memaws-shake-shack/Memaw's Shake Shack Banner Upscaled.jpg",
-		widNum : 2048
+		souStr : 'memaws-shake-shack/Memaw’s Shake Shack Storefront.jpg',
+		widNum : 2048,
+		quaNum : 0.7 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Memaw's Shake Shack Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Memaw's Shake Shack Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 576,
+		focNum : 0,
+		heiNum : 640,
 		outStr : 'assets/places/memaws-shake-shack-front-small.webp',
-		souStr : "memaws-shake-shack/Memaw's Shake Shack Banner Upscaled.jpg",
-		widNum : 1280
+		souStr : 'memaws-shake-shack/Memaw’s Shake Shack Storefront.jpg',
+		widNum : 1280,
+		quaNum : 0.7 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
@@ -408,123 +410,129 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Nemo Lanes Front Row. Why: Nemo Lanes' hero fills its band with its banner of a red ball striking pins. How: This keeps the user's edited, upscaled banner, its hours removed so they can't go stale, whole at 2,048px wide.
+	{ // What: Nemo Lanes Front Row. Why: Nemo Lanes' hero fills its band with its long building and its pizza and bowling sign. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the lawn and the red blur along the bottom.
 
 
-		focNum : 0.5,
-		heiNum : 1143,
+		focNum : 0.25,
+		heiNum : 1024,
 		outStr : 'assets/places/nemo-lanes-and-sports-bar-cafe-front.webp',
-		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
+		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Storefront Edited.jpeg',
 		widNum : 2048,
-		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wall. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
+		quaNum : 0.6 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Nemo Lanes Front Small Row. Why: A phone shouldn't download the full-width banner. How: This keeps the whole banner at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Nemo Lanes Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 714,
+		focNum : 0.25,
+		heiNum : 640,
 		outStr : 'assets/places/nemo-lanes-and-sports-bar-cafe-front-small.webp',
-		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Banner Edited Upscaled.jpg',
+		souStr : 'nemo-lanes-and-sports-bar-cafe/Nemo Lanes & Sports Bar Cafe Storefront Edited.jpeg',
 		widNum : 1280,
-		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wall. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
+		quaNum : 0.6 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Paulie D's Pizza Front Row. Why: Paulie D's hero fills its band with its red building and sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
+	{ // What: Paulie D's Pizza Front Row. Why: Paulie D's hero fills its band with its red building and sign. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set near the top, which leaves out the road.
 
 
-		focNum : 0.5,
-		heiNum : 1174,
+		focNum : 0.1,
+		heiNum : 1024,
 		outStr : 'assets/places/paulie-ds-pizza-front.webp',
-		souStr : "paulie-ds-pizza/Paulie D's Pizza Banner Upscaled.jpg",
-		widNum : 2048
+		souStr : 'paulie-ds-pizza/Paulie D’s Pizza Storefront Edited.jpeg',
+		widNum : 2048,
+		quaNum : 0.6 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Paulie D's Pizza Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Paulie D's Pizza Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 734,
+		focNum : 0.1,
+		heiNum : 640,
 		outStr : 'assets/places/paulie-ds-pizza-front-small.webp',
-		souStr : "paulie-ds-pizza/Paulie D's Pizza Banner Upscaled.jpg",
-		widNum : 1280
+		souStr : 'paulie-ds-pizza/Paulie D’s Pizza Storefront Edited.jpeg',
+		widNum : 1280,
+		quaNum : 0.6 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Pete's Paradise Front Row. Why: Pete's hero fills its band with its white building and sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
+	{ // What: Pete's Paradise Front Row. Why: Pete's hero fills its band with its white building, its sign, and its red arrow. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set a little above the middle, where the building sits.
 
 
-		focNum : 0.5,
-		heiNum : 869,
+		focNum : 0.35,
+		heiNum : 1024,
 		outStr : 'assets/places/petes-paradise-front.webp',
-		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
-		widNum : 2048
+		souStr : 'petes-paradise/Pete’s Paradise Storefront.jpg',
+		widNum : 2048,
+		quaNum : 0.65 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Pete's Paradise Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Pete's Paradise Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 543,
+		focNum : 0.35,
+		heiNum : 640,
 		outStr : 'assets/places/petes-paradise-front-small.webp',
-		souStr : "petes-paradise/Pete's Paradise Banner Upscaled.jpg",
-		widNum : 1280
+		souStr : 'petes-paradise/Pete’s Paradise Storefront.jpg',
+		widNum : 1280,
+		quaNum : 0.65 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Pollo Loco Mexican Restaurant Front Row. Why: Pollo Loco's hero fills its band with a basket of chips, salsa, and its menus on a table in its dining room. How: This crops the user's upscaled photo to a wide band at its full 2,542px width, held at the top, which leaves out the menu cover's small print, which the upscaling garbled.
+	{ // What: Pollo Loco Mexican Restaurant Front Row. Why: Pollo Loco's hero fills its band with its low gray building under a blue sky. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set a little above the middle, which leaves out most of the gravel.
 
 
-		focNum : 0,
-		heiNum : 1017,
+		focNum : 0.35,
+		heiNum : 1024,
 		outStr : 'assets/places/pollo-loco-mexican-restaurant-front.webp',
-		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
-		widNum : 2542
+		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Storefront.jpg',
+		widNum : 2048,
+		quaNum : 0.5 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.5, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Pollo Loco Mexican Restaurant Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Pollo Loco Mexican Restaurant Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0,
-		heiNum : 512,
+		focNum : 0.35,
+		heiNum : 640,
 		outStr : 'assets/places/pollo-loco-mexican-restaurant-front-small.webp',
-		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Banner 1 Cropped Upscaled.jpg',
-		widNum : 1280
+		souStr : 'pollo-loco-mexican-restaurant/Pollo Loco Mexican Restaurant Storefront.jpg',
+		widNum : 1280,
+		quaNum : 0.5 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.5, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Pomme de Ritas Front Row. Why: Pomme de Ritas' hero fills its band with its building, flags, and motorcycles out front. How: This keeps the user's edited, upscaled photo whole at 2,048px wide.
+	{ // What: Pomme de Ritas Front Row. Why: Pomme de Ritas' hero fills its band with its gray building, its painted sign, and its wagon wheels. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set a little above the middle, which leaves out most of the gravel.
 
 
-		focNum : 0.5,
-		heiNum : 1143,
+		focNum : 0.3,
+		heiNum : 1024,
 		outStr : 'assets/places/pomme-de-ritas-front.webp',
-		souStr : 'pomme-de-ritas/Pomme de Ritas Banner Upscaled.jpg',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Storefront Edited.jpeg',
 		widNum : 2048
 
 
 	},
 
-	{ // What: Pomme de Ritas Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Pomme de Ritas Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 714,
+		focNum : 0.3,
+		heiNum : 640,
 		outStr : 'assets/places/pomme-de-ritas-front-small.webp',
-		souStr : 'pomme-de-ritas/Pomme de Ritas Banner Upscaled.jpg',
+		souStr : 'pomme-de-ritas/Pomme de Ritas Storefront Edited.jpeg',
 		widNum : 1280
 
 
@@ -591,14 +599,15 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: State Park Marina Front Row. Why: The State Park Marina's hero fills its band with its store and grill on the dock. How: This cuts a wide band from the user's upscaled photo, its people removed, at 2,048px wide, set a little below the middle, where the store and its deck sit.
+	{ // What: State Park Marina Front Row. Why: The State Park Marina's hero fills its band with its store and grill on the dock. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set just low enough to leave out the floodlights along the top.
 
 
-		focNum : 0.6,
-		heiNum : 1152,
+		focNum : 0.2,
+		heiNum : 1024,
 		outStr : 'assets/places/pomme-de-terre-state-park-marina-store-and-grill-front.webp',
-		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Banner Upscaled.jpg',
-		widNum : 2048
+		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Storefront.jpg',
+		widNum : 2048,
+		quaNum : 0.5 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.5, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
@@ -606,11 +615,12 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 	{ // What: State Park Marina Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.6,
-		heiNum : 720,
+		focNum : 0.2,
+		heiNum : 640,
 		outStr : 'assets/places/pomme-de-terre-state-park-marina-store-and-grill-front-small.webp',
-		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Banner Upscaled.jpg',
-		widNum : 1280
+		souStr : 'pomme-de-terre-state-park-marina-store-and-grill/Pomme de Terre State Park Marina Store & Grill Storefront.jpg',
+		widNum : 1280,
+		quaNum : 0.5 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.5, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
@@ -667,49 +677,49 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Crappie Hole Front Row. Why: Crappie Hole Bar & Grill's hero fills its band with its brick building and its sign. How: This keeps the user's upscaled photo whole at 2,048px wide.
+	{ // What: Crappie Hole Front Row. Why: Crappie Hole Bar & Grill's hero fills its band with its brick building and its sign. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the lawn.
 
 
-		focNum : 0.5,
-		heiNum : 818,
+		focNum : 0.2,
+		heiNum : 1024,
 		outStr : 'assets/places/crappie-hole-bar-and-grill-front.webp',
-		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
+		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Storefront Edited.jpeg',
 		widNum : 2048
 
 
 	},
 
-	{ // What: Crappie Hole Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Crappie Hole Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 511,
+		focNum : 0.2,
+		heiNum : 640,
 		outStr : 'assets/places/crappie-hole-bar-and-grill-front-small.webp',
-		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Banner Upscaled.jpg',
+		souStr : 'crappie-hole-bar-and-grill/Crappie Hole Bar & Grill Storefront Edited.jpeg',
 		widNum : 1280
 
 
 	},
 
-	{ // What: The Harbor Front Row. Why: The Harbor's hero fills its band with its floating deck at sunset, seen down the dock. How: This crops the user's upscaled photo to a wide band at its full 2,390px width, held most of the way down, where the deck and dock sit under the sky.
+	{ // What: The Harbor Front Row. Why: The Harbor's hero fills its band with its hanging sign over the ramp down to its floating deck. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set near the middle, where the sign and the ramp sit.
 
 
-		focNum : 0.7,
-		heiNum : 956,
+		focNum : 0.45,
+		heiNum : 1024,
 		outStr : 'assets/places/the-harbor-front.webp',
-		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
-		widNum : 2390
+		souStr : 'the-harbor/The Harbor Storefront Edited.jpeg',
+		widNum : 2048
 
 
 	},
 
-	{ // What: The Harbor Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+	{ // What: The Harbor Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.7,
-		heiNum : 512,
+		focNum : 0.45,
+		heiNum : 640,
 		outStr : 'assets/places/the-harbor-front-small.webp',
-		souStr : 'the-harbor/The Harbor Banner Upscaled.jpg',
+		souStr : 'the-harbor/The Harbor Storefront Edited.jpeg',
 		widNum : 1280
 
 
@@ -742,27 +752,26 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Turn 1 Bar And Grill Front Row. Why: Turn 1 Bar & Grill's hero fills its band with its dining room, its tables under racing signs on tin walls. How: This crops the user's upscaled photo to a wide band at its full 2,390px width, held a little above the middle, where the signs hang.
+	{ // What: Turn 1 Bar And Grill Front Row. Why: Turn 1 Bar & Grill's hero fills its band with its blue and white striped building. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the gravel.
 
 
-		focNum : 0.4,
-		heiNum : 956,
+		focNum : 0.25,
+		heiNum : 1024,
 		outStr : 'assets/places/turn-1-bar-and-grill-front.webp',
-		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
-		widNum : 2390
+		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Storefront Edited.jpeg',
+		widNum : 2048
 
 
 	},
 
-	{ // What: Turn 1 Bar And Grill Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Turn 1 Bar And Grill Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.4,
-		heiNum : 512,
+		focNum : 0.25,
+		heiNum : 640,
 		outStr : 'assets/places/turn-1-bar-and-grill-front-small.webp',
-		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Banner Upscaled.jpg',
-		widNum : 1280,
-		medNum : 0.7 // What: Medium Quality Note. Why: The tin walls' ridges made the medium copy a little heavy for its size. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
+		souStr : 'turn-1-bar-and-grill/Turn 1 Bar & Grill Storefront Edited.jpeg',
+		widNum : 1280
 
 
 	}

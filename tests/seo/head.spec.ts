@@ -3,8 +3,10 @@
 
 // #region Imports
 
-import { expect } from '@playwright/test'; // What: Expect. Why: Each check passes only when the page says what it should. How: This asserts on what each check reads, such as the page's head.
-import { test   } from '@playwright/test'; // What: Test. Why: Each page and each file is its own test. How: This declares them.
+import { expect      } from '@playwright/test';         // What: Expect. Why: Each check passes only when the page says what it should. How: This asserts on what each check reads, such as the page's head.
+import { LIS_PLA_ARR } from '../../src/core/places.ts'; // What: Listed Place Array. Why: The listing should count the listed places alone. How: The unlisted place test reads its length.
+import { PLA_REC_ARR } from '../../src/core/places.ts'; // What: Place Record Array. Why: The table marks which places are unlisted. How: The unlisted place test finds them in it.
+import { test        } from '@playwright/test';         // What: Test. Why: Each page and each file is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The head helper reads a Playwright page. How: This types its page parameter.
@@ -17,30 +19,30 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The head helpe
  * head.spec.ts = Head Spec
  *
  * @summary
- * Checks the site's SEO setup in whichever engine the project runs.
- * Home, Places, About, Contact, and a place's own page are all indexed: each
- * has its own title, a description of 120 to 125 characters, and one canonical
- * address on this domain, while the 404 page, which also answers a place's
- * address with no page behind it, carries noindex and no canonical link. Every
- * page has exactly one description, index.html's, which each indexed page but
- * Home swaps for its own, names techgeek.dev as its author, and has one h1,
- * and moving between pages swaps the tags rather than piling them up, giving
- * Home back index.html's own. The raw page, read from the build without
- * running the site's script the way link checkers read it, carries the home
- * page's full title and description. The structured data describes the guide
- * as a WebSite about Lake Pomme de Terre in Missouri, published by an
- * Organization with the email the Contact page offers, and names no place to
- * eat, while a place's own page adds Restaurant data that matches the name,
- * address, phone number, hours, and Facebook page it shows. The raw page's
- * required social preview tags all carry content, name a website and the large
- * image card, use absolute addresses, and match the home page's title and
- * description, and the theme color tag carries the lake navy; the card they
- * point at is a 1,200x630 PNG under 300 KB; each place's own raw page swaps
- * in its own title, description, address, and card, a 1,200x630 JPEG under
- * 300 KB; and every icon the head links to is served, the PNGs at the size
- * their links promise. robots.txt lets every
- * crawler in and names the sitemap, which lists the indexed pages. Adapted
- * from tech-geek-dev.
+ * Checks the site's SEO setup in whichever engine the project runs. Home,
+ * Places, About, Contact, and a place's own page are all indexed: each has its
+ * own title, a description of 120 to 125 characters, and one canonical address
+ * on this domain, while the 404 page, which also answers a place's address
+ * with no page behind it, carries noindex and no canonical link, as does an
+ * unlisted place's page, which nothing else on the site leads to. Every page
+ * has exactly one description, index.html's, which each indexed page but Home
+ * swaps for its own, names techgeek.dev as its author, and has one h1, and
+ * moving between pages swaps the tags rather than piling them up, giving Home
+ * back index.html's own. The raw page, read from the build without running the
+ * site's script the way link checkers read it, carries the home page's full
+ * title and description. The structured data describes the guide as a WebSite
+ * about Lake Pomme de Terre in Missouri, published by an Organization with the
+ * email the Contact page offers, and names no place to eat, while a place's
+ * own page adds Restaurant data that matches the name, address, phone number,
+ * hours, and Facebook page it shows. The raw page's required social preview
+ * tags all carry content, name a website and the large image card, use
+ * absolute addresses, and match the home page's title and description, and the
+ * theme color tag carries the lake navy; the card they point at is a 1,200x630
+ * PNG under 300 KB; each place's own raw page swaps in its own title,
+ * description, address, and card, a 1,200x630 JPEG under 300 KB; and every
+ * icon the head links to is served, the PNGs at the size their links promise.
+ * robots.txt lets every crawler in and names the sitemap, which lists the
+ * indexed pages. Adapted from tech-geek-dev.
  *
  * Sections:
  *  - Constants
@@ -340,10 +342,10 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
-	{ // What: Place The Rustic Spoon Head Row. Why: The Rustic Spoon's page is indexed on its own, as a family restaurant near the lake, while its own site keeps its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+	{ // What: Place The Rustic Spoon Head Row. Why: The Rustic Spoon is unlisted, so its page still opens but stays out of search results. How: This pairs its path with its title, no footer link, and no canonical address.
 
 
-		canStr : `${ LIV_URL_STR }places/the-rustic-spoon`,
+		canStr : null,
 		linStr : null,
 		patStr : '/places/the-rustic-spoon',
 		titStr : 'The Rustic Spoon in Weaubleau, MO, near Lake Pomme de Terre'
@@ -779,6 +781,38 @@ test( 'the sitemap lists every indexed page', async ( { request : reqConObj } ) 
 
 
 	expect( [ ...sitXmlStr.matchAll( /<loc>([^<]+)<\/loc>/g ) ].map( ( locMatArr ) => locMatArr[ 1 ] ) ).toEqual( PAG_HEA_ARR.filter( ( heaRowObj ) => heaRowObj.canStr !== null ).map( ( heaRowObj ) => heaRowObj.canStr ) ); // What: Indexed Pages Assertion. Why: Listing a noindex page would contradict it, and missing an indexed page slows its discovery. How: This checks the sitemap's addresses equal the indexed pages' canonical addresses, in order.
+
+
+} );
+
+
+
+test( 'an unlisted place keeps its page but shows nowhere a visitor browses', async ( { page : curPagObj, request : reqConObj } ) => { // What: Unlisted Place Test. Why: A place outside the guide's area for now should keep a working page without the guide sending anyone to it. How: This opens the listing and the raw page for each unlisted place and checks what each one holds.
+
+
+	const unlPlaArr = PLA_REC_ARR.filter( ( plaRecObj ) => plaRecObj.unlBoo ); // What: Unlisted Place Array. Why: The table says which places are unlisted. How: This keeps its marked rows.
+
+
+	await curPagObj.goto( '/places' ); // What: Listing Navigation. Why: The listing holds every listed place's card, and the footer every town. How: This opens it with nothing chosen.
+
+	await expect( curPagObj.getByRole( 'status' ) ).toHaveText( `Showing all ${ LIS_PLA_ARR.length } places` ); // What: Listed Count Assertion. Why: The count should leave unlisted places out. How: This checks the status region's words.
+
+
+
+	for ( const plaRecObj of unlPlaArr ) { // What: Unlisted Place Loop. Why: Every unlisted place has to stay out of the listing and keep its page. How: This checks them in turn.
+
+
+		const isaTowBoo = LIS_PLA_ARR.some( ( lisRecObj ) => lisRecObj.towStr === plaRecObj.towStr ); // What: Is-A Town Boolean. Why: A town stays in the guide while another listed place is in it. How: This is true when one is.
+		const rawPagStr = await ( await reqConObj.get( `/places/${ plaRecObj.sluStr }` ) ).text();    // What: Raw Page String. Why: A shared link to the place should still show its own preview. How: This fetches its page without running the site's script.
+
+
+		await expect( curPagObj.locator( `a[href="/places/${ plaRecObj.sluStr }"]` ) ).toHaveCount( 0 );                // What: No Card Assertion. Why: The listing shouldn't lead to an unlisted place. How: This checks nothing on the page links to it.
+		await expect( curPagObj.locator( 'option', { hasText : plaRecObj.towStr } ) ).toHaveCount( isaTowBoo ? 2 : 0 ); // What: Town Option Assertion. Why: A town with only unlisted places isn't one the guide covers. How: This checks the two town menus name it only when a listed place is there.
+
+		expect( rawPagStr ).toContain( `/previews/${ plaRecObj.sluStr }.jpg` ); // What: Raw Preview Assertion. Why: The page still works on its own. How: This checks its raw tags name its own card.
+
+
+	}
 
 
 } );

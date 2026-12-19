@@ -135,10 +135,10 @@
 @media ( min-width : 961px ) { /* What: Wide Detail Hero Section Light. Why: Only beside the words, above 960px wide, does the shade thin over the photo, since narrower screens use an even shade or a strip. How: This applies above 960px wide. */
 
 
-	.detHerSec--light::after { /* What: Heavier Detail Hero Section Shade. Why: The words reach well across a pale photo on a wide screen and still have to read clearly. How: This keeps the main accent solid further across and thins it only to half, literal alphas since no step lands within 10% of 0.85 or 0.5. */
+	.detHerSec--light::after { /* What: Heavier Detail Hero Section Shade. Why: The words reach well across a pale photo on a wide screen and still have to read clearly. How: This keeps the main accent solid further across and thins it past the words, where the sign shows through, 0.85 a literal since no step lands within 10%. */
 
 
-		background : linear-gradient( 90deg, var( --acc-mai-col ) 0%, var( --acc-mai-col ) 55%, rgb( from var( --acc-mai-col ) r g b / 0.85 ) 72%, rgb( from var( --acc-mai-col ) r g b / 0.5 ) 100% ); /* Accent Main Color = #12355b */
+		background : linear-gradient( 90deg, var( --acc-mai-col ) 0%, var( --acc-mai-col ) 55%, rgb( from var( --acc-mai-col ) r g b / 0.85 ) 75%, rgb( from var( --acc-mai-col ) r g b / var( --cdn-pow-004-rec ) ) 100% ); /* Accent Main Color = #12355b, Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 
 
 	}

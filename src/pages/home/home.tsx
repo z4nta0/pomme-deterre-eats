@@ -11,8 +11,8 @@ import herSmaUrl from './lake-sunrise-small.webp';  // What: Hero Small URL. Why
 
 
 import { Link                 } from 'react-router';            // What: Link. Why: The page's buttons move to other pages without a full page load. How: This renders each one as a router link.
+import { LIS_PLA_ARR          } from '../../core/places.ts';    // What: Listed Place Array. Why: The picks are drawn from the guide's places. How: These are the rows they're chosen from.
 import { MapPinCom            } from '../../ui/map-pin.tsx';    // What: Map Pin Component. Why: Each how it works step is marked with a numbered pin. How: This draws the large pin with its step's number.
-import { PLA_REC_ARR          } from '../../core/places.ts';    // What: Place Record Array. Why: The picks are drawn from the guide's places. How: This is the table they're chosen from.
 import { PlaCarCom            } from '../../ui/place-card.tsx'; // What: Place Card Component. Why: Each pick shows as a place card. How: This renders one card per pick.
 import { posMilFun            } from '../../ui/my-location.ts'; // What: Position Miles Function. Why: A pick's distance runs in a straight line from the visitor. How: This returns the miles to a tenth.
 import { useMyLocFun          } from '../../ui/my-location.ts'; // What: Use My Location Function. Why: A pick's "How far from me?" asks for the visitor's position, which a visitor who already granted it gets on load. How: This holds the position and how asking went.
@@ -154,7 +154,7 @@ const POR_MED_OBJ = window.matchMedia( '(max-width: 480px)' ); // What: Portrait
 function picPlaFun () {
 
 
-	const eliPlaArr = PLA_REC_ARR.filter( ( plaRecObj ) => { // What: Eligible Place Array. Why: The picks should be places the sources agree on, open whatever the season. How: This keeps the records checked at the high or medium level that aren't marked seasonal.
+	const eliPlaArr = LIS_PLA_ARR.filter( ( plaRecObj ) => { // What: Eligible Place Array. Why: The picks should be places the sources agree on, open whatever the season. How: This keeps the records checked at the high or medium level that aren't marked seasonal.
 
 
 		const higCheBoo = plaRecObj.cheStr === 'high';   // What: High Check Boolean. Why: A place checked at the high level is well confirmed. How: This compares the record's check level.

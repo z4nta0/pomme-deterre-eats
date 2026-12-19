@@ -50,7 +50,7 @@ const norTexFun = ( rawTexStr : string ) => rawTexStr.normalize( 'NFD' ).replace
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param plaRecArr - Place Record Array: The places to search,
- *                    {@link PLA_REC_ARR}.
+ *                    {@link LIS_PLA_ARR}.
  * @param queTexStr - Query Text String: The visitor's words, or an empty
  *                    string.
  * @param towNamStr - Town Name String: The town to keep, or an empty string
@@ -63,7 +63,7 @@ const norTexFun = ( rawTexStr : string ) => rawTexStr.normalize( 'NFD' ).replace
  *
  * @example
  * ```ts
- * seaPlaFun(PLA_REC_ARR, 'pizza', 'Wheatland', '') // => Wheatland's pizza
+ * seaPlaFun(LIS_PLA_ARR, 'pizza', 'Wheatland', '') // => Wheatland's pizza
  * ```
  *
 */

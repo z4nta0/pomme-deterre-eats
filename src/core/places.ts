@@ -46,6 +46,7 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
 	sluStr     : string,    // What: Slug String. Why: Each place will have its own page at its own address. How: This holds the kebab-case name that address will use.
 	tagArr     : string[],  // What: Tag Array. Why: Visitors look for a kind of food or a kind of place. How: This lists the place's kinds, which the search and the kind filter read.
 	towStr     : string,    // What: Town String. Why: Visitors look for places near where they're staying. How: This holds the town the place's address names.
+	unlBoo?    : boolean,   // What: Unlisted Boolean. Why: A place can sit outside the area the guide covers for now without losing its page. How: This is true for a place left out of everything a visitor browses.
 	webStr?    : string     // What: Website String. Why: A visitor may want the place's own site or page. How: This holds its address, left out where no source gave one.
 
 
@@ -63,8 +64,8 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
  * PLA_REC_ARR = Place Record Array
  *
  * @summary
- * Every place to eat the guide lists, in alphabetical order by name. Each
- * row is a PlaRecTyp, with these fields:
+ * Every place to eat with a row in the guide, unlisted ones included, in
+ * alphabetical order by name. Each row is a PlaRecTyp, with these fields:
  *
  *  - `addStr` (string, optional): the street address.
  *
@@ -100,6 +101,10 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
  *  - `tagArr` (string[]): its kinds of food or place.
  *
  *  - `towStr` (string): the town its address names.
+ *
+ *  - `unlBoo` (boolean, optional): true for a place that's unlisted: its page
+ *    still opens at its address, kept out of search results, but the
+ *    listing, the filters, the picks, and the counts all leave it out.
  *
  *  - `webStr` (string, optional): its own site or page.
  *
@@ -536,6 +541,7 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		sluStr : 'the-rustic-spoon',
 		tagArr : [ 'Breakfast', 'BBQ', 'Desserts' ],
 		towStr : 'Weaubleau',
+		unlBoo : true,
 		webStr : 'https://www.therusticspoonweaubleau.com/the-rustic-spoon-restaurant-in-weaubleau-missouri-menu',
 
 		desStr : 'A family restaurant on Highway 54 serving breakfast, smoked brisket, pork, and chicken, and desserts such as sundaes and cheesecake.'
@@ -568,8 +574,9 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 // #endregion PLA_REC_ARR
 
 
-const TAG_NAM_ARR = [ ...new Set( PLA_REC_ARR.flatMap( ( plaRecObj ) => plaRecObj.tagArr ) ) ].sort(); // What: Tag Name Array. Why: The kind filter offers every kind some place carries, and only those. How: This gathers every row's tags, drops repeats, and sorts them alphabetically.
-const TOW_NAM_ARR = [ ...new Set( PLA_REC_ARR.map( ( plaRecObj ) => plaRecObj.towStr ) ) ].sort();     // What: Town Name Array. Why: The town filter offers every town some place is in, and only those. How: This gathers every row's town, drops repeats, and sorts them alphabetically.
+const LIS_PLA_ARR = PLA_REC_ARR.filter( ( plaRecObj ) => !plaRecObj.unlBoo );                          // What: Listed Place Array. Why: Whatever a visitor browses should leave the unlisted places out. How: This keeps the rows not marked unlisted, in the table's order.
+const TAG_NAM_ARR = [ ...new Set( LIS_PLA_ARR.flatMap( ( plaRecObj ) => plaRecObj.tagArr ) ) ].sort(); // What: Tag Name Array. Why: The kind filter offers every kind some listed place carries, and only those. How: This gathers every listed row's tags, drops repeats, and sorts them alphabetically.
+const TOW_NAM_ARR = [ ...new Set( LIS_PLA_ARR.map( ( plaRecObj ) => plaRecObj.towStr ) ) ].sort();     // What: Town Name Array. Why: The town filter offers every town some listed place is in, and only those. How: This gathers every listed row's town, drops repeats, and sorts them alphabetically.
 
 // #endregion Constants
 
@@ -627,7 +634,7 @@ function mapQueFun ( plaRecObj : PlaRecTyp, addTexStr : string ) : string {
 
 // #region Exports
 
-export { mapQueFun, PLA_REC_ARR, type PlaRecTyp, TAG_NAM_ARR, TOW_NAM_ARR }; // What: Named Exports. Why: The pages read the places and the filter lists, type the records they pass around, and link each place to its map listing. How: This exports the table, its record type, the two lists, and the map search helper.
+export { LIS_PLA_ARR, mapQueFun, PLA_REC_ARR, type PlaRecTyp, TAG_NAM_ARR, TOW_NAM_ARR }; // What: Named Exports. Why: The pages read the places and the filter lists, type the records they pass around, and link each place to its map listing. How: This exports the listed places, the whole table, its record type, the two lists, and the map search helper.
 
 // #endregion Exports
 

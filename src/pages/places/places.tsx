@@ -8,8 +8,8 @@ import cssModObj from './places.module.css'; // What: CSS Module Object. Why: Th
 
 import { driMilFun       } from '../../core/distances.ts';      // What: Drive Miles Function. Why: A town's distances follow the roads. How: This looks up a place's miles from a town.
 import { Link            } from 'react-router';                 // What: Link. Why: The note under the heading moves to the Contact page without a full page load. How: This renders it as a router link.
+import { LIS_PLA_ARR     } from '../../core/places.ts';         // What: Listed Place Array. Why: The listing shows the guide's places. How: These are the rows it searches.
 import { PagHeaCom       } from '../../ui/page-header.tsx';     // What: Page Header Component. Why: The listing opens with the shared header band. How: This renders the band with the page's eyebrow, heading, and lead.
-import { PLA_REC_ARR     } from '../../core/places.ts';         // What: Place Record Array. Why: The listing shows the guide's places. How: This is the table it searches.
 import { PlaCarCom       } from '../../ui/place-card.tsx';      // What: Place Card Component. Why: Each place shows as a card. How: This renders one card per match.
 import { posMilFun       } from '../../ui/my-location.ts';      // What: Position Miles Function. Why: "My location" measures each place in a straight line from the visitor. How: This returns the miles to a tenth.
 import { seaPlaFun       } from './search.ts';                  // What: Search Places Function. Why: The listing narrows to the visitor's choices. How: This returns the matching places.
@@ -180,7 +180,7 @@ function PlaPagCom () : React.JSX.Element {
 
 
 
-	const seaPlaArr = seaPlaFun( PLA_REC_ARR, queTexStr, towNamStr, tagNamStr );                                                                       // What: Searched Place Array. Why: The cards start from the places matching the search and the filters. How: This searches the table with the three choices.
+	const seaPlaArr = seaPlaFun( LIS_PLA_ARR, queTexStr, towNamStr, tagNamStr );                                                                       // What: Searched Place Array. Why: The cards start from the places matching the search and the filters. How: This searches the table with the three choices.
 	const witPlaArr = witMilNum === undefined ? seaPlaArr : seaPlaArr.filter( ( plaRecObj ) => ( disLooFun( plaRecObj ) ?? Infinity ) <= witMilNum ); // What: Within Place Array. Why: A distance limit keeps only the places close enough. How: This keeps every match with no limit, and otherwise those whose distance is within it, dropping any with no distance.
 	const matPlaArr = sorPlaFun( witPlaArr, sorKeyStr, revOrdBoo, disLooFun );                                                                         // What: Matched Place Array. Why: The cards are the places matching every choice, in the chosen order. How: This sorts the places left, reading their distances for a distance sort.
 
@@ -488,7 +488,7 @@ function PlaPagCom () : React.JSX.Element {
 						className={ cssModObj.resCouPar }
 
 						role='status'
-					>{ anyChoBoo ? `Showing ${ matPlaArr.length } of ${ PLA_REC_ARR.length } places` : `Showing all ${ PLA_REC_ARR.length } places` }</p>{ /* What: Results Count Paragraph Element. Why: The visitor should know how many places match, and screen reader users should hear it change. How: This counts the matches against the whole guide as a status region, which announces each new count. */ }
+					>{ anyChoBoo ? `Showing ${ matPlaArr.length } of ${ LIS_PLA_ARR.length } places` : `Showing all ${ LIS_PLA_ARR.length } places` }</p>{ /* What: Results Count Paragraph Element. Why: The visitor should know how many places match, and screen reader users should hear it change. How: This counts the matches against the whole guide as a status region, which announces each new count. */ }
 
 
 
