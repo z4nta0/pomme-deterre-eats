@@ -14,7 +14,7 @@
 	"froStr": "The front of 254 Cafe: a pale blue block building, its welcome and hours painted in the windows",
 	"houArr": [
 		{
-			"cloStr": "15:00",
+			"cloStr": "14:00",
 			"dayArr": [
 				"Thursday",
 				"Friday",
@@ -24,7 +24,7 @@
 			],
 			"labStr": "Thursday to Monday",
 			"opeStr": "07:00",
-			"timStr": "7 am to 3 pm"
+			"timStr": "7 am to 2 pm"
 		}
 	],
 	"menArr": [
