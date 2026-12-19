@@ -349,6 +349,16 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   address is now Pollo Loco Mexican Restaurant's, and pittsburgpub.com is
   no longer the pub's own site. Tipsy Mule FOB550, Tony's BBQ, Town Video
   & Pizza, and Vickie & Tim's have closed and are removed (2026-12-03).
+- **Unlisted places** (decided by the user 2026-12-19, with The Rustic
+  Spoon, too far out for now): a row marked `unlBoo` in `core/places.ts`
+  keeps its page, photos, and preview at its address, with a `noindex` tag
+  in place of its canonical link, while everything a visitor browses (the
+  listing, search, filters, picks, counts, and town lists), the sitemap,
+  `llms.txt`, and the monthly check leave it out, through `LIS_PLA_ARR`. A
+  town with no listed place, such as Weaubleau, drops out with it. To list
+  it again: remove the flag, put back its sitemap entry and the address in
+  `tests/seo/head.spec.ts`, add the town's center to
+  `scripts/place-drives.mts`, and run `npm run drives`.
 - **Chain counters stay out** (decided by the user 2026-11-25): a national
   chain's food counter inside a store or gas station (Casey's, Hunt Brothers
   Pizza, Hangar 54) isn't listed.

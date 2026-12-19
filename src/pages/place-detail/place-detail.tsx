@@ -509,10 +509,25 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 			<title>{ plaDetObj.titStr }</title>{ /* What: Page Title Element. Why: The page's tab and search result need the place's own title. How: React places this ahead of index.html's title while the page shows. */ }
 
-			<link
-				href={ canUrlStr }
-				rel='canonical'
-			/>{ /* What: Page Canonical Link Element. Why: Search engines should index the page at one address. How: React places this in the head while the page shows. */ }
+			{ plaRecObj.unlBoo ? ( // What: Unlisted Check. Why: An unlisted place's page still opens, but search engines shouldn't send anyone to it. How: This gives its page a noindex tag, and every listed place's page its canonical link.
+
+
+				<meta
+					content='noindex'
+					name='robots'
+				/> // What: Robots Meta Element. Why: A place left out of the guide for now shouldn't turn up in search results. How: React places this in the head while the page shows.
+
+
+			) : ( // What: Listed Branch. Why: A listed place's page should be found at one address. How: This renders its canonical link.
+
+
+				<link
+					href={ canUrlStr }
+					rel='canonical'
+				/> // What: Page Canonical Link Element. Why: Search engines should index the page at one address. How: React places this in the head while the page shows.
+
+
+			) }
 
 			<script
 				dangerouslySetInnerHTML={{ __html : JSON.stringify( ldjDatObj ).replace( /</g, '\\u003c' ) }} // What: Structured Data Content. Why: JSON-LD has to be written into the script as text. How: This writes the data as JSON, with any less-than sign escaped so no text in it can close the script.

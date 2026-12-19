@@ -8,8 +8,8 @@ import cssModObj from './about.module.css'; // What: CSS Module Object. Why: The
 
 import { AppShaCom    } from '../../ui/apple-shape.tsx';     // What: Apple Shape Component. Why: The note on the name sits beside the site's apple. How: This draws it in the note's panel.
 import { Link         } from 'react-router';                 // What: Link. Why: The page's links to the listing and the Contact page move without a full page load. How: This renders each as a router link.
+import { LIS_PLA_ARR  } from '../../core/places.ts';         // What: Listed Place Array. Why: The page says how many places the guide lists. How: Its length is the places figure.
 import { PagHeaCom    } from '../../ui/page-header.tsx';     // What: Page Header Component. Why: The page opens with the shared header band. How: This renders the band with the page's eyebrow, heading, and lead.
-import { PLA_REC_ARR  } from '../../core/places.ts';         // What: Place Record Array. Why: The page says how many places the guide lists. How: Its length is the places figure.
 import { TAG_NAM_ARR  } from '../../core/places.ts';         // What: Tag Name Array. Why: The page says how many kinds of place the guide covers. How: Its length is the kinds figure.
 import { TOW_NAM_ARR  } from '../../core/places.ts';         // What: Town Name Array. Why: The page says how many towns the guide covers. How: Its length is the towns figure.
 import { usePagDesFun } from '../../ui/page-description.ts'; // What: Use Page Description Function. Why: The About page has its own search description. How: This swaps index.html's description tag while the page shows.
@@ -66,7 +66,7 @@ const BUI_URL_STR = 'https://techgeek.dev/'; // What: Builder URL String. Why: T
 const FAC_REC_ARR = [ // What: Fact Record Array. Why: The sidebar sums the guide up in three figures that should never drift from the listings. How: Each row pairs a count read from the listings table with its label.
 
 
-	{ couNum : PLA_REC_ARR.length, labStr : 'places' }, // What: Places Fact Row. Why: The guide's size is its first figure. How: This counts the rows of the listings table.
+	{ couNum : LIS_PLA_ARR.length, labStr : 'places' }, // What: Places Fact Row. Why: The guide's size is its first figure. How: This counts the listed places.
 	{ couNum : TOW_NAM_ARR.length, labStr : 'towns'  }, // What: Towns Fact Row. Why: The guide covers the whole lake, not one town. How: This counts the towns some place is in.
 	{ couNum : TAG_NAM_ARR.length, labStr : 'kinds'  }  // What: Kinds Fact Row. Why: The guide spans many kinds of place. How: This counts the kinds some place carries.
 

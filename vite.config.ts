@@ -350,9 +350,9 @@ const modTagFun = ( bunOutObj : Rollup.OutputBundle, modEndArr : string[] ) : st
  * Builds the site's llms.txt, a Markdown summary of the guide for AI
  * assistants, which read it to learn what a site holds before they read its
  * pages. It opens with the guide's name and a one-line summary, then links
- * each of the main pages with a line on what it holds, then each place with
- * a page of its own, with the sentence its card shows. The places come from
- * the listings table, so the file never falls behind it.
+ * each of the main pages with a line on what it holds, then each listed place
+ * with a page of its own, with the sentence its card shows. The places come
+ * from the listings table, so the file never falls behind it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -382,7 +382,7 @@ const llmTexFun = () : string => { // What: Large Language Model Text Function. 
 
 	];
 
-	const plaLinArr = PLA_PAG_ARR.map( ( plaPagObj ) => `- [${ plaPagObj.plaRecObj.namStr }](${ LIV_URL_STR }places/${ plaPagObj.plaRecObj.sluStr }): ${ plaPagObj.plaRecObj.desStr }` ); // What: Place Line Array. Why: Each place's page is worth reading on its own. How: This links each one with the sentence its card shows.
+	const plaLinArr = PLA_PAG_ARR.filter( ( plaPagObj ) => !plaPagObj.plaRecObj.unlBoo ).map( ( plaPagObj ) => `- [${ plaPagObj.plaRecObj.namStr }](${ LIV_URL_STR }places/${ plaPagObj.plaRecObj.sluStr }): ${ plaPagObj.plaRecObj.desStr }` ); // What: Place Line Array. Why: Each listed place's page is worth reading on its own. How: This links each one with the sentence its card shows.
 
 
 

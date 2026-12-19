@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { PLA_REC_ARR   } from '../src/core/places.ts'; // What: Place Record Array. Why: The check covers every listed place, page or not. How: This reads the listings table.
+import { LIS_PLA_ARR   } from '../src/core/places.ts'; // What: Listed Place Array. Why: The check covers every listed place, page or not. How: This reads the listings table's listed rows.
 import { readdirSync   } from 'node:fs';               // What: Read Directory Sync. Why: Each place with a page has one detail file. How: This lists the details folder.
 import { readFileSync  } from 'node:fs';               // What: Read File Sync. Why: A detail file's hours, notice, and menu date are what the check covers. How: This reads each one.
 import { writeFileSync } from 'node:fs';               // What: Write File Sync. Why: The checklist is a file the user works through. How: This writes it to the project root.
@@ -227,8 +227,8 @@ function pagSecFun ( plaRecObj : PlaRecTyp, detObj : DetObjTyp ) : string {
 // #region Module Init
 
 
-const pagRecArr = PLA_REC_ARR.filter( ( plaRecObj ) => DET_MAP_OBJ.has( plaRecObj.sluStr ) );                                                               // What: Page Record Array. Why: Places with pages get the full check. How: This keeps the listings with a detail file, in the listing's order.
-const palRecArr = PLA_REC_ARR.filter( ( plaRecObj ) => !DET_MAP_OBJ.has( plaRecObj.sluStr ) ).sort( ( recOneObj, recTwoObj ) => Number( recTwoObj.cheStr === 'maybe-closed' ) - Number( recOneObj.cheStr === 'maybe-closed' ) ); // What: Page-Less Record Array. Why: Listings without pages only need checking that they're still open, the possibly closed first. How: This keeps the rest and moves the possibly closed to the front, keeping the listing's order otherwise.
+const pagRecArr = LIS_PLA_ARR.filter( ( plaRecObj ) => DET_MAP_OBJ.has( plaRecObj.sluStr ) );                                                               // What: Page Record Array. Why: Places with pages get the full check. How: This keeps the listings with a detail file, in the listing's order.
+const palRecArr = LIS_PLA_ARR.filter( ( plaRecObj ) => !DET_MAP_OBJ.has( plaRecObj.sluStr ) ).sort( ( recOneObj, recTwoObj ) => Number( recTwoObj.cheStr === 'maybe-closed' ) - Number( recOneObj.cheStr === 'maybe-closed' ) ); // What: Page-Less Record Array. Why: Listings without pages only need checking that they're still open, the possibly closed first. How: This keeps the rest and moves the possibly closed to the front, keeping the listing's order otherwise.
 
 
 const filTexStr = [ // What: File Text String. Why: The checklist is one Markdown file. How: This joins its title, its notes, each place's block, and the page-less lines.

@@ -3,7 +3,8 @@
 
 // #region Imports
 
-import { PLA_REC_ARR   } from '../src/core/places.ts'; // What: Place Record Array. Why: Every listed place gets a distance from every town. How: This reads the listings table, with each place's map position.
+import { LIS_PLA_ARR   } from '../src/core/places.ts'; // What: Listed Place Array. Why: Only a listed place's town is a starting point. How: The missing town check reads its towns.
+import { PLA_REC_ARR   } from '../src/core/places.ts'; // What: Place Record Array. Why: Every place, an unlisted one included, gets a distance from every town. How: This reads the listings table, with each place's map position.
 import { writeFileSync } from 'node:fs';               // What: Write File Sync. Why: The table is a file the site reads. How: This writes it into src/core.
 
 // #endregion Imports
@@ -15,7 +16,7 @@ import { writeFileSync } from 'node:fs';               // What: Write File Sync.
  *
  * @summary
  * Writes src/core/drives.json, the driving distance in miles from each of
- * the guide's towns to each listed place, which the listing shows when a
+ * the guide's towns to each place in the table, which the listing shows when a
  * visitor starts from a town. The lake leaves a straight line misleading, so
  * the distances follow the roads, worked out once here rather than on every
  * visit. The script sends the towns' and places' map positions, never anyone
@@ -48,7 +49,6 @@ const TOW_POS_OBJ : Record< string, [ number, number ] > = { // What: Town Posit
 	Hermitage  : [ 37.94142, -93.31631 ], // What: Hermitage Position. Why: Hermitage is a starting point. How: This is its center.
 	Pittsburg  : [ 37.83811, -93.29763 ], // What: Pittsburg Position. Why: Pittsburg is a starting point. How: This is its center.
 	Preston    : [ 37.94132, -93.20855 ], // What: Preston Position. Why: Preston is a starting point. How: This is its center.
-	Weaubleau  : [ 37.89116, -93.54131 ], // What: Weaubleau Position. Why: Weaubleau is a starting point. How: This is its center.
 	Wheatland  : [ 37.94614, -93.40103 ]  // What: Wheatland Position. Why: Wheatland is a starting point. How: This is its center.
 
 
@@ -63,7 +63,7 @@ const TOW_POS_OBJ : Record< string, [ number, number ] > = { // What: Town Posit
 const TOW_NAM_ARR = Object.keys( TOW_POS_OBJ ).sort(); // What: Town Name Array. Why: The table's rows and the request's sources follow one order. How: This lists the towns alphabetically.
 
 
-const MIS_TOW_ARR = [ ...new Set( PLA_REC_ARR.map( ( plaRecObj ) => plaRecObj.towStr ) ) ].filter( ( towNamStr ) => !( towNamStr in TOW_POS_OBJ ) ); // What: Missing Town Array. Why: A town the listings name without a position couldn't be a starting point. How: This lists any listed town the positions leave out.
+const MIS_TOW_ARR = [ ...new Set( LIS_PLA_ARR.map( ( plaRecObj ) => plaRecObj.towStr ) ) ].filter( ( towNamStr ) => !( towNamStr in TOW_POS_OBJ ) ); // What: Missing Town Array. Why: A town the listings name without a position couldn't be a starting point. How: This lists any listed town the positions leave out.
 
 
 if ( MIS_TOW_ARR.length > 0 ) throw new Error( `Add a position for ${ MIS_TOW_ARR.join( ', ' ) } to TOW_POS_OBJ.` ); // What: Missing Town Guard. Why: A new town needs its center before its distances can be worked out. How: This stops the script, naming the towns to add.
