@@ -139,9 +139,9 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 	'254-cafe' : { // What: 254 Cafe Images. Why: 254 Cafe has a photo of the place and a logo. How: This holds the photo in two sizes and the logo in two.
 
 
-		froHeiNum : 1193,
+		froHeiNum : 1024,
 		froUrlStr : tffFroUrl,
-		froWidNum : 2386,
+		froWidNum : 2048,
 		frsUrlStr : tffFrsUrl,
 		logHeiNum : 2048,
 		logUrlStr : tffLogUrl,
@@ -166,11 +166,12 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'crappie-hole-bar-and-grill' : { // What: Crappie-Hole Images. Why: Crappie Hole Bar & Grill has a photo of its building and a square logo made for the guide from its menu. How: This holds the photo in two sizes, marked pale for the heavier shade its sky and lawn need, and the logo as a drawing set as a square tile, used at both sizes.
+	'crappie-hole-bar-and-grill' : { // What: Crappie-Hole Images. Why: Crappie Hole Bar & Grill has a photo of its building and a square logo made for the guide from its menu. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs and held left of its middle so the sign sits clear of the words, and the logo as a drawing set as a square tile, used at both sizes.
 
 
-		froHeiNum : 818,
+		froHeiNum : 1024,
 		froLigBoo : true,
+		froPosStr : '40% center',
 		froUrlStr : chbFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : chbFrsUrl,
@@ -217,10 +218,11 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'hickory-ridge-hwy-83-resort-and-marina' : { // What: Hickory-Ridge Images. Why: Hickory Ridge Hwy 83 Resort and Marina has an aerial photo of its point on the lake and a round logo. How: This holds the photo in two sizes and the logo in two sizes.
+	'hickory-ridge-hwy-83-resort-and-marina' : { // What: Hickory-Ridge Images. Why: Hickory Ridge Hwy 83 Resort and Marina has a photo of its dock building and a round logo. How: This holds the photo in two sizes, marked pale for the heavier shade its metal roof needs, and the logo as a drawing, used at both sizes.
 
 
-		froHeiNum : 1152,
+		froHeiNum : 1024,
+		froLigBoo : true,
 		froUrlStr : hirFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : hirFrsUrl,
@@ -293,10 +295,11 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'memaws-shake-shack' : { // What: Memaws-Shake-Shack Images. Why: Memaw's Shake Shack has a photo of its dining room and a square tile logo, filled to its corners. How: This holds the photo in two sizes and the logo as a drawing, used at both sizes and set as a tile.
+	'memaws-shake-shack' : { // What: Memaws-Shake-Shack Images. Why: Memaw's Shake Shack has a photo of its gabled front and a square tile logo, filled to its corners. How: This holds the photo in two sizes, marked pale for the heavier shade its white gable needs, and the logo as a drawing, used at both sizes and set as a tile.
 
 
-		froHeiNum : 922,
+		froHeiNum : 1024,
+		froLigBoo : true,
 		froUrlStr : mssFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : mssFrsUrl,
@@ -324,10 +327,11 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'nemo-lanes-and-sports-bar-cafe' : { // What: Nemo-Lanes-Sports Images. Why: Nemo Lanes has a banner of a ball striking pins and a black wordmark. How: This holds the banner in two sizes, kept to its right edge so the card with its name stays whole, and the wordmark as a drawing on white with room around it, used at both sizes.
+	'nemo-lanes-and-sports-bar-cafe' : { // What: Nemo-Lanes-Sports Images. Why: Nemo Lanes has a photo of its long building and a black wordmark. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs and kept to its right edge so its sign stays whole, and the wordmark as a drawing on white with room around it, used at both sizes.
 
 
-		froHeiNum : 1143,
+		froHeiNum : 1024,
+		froLigBoo : true,
 		froPosStr : 'right center',
 		froUrlStr : nlsFroUrl,
 		froWidNum : 2048,
@@ -340,10 +344,11 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'paulie-ds-pizza' : { // What: Paulie-Ds-Pizza Images. Why: Paulie D's Pizza has a photo of its red building and a round logo. How: This holds the photo in two sizes and the logo as a drawing, used at both sizes.
+	'paulie-ds-pizza' : { // What: Paulie-Ds-Pizza Images. Why: Paulie D's Pizza has a photo of its red building and a round logo. How: This holds the photo in two sizes, held to its middle, where the sign sits, and the logo as a drawing, used at both sizes.
 
 
-		froHeiNum : 1174,
+		froHeiNum : 1024,
+		froPosStr : 'center',
 		froUrlStr : pdpFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : pdpFrsUrl,
@@ -358,7 +363,7 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 	'petes-paradise' : { // What: Petes-Paradise Images. Why: Pete's Paradise has a photo of its white building and a round logo. How: This holds the photo in two sizes, marked pale for the heavier shade its white wall needs, and the logo as a drawing, used at both sizes.
 
 
-		froHeiNum : 869,
+		froHeiNum : 1024,
 		froLigBoo : true,
 		froUrlStr : pepFroUrl,
 		froWidNum : 2048,
@@ -371,12 +376,13 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'pollo-loco-mexican-restaurant' : { // What: Pollo-Loco-Mexican Images. Why: Pollo Loco Mexican Restaurant has a photo of a table in its dining room and a logo filled to its corners. How: This holds the photo in two sizes and the logo as a drawing cropped square, used at both sizes and set as a tile.
+	'pollo-loco-mexican-restaurant' : { // What: Pollo-Loco-Mexican Images. Why: Pollo Loco Mexican Restaurant has a photo of its low gray building and a logo filled to its corners. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs, and the logo as a drawing cropped square, used at both sizes and set as a tile.
 
 
-		froHeiNum : 1017,
+		froHeiNum : 1024,
+		froLigBoo : true,
 		froUrlStr : plmFroUrl,
-		froWidNum : 2542,
+		froWidNum : 2048,
 		frsUrlStr : plmFrsUrl,
 		logHeiNum : 1600,
 		logTilBoo : true,
@@ -387,10 +393,12 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'pomme-de-ritas' : { // What: Pomme-de-Ritas Images. Why: Pomme de Ritas has a photo of its building and a round logo built on a photo. How: This holds the photo in two sizes and the logo as cropped photos, three sizes for its page and two for its card, since a photo can't be drawn as an SVG.
+	'pomme-de-ritas' : { // What: Pomme-de-Ritas Images. Why: Pomme de Ritas has a photo of its building and a round logo built on a photo. How: This holds the photo in two sizes, marked pale for the heavier shade its pale walls need and held just right of its middle, where the sign sits, and the logo as cropped photos, three sizes for its page and two for its card, since a photo can't be drawn as an SVG.
 
 
-		froHeiNum : 1143,
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '60% center',
 		froUrlStr : pdrFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : pdrFrsUrl,
@@ -404,10 +412,12 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'pomme-de-terre-state-park-marina-store-and-grill' : { // What: State-Park-Marina Images. Why: Pomme de Terre State Park Marina Store & Grill has a photo of its store on the dock and a Missouri flag logo taken from its menu. How: This holds the photo in two sizes and the logo as a drawing on white at its own wide shape, used at both sizes.
+	'pomme-de-terre-state-park-marina-store-and-grill' : { // What: State-Park-Marina Images. Why: Pomme de Terre State Park Marina Store & Grill has a photo of its store on the dock and a Missouri flag logo taken from its menu. How: This holds the photo in two sizes, marked pale for the heavier shade its sunlit walls need and held right of its middle, where the store sits, and the logo as a drawing on white at its own wide shape, used at both sizes.
 
 
-		froHeiNum : 1152,
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '70% center',
 		froUrlStr : spmFroUrl,
 		froWidNum : 2048,
 		frsUrlStr : spmFrsUrl,
@@ -435,13 +445,14 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'the-harbor' : { // What: The-Harbor Images. Why: The Harbor has a photo of its floating deck and a wide logo of its own. How: This holds the photo in two sizes, marked pale for the heavier shade its bright dock and sky need, and the logo as a drawing at its own wide shape, used at both sizes.
+	'the-harbor' : { // What: The-Harbor Images. Why: The Harbor has a photo of its sign over the ramp to its floating deck and a wide logo of its own. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs and held just right of its middle, where the sign hangs, and the logo as a drawing at its own wide shape, used at both sizes.
 
 
-		froHeiNum : 956,
+		froHeiNum : 1024,
 		froLigBoo : true,
+		froPosStr : '60% center',
 		froUrlStr : thhFroUrl,
-		froWidNum : 2390,
+		froWidNum : 2048,
 		frsUrlStr : thhFrsUrl,
 		logHeiNum : 1244,
 		logUrlStr : thhLogUrl,
@@ -482,12 +493,14 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'turn-1-bar-and-grill' : { // What: Turn-Bar-Grill Images. Why: Turn 1 Bar & Grill has a photo of its dining room and a wide logo. How: This holds the photo in two sizes and the logo as a drawing at its own wide shape, used at both sizes.
+	'turn-1-bar-and-grill' : { // What: Turn-Bar-Grill Images. Why: Turn 1 Bar & Grill has a photo of its blue and white striped building and a wide logo. How: This holds the photo in two sizes, marked pale for the heavier shade its white stripes need and held to its middle, where the door sits, and the logo as a drawing at its own wide shape, used at both sizes.
 
 
-		froHeiNum : 956,
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : 'center',
 		froUrlStr : tbgFroUrl,
-		froWidNum : 2390,
+		froWidNum : 2048,
 		frsUrlStr : tbgFrsUrl,
 		logHeiNum : 840,
 		logUrlStr : tbgLogUrl,

@@ -170,7 +170,8 @@ looks up. A slug with no detail shows the 404 page.
   Coffee Shop's floor at 0.85), or keeps a lower one to stay under 300 KB
   (decided by the user 2026-12-04: The Preston Cafe at 0.55, Rural Sips &
   Dips at 0.65, and Home Town Diner at 0.5, whose gravel smooths only a
-  touch). The Rustic Spoon's full-width copy is the one over 300 KB, 458
+  touch; and six of the user's storefront photos at 0.5 to 0.7, which show
+  no difference at 3x zoom). The Rustic Spoon's full-width copy is the one over 300 KB, 458
   KB at 0.8, since the quality that would fit it smooths the texture its
   illustration is made of. Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
@@ -235,10 +236,12 @@ looks up. A slug with no detail shows the 404 page.
   Shack): a square logo filled to its corners is marked `logTilBoo` and set
   as a square with rounded corners, so a round badge doesn't cut it off.
 - **Pale photos** (Hickamo's white wall): an image entry marked
-  `froLigBoo` gets a heavier shade above 960px wide, solid further across
-  and thinning only to half, since the usual shade washes out the words
-  over a pale photo. Narrower screens already use an even shade or a
-  strip.
+  `froLigBoo` gets a heavier shade above 960px wide, solid further across,
+  since the usual shade washes out the words over a pale photo. Its far
+  edge thins like the usual one's (changed 2026-12-19, from half), so the
+  sign past the words shows. Narrower screens already use an even shade or
+  a strip. A new photo's words are checked for contrast against it at
+  desktop widths, not judged by eye.
 - **A seasonal place** (decided by the user 2026-11-30, with Hickory Ridge
   Hwy 83 Resort and Marina, whose dock cafe opens from spring to early
   October): its hours are its in-season hours, with a source line
@@ -290,8 +293,15 @@ looks up. A slug with no detail shows the 404 page.
   `webStr`. The detail's `souObj` names it, and the menu notes link its
   name wherever they write it, in a new tab with `rel='nofollow'`, so it
   helps a visitor without passing it any search credit.
-- **A photo shows no people** unless the place's owner has agreed to it:
-  254 Cafe's front photo is its Facebook banner with the people removed.
+- **The user's own storefront photos** (started by the user 2026-12-19):
+  every place's hero is to become the user's own photo of its front, taken
+  on a visit, in place of a banner from its Facebook page. Twelve have one
+  so far. The originals are named "Storefront" in the place's photo folder,
+  and where a "Storefront Edited" sits beside one, with vehicles and such
+  removed, the edited one is used. Each is cut to a band twice as wide as
+  it's tall at 2,048px wide, which trims the gravel or sky, and its preview
+  card is rendered again with it.
+- **A photo shows no people** unless the place's owner has agreed to it.
 - **An embedded Google map** (decided by the user 2026-11-29): the Visit
   section frames Google's map of the place, so the security policy's
   `frame-src` names `https://www.google.com`, the one other origin in it,
