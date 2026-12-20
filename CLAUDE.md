@@ -171,7 +171,8 @@ looks up. A slug with no detail shows the 404 page.
   (decided by the user 2026-12-04: The Preston Cafe at 0.55, Rural Sips &
   Dips at 0.65, and Home Town Diner at 0.5, whose gravel smooths only a
   touch; and six of the user's storefront photos at 0.5 to 0.7, which show
-  no difference at 3x zoom). The Rustic Spoon's full-width copy is the one over 300 KB, 458
+  no difference at 3x zoom; Pomme Haven's at 0.3, its gravel lot smoothed
+  a touch, with its small copy at 0.5). The Rustic Spoon's full-width copy is the one over 300 KB, 458
   KB at 0.8, since the quality that would fit it smooths the texture its
   illustration is made of. Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
@@ -295,8 +296,8 @@ looks up. A slug with no detail shows the 404 page.
   helps a visitor without passing it any search credit.
 - **The user's own storefront photos** (started by the user 2026-12-19):
   every place's hero is to become the user's own photo of its front, taken
-  on a visit, in place of a banner from its Facebook page. Twelve have one
-  so far. The originals are named "Storefront" in the place's photo folder,
+  on a visit, in place of a banner from its Facebook page. Thirteen have
+  one so far. The originals are named "Storefront" in the place's photo folder,
   and where a "Storefront Edited" sits beside one, with vehicles and such
   removed, the edited one is used. Each is cut to a band twice as wide as
   it's tall at 2,048px wide, which trims the gravel or sky, and its preview

@@ -309,6 +309,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Pomme Haven Head Row. Why: Pomme Haven's page is indexed on its own, as a pizza and soft serve stop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/pomme-haven`,
+		linStr : null,
+		patStr : '/places/pomme-haven',
+		titStr : 'Pomme Haven in Pittsburg, MO | Pizza, Wings & Soft Serve'
+
+
+	},
+
 	{ // What: Place Rural Sips And Dips Head Row. Why: Rural Sips & Dips' page is indexed on its own, as a drink and ice cream stop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 

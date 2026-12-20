@@ -55,6 +55,9 @@ import pepLogUrl from '../assets/places/petes-paradise-logo.svg';               
 import plmFroUrl from '../assets/places/pollo-loco-mexican-restaurant-front.webp';                          // What: Pollo-Loco-Mexican Front URL. Why: Pollo Loco Mexican Restaurant's hero shows chips, salsa, and its menus on a table in its dining room. How: Vite resolves this to the photo's hashed address.
 import plmFrsUrl from '../assets/places/pollo-loco-mexican-restaurant-front-small.webp';                    // What: Pollo-Loco-Mexican Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import plmLogUrl from '../assets/places/pollo-loco-mexican-restaurant-logo.svg';                            // What: Pollo-Loco-Mexican Logo URL. Why: Pollo Loco Mexican Restaurant's page and card show its square logo, a rooster in a sombrero raising a beer. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import pohFroUrl from '../assets/places/pomme-haven-front.webp';                                            // What: Pomme-Haven Front URL. Why: Pomme Haven's hero shows its long metal building beside its picnic tables. How: Vite resolves this to the photo's hashed address.
+import pohFrsUrl from '../assets/places/pomme-haven-front-small.webp';                                      // What: Pomme-Haven Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import pohLogUrl from '../assets/places/pomme-haven-logo.svg';                                              // What: Pomme-Haven Logo URL. Why: Pomme Haven's page and card show its square logo, its sign by the lake with a pizza slice and an ice cream cone. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import rsdFroUrl from '../assets/places/rural-sips-and-dips-front.webp';                                    // What: Rural-Sips-Dips Front URL. Why: Rural Sips & Dips' hero shows its roadside sign beside Highway 65. How: Vite resolves this to the hashed file.
 import rsdFrsUrl from '../assets/places/rural-sips-and-dips-front-small.webp';                              // What: Rural-Sips-Dips Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
 import rsdLogUrl from '../assets/places/rural-sips-and-dips-logo.svg';                                      // What: Rural-Sips-Dips Logo URL. Why: Rural Sips & Dips' page and card show its round milkshake logo. How: Vite resolves this to the hashed file.
@@ -425,6 +428,24 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : spmLogUrl,
 		logWidNum : 1952,
 		losUrlStr : spmLogUrl
+
+
+	},
+
+	'pomme-haven' : { // What: Pomme-Haven Images. Why: Pomme Haven has the user's photo of its building and a square logo filled to its corners. How: This holds the photo in two sizes, marked pale for the heavier shade its sky and bare lot need and held right of its middle, where the building sits, and the logo as a drawing, used at both sizes and set as a tile.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '65% center',
+		froUrlStr : pohFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : pohFrsUrl,
+		logHeiNum : 1024,
+		logTilBoo : true,
+		logUrlStr : pohLogUrl,
+		logWidNum : 1024,
+		losUrlStr : pohLogUrl
 
 
 	},
