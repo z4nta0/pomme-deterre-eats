@@ -162,6 +162,14 @@
 
 	</url>
 
+	<url><!-- What: Pomme Haven URL Element. Why: Each place's own page is worth indexing. How: This lists Pomme Haven's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/pomme-haven</loc><!-- What: Pomme Haven Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Rural Sips And Dips URL Element. Why: Each place's own page is worth indexing. How: This lists Rural Sips & Dips' page by its canonical address. -->
 
 

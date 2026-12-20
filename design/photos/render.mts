@@ -625,6 +625,32 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Pomme Haven Front Row. Why: Pomme Haven's hero fills its band with its long metal building, its ramp, and its picnic tables under fall trees. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the bare lot in front.
+
+
+		focNum : 0.15,
+		heiNum : 1024,
+		outStr : 'assets/places/pomme-haven-front.webp',
+		souStr : 'pomme-haven/Pomme Haven Storefront.jpg',
+		widNum : 2048,
+		quaNum : 0.3 // What: Quality Note. Why: The full-width copy should stay under 300 KB, and the lot's gravel makes it heavy. How: This encodes it at 0.3, which smooths the gravel a touch at 3x zoom.
+
+
+	},
+
+	{ // What: Pomme Haven Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.15,
+		heiNum : 640,
+		outStr : 'assets/places/pomme-haven-front-small.webp',
+		souStr : 'pomme-haven/Pomme Haven Storefront.jpg',
+		widNum : 1280,
+		quaNum : 0.5 // What: Quality Note. Why: The small copy is light enough at a higher quality than the full-width one. How: This encodes it at 0.5, which shows no difference from 0.75 at 3x zoom.
+
+
+	},
+
 	{ // What: The Preston Cafe Front Row. Why: The Preston Cafe's hero fills its band with its shingled building and its "CAFE" signs. How: This keeps the user's upscaled photo whole at 2,048px wide.
 
 

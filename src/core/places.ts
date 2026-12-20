@@ -468,6 +468,26 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Pomme Haven Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '24305 State Hwy 64B, Pittsburg, MO 65724',
+		cheStr : 'high',
+		latNum : 37.85874,
+		lonNum : -93.29640,
+		mapStr : 'Pomme Haven LLC',
+		namStr : 'Pomme Haven',
+		phoStr : '417-861-9351',
+		sluStr : 'pomme-haven',
+		tagArr : [ 'Pizza', 'Ice Cream' ],
+		towStr : 'Pittsburg',
+		webStr : 'https://www.facebook.com/p/Pomme-Haven-LLC-61575656517583/',
+
+		desStr : 'A pizza and soft serve stop on Highway 64B near Pittsburg, with specialty pizzas, wings, cones, sundaes, floats, and shakes.'
+
+
+	},
+
 	{ // What: Rural Sips And Dips Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

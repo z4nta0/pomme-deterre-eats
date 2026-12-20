@@ -1,0 +1,459 @@
+{
+	"aboArr": [
+		"Pomme Haven is a pizza and soft serve stop in a long metal building on Highway 64B near Pittsburg, with picnic tables out front. Its pizzas come 7 or 14 inches, built your way or from a specialty list named for the lake, from the Pomme de Terre Combo to the Swimmers Taco, and on a cauliflower crust too.",
+		"It also bakes oven-roasted wings in eight flavors, and makes barbecue pizzas with smoked meats from Hickory Pit BBQ. For dessert there’s an apple streusel pizza, and its soft serve comes in cones, sundaes, floats, shakes, and malts, with a pup cup for the dog."
+	],
+	"adrObj": {
+		"locStr": "Pittsburg",
+		"posStr": "65724",
+		"regStr": "MO",
+		"strStr": "24305 State Hwy 64B"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/p/Pomme-Haven-LLC-61575656517583/",
+	"froStr": "Pomme Haven’s long gray metal building, with a ramp to its door and picnic tables under fall trees",
+	"houArr": [
+		{
+			"cloStr": "19:00",
+			"dayArr": [
+				"Thursday"
+			],
+			"labStr": "Thursday",
+			"opeStr": "14:00",
+			"timStr": "2 to 7 pm"
+		},
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Friday"
+			],
+			"labStr": "Friday",
+			"opeStr": "14:00",
+			"timStr": "2 to 8 pm"
+		},
+		{
+			"cloStr": "20:00",
+			"dayArr": [
+				"Saturday"
+			],
+			"labStr": "Saturday",
+			"opeStr": "12:00",
+			"timStr": "noon to 8 pm"
+		},
+		{
+			"cloStr": "19:00",
+			"dayArr": [
+				"Sunday"
+			],
+			"labStr": "Sunday",
+			"opeStr": "12:00",
+			"timStr": "noon to 7 pm"
+		}
+	],
+	"houStr": "Winter hours from Pomme Haven’s Facebook page, posted November 29, 2026. Its hours change with the seasons.",
+	"menArr": [
+		{
+			"namStr": "Pizza",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Each extra topping, 7 inch",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Each extra topping, 14 inch",
+							"priStr": "$1.50"
+						}
+					],
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "7 inch",
+									"priStr": "$6.99"
+								},
+								{
+									"namStr": "14 inch",
+									"priStr": "$14.49"
+								}
+							],
+							"namStr": "Cheese"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "7 inch",
+									"priStr": "$7.49"
+								},
+								{
+									"namStr": "14 inch",
+									"priStr": "$14.99"
+								}
+							],
+							"namStr": "1 Topping"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "7 inch",
+									"priStr": "$7.99"
+								},
+								{
+									"namStr": "14 inch",
+									"priStr": "$15.99"
+								}
+							],
+							"namStr": "2 Topping"
+						},
+						{
+							"desStr": "Garlic butter base, sauce, pepperoni, jalapeños, banana peppers, and cheese. No substitutions.",
+							"extArr": [
+								{
+									"namStr": "7 inch",
+									"priStr": "$8.29"
+								},
+								{
+									"namStr": "14 inch",
+									"priStr": "$16.99"
+								}
+							],
+							"namStr": "1B Special"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "7 inch",
+									"priStr": "$5.59"
+								},
+								{
+									"namStr": "14 inch",
+									"priStr": "$13.99"
+								}
+							],
+							"namStr": "Cheese Breadsticks"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "7 inch",
+									"priStr": "$5.99"
+								},
+								{
+									"namStr": "14 inch",
+									"priStr": "$13.99"
+								}
+							],
+							"namStr": "Fisherman’s Apple Streusel Dessert Pizza"
+						}
+					],
+					"namStr": "Pomme Haven pizza",
+					"notStr": "Toppings: pepperoni, sausage, beef, Italian sausage, Canadian bacon, bacon pieces, black olives, green olives, mushrooms, onions, green peppers, jalapeños, banana peppers, pineapple, tomato, and chicken."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Pepperoni, sausage, beef, black olives, mushrooms, onions, and cheese.",
+							"namStr": "Pomme de Terre Combo"
+						},
+						{
+							"desStr": "Pepperoni, Italian sausage, onions, green peppers, and cheese.",
+							"namStr": "Pomme Haven Pie"
+						},
+						{
+							"desStr": "Pepperoni, beef, Italian sausage, onion, jalapeño, and cheese.",
+							"namStr": "Pomme Hot"
+						},
+						{
+							"desStr": "Canadian bacon, pineapple, bacon pieces, and cheese.",
+							"namStr": "Haven Hawaiian"
+						},
+						{
+							"desStr": "Beef, bacon pieces, onions, pickles, and cheese.",
+							"namStr": "Boating Bacon Cheeseburger"
+						},
+						{
+							"desStr": "Pepperoni, sausage, beef, Italian sausage, Canadian bacon, bacon pieces, and cheese.",
+							"namStr": "Campers All Meat"
+						},
+						{
+							"desStr": "Beef, onions, taco sauce, cheddar cheese, lettuce, and tomato, with Doritos and sour cream on the side.",
+							"namStr": "Swimmers Taco"
+						},
+						{
+							"desStr": "Green peppers, onions, mushrooms, black olives, tomato, and cheese.",
+							"namStr": "Campfire Veggie"
+						},
+						{
+							"desStr": "Scrambled eggs, sausage, bacon pieces, onions, mushrooms, jalapeños, banana peppers, and cheese.",
+							"namStr": "Pittsburg Loaded Breakfast Pizza"
+						},
+						{
+							"desStr": "Scrambled eggs, bacon pieces or sausage, onions, mushrooms, and cheese, with jalapeños or banana peppers if you like.",
+							"namStr": "Pittsburg Breakfast Pizza"
+						},
+						{
+							"desStr": "Garlic butter base, ranch dressing, chicken, bacon pieces, and cheese, with barbecue sauce if you like.",
+							"namStr": "Skiers Chicken Bacon Ranch"
+						}
+					],
+					"namStr": "Specialty pizza",
+					"notStr": "Each is $8.99 for 7 inches or $18.99 for 14 inches."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Missouri mustard barbecue base, smoked brisket, red onion, and cheese, drizzled with Grandma’s barbecue sauce.",
+							"namStr": "Brisket Haven"
+						},
+						{
+							"desStr": "Grandma’s barbecue base, smoked pulled pork, bacon, pineapple, jalapeño, and cheese, drizzled with Grandma’s barbecue sauce.",
+							"namStr": "Hog Heaven"
+						}
+					],
+					"namStr": "Barbecue pizza",
+					"notStr": "Made with smoked meats and sauces from Hickory Pit BBQ. Each is $10.99 for 7 inches or $20.99 for 14 inches."
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Each extra topping",
+							"priStr": "$1.25"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Cheese",
+							"priStr": "$12.49"
+						},
+						{
+							"namStr": "1 Topping",
+							"priStr": "$12.99"
+						},
+						{
+							"namStr": "2 Topping",
+							"priStr": "$13.99"
+						},
+						{
+							"namStr": "1B Special",
+							"priStr": "$14.99"
+						},
+						{
+							"namStr": "Specialty",
+							"priStr": "$16.99"
+						},
+						{
+							"namStr": "Cheese Breadsticks",
+							"priStr": "$11.99"
+						}
+					],
+					"namStr": "Cauliflower crust",
+					"notStr": "10 inches."
+				}
+			]
+		},
+		{
+			"namStr": "Wings, sides, and more",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "Naked, or BBQ, Buffalo, Garlic Parm, Mango Habanero, Ghost Pepper, Thai Sweet Chili, or Nashville Hot.",
+							"extArr": [
+								{
+									"namStr": "6 wings",
+									"priStr": "$9.29"
+								},
+								{
+									"namStr": "12 wings",
+									"priStr": "$17.29"
+								},
+								{
+									"namStr": "18 wings",
+									"priStr": "$25.29"
+								}
+							],
+							"namStr": "Oven-Roasted Bone-In Wings"
+						}
+					],
+					"namStr": "Wings"
+				},
+				{
+					"addArr": [
+						{
+							"namStr": "Dipping sauce: ranch, marinara, or garlic butter",
+							"priStr": "$0.50"
+						}
+					],
+					"iteArr": [
+						{
+							"desStr": "Four, cheese or pepperoni, with one marinara.",
+							"namStr": "Pomme Bites",
+							"priStr": "$5.59"
+						},
+						{
+							"desStr": "Cheese-filled breadsticks.",
+							"extArr": [
+								{
+									"namStr": "1 stick",
+									"priStr": "$1.49"
+								},
+								{
+									"namStr": "3 sticks",
+									"priStr": "$3.89"
+								},
+								{
+									"namStr": "6 sticks",
+									"priStr": "$7.49"
+								}
+							],
+							"namStr": "Bosco Sticks"
+						},
+						{
+							"desStr": "Twelve, dipped in butter, plain, salted, cinnamon and sugar, or Parmesan, with one dipping sauce.",
+							"namStr": "Bavarian Pretzel Bites",
+							"priStr": "$5.25"
+						},
+						{
+							"desStr": "Eight, with marinara.",
+							"namStr": "Four Cheese Toasted Ravioli",
+							"priStr": "$7.95"
+						},
+						{
+							"desStr": "Topped with powdered sugar, with a side of icing.",
+							"namStr": "Funnel Cake Fries",
+							"priStr": "$6.75"
+						},
+						{
+							"desStr": "Ten, with cinnamon and sugar.",
+							"namStr": "Churro Bites",
+							"priStr": "$6.75"
+						}
+					],
+					"namStr": "Sides and snacks"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Regular Hot Dog",
+							"priStr": "$3.99"
+						},
+						{
+							"namStr": "Polish Hot Dog",
+							"priStr": "$4.29"
+						},
+						{
+							"namStr": "Brat",
+							"priStr": "$4.29"
+						},
+						{
+							"desStr": "Cheese sauce and seasoned ground beef over chips, with jalapeños if you like. Fridays and Saturdays only.",
+							"namStr": "Pomme Nachos",
+							"priStr": "$8.99"
+						},
+						{
+							"desStr": "16 ounces.",
+							"namStr": "Coffee",
+							"priStr": "$2.00"
+						}
+					],
+					"namStr": "Hot dogs, nachos, and coffee"
+				}
+			]
+		},
+		{
+			"namStr": "Soft serve",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Cone",
+							"priStr": "$2.99"
+						},
+						{
+							"namStr": "Waffle Cone",
+							"priStr": "$3.49"
+						},
+						{
+							"namStr": "Cup",
+							"priStr": "$3.29"
+						},
+						{
+							"namStr": "Kids Cone",
+							"priStr": "$1.25"
+						}
+					],
+					"namStr": "Cones",
+					"notStr": "Vanilla, chocolate, or twist."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Caramel or hot fudge, with whipped cream, nuts, and a cherry.",
+							"namStr": "Sundae",
+							"priStr": "$4.59"
+						},
+						{
+							"desStr": "A&W Root Beer, A&W Cream Soda, or Orange Crush.",
+							"namStr": "Float",
+							"priStr": "$4.25"
+						},
+						{
+							"desStr": "16 ounces.",
+							"namStr": "Shake",
+							"priStr": "$4.25"
+						},
+						{
+							"desStr": "16 ounces.",
+							"namStr": "Malt",
+							"priStr": "$4.75"
+						}
+					],
+					"namStr": "Treats",
+					"notStr": "Shakes and malts come in flavors such as vanilla, chocolate, strawberry, and banana."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "A 3-ounce cup of whipped cream or ice cream.",
+							"namStr": "Pup Cup",
+							"priStr": "$0.25"
+						}
+					],
+					"namStr": "For your dog"
+				}
+			]
+		}
+	],
+	"menStr": "From Pomme Haven’s printed menu and its Facebook posts, read in December 2026. Prices may have changed, so check its Facebook page before you go. It also runs seasonal treats, such as a peppermint shake and hot chocolate in December and a caramel apple streusel sundae and apple cider float in the fall.",
+	"notObj": {
+		"rowArr": [
+			{
+				"labStr": "December 24 and 25",
+				"texStr": "Closed for Christmas Eve and Christmas Day"
+			},
+			{
+				"labStr": "December 31 and January 1",
+				"texStr": "Open for New Year’s Eve and New Year’s Day"
+			}
+		],
+		"souStr": "From Pomme Haven’s Facebook page, posted December 2026.",
+		"titStr": "Holiday hours"
+	},
+	"seoStr": "Pomme Haven near Pittsburg, MO, and Lake Pomme de Terre: its pizza, wings, and soft serve menu, its hours, and directions.",
+	"tagStr": "A pizza and soft serve stop on Highway 64B near Pittsburg, with specialty pizzas named for the lake, wings, and cones.",
+	"theObj": {
+		"--acc-hov-col": "#522f17",
+		"--acc-lig-col": "#f3dcc6",
+		"--acc-mai-col": "#6b3e1f",
+		"--acc-sec-col": "#2fa3d8",
+		"--acc-tin-col": "#f8eee5",
+		"--acs-dar-col": "#17668f",
+		"--acs-lig-col": "#9fd8f3",
+		"--acs-tin-col": "#e8f5fc",
+		"--bac-inr-col": "#7a4826",
+		"--bac-inv-col": "#2a170a",
+		"--tex-inm-col": "#f1e2d3"
+	},
+	"titStr": "Pomme Haven in Pittsburg, MO | Pizza, Wings & Soft Serve"
+}
