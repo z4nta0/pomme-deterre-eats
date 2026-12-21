@@ -238,6 +238,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Hickory Pit BBQ Front Row. Why: Hickory Pit BBQ's hero fills its band with its tan trailer and its smoker under a rainbow. How: This cuts a band twice as wide as it's tall from the upscaled photo from its Facebook page, at 2,048px wide, set low enough to keep the trailer's wheels.
+
+
+		focNum : 0.6,
+		heiNum : 1024,
+		outStr : 'assets/places/hickory-pit-bbq-front.webp',
+		souStr : 'hickory-pit-bbq/Hickory Pit BBQ Banner Upscaled.jpeg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Hickory Pit BBQ Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.6,
+		heiNum : 640,
+		outStr : 'assets/places/hickory-pit-bbq-front-small.webp',
+		souStr : 'hickory-pit-bbq/Hickory Pit BBQ Banner Upscaled.jpeg',
+		widNum : 1280
+
+
+	},
+
 	{ // What: Hickory Ridge Front Row. Why: Hickory Ridge's hero fills its band with its teal dock building at the end of its walkway. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set low enough to leave out the figure hanging in the top corner.
 
 

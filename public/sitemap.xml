@@ -58,6 +58,14 @@
 
 	</url>
 
+	<url><!-- What: Hickory Pit BBQ URL Element. Why: Each place's own page is worth indexing. How: This lists Hickory Pit BBQ's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/hickory-pit-bbq</loc><!-- What: Hickory Pit BBQ Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Hickory Ridge Hwy 83 Resort and Marina URL Element. Why: Each place's own page is worth indexing. How: This lists Hickory Ridge Hwy 83 Resort and Marina's page by its canonical address. -->
 
 

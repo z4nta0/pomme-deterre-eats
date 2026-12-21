@@ -1,0 +1,364 @@
+{
+	"aboArr": [
+		"Hickory Pit BBQ is a barbecue food trailer based in Urbana that sets up in towns around Hickory and Dallas counties, smoking its meat on a big offset smoker it tows along. It serves pulled pork and chicken, sliced brisket, burnt ends, and ribs dry rubbed or glazed, with homemade sides and sauces.",
+		"Platters come with two sides, the samplers put most of the menu on one plate, and its smoked mac and cheese comes loaded with meat and jalapeños. It also caters by the pound and by the pan, delivered from Urbana."
+	],
+	"adrObj": {
+		"locStr": "Urbana",
+		"posStr": "65767",
+		"regStr": "MO"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61568454152508",
+	"froStr": "Hickory Pit BBQ’s tan trailer with its logo on the side, its smoker parked beside it under a rainbow",
+	"houArr": [
+		{
+			"cloStr": "17:00",
+			"dayArr": [
+				"Thursday",
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Thursday to Saturday",
+			"opeStr": "10:30",
+			"timStr": "10:30 am to 5 pm"
+		}
+	],
+	"houStr": "Hours from Hickory Pit BBQ’s Facebook page. Its trailer moves between towns in Hickory and Dallas counties, so check its Facebook page or call 417-770-3816 for where it’s set up before heading out.",
+	"menArr": [
+		{
+			"namStr": "Barbecue",
+			"secArr": [
+				{
+					"addArr": [
+						{
+							"namStr": "Add a bun",
+							"priStr": "$1.00"
+						}
+					],
+					"iteArr": [
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Pulled Chicken",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Sausage or Hot Link",
+							"priStr": "$8.25"
+						},
+						{
+							"desStr": "Sliced.",
+							"namStr": "Brisket",
+							"priStr": "$14.50"
+						},
+						{
+							"desStr": "Dry rub or glazed.",
+							"namStr": "Ribs",
+							"priStr": "$13.00"
+						},
+						{
+							"namStr": "Burnt Ends",
+							"priStr": "$17.00"
+						}
+					],
+					"namStr": "Platters",
+					"notStr": "Served with two sides."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Top it with pork for $2 more.",
+							"namStr": "Brisket Cheeseburger",
+							"priStr": "$6.00"
+						},
+						{
+							"namStr": "Sausage or Hot Link",
+							"priStr": "$3.50"
+						},
+						{
+							"namStr": "Pulled Chicken",
+							"priStr": "$7.00"
+						},
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$7.00"
+						},
+						{
+							"desStr": "Chopped.",
+							"namStr": "Brisket",
+							"priStr": "$9.00"
+						},
+						{
+							"namStr": "Burnt Ends",
+							"priStr": "$11.00"
+						}
+					],
+					"namStr": "Sandwiches"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "1/2 Rack",
+							"priStr": "$15.00"
+						},
+						{
+							"namStr": "Full Rack",
+							"priStr": "$26.00"
+						}
+					],
+					"namStr": "Ribs",
+					"notStr": "Dry rub or glazed."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$18.00"
+						},
+						{
+							"namStr": "Pulled Chicken",
+							"priStr": "$18.00"
+						},
+						{
+							"namStr": "Brisket",
+							"priStr": "$27.00"
+						},
+						{
+							"namStr": "Burnt Ends",
+							"priStr": "$30.00"
+						}
+					],
+					"namStr": "Meat by the pound"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Pick one of brisket, ribs, or burnt ends, three of pulled pork, pulled chicken, sausage, or hot link, and one side: potato salad, coleslaw, beans, or mac and cheese.",
+							"namStr": "4 Meat Sampler",
+							"priStr": "$16.00"
+						},
+						{
+							"desStr": "Brisket, burnt ends, two ribs, pork, chicken, sausage, hot link, beans, potato salad, coleslaw, mac and cheese, and barbecue sauce. No substitutions.",
+							"namStr": "Super Sampler",
+							"priStr": "$35.00"
+						}
+					],
+					"namStr": "Samplers"
+				}
+			]
+		},
+		{
+			"namStr": "Sides, nachos, and more",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"extArr": [
+								{
+									"namStr": "Small (4 oz)",
+									"priStr": "$2.50"
+								},
+								{
+									"namStr": "Medium (8 oz)",
+									"priStr": "$4.50"
+								},
+								{
+									"namStr": "Large (16 oz)",
+									"priStr": "$8.00"
+								}
+							],
+							"namStr": "BBQ Baked Beans"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small (4 oz)",
+									"priStr": "$2.50"
+								},
+								{
+									"namStr": "Medium (8 oz)",
+									"priStr": "$4.50"
+								},
+								{
+									"namStr": "Large (16 oz)",
+									"priStr": "$8.00"
+								}
+							],
+							"namStr": "Coleslaw"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small (4 oz)",
+									"priStr": "$3.00"
+								},
+								{
+									"namStr": "Medium (8 oz)",
+									"priStr": "$5.50"
+								},
+								{
+									"namStr": "Large (16 oz)",
+									"priStr": "$10.00"
+								}
+							],
+							"namStr": "Loaded Potato Salad"
+						},
+						{
+							"extArr": [
+								{
+									"namStr": "Small (4 oz)",
+									"priStr": "$3.00"
+								},
+								{
+									"namStr": "Medium (8 oz)",
+									"priStr": "$5.50"
+								},
+								{
+									"namStr": "Large (16 oz)",
+									"priStr": "$10.00"
+								}
+							],
+							"namStr": "Smoked Mac & Cheese"
+						}
+					],
+					"namStr": "Sides"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Pulled Pork or Chicken",
+							"priStr": "$10.00"
+						},
+						{
+							"namStr": "Brisket",
+							"priStr": "$12.00"
+						},
+						{
+							"namStr": "Burnt Ends",
+							"priStr": "$14.00"
+						}
+					],
+					"namStr": "Loaded mac and cheese",
+					"notStr": "Topped with your choice of meat, barbecue sauce, and jalapeños."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Pulled Chicken",
+							"priStr": "$12.50"
+						},
+						{
+							"namStr": "Brisket",
+							"priStr": "$14.00"
+						},
+						{
+							"namStr": "Burnt Ends",
+							"priStr": "$16.00"
+						}
+					],
+					"namStr": "Nachos",
+					"notStr": "Chips with your choice of meat, nacho cheese, sour cream, barbecue sauce, and jalapeños."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Two ribs, pulled pork, or pulled chicken, with one side, a juice, and a treat.",
+							"namStr": "Lil Pit",
+							"priStr": "$6.00"
+						}
+					],
+					"namStr": "For kids"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Bottled Soda",
+							"priStr": "$1.75"
+						},
+						{
+							"namStr": "Bottled Water",
+							"priStr": "$1.00"
+						}
+					],
+					"namStr": "Drinks"
+				}
+			]
+		},
+		{
+			"namStr": "Catering",
+			"notStr": "Delivered from Urbana for a $25 fee plus $1 a mile, round trip, with half paid when you book. Serving spoons, tongs, and barbecue sauce come with it, and buns are $1 each.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"namStr": "Pulled Pork",
+							"priStr": "$18/lb"
+						},
+						{
+							"namStr": "Pulled Chicken",
+							"priStr": "$18/lb"
+						},
+						{
+							"desStr": "Sliced or chopped.",
+							"namStr": "Brisket",
+							"priStr": "$27/lb"
+						},
+						{
+							"desStr": "Full racks, two at least.",
+							"namStr": "Ribs",
+							"priStr": "$26/rack"
+						}
+					],
+					"namStr": "Meat",
+					"notStr": "Three pounds of each meat at least. A pound serves about two to four people."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "BBQ Baked Beans",
+							"priStr": "$35/pan"
+						},
+						{
+							"namStr": "Coleslaw",
+							"priStr": "$35/pan"
+						},
+						{
+							"namStr": "Loaded Potato Salad",
+							"priStr": "$45/pan"
+						},
+						{
+							"namStr": "Smoked Mac & Cheese",
+							"priStr": "$55/pan"
+						}
+					],
+					"namStr": "Sides",
+					"notStr": "A pan serves about 20 to 25 people."
+				}
+			]
+		}
+	],
+	"menStr": "From Hickory Pit BBQ’s menus on its Facebook page, read in December 2026. Prices don’t include tax, and may have changed, so check its Facebook page before you go.",
+	"seoStr": "Hickory Pit BBQ, a barbecue food truck from Urbana, MO, serving Hickory and Dallas counties: its menu, catering, and hours.",
+	"tagStr": "A barbecue food trailer from Urbana that sets up around Hickory and Dallas counties, with brisket, ribs, and burnt ends.",
+	"theObj": {
+		"--acc-hov-col": "#141414",
+		"--acc-lig-col": "#f2d0ce",
+		"--acc-mai-col": "#2b2b2b",
+		"--acc-sec-col": "#d3302a",
+		"--acc-tin-col": "#f3f1f1",
+		"--acs-dar-col": "#b3241f",
+		"--acs-lig-col": "#ff9b94",
+		"--acs-tin-col": "#fcebea",
+		"--bac-inr-col": "#3a3a3a",
+		"--bac-inv-col": "#121212",
+		"--tex-inm-col": "#e4dcdb"
+	},
+	"titStr": "Hickory Pit BBQ, Urbana, MO | Barbecue Food Truck & Menu"
+}
