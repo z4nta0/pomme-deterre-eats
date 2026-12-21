@@ -670,7 +670,7 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 		outStr : 'assets/places/pomme-haven-front-small.webp',
 		souStr : 'pomme-haven/Pomme Haven Storefront.jpg',
 		widNum : 1280,
-		quaNum : 0.5 // What: Quality Note. Why: The small copy is light enough at a higher quality than the full-width one. How: This encodes it at 0.5, which shows no difference from 0.75 at 3x zoom.
+		quaNum : 0.45 // What: Quality Note. Why: The small copy is what a desktop screen fetches, and its gravel lot would otherwise weigh more than a sixth of a byte per pixel, which PageSpeed flags. How: This encodes it at 0.45, which shows no difference from 0.5 at 3x zoom.
 
 
 	},

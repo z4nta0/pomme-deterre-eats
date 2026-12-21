@@ -7,6 +7,7 @@ import cssModObj from './place-detail.module.css'; // What: CSS Module Object. W
 
 
 import { detLodFun    } from '../../core/place-details.ts';   // What: Detail Load Function. Why: A place's whole detail loads as a file of its own. How: The page loads its place's detail with it.
+import { froSizFun    } from '../../hero-sizes.ts';           // What: Front Sizes Function. Why: The browser should fetch the smallest copy of the hero's photo that stays sharp. How: This works out how wide the photo is drawn from its shape.
 import { imaLooFun    } from '../../ui/place-images.ts';      // What: Images Lookup Function. Why: The page shows the place's photo and logo where the guide has them. How: This finds them by the place's slug.
 import { Link         } from 'react-router';                  // What: Link. Why: The page's links to the guide's own pages move without a full page load. How: This renders each as a router link.
 import { mapHreFun    } from '../../utils/links.ts';          // What: Map Hypertext-Reference Function. Why: The directions buttons open a map search. How: This builds that search's address.
@@ -554,7 +555,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 
 						fetchPriority='high' // What: Front Image Fetch Priority. Why: The photo is the page's largest paint. How: This asks the browser to fetch it ahead of other images.
 						height={ plaImaObj.froHeiNum } // What: Front Image Height. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real height.
-						sizes='100vw'
+						sizes={ froSizFun( plaImaObj.froWidNum!, plaImaObj.froHeiNum! ) } // What: Front Image Sizes. Why: The browser picks a copy by how wide it's told the photo is drawn, which above 960px is its cropped width rather than the screen's. How: This reads the width from the photo's shape. // What: Non-Null Note. Why: TypeScript can't see that a place with a photo always gives its size. How: Every images row with a front photo carries its width and height.
 						src={ plaImaObj.froUrlStr }
 						srcSet={ plaImaObj.frsUrlStr ? `${ plaImaObj.frmUrlStr ? `${ plaImaObj.frmUrlStr } 800w, ` : '' }${ plaImaObj.frsUrlStr } 1280w, ${ plaImaObj.froUrlStr } ${ plaImaObj.froWidNum }w` : undefined } // What: Front Image Sources. Why: A narrow screen shouldn't download a large photo. How: This offers the smaller copies beside the full one by their widths, where the place has them.
 						width={ plaImaObj.froWidNum } // What: Front Image Width. Why: The page shouldn't shift while the photo loads. How: This gives the photo's real width.

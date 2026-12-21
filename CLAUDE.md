@@ -638,6 +638,16 @@ lake finds the guide.
   - **Places runs slowest of the main pages**: as it opens it also fetches
     about a dozen cards' logos, SVGs of up to 290 KB (about 110 KB
     compressed). Lighter logo files would close the gap.
+- **The hero's sizes** (fixed 2026-12-20, after PageSpeed's desktop test
+  of Pomme Haven found its 2,048px copy drawn about 1,157px wide): a place
+  hero said `sizes='100vw'`, though above 960px its photo fills only the
+  band's right 60%, so desktop screens fetched the full copy. `froSizFun`
+  in `src/hero-sizes.ts`, which the page and the raw page's preload share,
+  now gives the width the photo is drawn at, 60vw or the band's height
+  (about 579px, written as 600) times the photo's shape, whichever is
+  wider. Pomme Haven's 1,280px copy is at 0.45 to stay under the per-pixel
+  limit, which shows no difference from 0.5 at 3x zoom. Lighthouse still
+  lists about 40 KB of it as a compression estimate, at a score of 100.
 - **Social preview**: one card for every route (`public/og-image.png`, the
   ringed mark over contour lines on navy, the name, and "Where to eat around
   the lake"), rendered by `npm run og-image` from `design/og-image/`. The

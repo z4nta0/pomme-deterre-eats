@@ -8,6 +8,7 @@ import reaPluFun from '@vitejs/plugin-react'; // What: React Plugin Function. Wh
 
 import { defineConfig } from 'vite';                        // What: Define Config. Why: Vite's config helper passes the config through with its types. How: This wraps VIT_CON_OBJ.
 import { existsSync   } from 'node:fs';                     // What: Exists Sync. Why: A place without a detail file has no page. How: This checks for the file.
+import { froSizFun    } from './src/hero-sizes.ts';         // What: Front Sizes Function. Why: A place's preload has to ask for the same copy of the hero's photo as the hero does. How: This works out the photo's drawn width from its shape.
 import { mkdir        } from 'node:fs/promises';            // What: Make Directory. Why: The place pages are written into a folder of the build. How: This creates it.
 import { PLA_REC_ARR  } from './src/core/places.ts';        // What: Place Record Array. Why: Each place with a page of its own gets a raw page carrying its preview. How: This reads the listings table.
 import { readdir      } from 'node:fs/promises';            // What: Read Directory. Why: A place page preloads its hero's photo, whose built name carries a hash. How: This lists the built assets to find it.
@@ -122,6 +123,24 @@ const webWidFun = ( webBufObj : Buffer ) : number => { // What: WebP Width Funct
 
 
 
+const webHeiFun = ( webBufObj : Buffer ) : number => { // What: WebP Height Function. Why: A place's preload works out how wide the hero draws its photo from the photo's shape. How: This reads the height from the file's header, which each WebP format stores in its own place.
+
+
+	const chuTypStr = webBufObj.toString( 'ascii', 12, 16 ); // What: Chunk Type String. Why: Extended, lossless, and plain lossy WebP files store the height differently. How: This reads the first chunk's type.
+
+
+
+	return chuTypStr === 'VP8X' // What: Height Return. Why: The height is read where the file's format keeps it. How: This picks the reader by the chunk type.
+		? 1 + webBufObj.readUIntLE( 27, 3 )                        // What: Extended Height. Why: An extended file stores the height less one in the 3 bytes after the width. How: This reads them and adds one.
+		: chuTypStr === 'VP8L'                                     // What: Lossless Check. Why: A lossless file packs the height into the bits after the width. How: This checks the chunk type.
+		? 1 + ( ( webBufObj.readUInt32LE( 21 ) >>> 14 ) & 0x3fff ) // What: Lossless Height. Why: A lossless file stores the height less one in the 14 bits after the width's. How: This shifts past the width, masks them, and adds one.
+		: webBufObj.readUInt16LE( 28 ) & 0x3fff;                   // What: Lossy Height. Why: A plain lossy file stores the height in 14 bits after the width. How: This masks them.
+
+
+};
+
+
+
 const htmEscFun = ( rawTexStr : string ) : string => rawTexStr.replace( /&/g, '&amp;' ).replace( /'/g, '&#39;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ); // What: HTML Escape Function. Why: A place's text goes into single-quoted attributes and the title, and some names hold an ampersand. How: This escapes the characters that would break them.
 
 
@@ -204,7 +223,8 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
  * hero's photo while the app's script is still loading, rather than only
  * once the script has rendered the page. The photo is the page's largest
  * paint, so this is what a slow phone waits on. The tag offers the same
- * copies by width as the hero's own sources, with the same sizes, so the
+ * copies by width as the hero's own sources, with the sizes its function
+ * works out from the photo's shape, the same as the hero's, so the
  * browser fetches the copy the hero will use. A photo with a portrait copy
  * for phones gets a second tag for it, each tag limited to the widths its
  * copies show at. A photo that isn't in the build gets no tag.
@@ -215,17 +235,20 @@ const plaTagFun = ( htmTexStr : string, plaPagObj : PlaPagTyp ) : string => { //
  * @param assDirStr - Asset Directory String: The built assets' folder.
  * @param phoNamStr - Photo Name String: The photo's file name, without its
  *                    size or extension.
+ * @param sizGetFun - Sizes Get Function: Works out the sizes value from
+ *                    the full photo's width and height, the same as the
+ *                    page's own image.
  *
  * @returns A promise that resolves with the preload tags, or an empty string.
  *
  * @example
  * ```ts
- * preTagFun(assFilArr, assDirStr, '254-cafe-front') // => '<link ...>'
+ * preTagFun(assFilArr, assDirStr, '254-cafe-front', froSizFun) // => tags
  * ```
  *
 */
 
-const preTagFun = async ( assFilArr : string[], assDirStr : string, phoNamStr : string ) : Promise< string > => { // What: Preload Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the hero's photo. How: This builds the preload tags from the photo's built copies.
+const preTagFun = async ( assFilArr : string[], assDirStr : string, phoNamStr : string, sizGetFun : ( froWidNum : number, froHeiNum : number ) => string ) : Promise< string > => { // What: Preload Tag Function. Why: A slow phone shouldn't wait for the app's script before fetching the hero's photo. How: This builds the preload tags from the photo's built copies.
 
 
 	const froFilStr = assFilArr.find( ( assFilStr ) => new RegExp( `^${ phoNamStr }-[\\w-]{8}\\.webp$` ).test( assFilStr ) );        // What: Front File String. Why: The full photo's built name carries a hash. How: This finds the name that adds only a hash to the photo's own.
@@ -239,7 +262,11 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, phoNamStr : 
 
 
 
-	const froWidNum = webWidFun( await readFile( resolve( assDirStr, froFilStr ) ) ); // What: Front Width Number. Why: The preload offers the full photo by its width, as the hero does. How: This reads it from the built file.
+	const froBufObj = await readFile( resolve( assDirStr, froFilStr ) ); // What: Front Buffer Object. Why: The photo's width and height are read from its header. How: This reads the built file.
+
+
+	const froHeiNum = webHeiFun( froBufObj ); // What: Front Height Number. Why: The sizes value reads the photo's shape. How: This reads the height from the file's header.
+	const froWidNum = webWidFun( froBufObj ); // What: Front Width Number. Why: The preload offers the full photo by its width, as the hero does, and the sizes value reads its shape. How: This reads the width from the file's header.
 
 
 
@@ -248,7 +275,7 @@ const preTagFun = async ( assFilArr : string[], assDirStr : string, phoNamStr : 
 
 
 
-	return `${ porTagStr }<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='${ frmFilStr ? `/assets/${ frmFilStr } 800w, ` : '' }/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='100vw' ${ widMedStr }fetchpriority='high'>`; // What: Tags Return. Why: The browser should choose the same copy the hero will. How: This offers every copy by width at the screen's full width, fetched first, after the portrait copy's tag.
+	return `${ porTagStr }<link rel='preload' as='image' href='/assets/${ frsFilStr }' imagesrcset='${ frmFilStr ? `/assets/${ frmFilStr } 800w, ` : '' }/assets/${ frsFilStr } 1280w, /assets/${ froFilStr } ${ froWidNum }w' imagesizes='${ sizGetFun( froWidNum, froHeiNum ) }' ${ widMedStr }fetchpriority='high'>`; // What: Tags Return. Why: The browser should choose the same copy the hero will. How: This offers every copy by width at the sizes the hero gives, fetched first, after the portrait copy's tag.
 
 
 };
@@ -472,11 +499,11 @@ const plaPagFun = () : Plugin => { // What: Place Pages Function. Why: Link scra
 			await mkdir( resolve( bunCurObj.outStr, 'pages' ), { recursive : true } );  // What: Pages Folder Call. Why: The main pages' raw pages sit in a folder of their own, apart from places/, which shares a name with an address. How: This creates it in the build.
 			await mkdir( resolve( bunCurObj.outStr, 'places' ), { recursive : true } ); // What: Places Folder Call. Why: The pages sit under places/, beside the addresses they serve. How: This creates the folder in the build.
 
-			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( bunCurObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, `${ plaPagObj.plaRecObj.sluStr }-front` ) }${ modTagFun( bunCurObj.bunOutObj, [ '/src/pages/place-detail/place-detail.tsx', `/src/core/details/${ plaPagObj.plaRecObj.sluStr }.json` ] ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo and its page's scripts and styles early. How: This writes one tagged copy of the built page per place, its preloads added at the end of its head.
+			await Promise.all( PLA_PAG_ARR.map( async ( plaPagObj ) => writeFile( resolve( bunCurObj.outStr, 'places', `${ plaPagObj.plaRecObj.sluStr }.html` ), plaTagFun( indHtmStr, plaPagObj ).replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, `${ plaPagObj.plaRecObj.sluStr }-front`, froSizFun ) }${ modTagFun( bunCurObj.bunOutObj, [ '/src/pages/place-detail/place-detail.tsx', `/src/core/details/${ plaPagObj.plaRecObj.sluStr }.json` ] ) }</head>` ) ) ) ); // What: Place Pages Write. Why: Each place needs its own raw page, which fetches its hero's photo and its page's scripts and styles early. How: This writes one tagged copy of the built page per place, its preloads added at the end of its head.
 
 			await Promise.all( MAI_PAG_ARR.map( ( pagNamStr ) => writeFile( resolve( bunCurObj.outStr, 'pages', `${ pagNamStr }.html` ), indHtmStr.replace( '</head>', `${ modTagFun( bunCurObj.bunOutObj, [ `/src/pages/${ pagNamStr }/${ pagNamStr }.tsx` ] ) }</head>` ) ) ) ); // What: Main Pages Write. Why: Without its own raw page, a main page's code and styles would be fetched only once the app's script had run. How: This writes a copy of the built page per main page, with preloads of what that page loads.
 
-			await writeFile( resolve( bunCurObj.outStr, 'index.html' ), indHtmStr.replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, 'lake-sunrise' ) }</head>` ) ); // What: Home Page Write. Why: Home's largest paint is its hero's photo, which the browser would otherwise find only once the app's script had run. How: This adds the photo's preloads to the built page itself, after the other pages' copies were taken from it, so of the real pages only Home fetches the photo.
+			await writeFile( resolve( bunCurObj.outStr, 'index.html' ), indHtmStr.replace( '</head>', `${ await preTagFun( assFilArr, assDirStr, 'lake-sunrise', () => '100vw' ) }</head>` ) ); // What: Home Page Write. Why: Home's largest paint is its hero's photo, which the browser would otherwise find only once the app's script had run. How: This adds the photo's preloads to the built page itself, at the screen's full width, which Home's photo spans, after the other pages' copies were taken from it, so of the real pages only Home fetches the photo.
 
 			await writeFile( resolve( bunCurObj.outStr, 'llms.txt' ), llmTexFun() ); // What: AI Summary Call. Why: AI assistants look for llms.txt at the site's root. How: This writes the guide's summary into the build.
 
