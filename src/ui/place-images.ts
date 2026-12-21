@@ -15,6 +15,9 @@ import hcsLogUrl from '../assets/places/hermitage-coffee-shop-logo.svg';        
 import hicFroUrl from '../assets/places/hickamo-country-store-cafe-front.webp';                             // What: Hickamo Front URL. Why: Hickamo Country Store Cafe's hero shows the store's painted sign over its tables. How: Vite resolves this to the photo's hashed address.
 import hicFrsUrl from '../assets/places/hickamo-country-store-cafe-front-small.webp';                       // What: Hickamo Front-Small URL. Why: A narrow screen gets a smaller copy of Hickamo's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hicLogUrl from '../assets/places/hickamo-country-store-cafe-logo.svg';                               // What: Hickamo Logo URL. Why: Hickamo Country Store Cafe's page and card show its sign-shaped logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import hipFroUrl from '../assets/places/hickory-pit-bbq-front.webp';                                        // What: Hickory-Pit Front URL. Why: Hickory Pit BBQ's hero shows its trailer and smoker. How: Vite resolves this to the photo's hashed address.
+import hipFrsUrl from '../assets/places/hickory-pit-bbq-front-small.webp';                                  // What: Hickory-Pit Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import hipLogUrl from '../assets/places/hickory-pit-bbq-logo.svg';                                          // What: Hickory-Pit Logo URL. Why: Hickory Pit BBQ's page and card show its wide logo, a smoker over its name and a pig. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import hirFroUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front.webp';                 // What: Hickory-Ridge Front URL. Why: Hickory Ridge's hero shows the resort from the air. How: Vite resolves this to the photo's hashed address.
 import hirFrsUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-front-small.webp';           // What: Hickory-Ridge Front-Small URL. Why: A narrow screen gets a smaller copy of Hickory Ridge's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hirLogUrl from '../assets/places/hickory-ridge-hwy-83-resort-and-marina-logo.svg';                   // What: Hickory-Ridge Logo URL. Why: Hickory Ridge's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -217,6 +220,23 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : hicLogUrl,
 		logWidNum : 2878,
 		losUrlStr : hicLogUrl
+
+
+	},
+
+	'hickory-pit-bbq' : { // What: Hickory-Pit Images. Why: Hickory Pit BBQ has a photo of its trailer and a logo wider than it's tall. How: This holds the photo in two sizes, marked pale for the heavier shade its sky and gravel need, and the logo as a drawing on white at its own wide shape, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '65% center',
+		froUrlStr : hipFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : hipFrsUrl,
+		logHeiNum : 1606,
+		logUrlStr : hipLogUrl,
+		logWidNum : 1948,
+		losUrlStr : hipLogUrl
 
 
 	},

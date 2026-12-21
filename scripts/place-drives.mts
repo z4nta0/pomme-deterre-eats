@@ -49,6 +49,7 @@ const TOW_POS_OBJ : Record< string, [ number, number ] > = { // What: Town Posit
 	Hermitage  : [ 37.94142, -93.31631 ], // What: Hermitage Position. Why: Hermitage is a starting point. How: This is its center.
 	Pittsburg  : [ 37.83811, -93.29763 ], // What: Pittsburg Position. Why: Pittsburg is a starting point. How: This is its center.
 	Preston    : [ 37.94132, -93.20855 ], // What: Preston Position. Why: Preston is a starting point. How: This is its center.
+	Urbana     : [ 37.84226, -93.16686 ], // What: Urbana Position. Why: Urbana is a starting point. How: This is its center.
 	Wheatland  : [ 37.94614, -93.40103 ]  // What: Wheatland Position. Why: Wheatland is a starting point. How: This is its center.
 
 

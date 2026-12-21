@@ -211,6 +211,26 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Hickory Pit BBQ Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : 'Urbana, MO 65767',
+		cheStr : 'high',
+		latNum : 37.84226,
+		lonNum : -93.16686,
+		mapStr : '',
+		namStr : 'Hickory Pit BBQ',
+		phoStr : '417-770-3816',
+		sluStr : 'hickory-pit-bbq',
+		tagArr : [ 'BBQ', 'Food Truck' ],
+		towStr : 'Urbana',
+		webStr : 'https://www.facebook.com/profile.php?id=61568454152508',
+
+		desStr : 'A barbecue food trailer based in Urbana that sets up around Hickory and Dallas counties, with brisket, ribs, burnt ends, and smoked mac and cheese.'
+
+
+	},
+
 	{ // What: Hickory Ridge Hwy 83 Resort And Marina Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

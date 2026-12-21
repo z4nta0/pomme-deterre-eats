@@ -264,6 +264,12 @@ looks up. A slug with no detail shows the 404 page.
   street address below, its map position the town's center, and its hours
   line says to call for where it is. The street address Google gives Mike's
   looks like the owner's home.
+- **A food truck based in a town it moves out from** (decided by the user
+  2026-12-20, with Hickory Pit BBQ, which sets up around Hickory and
+  Dallas counties): it's listed under the town its Facebook page names as
+  its base, Urbana, which joins the guide's towns and starting points, with
+  its address and map pin the town alone, as Mike's are, and its hours line
+  says to check its page or call for where it's set up.
 - **A place with no street address** (decided by the user 2026-12-05,
   with Latte-Da Coffee Co., a drinks-only coffee trailer whose Facebook page
   gives only Wheatland): its detail's address leaves out the street, so the

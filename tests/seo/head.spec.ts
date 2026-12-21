@@ -166,6 +166,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Hickory Pit BBQ Head Row. Why: Hickory Pit BBQ's page is indexed on its own, as a barbecue food truck near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hickory-pit-bbq`,
+		linStr : null,
+		patStr : '/places/hickory-pit-bbq',
+		titStr : 'Hickory Pit BBQ, Urbana, MO | Barbecue Food Truck & Menu'
+
+
+	},
+
 	{ // What: Place Hickory Ridge Head Row. Why: A seasonal place's page is indexed with its own title. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
