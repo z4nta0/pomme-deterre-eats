@@ -431,6 +431,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Mr. Ed's Drive In Front Row. Why: Mr. Ed's Drive In's hero fills its band with its white block front, its blue trim, and its teal awning. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set a little above its middle, which leaves out most of the wet lot.
+
+
+		focNum : 0.45,
+		heiNum : 1024,
+		outStr : 'assets/places/mr-eds-drive-in-front.webp',
+		souStr : "mr-eds-drive-in/Mr. Ed's Drive In Storefront Edited.jpeg",
+		widNum : 2048
+
+
+	},
+
+	{ // What: Mr. Ed's Drive In Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.45,
+		heiNum : 640,
+		outStr : 'assets/places/mr-eds-drive-in-front-small.webp',
+		souStr : "mr-eds-drive-in/Mr. Ed's Drive In Storefront Edited.jpeg",
+		widNum : 1280
+
+
+	},
+
 	{ // What: Nemo Lanes Front Row. Why: Nemo Lanes' hero fills its band with its long building and its pizza and bowling sign. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the lawn and the red blur along the bottom.
 
 

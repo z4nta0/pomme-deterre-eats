@@ -366,6 +366,24 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		desStr : 'A barbecue food truck near Wheatland with hickory-smoked brisket, ribs, burnt ends, and bacon-wrapped Hogs and Dogs.'
 
 
+	},
+
+	{ // What: Mr Eds Drive In Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '3192 US Highway 65, Urbana, MO 65767',
+		cheStr : 'high',
+		latNum : 37.86004,
+		lonNum : -93.17691,
+		namStr : 'Mr. Ed’s Drive In',
+		phoStr : '417-993-5316',
+		sluStr : 'mr-eds-drive-in',
+		tagArr : [ 'Burgers', 'Ice Cream' ],
+		towStr : 'Urbana',
+		webStr : 'https://www.mredsdrivein.net/Menu.html',
+
+		desStr : 'A drive-in on Highway 65 just north of Urbana since 1963, with cheeseburgers, hand-cut tenderloins, Suzy Q’s, and ice cream.'
+
 
 	},
 

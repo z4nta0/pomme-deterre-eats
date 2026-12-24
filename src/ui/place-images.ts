@@ -33,6 +33,9 @@ import ldcLogUrl from '../assets/places/latte-da-coffee-co-logo.svg';           
 import mddFroUrl from '../assets/places/marva-lous-day-donuts-front.webp';                                  // What: Marva-Day-Donuts Front URL. Why: Marva-Lous Day Donuts' hero shows its front window. How: Vite resolves this to the photo's hashed address.
 import mddFrsUrl from '../assets/places/marva-lous-day-donuts-front-small.webp';                            // What: Marva-Day-Donuts Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import mddLogUrl from '../assets/places/marva-lous-day-donuts-logo.svg';                                    // What: Marva-Day-Donuts Logo URL. Why: Marva-Lous Day Donuts' page and card show its sunflower logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import medFroUrl from '../assets/places/mr-eds-drive-in-front.webp';                                        // What: Mr-Eds-Drive Front URL. Why: Mr. Ed's Drive In's hero shows its front. How: Vite resolves this to the photo's hashed address.
+import medFrsUrl from '../assets/places/mr-eds-drive-in-front-small.webp';                                  // What: Mr-Eds-Drive Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import medLogUrl from '../assets/places/mr-eds-drive-in-logo.svg';                                          // What: Mr-Eds-Drive Logo URL. Why: Mr. Ed's Drive In's page and card show a badge made for the guide from its sign, a soft-serve cone over its name on a red diamond. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import mpbFroUrl from '../assets/places/mikes-pomme-bbq-front.webp';                                        // What: Mikes-Pomme-BBQ Front URL. Why: Mike's Pomme BBQ's hero shows its trailer under its awning. How: Vite resolves this to the photo's hashed address.
 import mpbFrsUrl from '../assets/places/mikes-pomme-bbq-front-small.webp';                                  // What: Mikes-Pomme-BBQ Front-Small URL. Why: A narrow screen gets a smaller copy of the trailer's photo. How: Vite resolves this to the smaller copy's hashed address.
 import mpbLogUrl from '../assets/places/mikes-pomme-bbq-logo.svg';                                          // What: Mikes-Pomme-BBQ Logo URL. Why: Mike's Pomme BBQ's page and card show its round logo of Mike at the grill. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -352,6 +355,23 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : mpbLogUrl,
 		logWidNum : 2048,
 		losUrlStr : mpbLogUrl
+
+
+	},
+
+	'mr-eds-drive-in' : { // What: Mr-Eds-Drive Images. Why: Mr. Ed's Drive In has a photo of its front and a round badge made for the guide from its sign. How: This holds the photo in two sizes, marked pale for the heavier shade its gray sky and white walls need and held to its middle, where its window sits, and the badge as a drawing on white, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : 'center',
+		froUrlStr : medFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : medFrsUrl,
+		logHeiNum : 2048,
+		logUrlStr : medLogUrl,
+		logWidNum : 2048,
+		losUrlStr : medLogUrl
 
 
 	},

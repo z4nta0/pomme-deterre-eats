@@ -254,6 +254,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Mr. Ed's Head Row. Why: A place with a site of its own is still indexed here, as a guide entry rather than its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/mr-eds-drive-in`,
+		linStr : null,
+		patStr : '/places/mr-eds-drive-in',
+		titStr : 'Mr. Ed’s Drive In, Urbana, MO, near Lake Pomme de Terre'
+
+
+	},
+
 	{ // What: Place Nemo Lanes Head Row. Why: A place with a site of its own is still indexed here, as a guide entry rather than its menu. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
