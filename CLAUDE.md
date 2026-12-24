@@ -166,13 +166,13 @@ looks up. A slug with no detail shows the 404 page.
   fetched the 1,280px copy for a 721px hero). The originals so
   far are JPEGs, so they're encoded lossy at 0.75 (decided by the user
   2026-12-03, down from 0.85), except where a photo's row keeps a higher
-  quality because 0.75 smoothed fine texture that shows at 3x zoom (Hermitage
-  Coffee Shop's floor at 0.85), or keeps a lower one to stay under 300 KB
-  (decided by the user 2026-12-04: The Preston Cafe at 0.55, Rural Sips &
-  Dips at 0.65, and Home Town Diner at 0.5, whose gravel smooths only a
-  touch; and six of the user's storefront photos at 0.5 to 0.7, which show
-  no difference at 3x zoom; Pomme Haven's at 0.3, its gravel lot smoothed
-  a touch, with its small copy at 0.5). The Rustic Spoon's full-width copy is the one over 300 KB, 458
+  quality because 0.75 smoothed fine texture that shows at 3x zoom, or
+  keeps a lower one to stay under 300 KB, or its small copy under
+  PageSpeed's per-pixel limit (decided by the user 2026-12-04; several of
+  the user's storefront photos at 0.5 to 0.7, which show no difference at
+  3x zoom; Pomme Haven's at 0.3, its gravel lot smoothed a touch, with its
+  small copy at 0.45; and Latte-Da's at 0.25, with its small copy at 0.35,
+  the bare branches behind its trailer smoothed a touch). The Rustic Spoon's full-width copy is the one over 300 KB, 458
   KB at 0.8, since the quality that would fit it smooths the texture its
   illustration is made of. Every logo is an SVG from
   the user (decided 2026-11-30), used as drawn without the script, its title
@@ -187,8 +187,9 @@ looks up. A slug with no detail shows the 404 page.
 - **A place with no logo or posted menu** (decided 2026-11-29, with
   Hermitage Coffee Shop, which has no site or Facebook page): the logo is
   simply left out of the hero, About, and the card, each logo carrying its
-  own spacing so nothing shifts. The hero's photo may be the dining room
-  instead of the front, with its own crop position in `ui/place-images.ts`.
+  own spacing so nothing shifts. Until a photo of the front comes, the
+  hero's photo may be the dining room, with its own crop position in
+  `ui/place-images.ts`.
   The Menu section keeps its name and its place in the bar, opens with the
   detail's own `menStr` line saying where its list came from, and holds
   what visitors' reviews mention plus anything read from a photo of a menu
@@ -202,9 +203,9 @@ looks up. A slug with no detail shows the 404 page.
   Decided by the user 2026-11-30: it's shown as an illustration made for
   the guide, its alt text (the detail's `logStr`) saying so rather than
   calling it the cafe's logo, and the user will offer it to the owners
-  when contacting them. Its photos came
+  when contacting them. Its first photos came
   from visitors' reviews, which the user accepted on 2026-11-29, and the
-  hero uses the user's upscaled copy.
+  user's own photo of its front replaced the hero on 2026-12-24.
 - **A place with a website of its own** (decided by the user 2026-11-30,
   with Hickamo Country Store Cafe): the guide's page sends visitors to the
   place's site rather than competing with it, while still being worth a
@@ -236,7 +237,7 @@ looks up. A slug with no detail shows the 404 page.
 - **Tile logos** (decided by the user 2026-11-30, with Memaw's Shake
   Shack): a square logo filled to its corners is marked `logTilBoo` and set
   as a square with rounded corners, so a round badge doesn't cut it off.
-- **Pale photos** (Hickamo's white wall): an image entry marked
+- **Pale photos** (most storefronts, with their pale skies and lots): an image entry marked
   `froLigBoo` gets a heavier shade above 960px wide, solid further across,
   since the usual shade washes out the words over a pale photo. Its far
   edge thins like the usual one's (changed 2026-12-19, from half), so the
@@ -302,8 +303,9 @@ looks up. A slug with no detail shows the 404 page.
   helps a visitor without passing it any search credit.
 - **The user's own storefront photos** (started by the user 2026-12-19):
   every place's hero is to become the user's own photo of its front, taken
-  on a visit, in place of a banner from its Facebook page. Thirteen have
-  one so far. The originals are named "Storefront" in the place's photo folder,
+  on a visit, in place of a banner from its Facebook page. All but Hickory
+  Pit BBQ, Mike's Pomme BBQ, and The Rustic Spoon have one so far
+  (2026-12-24). The originals are named "Storefront" in the place's photo folder,
   and where a "Storefront Edited" sits beside one, with vehicles and such
   removed, the edited one is used. Each is cut to a band twice as wide as
   it's tall at 2,048px wide, which trims the gravel or sky, and its preview
@@ -456,16 +458,19 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   would blur at 16 and 32px, and kept on larger icons), and Plus Jakarta Sans as the one font,
   self-hosted, headings extra bold.
 - **The hero** (decided by the user 2026-12-04, replacing the map below):
-  a sunrise over a lake (`pages/home/lake-sunrise.webp`, rendered by
-  `npm run photos` at 0.7 quality from `design/photos/home/`), with the
-  words on a frosted panel, the hero's tint at about three quarters
-  strength over a slight blur, as wide as the words need above 640px and
-  across the column at 640px and below. Above 960px the image slides up so
-  the sun peeks over the panel, zooming in slightly below about 1,311px wide
-  so there's room to slide. The image is AI generated, not a photo of the
-  real lake: the user chose to note that here only, not on the site, and
-  its alt text is empty, since it's only a backdrop, so nothing claims it
-  shows Pomme de Terre.
+  a sunrise over the lake (`pages/home/lake-sunrise.webp`, rendered by
+  `npm run photos` from `design/photos/home/`, the full copy at 0.6
+  quality to stay under 300 KB), with the words on a frosted panel, the
+  hero's tint at about three quarters strength over a slight blur, as wide
+  as the words need above 640px and across the column at 640px and below.
+  Above 960px the image slides up so the sun peeks over the panel, zooming
+  in slightly below about 1,311px wide so there's room to slide; the slide
+  reads the sun's place in the photo (680px down its 2,294px width), so a
+  new photo updates those numbers in `home.module.css`. Since 2026-12-24 it's
+  the user's own photo of Lake Pomme de Terre, edited to add snow and the
+  sunrise, in place of the AI-generated first one, and the user chose a
+  single photo for now over a photo per season, hoping to replace it with
+  one of real snow. Its alt text stays empty, since it's only a backdrop.
 - **From Trail Map**: the map of the lake (`ui/lake-map.tsx`, the home
   hero's backdrop until its sunrise and the page headers' since 2026-12-04;
   decided by the user 2026-11-27: the lake is the real Lake Pomme de Terre,

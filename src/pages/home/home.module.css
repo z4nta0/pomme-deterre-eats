@@ -62,13 +62,13 @@
 }
 
 
-.herPhoIma { /* What: Hero Photo Image. Why: The sunrise fills the hero behind its words at every width. How: This stretches the photo over the whole hero, cropped to the hero's shape and held a little right of center, where the sun and the open water sit, one layer below the words. */
+.herPhoIma { /* What: Hero Photo Image. Why: The sunrise fills the hero behind its words at every width. How: This stretches the photo over the whole hero, cropped to the hero's shape and held four fifths of the way across, which keeps the sun in view near the right, one layer below the words. */
 
 
 	height          : 100%;
 	inset           : 0;
 	object-fit      : cover;
-	object-position : 65% 50%;
+	object-position : 80% 50%;
 	position        : absolute;
 	width           : 100%;
 	z-index         : -1;       /* What: Photo Layer. Why: The photo sits behind the hero's words. How: This is one below them, inside the hero's own stacking context. */
@@ -81,9 +81,9 @@
 	.herPhoIma { /* What: Raised Hero Photo Image. Why: The sun should peek over the panel rather than hide behind it. How: This keeps the photo at least Vertical Rhythm Base Plus 16 wide, about 1,311px, past the global image cap, zooming in a little on a narrower hero, held at the same point across as the crop, and slides it up until the sun lands in the middle of the hero's top padding. */
 
 
-		inset           : 0 auto auto calc( ( 100% - max( 100%, var( --ver-rhy-p16 ) * 1rem ) ) * 0.65 );        /* Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Zoomed Photo Offset. Why: A photo wider than the hero has to be shifted to show its right part. How: This moves it left by 65% of the width it overhangs, the same point across that its crop holds. */
+		inset           : 0 auto auto calc( ( 100% - max( 100%, var( --ver-rhy-p16 ) * 1rem ) ) * 0.8 );         /* Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Zoomed Photo Offset. Why: A photo wider than the hero has to be shifted to show its right part. How: This moves it left by 80% of the width it overhangs, the same point across that its crop holds. */
 		max-width       : none;                                                                                    /* What: Uncapped Width. Why: The global sheet caps every image at its container's width, which would undo the zoom. How: This lifts that cap for the photo. */
-		object-position : 65% clamp( 100%, var( --tie-ver-001 ) / 2 - max( 100cqw, var( --ver-rhy-p16 ) * 1rem ) * 486 / 2752, 0% ); /* Tier Vertical 1 ~= 104.323px, at its half, Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Sunrise Position. Why: The sun should sit just above the panel. How: The photo's sun sits 486px down its 2,752px width, so this slides the photo up until the sun lands in the middle of the hero's top padding, never past the photo's foot (100%) or below its top (0%). */
+		object-position : 80% clamp( 100%, var( --tie-ver-001 ) / 2 - max( 100cqw, var( --ver-rhy-p16 ) * 1rem ) * 680 / 2294, 0% ); /* Tier Vertical 1 ~= 104.323px, at its half, Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Sunrise Position. Why: The sun should sit just above the panel. How: The photo's sun sits 680px down its 2,294px width, so this slides the photo up until the sun lands in the middle of the hero's top padding, never past the photo's foot (100%) or below its top (0%). */
 		width           : max( 100%, var( --ver-rhy-p16 ) * 1rem );                                                /* Vertical Rhythm Base Plus 16 ~= 1,310.661px */ /* What: Photo Minimum Width. Why: Below about 1,311px the photo is too short to slide the sun above the panel. How: This keeps it at least that wide, so it's always tall enough. */
 
 
