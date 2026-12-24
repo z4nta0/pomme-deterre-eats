@@ -98,42 +98,40 @@ type PhoRecTyp = { focNum : number, heiNum : number, outStr : string, souStr : s
 const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every photo is rebuilt from one list. How: Each row names an original, its copy, and the size the copy is cut to.
 
 
-	{ // What: Home Hero Row. Why: The home page's hero fills its width with a sunrise over the lake, an AI illustration rather than a photo of the real lake. How: This keeps the whole image at its full width, which the hero crops to its own shape.
+	{ // What: Home Hero Row. Why: The home page's hero fills its width with the user's own photo of the lake at sunrise, edited to add the snow and the sun. How: This keeps the whole photo at its full width, which the hero crops to its own shape.
 
 
 		focNum : 0.5,
-		heiNum : 1536,
+		heiNum : 1728,
 		outStr : 'pages/home/lake-sunrise.webp',
-		souStr : 'home/Pomme de Terre at Sunrise.jpg',
-		widNum : 2752,
-		quaNum : 0.7 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
+		souStr : 'home/Lake Pomme de Terre 1 Edited 1.jpeg',
+		widNum : 2294,
+		quaNum : 0.6 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.,
 
 
 	},
 
-	{ // What: Home Hero Phone Row. Why: A phone's hero is taller than it's wide, so it shows only a narrow slice of the whole image, blown up until it blurs. How: This cuts a portrait piece from the image's full height, set as far across as the hero's styles hold the image, so a phone shows the same view of the lake more sharply.
+	{ // What: Home Hero Phone Row. Why: A phone's hero is taller than it's wide, so it shows only a narrow slice of the whole photo, blown up until it blurs. How: This cuts a portrait piece from the photo's full height, set far enough across to keep the sun, so a phone shows the lake more sharply.
 
 
 		focNum : 0.5,
 		heiNum : 960,
 		outStr : 'pages/home/lake-sunrise-phone.webp',
-		souStr : 'home/Pomme de Terre at Sunrise.jpg',
+		souStr : 'home/Lake Pomme de Terre 1 Edited 1.jpeg',
 		widNum : 720,
-		acrNum : 0.65, // What: Across Note. Why: The phone's view has to match the one cut from the whole image. How: This is the hero's own object position across.
-		quaNum : 0.7   // What: Quality Note. Why: The phone copy matches the full-width one. How: This encodes it at 0.7, like the other copies.
+		acrNum : 0.9 // What: Across Note. Why: The sun sits about nine tenths of the way across the photo, past what the hero's own crop point would keep in a portrait piece. How: This holds the piece nine tenths of the way across, which keeps the sun inside the part a phone's hero shows.
 
 
 	},
 
-	{ // What: Home Hero Small Row. Why: A phone shouldn't download the full-width image. How: This keeps the whole image at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Home Hero Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
 
 
 		focNum : 0.5,
-		heiNum : 714,
+		heiNum : 964,
 		outStr : 'pages/home/lake-sunrise-small.webp',
-		souStr : 'home/Pomme de Terre at Sunrise.jpg',
-		widNum : 1280,
-		quaNum : 0.7 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.7, which shows no difference from 0.75 at 3x zoom.
+		souStr : 'home/Lake Pomme de Terre 1 Edited 1.jpeg',
+		widNum : 1280
 
 
 	},

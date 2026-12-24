@@ -268,14 +268,14 @@ function HomPagCom () : React.JSX.Element {
 					className={ cssModObj.herPhoIma }
 
 					fetchPriority='high'
-					height={ 1536 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own height, which keeps its shape.
+					height={ 1728 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own height, which keeps its shape.
 					sizes='100vw'
 					src={ herPhoUrl }
-					srcSet={ isaPorBoo ? herPorUrl : `${ herMedUrl } 800w, ${ herSmaUrl } 1280w, ${ herPhoUrl } 2752w` } // What: Photo Sources. Why: A phone's tall hero needs a piece of the photo cut to its shape, and a narrow screen shouldn't download the full-width copy. How: This gives a phone the portrait copy, and offers every other screen the whole photo's copies by width. A picture element would make WebKit fetch both, since React sets the image's sources before placing it inside.
-					width={ 2752 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own width, which keeps its shape.
+					srcSet={ isaPorBoo ? herPorUrl : `${ herMedUrl } 800w, ${ herSmaUrl } 1280w, ${ herPhoUrl } 2294w` } // What: Photo Sources. Why: A phone's tall hero needs a piece of the photo cut to its shape, and a narrow screen shouldn't download the full-width copy. How: This gives a phone the portrait copy, and offers every other screen the whole photo's copies by width. A picture element would make WebKit fetch both, since React sets the image's sources before placing it inside.
+					width={ 2294 } // What: Intrinsic Size. Why: The hero shouldn't shift while the photo loads. How: This gives the photo's own width, which keeps its shape.
 
 					alt='' // What: Empty Alternative Text. Why: The photo only sets the scene behind the hero's words. How: This hides it from screen readers as decoration.
-				/>{ /* What: Hero Photo Image Element. Why: The hero opens on a sunrise over a lake like Pomme de Terre. How: This fills the hero behind its words, cropped to the hero's shape, fetched first since it's the first thing a visitor sees. */ }
+				/>{ /* What: Hero Photo Image Element. Why: The hero opens on the user's own photo of a snowy sunrise over Lake Pomme de Terre. How: This fills the hero behind its words, cropped to the hero's shape, fetched first since it's the first thing a visitor sees. */ }
 
 
 

@@ -458,16 +458,19 @@ canvas: mostly "Harbor", with parts of "Trail Map".
   would blur at 16 and 32px, and kept on larger icons), and Plus Jakarta Sans as the one font,
   self-hosted, headings extra bold.
 - **The hero** (decided by the user 2026-12-04, replacing the map below):
-  a sunrise over a lake (`pages/home/lake-sunrise.webp`, rendered by
-  `npm run photos` at 0.7 quality from `design/photos/home/`), with the
-  words on a frosted panel, the hero's tint at about three quarters
-  strength over a slight blur, as wide as the words need above 640px and
-  across the column at 640px and below. Above 960px the image slides up so
-  the sun peeks over the panel, zooming in slightly below about 1,311px wide
-  so there's room to slide. The image is AI generated, not a photo of the
-  real lake: the user chose to note that here only, not on the site, and
-  its alt text is empty, since it's only a backdrop, so nothing claims it
-  shows Pomme de Terre.
+  a sunrise over the lake (`pages/home/lake-sunrise.webp`, rendered by
+  `npm run photos` from `design/photos/home/`, the full copy at 0.6
+  quality to stay under 300 KB), with the words on a frosted panel, the
+  hero's tint at about three quarters strength over a slight blur, as wide
+  as the words need above 640px and across the column at 640px and below.
+  Above 960px the image slides up so the sun peeks over the panel, zooming
+  in slightly below about 1,311px wide so there's room to slide; the slide
+  reads the sun's place in the photo (680px down its 2,294px width), so a
+  new photo updates those numbers in `home.module.css`. Since 2026-12-24 it's
+  the user's own photo of Lake Pomme de Terre, edited to add snow and the
+  sunrise, in place of the AI-generated first one, and the user chose a
+  single photo for now over a photo per season, hoping to replace it with
+  one of real snow. Its alt text stays empty, since it's only a backdrop.
 - **From Trail Map**: the map of the lake (`ui/lake-map.tsx`, the home
   hero's backdrop until its sunrise and the page headers' since 2026-12-04;
   decided by the user 2026-11-27: the lake is the real Lake Pomme de Terre,
