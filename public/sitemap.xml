@@ -122,6 +122,14 @@
 
 	</url>
 
+	<url><!-- What: Mr. Ed's Drive In URL Element. Why: Each place's own page is worth indexing. How: This lists Mr. Ed's Drive In's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/mr-eds-drive-in</loc><!-- What: Mr. Ed's Drive In Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Nemo Lanes Sports Bar And Cafe URL Element. Why: Each place's own page is worth indexing. How: This lists Nemo Lanes Sports Bar & Cafe's page by its canonical address. -->
 
 

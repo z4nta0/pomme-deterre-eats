@@ -1,0 +1,102 @@
+{
+	"aboArr": [
+		"Mr. Ed’s Drive In has stood on US Highway 65 about a mile north of Urbana since April 1963, when Ed and Louise Garrison opened it at the corner of Highway NN. Jim and Becky Reynolds have run it since 1984.",
+		"It’s known for its cheeseburgers, hand-cut tenderloin sandwiches, fresh-cut Suzy Q’s, and ice cream, with dine-in, outdoor seating, and curbside pickup. Call-in orders are welcome, and its private lot has room for buses, RVs, and trucks. It keeps its full menu, with prices, on its own website."
+	],
+	"adrObj": {
+		"locStr": "Urbana",
+		"posStr": "65767",
+		"regStr": "MO",
+		"strStr": "3192 US Highway 65"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/mredsdrivein/",
+	"froStr": "Mr. Ed’s white block front, with blue trim, a teal awning, and a walk-up window",
+	"houArr": [
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Sunday to Thursday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 9 pm"
+		},
+		{
+			"cloStr": "23:00",
+			"dayArr": [
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Friday and Saturday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 11 pm"
+		}
+	],
+	"houStr": "Hours from Mr. Ed’s Facebook page and the card in its window, December 2026, which are its winter hours. From April through October it stays open until 10 pm Sunday to Thursday.",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at the drive-in’s menu, without its prices, which change.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "From the Eddie Burger to quarter- and half-pound burgers and bacon cheeseburgers, with chili on request.",
+							"namStr": "Burgers"
+						},
+						{
+							"desStr": "A hand-cut tenderloin, an Italian steak, grilled cheese, and ham and cheese.",
+							"namStr": "Sandwiches"
+						},
+						{
+							"desStr": "Chicken and fish sandwiches, a grilled chicken salad, and chicken strips with Suzy Q’s.",
+							"namStr": "Chicken and fish"
+						},
+						{
+							"desStr": "Corn dogs, hot dogs, and coneys, in foot-longs too.",
+							"namStr": "Hot dogs and coneys"
+						},
+						{
+							"desStr": "Fries, Suzy Q’s, onion rings, mushrooms, cheese cubes, nachos, and a bowl of chili.",
+							"namStr": "Sides"
+						},
+						{
+							"desStr": "Cones, chocolate-dipped cones, cups, sundaes, shakes, malts, floats, and banana splits.",
+							"namStr": "Ice cream"
+						},
+						{
+							"desStr": "Fountain drinks, limeade, coffee, and hot chocolate.",
+							"namStr": "Drinks"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Mr. Ed’s keeps its full menu, with prices, on its own website. This is a short look at what it serves, read in December 2026.",
+	"menUrlStr": "https://www.mredsdrivein.net/Menu.html",
+	"seoStr": "Mr. Ed’s Drive In on Highway 65 in Urbana, MO, near Lake Pomme de Terre: its hours, directions, and a link to its full menu.",
+	"tagStr": "A drive-in a mile north of Urbana on Highway 65, serving burgers, tenderloins, and ice cream since 1963.",
+	"theObj": {
+		"--acc-hov-col": "#084b49",
+		"--acc-lig-col": "#cdeeed",
+		"--acc-mai-col": "#0b6663",
+		"--acc-sec-col": "#e0303a",
+		"--acc-tin-col": "#e6f6f5",
+		"--acs-dar-col": "#b51d2b",
+		"--acs-lig-col": "#ffc9cc",
+		"--acs-tin-col": "#fdeaeb",
+		"--bac-inr-col": "#11807c",
+		"--bac-inv-col": "#062f2e",
+		"--tex-inm-col": "#c4e5e3"
+	},
+	"titStr": "Mr. Ed’s Drive In, Urbana, MO, near Lake Pomme de Terre",
+	"webStr": "https://www.mredsdrivein.net/Menu.html",
+	"logStr": "A soft-serve cone over Mr. Ed’s name on a red diamond, made for this guide from its sign"
+}
