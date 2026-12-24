@@ -162,78 +162,75 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Cashew Express Front Row. Why: Cashew Express's hero fills its band with its green trailer, its name painted beside a cartoon rooster in a chef's hat. How: This crops the user's upscaled photo to a wide band at its full 2,528px width, held a little above the middle, where the sign and the trailer sit.
+	{ // What: Cashew Express Front Row. Why: Cashew Express's hero fills its band with its green trailer under its awning, its sign and rooster at the right. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the gravel.
 
 
-		focNum : 0.45,
-		heiNum : 1011,
+		focNum : 0.4,
+		heiNum : 1024,
 		outStr : 'assets/places/cashew-express-front.webp',
-		souStr : 'cashew-express/Cashew Express Banner Upscaled.jpg',
-		widNum : 2528
+		souStr : 'cashew-express/Cashew Express Storefront Edited.jpeg',
+		widNum : 2048
 
 
 	},
 
-	{ // What: Cashew Express Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Cashew Express Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.45,
-		heiNum : 512,
+		focNum : 0.4,
+		heiNum : 640,
 		outStr : 'assets/places/cashew-express-front-small.webp',
-		souStr : 'cashew-express/Cashew Express Banner Upscaled.jpg',
+		souStr : 'cashew-express/Cashew Express Storefront Edited.jpeg',
 		widNum : 1280
 
 
 	},
 
-	{ // What: Hermitage Coffee Shop Front Row. Why: Hermitage Coffee Shop has no photo of its front, so its hero shows its dining room. How: This cuts the upright photo to a shape ten wide by seven tall at the upscaled original's full width, set low enough to keep the tables and the counter's stools.
+	{ // What: Hermitage Coffee Shop Front Row. Why: Hermitage Coffee Shop's hero fills its band with its brick front and the coffee shop sign on its awning. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the parking lot.
 
 
-		focNum : 0.65,
-		heiNum : 1142,
+		focNum : 0.25,
+		heiNum : 1024,
 		outStr : 'assets/places/hermitage-coffee-shop-front.webp',
-		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
-		widNum : 1632,
-		quaNum : 0.85 // What: Quality Note. Why: Lower qualities smooth away the speckle in its floor. How: This keeps it at 0.85, its quality before the rest dropped to 0.75.
+		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Storefront Edited.jpeg',
+		widNum : 2048
 
 
 	},
 
-	{ // What: Hermitage Coffee Shop Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same shape at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Hermitage Coffee Shop Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.65,
-		heiNum : 896,
+		focNum : 0.25,
+		heiNum : 640,
 		outStr : 'assets/places/hermitage-coffee-shop-front-small.webp',
-		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Interior 3 Upscaled.jpg',
+		souStr : 'hermitage-coffee-shop/Hermitage Coffee Shop Storefront Edited.jpeg',
 		widNum : 1280,
-		quaNum : 0.85 // What: Quality Note. Why: Lower qualities smooth away the speckle in its floor. How: This keeps it at 0.85, its quality before the rest dropped to 0.75.
+		quaNum : 0.65 // What: Quality Note. Why: The small copy is what a desktop screen fetches, and its parking lot would otherwise weigh more than a sixth of a byte per pixel, which PageSpeed flags. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Hickamo Front Row. Why: Hickamo Country Store Cafe's hero fills its band with the store's painted sign over its tables. How: This keeps the user's upscaled photo whole, at its full width, since its shape is already close to the hero's.
+	{ // What: Hickamo Front Row. Why: Hickamo Country Store Cafe's hero fills its band with the store's long front, its cafe sign at one end and its name at the other. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, held a little above its middle, which leaves out most of the parking lot.
 
 
-		focNum : 0.5,
-		heiNum : 1696,
+		focNum : 0.4,
+		heiNum : 1024,
 		outStr : 'assets/places/hickamo-country-store-cafe-front.webp',
-		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
-		widNum : 2514,
-		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wooden sign. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
+		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Storefront Edited.jpeg',
+		widNum : 2048
 
 
 	},
 
-	{ // What: Hickamo Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Hickamo Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 864,
+		focNum : 0.4,
+		heiNum : 640,
 		outStr : 'assets/places/hickamo-country-store-cafe-front-small.webp',
-		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Banner Upscaled.jpg',
-		widNum : 1280,
-		quaNum : 0.8 // What: Quality Note. Why: 0.75 smooths the grain of its wooden sign. How: This keeps it at 0.8, which shows no difference from 0.85 at 3x zoom.
+		souStr : 'hickamo-country-store-cafe/Hickamo Country Store Cafe Storefront Edited.jpeg',
+		widNum : 1280
 
 
 	},
@@ -286,99 +283,101 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: Home Town Diner Front Row. Why: Home Town Diner's hero fills its band with the diner's front and its sign. How: This keeps the user's upscaled photo, whose license plates are made up, at 2,048px wide.
+	{ // What: Home Town Diner Front Row. Why: Home Town Diner's hero fills its band with the diner's porch and the big red letters of its name. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the gravel lot.
 
 
-		focNum : 0.5,
-		heiNum : 1529,
+		focNum : 0.3,
+		heiNum : 1024,
 		outStr : 'assets/places/home-town-diner-front.webp',
-		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
+		souStr : 'hometown-diner/Home Town Diner Storefront Edited.jpeg',
 		widNum : 2048,
-		quaNum : 0.5 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.5, which only smooths its gravel a touch next to 0.75 at 3x zoom, a loss the user accepted.
+		quaNum : 0.6 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Home Town Diner Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Home Town Diner Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 956,
+		focNum : 0.3,
+		heiNum : 640,
 		outStr : 'assets/places/home-town-diner-front-small.webp',
-		souStr : 'hometown-diner/Hometown Diner Banner Upscaled.jpg',
+		souStr : 'hometown-diner/Home Town Diner Storefront Edited.jpeg',
 		widNum : 1280,
-		quaNum : 0.5 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.5, which only smooths its gravel a touch next to 0.75 at 3x zoom, a loss the user accepted.
+		quaNum : 0.6 // What: Quality Note. Why: The small copy matches the full-width one, which also keeps it under a sixth of a byte per pixel, the most PageSpeed accepts. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: Hot Jo's And Cold Mo's Front Row. Why: Hot Jo's & Cold Mo's hero fills its band with its banner, its name in glowing pink letters beside a ringed H on black. How: This crops the user's upscaled banner to a wide band at its full 2,330px width, held to its middle, where the name sits.
+	{ // What: Hot Jo's And Cold Mo's Front Row. Why: Hot Jo's & Cold Mo's hero fills its band with its stone building and its sign on the corner. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the sidewalk.
 
 
-		focNum : 0.5,
-		heiNum : 932,
+		focNum : 0.2,
+		heiNum : 1024,
 		outStr : 'assets/places/hot-jos-and-cold-mos-front.webp',
-		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
-		widNum : 2330
-
-
-	},
-
-	{ // What: Hot Jo's And Cold Mo's Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
-
-
-		focNum : 0.5,
-		heiNum : 512,
-		outStr : 'assets/places/hot-jos-and-cold-mos-front-small.webp',
-		souStr : "hot-jos-and-cold-mos/Hot Jo's & Cold Mo's Banner Upscaled.jpg",
-		widNum : 1280
-
-
-	},
-
-	{ // What: Latte-Da Coffee Co Front Row. Why: Latte-Da Coffee Co.'s hero fills its band with its mint green trailer. How: This crops the user's upscaled photo to a wide band at its full 2,400px width, held below the middle, where the trailer's sides and wheels sit.
-
-
-		focNum : 0.6,
-		heiNum : 960,
-		outStr : 'assets/places/latte-da-coffee-co-front.webp',
-		souStr : 'latte-da-coffee-co/Latte-Da Coffee Co. Banner Upscaled.jpg',
-		widNum : 2400
-
-
-	},
-
-	{ // What: Latte-Da Coffee Co Front Small Row. Why: A phone shouldn't download the full-width photo. How: This makes the same crop at 1,280px wide, which the hero offers narrow screens.
-
-
-		focNum : 0.6,
-		heiNum : 512,
-		outStr : 'assets/places/latte-da-coffee-co-front-small.webp',
-		souStr : 'latte-da-coffee-co/Latte-Da Coffee Co. Banner Upscaled.jpg',
-		widNum : 1280
-
-
-	},
-
-	{ // What: Marva-Lous Day Donuts Front Row. Why: Marva-Lous Day Donuts' hero fills its band with its Facebook banner, a donut beside its sunflower logo. How: This keeps the user's upscaled copy, mirrored and without its opening notice, whole at 2,048px wide.
-
-
-		focNum : 0.5,
-		heiNum : 779,
-		outStr : 'assets/places/marva-lous-day-donuts-front.webp',
-		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Banner Flipped Upscaled.jpg',
+		souStr : 'hot-jos-and-cold-mos/Hot Jo’s & Cold Mo’s Storefront Edited.jpeg',
 		widNum : 2048
 
 
 	},
 
-	{ // What: Marva-Lous Day Donuts Front Small Row. Why: A phone shouldn't download the full-width banner. How: This keeps the whole banner at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Hot Jo's And Cold Mo's Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
-		focNum : 0.5,
-		heiNum : 487,
+		focNum : 0.2,
+		heiNum : 640,
+		outStr : 'assets/places/hot-jos-and-cold-mos-front-small.webp',
+		souStr : 'hot-jos-and-cold-mos/Hot Jo’s & Cold Mo’s Storefront Edited.jpeg',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Latte-Da Coffee Co Front Row. Why: Latte-Da Coffee Co.'s hero fills its band with its trailer under its carport, its sign across the front. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set a little below its middle, which leaves out most of the bare branches above the carport.
+
+
+		focNum : 0.45,
+		heiNum : 1024,
+		outStr : 'assets/places/latte-da-coffee-co-front.webp',
+		souStr : 'latte-da-coffee-co/Latte-Da Storefront.jpg',
+		widNum : 2048,
+		quaNum : 0.25 // What: Quality Note. Why: The full-width copy should stay under 300 KB, and the bare branches behind the trailer make it heavy. How: This encodes it at 0.25, which smooths the branches a touch at 3x zoom.
+
+
+	},
+
+	{ // What: Latte-Da Coffee Co Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.45,
+		heiNum : 640,
+		outStr : 'assets/places/latte-da-coffee-co-front-small.webp',
+		souStr : 'latte-da-coffee-co/Latte-Da Storefront.jpg',
+		widNum : 1280,
+		quaNum : 0.35 // What: Quality Note. Why: The small copy is what a desktop screen fetches, and its branches would otherwise weigh more than a sixth of a byte per pixel, which PageSpeed flags. How: This encodes it at 0.35, which smooths the branches a touch at 3x zoom.
+
+
+	},
+
+	{ // What: Marva-Lous Day Donuts Front Row. Why: Marva-Lous Day Donuts' hero fills its band with its front window, its name and menu lettered on the glass. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the parking lot.
+
+
+		focNum : 0.3,
+		heiNum : 1024,
+		outStr : 'assets/places/marva-lous-day-donuts-front.webp',
+		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Storefront.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Marva-Lous Day Donuts Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.3,
+		heiNum : 640,
 		outStr : 'assets/places/marva-lous-day-donuts-front-small.webp',
-		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Banner Flipped Upscaled.jpg',
+		souStr : 'marva-lous-day-donuts/Marva-Lous Day Donuts Storefront.jpg',
 		widNum : 1280
 
 
@@ -675,54 +674,52 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
-	{ // What: The Preston Cafe Front Row. Why: The Preston Cafe's hero fills its band with its shingled building and its "CAFE" signs. How: This keeps the user's upscaled photo whole at 2,048px wide.
+	{ // What: The Preston Cafe Front Row. Why: The Preston Cafe's hero fills its band with its shingled building and its "CAFE" signs. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, held to its middle, where the building and its sign sit.
 
 
 		focNum : 0.5,
-		heiNum : 1143,
+		heiNum : 1024,
 		outStr : 'assets/places/the-preston-cafe-front.webp',
-		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
+		souStr : 'the-preston-cafe/The Preston Cafe Storefront Edited.jpeg',
 		widNum : 2048,
-		quaNum : 0.55 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.55, which shows no difference from 0.75 at 3x zoom.
+		quaNum : 0.6 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.6, which shows no difference from 0.75 at 3x zoom.
 
 
 	},
 
-	{ // What: The Preston Cafe Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: The Preston Cafe Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
 
 
 		focNum : 0.5,
-		heiNum : 714,
+		heiNum : 640,
 		outStr : 'assets/places/the-preston-cafe-front-small.webp',
-		souStr : 'the-preston-cafe/The Preston Cafe Banner Upscaled.jpg',
+		souStr : 'the-preston-cafe/The Preston Cafe Storefront Edited.jpeg',
 		widNum : 1280,
-		quaNum : 0.55 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.55, which shows no difference from 0.75 at 3x zoom.
-
-
-},
-
-	{ // What: Rural Sips And Dips Front Row. Why: Rural Sips & Dips' hero fills its band with its roadside sign beside Highway 65. How: This keeps the user's upscaled photo whole at 2,048px wide.
-
-
-		focNum : 0.5,
-		heiNum : 869,
-		outStr : 'assets/places/rural-sips-and-dips-front.webp',
-		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
-		widNum : 2048,
-		quaNum : 0.65 // What: Quality Note. Why: The full-width copy should stay under 300 KB. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
+		quaNum : 0.5 // What: Quality Note. Why: The small copy is what a desktop screen fetches, and its shingles would otherwise weigh more than a sixth of a byte per pixel, which PageSpeed flags. How: This encodes it at 0.5, which shows no difference from 0.6 at 3x zoom.
 
 
 	},
 
-	{ // What: Rural Sips And Dips Front Small Row. Why: A phone shouldn't download the full-width photo. How: This keeps the whole photo at 1,280px wide, which the hero offers narrow screens.
+	{ // What: Rural Sips And Dips Front Row. Why: Rural Sips & Dips' hero fills its band with its dark building and its wooden porch. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, held a little above its middle, where the building sits.
 
 
-		focNum : 0.5,
-		heiNum : 543,
+		focNum : 0.4,
+		heiNum : 1024,
+		outStr : 'assets/places/rural-sips-and-dips-front.webp',
+		souStr : 'rural-sips-and-dips/Rural Sips & Dips Storefront.jpg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Rural Sips And Dips Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.4,
+		heiNum : 640,
 		outStr : 'assets/places/rural-sips-and-dips-front-small.webp',
-		souStr : 'rural-sips-and-dips/Rural Sips & Dips Banner Upscaled.jpg',
-		widNum : 1280,
-		quaNum : 0.65 // What: Quality Note. Why: The small copy matches the full-width one. How: This encodes it at 0.65, which shows no difference from 0.75 at 3x zoom.
+		souStr : 'rural-sips-and-dips/Rural Sips & Dips Storefront.jpg',
+		widNum : 1280
 
 
 	},
