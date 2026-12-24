@@ -139,7 +139,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/crappie-hole-bar-and-grill`,
 		linStr : null,
 		patStr : '/places/crappie-hole-bar-and-grill',
-		titStr : 'Crappie Hole Bar & Grill in Hermitage, MO | Hours & Menu'
+		titStr : 'Crappie Hole Bar & Grill in Hermitage, MO | Hours, Menu'
 
 
 	},
@@ -150,7 +150,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 		canStr : `${ LIV_URL_STR }places/hermitage-coffee-shop`,
 		linStr : null,
 		patStr : '/places/hermitage-coffee-shop',
-		titStr : 'Hermitage Coffee Shop in Hermitage, MO | Hours & Directions'
+		titStr : 'Hermitage Coffee Shop in Hermitage, MO | Hours, Directions'
 
 
 	},
@@ -501,10 +501,11 @@ const SOC_KEY_ARR = [ // What: Social Key Array. Why: The social preview rule li
  *
  * @summary
  * Checks that the page showing now has the head its row describes: its exact
- * title, no longer than 60 characters, exactly one description, techgeek.dev
- * as author, and one h1. A page with a canonical address has that one
- * canonical link, a description of 120 to 125 characters, and no robots tag; a
- * page without one has a noindex robots tag and no canonical link. Counting
+ * title, no longer than 60 characters as the raw page writes it, exactly one
+ * description, techgeek.dev as author, and one h1. A page with a canonical
+ * address has that one canonical link, a description of 120 to 125
+ * characters, and no robots tag; a page without one has a noindex robots tag
+ * and no canonical link. Counting
  * the tags also catches a navigation that left the previous page's tags
  * behind.
  *
@@ -531,7 +532,7 @@ async function heaCheFun ( curPagObj : Page, heaRowObj : typeof PAG_HEA_ARR[ num
 	await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveCount( 1 );                        // What: Single Description Assertion. Why: Two descriptions leave search engines to guess. How: This checks there's exactly one, index.html's, on every page.
 	await expect( curPagObj.getByRole( 'heading', { level : 1 } ) ).toHaveCount( 1 );                        // What: Single Heading Assertion. Why: One h1 tells search engines and screen readers what the page is about. How: This checks there's exactly one.
 
-	expect( heaRowObj.titStr.length ).toBeLessThanOrEqual( 60 ); // What: Title Length Assertion. Why: Search listings and link cards cut long titles off. How: This keeps it to 60 characters.
+	expect( heaRowObj.titStr.replace( /&/g, '&amp;' ).replace( /'/g, '&#39;' ).length ).toBeLessThanOrEqual( 60 ); // What: Title Length Assertion. Why: Search listings and link cards cut long titles off, and a preview checker counts the title as the raw page writes it, where an ampersand takes five characters. How: This keeps it to 60 characters once escaped the way the build escapes it.
 
 
 
