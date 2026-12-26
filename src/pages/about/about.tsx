@@ -24,11 +24,12 @@ import { usePagDesFun } from '../../ui/page-description.ts'; // What: Use Page D
  * @summary
  * The page that says what the guide is: why it gathers every place to eat
  * around the lake into one guide, where its listings come from and how to
- * keep them current, what owners can do, and who builds it. It reads as a
- * column of headed prose under the page's heading, with a sidebar beside it
- * above 960px wide, and below it from there down, holding the guide's
- * figures, a note on its name, and the owners' buttons, and it closes with
- * an invitation to support the work with a tip on Ko-fi.
+ * keep them current, what owners can do and why a website of their own
+ * helps them, and who builds it. It reads as a column of headed prose under
+ * the page's heading, with a sidebar beside it above 960px wide, and below
+ * it from there down, holding the guide's figures, a note on its name, and
+ * the owners' buttons, and it closes with an invitation to support the work
+ * with a tip on Ko-fi.
  *
  * Sections:
  *  - Constants
@@ -73,7 +74,9 @@ const FAC_REC_ARR = [ // What: Fact Record Array. Why: The sidebar sums the guid
 
 ];
 
-const TIP_URL_STR = 'https://ko-fi.com/techgeekdev'; // What: Tip URL String. Why: The Support panel's button opens z4nta0's Ko-fi page. How: This is the page's public address, written here since it never changes between builds.
+const PRO_ART_STR = 'https://techgeek.support/articles/what-is-a-google-business-profile';          // What: Profile Article String. Why: The owners' website section points to a fuller guide on claiming a Google Business Profile. How: This is the article's address on TechGeek.support, the builder's other site.
+const TIP_URL_STR = 'https://ko-fi.com/techgeekdev';                                                 // What: Tip URL String. Why: The Support panel's button opens z4nta0's Ko-fi page. How: This is the page's public address, written here since it never changes between builds.
+const WEB_ART_STR = 'https://techgeek.support/articles/does-your-small-business-still-need-a-website'; // What: Website Article String. Why: The owners' website section points to a fuller explanation of why a small business needs a website. How: This is the article's address on TechGeek.support, the builder's other site.
 
 // #endregion Constants
 
@@ -89,11 +92,11 @@ const TIP_URL_STR = 'https://ko-fi.com/techgeekdev'; // What: Tip URL String. Wh
  * @summary
  * Renders the About page: the heading and lead, then the prose sections,
  * each under its own heading, and the sidebar's three panels. The links
- * within the prose route to the listing and the Contact page, the builder
- * link opens techgeek.dev in a new tab that can't reach back to this one,
- * saying so to screen readers, and the owners' buttons open the Contact page
- * with adding or updating chosen. A closing panel invites a tip, its button
- * opening Ko-fi in a new tab the same way.
+ * within the prose route to the listing and the Contact page, while the
+ * builder link and the two articles for owners open in a new tab that can't
+ * reach back to this one, saying so to screen readers, and the owners'
+ * buttons open the Contact page with adding or updating chosen. A closing
+ * panel invites a tip, its button opening Ko-fi in a new tab the same way.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -170,6 +173,14 @@ function AboPagCom () : React.JSX.Element {
 						<h2>For owners</h2>{ /* What: Owners Heading Element. Why: Owners are the guide's other audience. How: This names their section. */ }
 
 						<p>If you run a place to eat near the lake, you can ask to <Link className={ cssModObj.aboBodAnc } to='/contact?reason=add'>add your place</Link> or <Link className={ cssModObj.aboBodAnc } to='/contact?reason=update'>update your listing</Link> at any time. Each place also has a page of its own, styled like the business, with its menu, its hours, and its story.</p>{ /* What: Owners Paragraph Element. Why: Owners should know how to take part and what a listing includes. How: This links to the Contact page for adding or updating, and mentions each place's own page. */ }
+
+						<h2>Why your own website matters</h2>{ /* What: Website Heading Element. Why: Owners who rely on a Facebook page alone may not know what a site of their own does for them. How: This names the section, which follows the owners' section. */ }
+
+						<p>A Facebook page is a good start, but a website of your own is still one of the best ways to be found. Search engines build their results from what they can read on the web, and so do the AI tools people now ask for a place to eat. When your hours, menu, and address live on your own site, both have a source they can trust, and it’s one you control. I build websites for small businesses, so I’m not a neutral party, but I wrote the reasons out in <a className={ cssModObj.aboBodAnc } href={ WEB_ART_STR } rel='noopener noreferrer' target='_blank'>Does Your Small Business Still Need a Website?<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span></a> on my other site, TechGeek.support.</p>{ /* What: Website Paragraph Element. Why: Owners should know why a site of their own still matters when people search or ask an AI. How: This explains that search engines and AI tools both read the web, says the builder isn't neutral, and links to the fuller article in a new tab, its hidden note telling screen reader users so. */ }
+
+						<p>If you post your menu, post it as text, not only as a photo. Search engines and AI tools read words far more reliably than pictures, a text menu is quick to change when a price goes up, and it reads well on a phone and to visitors who use a screen reader.</p>{ /* What: Menu Paragraph Element. Why: Many places share their menu only as a photo, which search engines, AI tools, and screen readers read poorly. How: This gives the reasons a menu should be text. */ }
+
+						<p>Just as important is your free Google Business Profile, the listing that puts your place on Google Maps with its hours, phone number, and photos. If you haven’t claimed yours, or haven’t checked it in a while, <a className={ cssModObj.aboBodAnc } href={ PRO_ART_STR } rel='noopener noreferrer' target='_blank'>What Is a Google Business Profile, and How Do You Claim It?<span className={ cssModObj.visHidSpa }> (opens in a new tab)</span></a> walks through it step by step.</p>{ /* What: Profile Paragraph Element. Why: A Google Business Profile is what puts a place on Google Maps, and many owners haven't claimed theirs. How: This explains what the profile is and links to the step-by-step article in a new tab, its hidden note telling screen reader users so. */ }
 
 						<p>Ready to start? <Link className={ cssModObj.aboBodAnc } to='/places'>Browse every place</Link>.</p>{ /* What: Start Paragraph Element. Why: The prose ends with a way into the guide. How: This links to the listing. */ }
 
