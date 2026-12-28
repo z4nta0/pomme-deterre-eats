@@ -42,6 +42,14 @@
 
 	</url>
 
+	<url><!-- What: Godfather's Pizza Express URL Element. Why: Each place's own page is worth indexing. How: This lists Godfather's Pizza Express's page by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/godfathers-pizza-express</loc><!-- What: Godfather's Pizza Express Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Hermitage Coffee Shop URL Element. Why: Each place's own page is worth indexing. How: This lists Hermitage Coffee Shop's page by its canonical address. -->
 
 

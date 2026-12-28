@@ -184,6 +184,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Godfather's Pizza Express Front Row. Why: Godfather's Pizza Express's hero fills its band with the front of Hobo's Eagle Stop, the store it's inside, so a visitor knows the building. How: This cuts a visitor's photo from the store's Google listing to a band twice as wide as it's tall, at 2,048px wide, held to its middle, where the sign and door sit.
+
+
+		focNum : 0.5,
+		heiNum : 1024,
+		outStr : 'assets/places/godfathers-pizza-express-front.webp',
+		souStr : "godfathers-pizza-express/Godfather's Pizza Express Banner Upscaled.jpeg",
+		widNum : 2048
+
+
+	},
+
+	{ // What: Godfather's Pizza Express Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 640,
+		outStr : 'assets/places/godfathers-pizza-express-front-small.webp',
+		souStr : "godfathers-pizza-express/Godfather's Pizza Express Banner Upscaled.jpeg",
+		widNum : 1280
+
+
+	},
+
 	{ // What: Hermitage Coffee Shop Front Row. Why: Hermitage Coffee Shop's hero fills its band with its brick front and the coffee shop sign on its awning. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the parking lot.
 
 

@@ -36,6 +36,7 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
 	addStr?    : string,    // What: Address String. Why: A visitor needs to know where the place is. How: This holds its street address, left out where no source gave one.
 	cheStr     : CheLevTyp, // What: Check String. Why: Curation needs to know how well each record is confirmed. How: This holds one of the check levels.
 	desStr     : string,    // What: Description String. Why: A card says in a sentence what the place is. How: This holds that sentence, written for the guide.
+	fraBoo?    : boolean,   // What: Franchise Boolean. Why: A chain's counter inside a store still feeds a visitor, though the home page's picks show off local places. How: This is true for a chain's counter, which the picks leave out.
 	latNum     : number,    // What: Latitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's latitude in degrees, to five places.
 	lonNum     : number,    // What: Longitude Number. Why: The listing measures how far each place is from a starting point. How: This holds the place's longitude in degrees, to five places.
 	mapStr?    : string,    // What: Map String. Why: A map link should open the place's own listing on Google Maps, which some places carry under another name. How: This holds the name Google lists it under where that differs, or is empty where Google doesn't list it.
@@ -76,6 +77,9 @@ type PlaRecTyp = { // What: Place Record Type. Why: The listing, the search, and
  *    up.
  *
  *  - `desStr` (string): one sentence about the place, for its card.
+ *
+ *  - `fraBoo` (boolean, optional): true for a chain's counter inside a
+ *    store, which the home page's picks leave out.
  *
  *  - `latNum` and `lonNum` (number): the place's map position in degrees,
  *    to five places, read from the place's pin on Google Maps, or from its
@@ -169,6 +173,27 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 		webStr : 'https://www.facebook.com/people/Crappie-Hole-Bar-Grill/100057376071437/',
 
 		desStr : 'A brick bar and grill near Hermitage serving appetizers, half-pound burgers, hot beef sandwiches, and catfish and country fried steak dinners.'
+
+
+	},
+
+	{ // What: Godfathers Pizza Express Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '22888 MO Hwy 64, Hermitage, MO 65668',
+		cheStr : 'high',
+		fraBoo : true,
+		latNum : 37.87650,
+		lonNum : -93.26606,
+		mapStr : 'Hobo’s Eagle Stop',
+		namStr : 'Godfather’s Pizza Express',
+		phoStr : '417-993-0301',
+		sluStr : 'godfathers-pizza-express',
+		tagArr : [ 'Pizza', 'Breakfast' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/EagleStopHermitage',
+
+		desStr : 'A Godfather’s Pizza counter inside Hobo’s Eagle Stop on Highway 64 near Nemo, with specialty pies, breakfast pizzas, and cheesesticks.'
 
 
 	},
