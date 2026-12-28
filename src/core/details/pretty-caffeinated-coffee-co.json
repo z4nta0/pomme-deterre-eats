@@ -1,0 +1,277 @@
+{
+	"aboArr": [
+		"Pretty Caffeinated Coffee Co. is a coffee truck on Highway 64 near Nemo, which had its ribbon cutting in November 2026. Its motto is “Coffee First. Kindness Always.” Its drinks come hot or iced in 12, 16, and 20 oz, with a 24 oz size added in December.",
+		"Its signature lattes pair two flavors, such as white mocha with raspberry in its Pretty in Pink, and it also pours Lotus energy drinks, dirty sodas topped with cold foam, Red Bull spritzers, chai, and matcha. A 32 oz Latte for Later jug makes three iced lattes at home, and kids get their own steamers, Italian sodas, and hot chocolate."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "22940 State Highway 64"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/profile.php?id=61592096632472",
+	"froStr": "Two pink mugs and Pretty Caffeinated Coffee Co.’s punch card under a bow painted on the wall",
+	"houArr": [
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Monday"
+			],
+			"labStr": "Monday",
+			"opeStr": "11:00",
+			"timStr": "11 am to 3 pm"
+		},
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Tuesday",
+				"Wednesday",
+				"Thursday"
+			],
+			"labStr": "Tuesday to Thursday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 3 pm, closed 9:50 to 10:50 am"
+		},
+		{
+			"cloStr": "14:00",
+			"dayArr": [
+				"Friday"
+			],
+			"labStr": "Friday",
+			"opeStr": "07:00",
+			"timStr": "7 am to 2 pm, closed 8:50 to 9:50 am"
+		},
+		{
+			"cloStr": "15:00",
+			"dayArr": [
+				"Saturday",
+				"Sunday"
+			],
+			"labStr": "Saturday and Sunday",
+			"timStr": "7 am to 3 pm, every other weekend"
+		}
+	],
+	"houStr": "From Pretty Caffeinated Coffee Co.’s hours card and Facebook page, as of December 2026.",
+	"logStr": "Pretty Caffeinated Coffee Co.’s round logo, its name under a pink bow inside a pink ring",
+	"menArr": [
+		{
+			"namStr": "Drinks",
+			"notStr": "Prices are for 12, 16, and 20 oz, unless an item says otherwise.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "White mocha and raspberry.",
+							"namStr": "Pretty in Pink",
+							"priStr": "$5.50 / $6.25 / $6.75"
+						},
+						{
+							"desStr": "Toasted marshmallow and mocha.",
+							"namStr": "Campfire",
+							"priStr": "$5.50 / $6.25 / $6.75"
+						},
+						{
+							"desStr": "Honey syrup and spiced brown sugar.",
+							"namStr": "Honey Bear",
+							"priStr": "$5.50 / $6.25 / $6.75"
+						},
+						{
+							"desStr": "Hazelnut and caramel.",
+							"namStr": "Nutty Bliss",
+							"priStr": "$5.50 / $6.25 / $6.75"
+						},
+						{
+							"desStr": "Salted caramel and white mocha.",
+							"namStr": "Salted Sweetheart",
+							"priStr": "$5.50 / $6.25 / $6.75"
+						}
+					],
+					"namStr": "Signature lattes and mochas",
+					"notStr": "Hot or iced."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Americano",
+							"priStr": "$3.00 / $3.50 / $4.00"
+						},
+						{
+							"namStr": "Latte",
+							"priStr": "$4.50 / $5.25 / $6.00"
+						},
+						{
+							"namStr": "Caramel Macchiato",
+							"priStr": "$5.00 / $5.75 / $6.50"
+						},
+						{
+							"namStr": "Mocha",
+							"priStr": "$5.00 / $5.75 / $6.50"
+						},
+						{
+							"namStr": "White Mocha",
+							"priStr": "$5.00 / $5.75 / $6.50"
+						}
+					],
+					"namStr": "Espresso classics",
+					"notStr": "Hot or iced."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Hot or iced.",
+							"namStr": "Chai Latte",
+							"priStr": "$5.25 / $5.50 / $6.00"
+						},
+						{
+							"desStr": "Hot or iced.",
+							"namStr": "Matcha Latte",
+							"priStr": "$5.00 / $5.75 / $6.50"
+						},
+						{
+							"desStr": "Blended mocha with cookies and cream.",
+							"namStr": "Big Train",
+							"priStr": "$5.00 / $5.75 / $6.50"
+						}
+					],
+					"namStr": "More lattes"
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Coconut and vanilla.",
+							"namStr": "Creamy Coconut",
+							"priStr": "$5.25 / $6.00 / $6.75"
+						},
+						{
+							"desStr": "Peach and vanilla.",
+							"namStr": "Peachy Peach",
+							"priStr": "$5.25 / $6.00 / $6.75"
+						},
+						{
+							"desStr": "Coconut and blue raspberry.",
+							"namStr": "Blue Lagoon",
+							"priStr": "$5.25 / $6.00 / $6.75"
+						},
+						{
+							"desStr": "Strawberry, peach, and coconut.",
+							"namStr": "Tropical Blush",
+							"priStr": "$5.25 / $6.00 / $6.75"
+						}
+					],
+					"namStr": "Lotus energy",
+					"notStr": "Iced, in one of these or any flavor below."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Coke with coconut and vanilla.",
+							"namStr": "Coconut Dream",
+							"priStr": "$5.25"
+						},
+						{
+							"desStr": "Sprite with peach and vanilla.",
+							"namStr": "Peach Fizz",
+							"priStr": "$5.25"
+						},
+						{
+							"desStr": "Dr Pepper with strawberry and raspberry.",
+							"namStr": "Berry Sweet",
+							"priStr": "$5.25"
+						}
+					],
+					"namStr": "Dirty sodas",
+					"notStr": "20 oz, with cold foam."
+				},
+				{
+					"iteArr": [
+						{
+							"desStr": "Iced, original or sugar free, in any flavor.",
+							"namStr": "Red Bull Spritzer",
+							"priStr": "$6.25"
+						},
+						{
+							"desStr": "Chamomile or Earl Grey.",
+							"namStr": "Brewed Tea",
+							"priStr": "$3.00 / $3.50 / $4.00"
+						},
+						{
+							"desStr": "A 32 oz jug that makes three 16 oz iced lattes.",
+							"extArr": [
+								{
+									"namStr": "Make it breve",
+									"priStr": "$2.00"
+								}
+							],
+							"namStr": "Latte for Later",
+							"priStr": "$12.00"
+						}
+					],
+					"namStr": "Also on the menu"
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Steamer",
+							"priStr": "$2.50"
+						},
+						{
+							"namStr": "Italian Soda",
+							"priStr": "$2.50"
+						},
+						{
+							"namStr": "Hot Chocolate",
+							"priStr": "$2.50"
+						}
+					],
+					"namStr": "Kids",
+					"notStr": "12 oz."
+				},
+				{
+					"iteArr": [
+						{
+							"namStr": "Add a flavor",
+							"priStr": "$0.50"
+						},
+						{
+							"namStr": "Extra shot",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Oat or almond milk",
+							"priStr": "$0.75"
+						},
+						{
+							"namStr": "Cold foam",
+							"priStr": "$1.00"
+						},
+						{
+							"namStr": "Breve",
+							"priStr": "$1.00"
+						}
+					],
+					"namStr": "Make it yours",
+					"notStr": "Flavors: blue raspberry, caramel, coconut, hazelnut, honey syrup, mango, mocha, peach, raspberry, salted caramel, spiced brown sugar, strawberry, toasted marshmallow, vanilla, watermelon, and white mocha."
+				}
+			]
+		}
+	],
+	"menStr": "From the menu Pretty Caffeinated Coffee Co. posts on its Facebook page, as of December 2026. Its new 24 oz size isn’t on the menu yet, so ask for its price at the window.",
+	"seoStr": "Pretty Caffeinated Coffee Co. in Hermitage, MO: a coffee truck near Lake Pomme de Terre with lattes, energy drinks, and soda.",
+	"tagStr": "A coffee truck near Nemo pouring two-flavor signature lattes, Lotus energy drinks, dirty sodas, and Red Bull spritzers.",
+	"theObj": {
+		"--acc-hov-col": "#7a2343",
+		"--acc-lig-col": "#f9d3df",
+		"--acc-mai-col": "#9a2f54",
+		"--acc-sec-col": "#6b4430",
+		"--acc-tin-col": "#fbeaf0",
+		"--acs-dar-col": "#4e3022",
+		"--acs-lig-col": "#ecc7a8",
+		"--acs-tin-col": "#f6ede4",
+		"--bac-inr-col": "#b2406a",
+		"--bac-inv-col": "#3d1222",
+		"--tex-inm-col": "#f0cbd7"
+	},
+	"titStr": "Pretty Caffeinated Coffee Co. in Hermitage, MO | Coffee",
+	"warStr": "Pretty Caffeinated Coffee Co. serves drinks only, with no food. It opens every other weekend, so check its Facebook page or call before a Saturday or Sunday visit."
+}

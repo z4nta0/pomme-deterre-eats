@@ -526,6 +526,25 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Pretty Caffeinated Coffee Co Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '22940 State Highway 64, Hermitage, MO 65668',
+		cheStr : 'high',
+		latNum : 37.87633,
+		lonNum : -93.26455,
+		namStr : 'Pretty Caffeinated Coffee Co.',
+		phoStr : '360-580-7331',
+		sluStr : 'pretty-caffeinated-coffee-co',
+		tagArr : [ 'Coffee', 'Energy Drinks', 'Food Truck' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.facebook.com/profile.php?id=61592096632472',
+
+		desStr : 'A coffee truck on Highway 64 near Nemo, pouring signature lattes and mochas, Lotus energy drinks, dirty sodas, and Red Bull spritzers.'
+
+
+	},
+
 	{ // What: Rural Sips And Dips Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

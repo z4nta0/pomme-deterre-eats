@@ -45,6 +45,9 @@ import mssLogUrl from '../assets/places/memaws-shake-shack-logo.svg';           
 import nlsFroUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-front.webp';                         // What: Nemo-Lanes-Sports Front URL. Why: Nemo Lanes' hero shows its long building and its sign. How: Vite resolves this to the photo's hashed address.
 import nlsFrsUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-front-small.webp';                   // What: Nemo-Lanes-Sports Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import nlsLogUrl from '../assets/places/nemo-lanes-and-sports-bar-cafe-logo.svg';                           // What: Nemo-Lanes-Sports Logo URL. Why: Nemo Lanes' page and card show its wordmark. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import pccFroUrl from '../assets/places/pretty-caffeinated-coffee-co-front.webp';                           // What: Pretty-Caffeinated-Coffee Front URL. Why: Pretty Caffeinated Coffee Co.'s hero shows its own photo of two pink mugs and its punch card. How: Vite resolves this to the photo's hashed address.
+import pccFrsUrl from '../assets/places/pretty-caffeinated-coffee-co-front-small.webp';                     // What: Pretty-Caffeinated-Coffee Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import pccLogUrl from '../assets/places/pretty-caffeinated-coffee-co-logo.svg';                             // What: Pretty-Caffeinated-Coffee Logo URL. Why: Pretty Caffeinated Coffee Co.'s page and card show its round logo, its name under a pink bow inside a pink ring. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import pdpFroUrl from '../assets/places/paulie-ds-pizza-front.webp';                                        // What: Paulie-Ds-Pizza Front URL. Why: Paulie D's hero shows its red building and sign. How: Vite resolves this to the photo's hashed address.
 import pdpFrsUrl from '../assets/places/paulie-ds-pizza-front-small.webp';                                  // What: Paulie-Ds-Pizza Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import pdpLogUrl from '../assets/places/paulie-ds-pizza-logo.svg';                                          // What: Paulie-Ds-Pizza Logo URL. Why: Paulie D's page and card show its round logo. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
@@ -492,6 +495,23 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : pohLogUrl,
 		logWidNum : 1024,
 		losUrlStr : pohLogUrl
+
+
+	},
+
+	'pretty-caffeinated-coffee-co' : { // What: Pretty-Caffeinated-Coffee Images. Why: Pretty Caffeinated Coffee Co. has its own photo of its mugs and a round logo. How: This holds the photo in two sizes, marked pale for the heavier shade its pink wallpaper needs and held right of its middle, where the mugs and punch card sit, and the logo as a drawing on a white disc inside its ring, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '65% center',
+		froUrlStr : pccFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : pccFrsUrl,
+		logHeiNum : 2048,
+		logUrlStr : pccLogUrl,
+		logWidNum : 2048,
+		losUrlStr : pccLogUrl
 
 
 	},

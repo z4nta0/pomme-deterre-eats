@@ -342,6 +342,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Pretty Caffeinated Head Row. Why: Pretty Caffeinated Coffee Co.'s page is indexed on its own, as a coffee truck near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/pretty-caffeinated-coffee-co`,
+		linStr : null,
+		patStr : '/places/pretty-caffeinated-coffee-co',
+		titStr : 'Pretty Caffeinated Coffee Co. in Hermitage, MO | Coffee'
+
+
+	},
+
 	{ // What: Place Rural Sips And Dips Head Row. Why: Rural Sips & Dips' page is indexed on its own, as a drink and ice cream stop near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 

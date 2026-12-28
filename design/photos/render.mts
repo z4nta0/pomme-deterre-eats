@@ -722,6 +722,30 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Pretty Caffeinated Coffee Co Front Row. Why: Pretty Caffeinated Coffee Co.'s hero fills its band with its own photo of two pink mugs and its punch card under a painted bow. How: This cuts its banner to a band twice as wide as it's tall, at 2,048px wide, set a little below its middle so the punch card stays whole.
+
+
+		focNum : 0.6,
+		heiNum : 1024,
+		outStr : 'assets/places/pretty-caffeinated-coffee-co-front.webp',
+		souStr : 'pretty-caffeinated-coffee-co/Pretty Caffeinated Coffee Co. Banner Upscaled.jpeg',
+		widNum : 2048
+
+
+	},
+
+	{ // What: Pretty Caffeinated Coffee Co Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.6,
+		heiNum : 640,
+		outStr : 'assets/places/pretty-caffeinated-coffee-co-front-small.webp',
+		souStr : 'pretty-caffeinated-coffee-co/Pretty Caffeinated Coffee Co. Banner Upscaled.jpeg',
+		widNum : 1280
+
+
+	},
+
 	{ // What: Rural Sips And Dips Front Row. Why: Rural Sips & Dips' hero fills its band with its dark building and its wooden porch. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, held a little above its middle, where the building sits.
 
 
