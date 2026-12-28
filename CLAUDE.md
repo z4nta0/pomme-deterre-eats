@@ -383,6 +383,13 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   - **Its hours** are the counter's where they differ from the store's.
   - **It stays out of the home page's picks**, which show off local places:
     its row is marked `fraBoo`.
+  - **One page per location** (decided by the user 2026-12-28, with Hunt
+    Brothers Pizza in ALPS Foods, since another store nearby may serve it
+    too): each counter or chain store gets its own page, since its address,
+    hours, phone, and map are its own. Its card keeps the chain's name, and
+    its address adds what tells the locations apart: the store it's inside
+    (`hunt-brothers-pizza-at-alps`), or the town where the chain is the
+    store itself, as a Casey's would be. Godfather's keeps its first address.
 - **Facebook is the source of record** (decided by the user 2026-11-30,
   with Home Town Diner): where sources disagree on a place's details (its
   address, name, or hours), its own Facebook page wins over directories
