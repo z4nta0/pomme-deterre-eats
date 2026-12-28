@@ -221,13 +221,24 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
-	{ // What: Place Hunt Brothers Head Row. Why: A chain's counter is still indexed here, named for the store it's inside, since another counter may serve the same chain. How: This pairs its path with its title, no footer link, and its canonical address.
+	{ // What: Place Hunt Alps Head Row. Why: A chain's counter is still indexed here, named for the store it's inside, since another counter may serve the same chain. How: This pairs its path with its title, no footer link, and its canonical address.
 
 
-		canStr : `${ LIV_URL_STR }places/hunt-brothers-pizza-alps-foods`,
+		canStr : `${ LIV_URL_STR }places/hunt-brothers-pizza-at-alps`,
 		linStr : null,
-		patStr : '/places/hunt-brothers-pizza-alps-foods',
+		patStr : '/places/hunt-brothers-pizza-at-alps',
 		titStr : 'Hunt Brothers Pizza at ALPS Foods near Pittsburg, MO'
+
+
+	},
+
+	{ // What: Place Hunt Bullseye Head Row. Why: The chain's second counter is indexed on its own, named for the gas station it's inside. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hunt-brothers-pizza-at-bullseye`,
+		linStr : null,
+		patStr : '/places/hunt-brothers-pizza-at-bullseye',
+		titStr : 'Hunt Brothers Pizza at Bullseye in Pittsburg, MO'
 
 
 	},

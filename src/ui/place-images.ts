@@ -12,9 +12,11 @@ import chbLogUrl from '../assets/places/crappie-hole-bar-and-grill-logo.svg';   
 import gpeFroUrl from '../assets/places/godfathers-pizza-express-front.webp';                               // What: Godfathers-Pizza-Express Front URL. Why: Godfather's Pizza Express's hero shows the front of Hobo's Eagle Stop, the store it's inside. How: Vite resolves this to the photo's hashed address.
 import gpeFrsUrl from '../assets/places/godfathers-pizza-express-front-small.webp';                         // What: Godfathers-Pizza-Express Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import gpeLogUrl from '../assets/places/godfathers-pizza-express-logo.svg';                                 // What: Godfathers-Pizza-Express Logo URL. Why: Godfather's Pizza Express's page and card show its wide logo, a steaming pizza beside its name. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
-import hbpFroUrl from '../assets/places/hunt-brothers-pizza-alps-foods-front.webp';                         // What: Hunt-Brothers-Pizza Front URL. Why: Hunt Brothers Pizza's hero shows the front of ALPS Foods, the store it's inside. How: Vite resolves this to the photo's hashed address.
-import hbpFrsUrl from '../assets/places/hunt-brothers-pizza-alps-foods-front-small.webp';                   // What: Hunt-Brothers-Pizza Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
-import hbpLogUrl from '../assets/places/hunt-brothers-pizza-alps-foods-logo.svg';                           // What: Hunt-Brothers-Pizza Logo URL. Why: Hunt Brothers Pizza's page and card show its wide logo, its name on a green badge. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import hbaFroUrl from '../assets/places/hunt-brothers-pizza-at-alps-front.webp';                            // What: Hunt-Brothers-Alps Front URL. Why: The ALPS Foods counter's hero shows the front of the store it's inside. How: Vite resolves this to the photo's hashed address.
+import hbaFrsUrl from '../assets/places/hunt-brothers-pizza-at-alps-front-small.webp';                      // What: Hunt-Brothers-Alps Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import hbbFroUrl from '../assets/places/hunt-brothers-pizza-at-bullseye-front.webp';                        // What: Hunt-Brothers-Bullseye Front URL. Why: The Bullseye counter's hero shows the gas station it's inside. How: Vite resolves this to the photo's hashed address.
+import hbbFrsUrl from '../assets/places/hunt-brothers-pizza-at-bullseye-front-small.webp';                  // What: Hunt-Brothers-Bullseye Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import hbpLogUrl from '../assets/places/hunt-brothers-pizza-logo.svg';                                      // What: Hunt-Brothers-Pizza Logo URL. Why: Both Hunt Brothers counters' pages and cards show the chain's wide logo, its name on a green badge. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import hcsFroUrl from '../assets/places/hermitage-coffee-shop-front.webp';                                  // What: Hermitage-Coffee-Shop Front URL. Why: Hermitage Coffee Shop's hero shows a photo of its front. How: Vite resolves this to the photo's hashed address.
 import hcsFrsUrl from '../assets/places/hermitage-coffee-shop-front-small.webp';                            // What: Hermitage-Coffee-Shop Front-Small URL. Why: A narrow screen gets a smaller copy of Hermitage Coffee Shop's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hcsLogUrl from '../assets/places/hermitage-coffee-shop-logo.svg';                                    // What: Hermitage-Coffee-Shop Logo URL. Why: Hermitage Coffee Shop's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
@@ -319,15 +321,32 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'hunt-brothers-pizza-alps-foods' : { // What: Hunt-Brothers-Pizza-Alps Images. Why: Hunt Brothers Pizza has a photo of the store it's inside and a logo wider than it's tall. How: This holds the photo in two sizes, marked pale for the heavier shade its dusk sky needs and held toward its right end, which moves the Hunt Brothers sign out past the words, and the logo as a drawing on white at its own wide shape, used at both sizes.
+	'hunt-brothers-pizza-at-alps' : { // What: Hunt-Brothers-Pizza-At-Alps Images. Why: Hunt Brothers Pizza at ALPS Foods has a photo of the store it's inside and a logo wider than it's tall. How: This holds the photo in two sizes, marked pale for the heavier shade its dusk sky needs and held toward its right end, which moves the Hunt Brothers sign out past the words, and the logo as a drawing on white at its own wide shape, used at both sizes.
 
 
 		froHeiNum : 1024,
 		froLigBoo : true,
 		froPosStr : '85% center',
-		froUrlStr : hbpFroUrl,
+		froUrlStr : hbaFroUrl,
 		froWidNum : 2048,
-		frsUrlStr : hbpFrsUrl,
+		frsUrlStr : hbaFrsUrl,
+		logHeiNum : 905,
+		logUrlStr : hbpLogUrl,
+		logWidNum : 1872,
+		losUrlStr : hbpLogUrl
+
+
+	},
+
+	'hunt-brothers-pizza-at-bullseye' : { // What: Hunt-Brothers-Pizza-At-Bullseye Images. Why: Hunt Brothers Pizza at Bullseye has a photo of the gas station it's inside and the chain's wide logo. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs and held right of its middle, where the canopy's end and the store's door show past the words, and the logo as a drawing on white at its own wide shape, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '70% center',
+		froUrlStr : hbbFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : hbbFrsUrl,
 		logHeiNum : 905,
 		logUrlStr : hbpLogUrl,
 		logWidNum : 1872,
@@ -468,7 +487,7 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 
 	},
 
-	'pollo-loco-mexican-restaurant' : { // What: Pollo-Loco-Mexican Images. Why: Pollo Loco Mexican Restaurant has a photo of its low gray building and a logo filled to its corners. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs, and the logo as a drawing cropped square, used at both sizes and set as a tile.
+	'pollo-loco-mexican-restaurant' : { // What: Pollo-Loco-Mexican Images. Why: Pollo Loco Mexican Restaurant has a photo of its low gray building and a logo filled to its corners. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs and held right of its middle, where the canopy's end and the store's door show past the words, and the logo as a drawing cropped square, used at both sizes and set as a tile.
 
 
 		froHeiNum : 1024,

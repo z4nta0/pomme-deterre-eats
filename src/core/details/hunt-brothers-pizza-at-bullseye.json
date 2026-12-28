@@ -1,0 +1,85 @@
+{
+	"aboArr": [
+		"Hunt Brothers Pizza is a pizza counter inside Bullseye, a gas station and convenience store on Highway 64 in Pittsburg, a short way up the road from ALPS Foods, which has a Hunt Brothers counter of its own. It’s a stop for a hot pizza along with your gas, ice, or snacks rather than a sit-down meal.",
+		"Its pizzas come large, at 12 inches, on an original or thin crust, with up to ten toppings at one price, or as a Hunk A Pizza, a quarter of a large one, to eat on the go. There are specialty pies such as the Lotsa Meat and the Loaded, a breakfast pizza with eggs, bacon, and sausage, and wings and WingBites in four flavors."
+	],
+	"adrObj": {
+		"locStr": "Pittsburg",
+		"posStr": "65724",
+		"regStr": "MO",
+		"strStr": "25516 MO-64"
+	},
+	"cheStr": "December 2026",
+	"froStr": "Bullseye’s red and navy canopy over its gas pumps, with the store behind it",
+	"houArr": [
+		{
+			"cloStr": "21:00",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Every day",
+			"opeStr": "06:00",
+			"timStr": "6 am to 9 pm"
+		}
+	],
+	"houStr": "From Hunt Brothers Pizza’s Google listing for this store, as of December 2026. Bullseye has no website or Facebook page of its own, so call to check on holidays.",
+	"logStr": "Hunt Brothers Pizza’s logo, its name in red on a green badge",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at Hunt Brothers’ menu, without prices, which each store sets.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A large 12-inch pizza on the original or thin crust, with up to ten toppings at one price, and double cheese for a little more.",
+							"namStr": "Build your own"
+						},
+						{
+							"desStr": "A quarter of a large pizza on the original crust, to eat on the go.",
+							"namStr": "Hunk A Pizza"
+						},
+						{
+							"desStr": "The Lotsa Meat, Loaded, Veggie, and Double Cheese.",
+							"namStr": "Specialty pies"
+						},
+						{
+							"desStr": "Scrambled eggs, bacon, and breakfast sausage with mozzarella and cheddar on the original crust.",
+							"namStr": "Breakfast pizza"
+						},
+						{
+							"desStr": "Wings, Southern Style or Hot ’n Spicy, and WingBites, Home Style or Buffalo.",
+							"namStr": "Wings"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Hunt Brothers keeps its menu on its own website. This is a short look at it, read in December 2026, and a counter may not carry every item, so call to check.",
+	"menUrlStr": "https://www.huntbrotherspizza.com/menu/",
+	"seoStr": "Hunt Brothers Pizza at the Bullseye gas station in Pittsburg, MO, by Lake Pomme de Terre: its hours, directions, and menu.",
+	"tagStr": "A Hunt Brothers Pizza counter inside the Bullseye gas station on Highway 64 in Pittsburg, with 12-inch pizzas and wings.",
+	"theObj": {
+		"--acc-hov-col": "#01572d",
+		"--acc-lig-col": "#d4efdf",
+		"--acc-mai-col": "#026c38",
+		"--acc-sec-col": "#e41c20",
+		"--acc-tin-col": "#e8f5ed",
+		"--acs-dar-col": "#c8171c",
+		"--acs-lig-col": "#ffd0cb",
+		"--acs-tin-col": "#fde8e8",
+		"--bac-inr-col": "#0a7d43",
+		"--bac-inv-col": "#012a16",
+		"--tex-inm-col": "#bfe3cd"
+	},
+	"titStr": "Hunt Brothers Pizza at Bullseye in Pittsburg, MO",
+	"webStr": "https://www.huntbrotherspizza.com/"
+}

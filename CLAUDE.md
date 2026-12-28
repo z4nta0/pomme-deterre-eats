@@ -388,7 +388,7 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
     too): each counter or chain store gets its own page, since its address,
     hours, phone, and map are its own. Its card keeps the chain's name, and
     its address adds what tells the locations apart: the store it's inside
-    (`hunt-brothers-pizza-alps-foods`), or the town where the chain is the
+    (`hunt-brothers-pizza-at-alps`), or the town where the chain is the
     store itself, as a Casey's would be. Godfather's keeps its first address.
 - **Facebook is the source of record** (decided by the user 2026-11-30,
   with Home Town Diner): where sources disagree on a place's details (its
