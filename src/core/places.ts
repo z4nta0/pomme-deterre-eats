@@ -315,6 +315,27 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Hunt Brothers Pizza Alps Foods Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '25817 MO-64, Pittsburg, MO 65724',
+		cheStr : 'high',
+		fraBoo : true,
+		latNum : 37.83655,
+		lonNum : -93.29765,
+		mapStr : 'ALPS Supermarket',
+		namStr : 'Hunt Brothers Pizza',
+		phoStr : '417-852-1111',
+		sluStr : 'hunt-brothers-pizza-alps-foods',
+		tagArr : [ 'Pizza', 'Breakfast' ],
+		towStr : 'Pittsburg',
+		webStr : 'https://www.facebook.com/alpsgrocery',
+
+		desStr : 'A Hunt Brothers Pizza counter inside ALPS Foods on Highway 64 near Pittsburg, with 12-inch pizzas, Hunk A Pizza slices, and wings.'
+
+
+	},
+
 	{ // What: Latte Da Coffee Co Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

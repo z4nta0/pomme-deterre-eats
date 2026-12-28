@@ -221,6 +221,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Hunt Brothers Head Row. Why: A chain's counter is still indexed here, named for the store it's inside, since another counter may serve the same chain. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/hunt-brothers-pizza-alps-foods`,
+		linStr : null,
+		patStr : '/places/hunt-brothers-pizza-alps-foods',
+		titStr : 'Hunt Brothers Pizza at ALPS Foods near Pittsburg, MO'
+
+
+	},
+
 	{ // What: Place Latte-Da Head Row. Why: Latte-Da Coffee Co.'s page is indexed on its own, as a coffee trailer near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 

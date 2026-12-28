@@ -355,6 +355,32 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Hunt Brothers Pizza Front Row. Why: Hunt Brothers Pizza's hero fills its band with the front of ALPS Foods, the store it's inside, so a visitor knows the building. How: This cuts a visitor's photo from the store's Google listing to a band twice as wide as it's tall, at 2,048px wide, from its full height.
+
+
+		focNum : 0.5,
+		heiNum : 1024,
+		outStr : 'assets/places/hunt-brothers-pizza-alps-foods-front.webp',
+		souStr : 'hunt-brothers-pizza/Hunt Brothers Banner Upscaled.jpeg',
+		widNum : 2048,
+		acrNum : 0 // What: Across Note. Why: The ALPS Foods sign sits at the photo's left end, and the Hunt Brothers sign three quarters of the way across. How: This holds the band at the left edge, which keeps both signs inside it.
+
+
+	},
+
+	{ // What: Hunt Brothers Pizza Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 640,
+		outStr : 'assets/places/hunt-brothers-pizza-alps-foods-front-small.webp',
+		souStr : 'hunt-brothers-pizza/Hunt Brothers Banner Upscaled.jpeg',
+		widNum : 1280,
+		acrNum : 0 // What: Across Note. Why: The small copy has to show the same two signs. How: This holds the band at the left edge, as the full copy does.
+
+
+	},
+
 	{ // What: Latte-Da Coffee Co Front Row. Why: Latte-Da Coffee Co.'s hero fills its band with its trailer under its carport, its sign across the front. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set a little below its middle, which leaves out most of the bare branches above the carport.
 
 

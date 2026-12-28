@@ -1,0 +1,70 @@
+{
+	"aboArr": [
+		"Hunt Brothers Pizza is a pizza counter inside ALPS Foods, a country grocery store on Highway 64 in Pittsburg that has served the Pomme de Terre area since 2010. It’s a stop for a hot pizza on the way to the lake, picked up with your groceries, ice, or bait, rather than a sit-down meal.",
+		"Its pizzas come large, at 12 inches, on an original or thin crust, with up to ten toppings at one price, or as a Hunk A Pizza, a quarter of a large one, to eat on the go. There are specialty pies such as the Lotsa Meat and the Loaded, a breakfast pizza with eggs, bacon, and sausage, and wings and WingBites in four flavors."
+	],
+	"adrObj": {
+		"locStr": "Pittsburg",
+		"posStr": "65724",
+		"regStr": "MO",
+		"strStr": "25817 MO-64"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/alpsgrocery",
+	"froStr": "ALPS Foods’ long green and tan front at dusk, its ALPS Foods and Hunt Brothers Pizza signs lit",
+	"houArr": [],
+	"houStr": "ALPS Foods doesn’t post its hours, and its Facebook page gives none, so call 417-852-1111 before heading out to check the pizza counter is open.",
+	"logStr": "Hunt Brothers Pizza’s logo, its name in red on a green badge",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at Hunt Brothers’ menu, without prices, which each store sets.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A large 12-inch pizza on the original or thin crust, with up to ten toppings at one price, and double cheese for a little more.",
+							"namStr": "Build your own"
+						},
+						{
+							"desStr": "A quarter of a large pizza on the original crust, to eat on the go.",
+							"namStr": "Hunk A Pizza"
+						},
+						{
+							"desStr": "The Lotsa Meat, Loaded, Veggie, and Double Cheese.",
+							"namStr": "Specialty pies"
+						},
+						{
+							"desStr": "Scrambled eggs, bacon, and breakfast sausage with mozzarella and cheddar on the original crust.",
+							"namStr": "Breakfast pizza"
+						},
+						{
+							"desStr": "Wings, Southern Style or Hot ’n Spicy, and WingBites, Home Style or Buffalo.",
+							"namStr": "Wings"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Hunt Brothers keeps its menu on its own website. This is a short look at it, read in December 2026, and a counter may not carry every item, so call to check.",
+	"menUrlStr": "https://www.huntbrotherspizza.com/menu/",
+	"seoStr": "Hunt Brothers Pizza at ALPS Foods in Pittsburg, MO, by Lake Pomme de Terre: how to find it, how to call, and what it serves.",
+	"tagStr": "A Hunt Brothers Pizza counter inside ALPS Foods on Highway 64 near Pittsburg, with 12-inch pizzas and Hunk A Pizza slices.",
+	"theObj": {
+		"--acc-hov-col": "#01572d",
+		"--acc-lig-col": "#d4efdf",
+		"--acc-mai-col": "#026c38",
+		"--acc-sec-col": "#e41c20",
+		"--acc-tin-col": "#e8f5ed",
+		"--acs-dar-col": "#c8171c",
+		"--acs-lig-col": "#ffd0cb",
+		"--acs-tin-col": "#fde8e8",
+		"--bac-inr-col": "#0a7d43",
+		"--bac-inv-col": "#012a16",
+		"--tex-inm-col": "#bfe3cd"
+	},
+	"titStr": "Hunt Brothers Pizza at ALPS Foods near Pittsburg, MO",
+	"webStr": "https://alps-foods.edan.io/"
+}
