@@ -1,0 +1,86 @@
+{
+	"aboArr": [
+		"Godfather’s Pizza Express is a pizza counter inside Hobo’s Eagle Stop, a gas station and convenience store on Highway 64 near Nemo. It’s a stop for a quick pizza along with your gas, ice, or bait rather than a sit-down meal.",
+		"Its pizzas come mini, with four slices, or large, with ten, on a buttery pan-style crust or a thin one, from specialty pies such as the Taco Pie and the All-Meat Combo to one you build yourself. In the morning there are breakfast pizzas with egg and cheese, and the sides run from breadsticks and cheesesticks to pizza rolls and cinnamon streusel."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "22888 MO Hwy 64"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/EagleStopHermitage",
+	"froStr": "Hobo’s Eagle Stop’s stone-trimmed front, its green and red Eagle Stop sign over the door",
+	"houArr": [
+		{
+			"cloStr": "22:00",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Every day",
+			"opeStr": "05:00",
+			"timStr": "5 am to 10 pm"
+		}
+	],
+	"houStr": "From Hobo’s Eagle Stop’s Google listing, as of December 2026. Its Facebook page says the store is always open, so call to check that the pizza counter is open.",
+	"logStr": "Godfather’s Pizza Express’s logo, a pizza with steam rising beside its name",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at Godfather’s menu for its Express counters, without prices, which each store sets.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "The Classic Combo, Taco Pie, All-Meat Combo, Bacon Cheeseburger, Hawaiian, Hot Stuff, Humble Pie, and Veggie Pie.",
+							"namStr": "Specialty pies"
+						},
+						{
+							"desStr": "A mini with four slices or a large with ten, on a pan-style or thin crust, with the toppings you choose.",
+							"namStr": "Build your own"
+						},
+						{
+							"desStr": "Bacon, sausage, or ham with egg and cheese.",
+							"namStr": "Breakfast pizzas"
+						},
+						{
+							"desStr": "Breadsticks, cheesesticks, ham or pepperoni pizza rolls, and cinnamon streusel.",
+							"namStr": "Sides"
+						},
+						{
+							"desStr": "A mini or large pizza with a side, or two large pizzas with a side.",
+							"namStr": "Value deals"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Godfather’s keeps its Express menu on its own website. This is a short look at it, read in December 2026, and a counter may not carry every item, so call to check.",
+	"menUrlStr": "https://portal.godfathers.com/wp-content/uploads/2023/04/23-NT-TOM-8.5x11-Web.pdf",
+	"seoStr": "Godfather’s Pizza Express at Hobo’s Eagle Stop in Hermitage, MO, near Lake Pomme de Terre: its hours, directions, and menu.",
+	"tagStr": "A Godfather’s Pizza counter inside Hobo’s Eagle Stop on Highway 64 near Nemo, with specialty pies and breakfast pizzas.",
+	"theObj": {
+		"--acc-hov-col": "#8f0c22",
+		"--acc-lig-col": "#ffd9de",
+		"--acc-mai-col": "#b5102c",
+		"--acc-sec-col": "#fcb710",
+		"--acc-tin-col": "#fdecee",
+		"--acs-dar-col": "#231f20",
+		"--acs-lig-col": "#ffcf5c",
+		"--acs-tin-col": "#fff4d6",
+		"--bac-inr-col": "#c92644",
+		"--bac-inv-col": "#4a0a14",
+		"--tex-inm-col": "#f6c9d0"
+	},
+	"titStr": "Godfather’s Pizza Express near Lake Pomme de Terre",
+	"webStr": "https://eaglestopstores.com/"
+}

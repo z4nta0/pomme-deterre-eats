@@ -9,6 +9,9 @@ import caeLogUrl from '../assets/places/cashew-express-logo.svg';               
 import chbFroUrl from '../assets/places/crappie-hole-bar-and-grill-front.webp';                             // What: Crappie-Hole Front URL. Why: Crappie Hole Bar & Grill's hero shows its brick building and sign. How: Vite resolves this to the hashed file.
 import chbFrsUrl from '../assets/places/crappie-hole-bar-and-grill-front-small.webp';                       // What: Crappie-Hole Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
 import chbLogUrl from '../assets/places/crappie-hole-bar-and-grill-logo.svg';                               // What: Crappie-Hole Logo URL. Why: Crappie Hole Bar & Grill's page and card show the logo made for the guide from its menu. How: Vite resolves this to the hashed file.
+import gpeFroUrl from '../assets/places/godfathers-pizza-express-front.webp';                               // What: Godfathers-Pizza-Express Front URL. Why: Godfather's Pizza Express's hero shows the front of Hobo's Eagle Stop, the store it's inside. How: Vite resolves this to the photo's hashed address.
+import gpeFrsUrl from '../assets/places/godfathers-pizza-express-front-small.webp';                         // What: Godfathers-Pizza-Express Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import gpeLogUrl from '../assets/places/godfathers-pizza-express-logo.svg';                                 // What: Godfathers-Pizza-Express Logo URL. Why: Godfather's Pizza Express's page and card show its wide logo, a steaming pizza beside its name. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
 import hcsFroUrl from '../assets/places/hermitage-coffee-shop-front.webp';                                  // What: Hermitage-Coffee-Shop Front URL. Why: Hermitage Coffee Shop's hero shows a photo of its front. How: Vite resolves this to the photo's hashed address.
 import hcsFrsUrl from '../assets/places/hermitage-coffee-shop-front-small.webp';                            // What: Hermitage-Coffee-Shop Front-Small URL. Why: A narrow screen gets a smaller copy of Hermitage Coffee Shop's photo. How: Vite resolves this to the smaller copy's hashed address.
 import hcsLogUrl from '../assets/places/hermitage-coffee-shop-logo.svg';                                    // What: Hermitage-Coffee-Shop Logo URL. Why: Hermitage Coffee Shop's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
@@ -192,6 +195,23 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : chbLogUrl,
 		logWidNum : 1976,
 		losUrlStr : chbLogUrl
+
+
+	},
+
+	'godfathers-pizza-express' : { // What: Godfathers-Pizza-Express Images. Why: Godfather's Pizza Express has a photo of the store it's inside and a logo wider than it's tall. How: This holds the photo in two sizes, marked pale for the heavier shade its lit sign and bright sky need and held left of its middle, which moves the Eagle Stop sign out past the words, and the logo as a drawing on white at its own wide shape, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : '15% center',
+		froUrlStr : gpeFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : gpeFrsUrl,
+		logHeiNum : 1152,
+		logUrlStr : gpeLogUrl,
+		logWidNum : 3500,
+		losUrlStr : gpeLogUrl
 
 
 	},

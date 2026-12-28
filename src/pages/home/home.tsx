@@ -154,14 +154,15 @@ const POR_MED_OBJ = window.matchMedia( '(max-width: 480px)' ); // What: Portrait
 function picPlaFun () {
 
 
-	const eliPlaArr = LIS_PLA_ARR.filter( ( plaRecObj ) => { // What: Eligible Place Array. Why: The picks should be places the sources agree on, open whatever the season. How: This keeps the records checked at the high or medium level that aren't marked seasonal.
+	const eliPlaArr = LIS_PLA_ARR.filter( ( plaRecObj ) => { // What: Eligible Place Array. Why: The picks should be local places the sources agree on, open whatever the season. How: This keeps the records checked at the high or medium level that aren't marked seasonal or a chain's counter.
 
 
 		const higCheBoo = plaRecObj.cheStr === 'high';   // What: High Check Boolean. Why: A place checked at the high level is well confirmed. How: This compares the record's check level.
+		const locOwnBoo = !plaRecObj.fraBoo;             // What: Local Owned Boolean. Why: The picks show off the area's own places, not a chain's counter in a store. How: This is true unless the record marks the place a chain's counter.
 		const medCheBoo = plaRecObj.cheStr === 'medium'; // What: Medium Check Boolean. Why: A place checked at the medium level is confirmed well enough. How: This compares the record's check level.
 		const yeaRouBoo = !plaRecObj.seaBoo;             // What: Year-Round Boolean. Why: A place open only in the warm months would send a visitor to a closed door the rest of the year. How: This is true unless the record marks the place seasonal.
 
-		const picEliBoo = ( higCheBoo || medCheBoo ) && yeaRouBoo; // What: Pick Eligible Boolean. Why: A pick has to be both confirmed and open all year. How: This combines the three checks.
+		const picEliBoo = ( higCheBoo || medCheBoo ) && locOwnBoo && yeaRouBoo; // What: Pick Eligible Boolean. Why: A pick has to be confirmed, a local place, and open all year. How: This combines the four checks.
 
 
 

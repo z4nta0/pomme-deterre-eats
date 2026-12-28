@@ -458,6 +458,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 	const kinLinStr = [ ...plaRecObj.tagArr, `${ adrObj.locStr }, ${ adrObj.regStr }` ].join( ' · ' );              // What: Kinds Line String. Why: The hero says what kind of place this is and where. How: This joins the place's kinds and its town and state with dots.
 	const plaImaObj = imaLooFun( plaRecObj.sluStr );                                                                // What: Place Images Object. Why: Only some places have a photo and a logo. How: This looks the place's images up by its slug, or is undefined.
 
+	const menPdfBoo = plaDetObj.menUrlStr?.endsWith( '.pdf' ) ?? false;              // What: Menu PDF Boolean. Why: A menu kept as a PDF should say so before a visitor opens it. How: This is true when the full menu's address ends in .pdf.
 	const setHouBoo = plaDetObj.houArr.length > 0;                                   // What: Set Hours Boolean. Why: Some places post no set hours, so their page says to call ahead instead. How: This is true when the place's detail lists any hours.
 	const widLogBoo = ( plaImaObj?.logWidNum ?? 0 ) > ( plaImaObj?.logHeiNum ?? 0 ); // What: Wide Logo Boolean. Why: A logo wider than it's tall, such as a sign, would be cut off by a round badge. How: This is true when the place's logo is wider than its height.
 
@@ -763,7 +764,7 @@ function DetBodCom ( { plaDetObj, plaRecObj } : DbcProTyp ) : React.JSX.Element 
 						href={ plaDetObj.menUrlStr }
 						rel='noopener noreferrer'
 						target='_blank'
-					>See their full menu<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }’s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu, with its prices, lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
+					>See their full menu{ menPdfBoo && ' (PDF)' }{ /* What: PDF Label. Why: A visitor should know before following the link that it opens a PDF. How: This adds the file type to the button's words when the menu is a PDF. */ }<span className={ cssModObj.visHidSpa }> (opens { plaRecObj.namStr }’s menu in a new tab)</span></a> // What: Menu Link Anchor Element. Why: The full menu lives on the place's own site. How: This opens that menu page in a new tab that can't reach back to this one.
 
 
 				) }

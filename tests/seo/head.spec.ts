@@ -144,6 +144,17 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Godfather's Head Row. Why: A chain's counter is still indexed here, as a guide entry rather than its menu. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/godfathers-pizza-express`,
+		linStr : null,
+		patStr : '/places/godfathers-pizza-express',
+		titStr : 'Godfather’s Pizza Express near Lake Pomme de Terre'
+
+
+	},
+
 	{ // What: Place Hermitage Coffee Shop Head Row. Why: Each place's own page is indexed on its own. How: This pairs its path with its title, no footer link, and its canonical address.
 
 

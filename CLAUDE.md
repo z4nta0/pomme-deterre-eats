@@ -368,9 +368,21 @@ by Claude. Nothing is invented: a detail no source confirms is left out.
   it again: remove the flag, put back its sitemap entry and the address in
   `tests/seo/head.spec.ts`, add the town's center to
   `scripts/place-drives.mts`, and run `npm run drives`.
-- **Chain counters stay out** (decided by the user 2026-11-25): a national
-  chain's food counter inside a store or gas station (Casey's, Hunt Brothers
-  Pizza, Hangar 54) isn't listed.
+- **Chain counters are listed** (decided by the user 2026-12-28, reversing
+  2026-11-25's choice to leave them out): a chain's food counter inside a
+  store or gas station still feeds a visitor, so it gets a page, starting
+  with Godfather's Pizza Express in Hobo's Eagle Stop.
+  - **Its name and logo are the chain's**, while its hero shows the store's
+    front, so a visitor knows the building, and its tagline and
+    description say which store it's in. Its map links search for the
+    store (`mapStr`), the name Google lists.
+  - **Its menu** follows the pattern for a place with a website of its own:
+    a short list from the chain's own menu, without prices, which each
+    store sets, a line that a counter may not carry every item, and a link
+    to the chain's menu. The store's own site is the page's website.
+  - **Its hours** are the counter's where they differ from the store's.
+  - **It stays out of the home page's picks**, which show off local places:
+    its row is marked `fraBoo`.
 - **Facebook is the source of record** (decided by the user 2026-11-30,
   with Home Town Diner): where sources disagree on a place's details (its
   address, name, or hours), its own Facebook page wins over directories
