@@ -1,0 +1,90 @@
+{
+	"aboArr": [
+		"Casey’s is a gas station and convenience store on Highway 54 in Hermitage, part of the Midwest chain known for the pizza it makes in its own kitchen. It’s a stop for a hot pizza or breakfast on the way to the lake, picked up with your gas, ice, or snacks.",
+		"Its large pizzas come round, cut into 12 slices, or as a square pan pizza cut into 16, from single-topping pies such as pepperoni and sausage to specialty pizzas such as the Taco, Supreme, and Chicken Bacon Ranch, or one you build yourself. In the morning there are breakfast pizzas with bacon, sausage, or vegetables, and the store also serves wings, sides, and sandwiches."
+	],
+	"adrObj": {
+		"locStr": "Hermitage",
+		"posStr": "65668",
+		"regStr": "MO",
+		"strStr": "23573 US-54"
+	},
+	"cheStr": "December 2026",
+	"facStr": "https://www.facebook.com/caseys",
+	"froStr": "Casey’s stone-fronted store under its canopy, its red Casey’s sign over the door",
+	"houArr": [
+		{
+			"cloStr": "21:30",
+			"dayArr": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Wednesday",
+				"Thursday",
+				"Friday",
+				"Saturday"
+			],
+			"labStr": "Every day",
+			"opeStr": "05:00",
+			"timStr": "5 am to 9:30 pm"
+		}
+	],
+	"houStr": "The kitchen’s takeout hours from this store’s Google listing, as of December 2026. The store itself is open 5 am to 10 pm, so call to check the kitchen on holidays.",
+	"logStr": "Casey’s logo, its name in white on a red barn under a rooster weathervane",
+	"menArr": [
+		{
+			"namStr": "What it serves",
+			"notStr": "A short look at Casey’s pizza menu, without prices, which each store sets.",
+			"secArr": [
+				{
+					"iteArr": [
+						{
+							"desStr": "A large square pizza cut into 16 slices, such as the Pepperoni, Ribbon Pepperoni, Spicy Sausage, Ultimate Meat, and Sweet Heat Sausage & Pepperoni, or one you build.",
+							"namStr": "Pan pizzas"
+						},
+						{
+							"desStr": "A large pizza cut into 12 slices, with pepperoni, sausage, ribbon pepperoni, spicy sausage, beef, or cheese, or the toppings you choose.",
+							"namStr": "Round pizzas"
+						},
+						{
+							"desStr": "The Twisted Pepperoni, Ultimate Meat, Sweet Heat Sausage & Pepperoni, Four Cheese, Taco, Supreme, Chicken Bacon Ranch, Ultimate Hawaiian, and Veggie.",
+							"namStr": "Specialty pies"
+						},
+						{
+							"desStr": "Bacon, sausage, or veggie, or one you build yourself.",
+							"namStr": "Breakfast pizzas"
+						},
+						{
+							"desStr": "Marinara, Sweet Baby Ray’s BBQ, Buffalo, and Garlic Parmesan, Ken’s Boom Boom Sauce, and buttermilk ranch.",
+							"namStr": "Dipping sauces"
+						},
+						{
+							"desStr": "Wings, sides, sandwiches, and breakfast, from Casey’s wider menu.",
+							"namStr": "Beyond pizza"
+						}
+					],
+					"namStr": "Highlights"
+				}
+			]
+		}
+	],
+	"menStr": "Casey’s keeps its menu on its own website. This is a short look at its pizzas, read in December 2026, and a store may not carry every item, so call to check.",
+	"menUrlStr": "https://www.caseys.com/menu/c/pizza",
+	"seoStr": "Casey’s on Highway 54 in Hermitage, MO, near Lake Pomme de Terre: its kitchen hours, directions, and the pizzas it serves.",
+	"tagStr": "A Casey’s on Highway 54 in Hermitage, with round and pan pizzas, breakfast pizzas, and wings from its own kitchen.",
+	"theObj": {
+		"--acc-hov-col": "#a80600",
+		"--acc-lig-col": "#ffd9d4",
+		"--acc-mai-col": "#d00800",
+		"--acc-sec-col": "#262626",
+		"--acc-tin-col": "#fdecea",
+		"--acs-dar-col": "#262626",
+		"--acs-lig-col": "#ffe8e4",
+		"--acs-tin-col": "#f1f1f1",
+		"--bac-inr-col": "#e0281e",
+		"--bac-inv-col": "#3a0400",
+		"--tex-inm-col": "#ffe3df"
+	},
+	"titStr": "Casey’s in Hermitage, MO, near Lake Pomme de Terre",
+	"webStr": "https://www.caseys.com/"
+}

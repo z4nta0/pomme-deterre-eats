@@ -26,6 +26,22 @@
 
 	</url>
 
+	<url><!-- What: Caseys At Hermitage URL Element. Why: Each place's own page is worth indexing. How: This lists Casey's page in Hermitage by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/caseys-at-hermitage</loc><!-- What: Caseys At Hermitage Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
+	<url><!-- What: Caseys At Wheatland URL Element. Why: Each place's own page is worth indexing. How: This lists Casey's page in Wheatland by its canonical address. -->
+
+
+		<loc>https://pommedeterreeats.com/places/caseys-at-wheatland</loc><!-- What: Caseys At Wheatland Location Element. Why: The entry has to name the page's address. How: This gives the canonical address, matching the page's canonical link. -->
+
+
+	</url>
+
 	<url><!-- What: Cashew Express URL Element. Why: Each place's own page is worth indexing. How: This lists Cashew Express's page by its canonical address. -->
 
 

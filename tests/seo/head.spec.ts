@@ -122,6 +122,28 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every page's head is checke
 
 	},
 
+	{ // What: Place Caseys Hermitage Head Row. Why: Each Casey's store is indexed on its own, named for its town, since the chain has more than one near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/caseys-at-hermitage`,
+		linStr : null,
+		patStr : '/places/caseys-at-hermitage',
+		titStr : 'Casey’s in Hermitage, MO, near Lake Pomme de Terre'
+
+
+	},
+
+	{ // What: Place Caseys Wheatland Head Row. Why: Each Casey's store is indexed on its own, named for its town, since the chain has more than one near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
+
+
+		canStr : `${ LIV_URL_STR }places/caseys-at-wheatland`,
+		linStr : null,
+		patStr : '/places/caseys-at-wheatland',
+		titStr : 'Casey’s in Wheatland, MO, near Lake Pomme de Terre'
+
+
+	},
+
 	{ // What: Place Cashew Head Row. Why: Cashew Express's page is indexed on its own, as a food truck near the lake. How: This pairs its path with its title, no footer link, and its canonical address.
 
 

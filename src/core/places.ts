@@ -138,6 +138,46 @@ const PLA_REC_ARR : PlaRecTyp[] = [ // What: Place Record Array. Why: The guide'
 
 	},
 
+	{ // What: Caseys At Hermitage Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '23573 US-54, Hermitage, MO 65668',
+		cheStr : 'high',
+		fraBoo : true,
+		latNum : 37.94278,
+		lonNum : -93.31699,
+		namStr : 'Casey’s',
+		phoStr : '417-434-9420',
+		sluStr : 'caseys-at-hermitage',
+		tagArr : [ 'Pizza', 'Breakfast' ],
+		towStr : 'Hermitage',
+		webStr : 'https://www.caseys.com/',
+
+		desStr : 'A Casey’s gas station and store on Highway 54 in Hermitage, with round and pan pizzas, breakfast pizzas, wings, and sides from its own kitchen.'
+
+
+	},
+
+	{ // What: Caseys At Wheatland Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
+
+
+		addStr : '19024 US-54, Wheatland, MO 65779',
+		cheStr : 'high',
+		fraBoo : true,
+		latNum : 37.94595,
+		lonNum : -93.40027,
+		namStr : 'Casey’s',
+		phoStr : '417-263-3529',
+		sluStr : 'caseys-at-wheatland',
+		tagArr : [ 'Pizza', 'Breakfast' ],
+		towStr : 'Wheatland',
+		webStr : 'https://www.caseys.com/',
+
+		desStr : 'A Casey’s gas station and store on Highway 54 in Wheatland, with round and pan pizzas, breakfast pizzas, wings, and sides from its own kitchen.'
+
+
+	},
+
 	{ // What: Cashew Express Row. Why: This is one place to eat in the guide. How: The shape block above describes its fields.
 
 

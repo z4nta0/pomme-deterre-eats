@@ -6,6 +6,11 @@
 import caeFroUrl from '../assets/places/cashew-express-front.webp';                                         // What: Cashew-Express Front URL. Why: Cashew Express's hero shows a photo of its trailer. How: Vite resolves this to the photo's hashed address.
 import caeFrsUrl from '../assets/places/cashew-express-front-small.webp';                                   // What: Cashew-Express Front-Small URL. Why: A narrow screen gets a smaller copy of Cashew Express's photo. How: Vite resolves this to the smaller copy's hashed address.
 import caeLogUrl from '../assets/places/cashew-express-logo.svg';                                           // What: Cashew-Express Logo URL. Why: Cashew Express's page and card show the badge made for it. How: Vite resolves this to the drawing's hashed address.
+import cahFroUrl from '../assets/places/caseys-at-hermitage-front.webp';                                    // What: Caseys-At-Hermitage Front URL. Why: Casey's at Hermitage's hero shows the store's front. How: Vite resolves this to the photo's hashed address.
+import cahFrsUrl from '../assets/places/caseys-at-hermitage-front-small.webp';                              // What: Caseys-At-Hermitage Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
+import casLogUrl from '../assets/places/caseys-logo.svg';                                                   // What: Caseys Logo URL. Why: Both Casey's pages and cards show the chain's logo, its name on a red barn under a weathervane. How: Vite resolves this drawing to its hashed address, which stays sharp at both sizes.
+import cawFroUrl from '../assets/places/caseys-at-wheatland-front.webp';                                    // What: Caseys-At-Wheatland Front URL. Why: Casey's at Wheatland's hero shows the store's front. How: Vite resolves this to the photo's hashed address.
+import cawFrsUrl from '../assets/places/caseys-at-wheatland-front-small.webp';                              // What: Caseys-At-Wheatland Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the smaller copy's hashed address.
 import chbFroUrl from '../assets/places/crappie-hole-bar-and-grill-front.webp';                             // What: Crappie-Hole Front URL. Why: Crappie Hole Bar & Grill's hero shows its brick building and sign. How: Vite resolves this to the hashed file.
 import chbFrsUrl from '../assets/places/crappie-hole-bar-and-grill-front-small.webp';                       // What: Crappie-Hole Front-Small URL. Why: A narrow screen gets a smaller copy of the photo. How: Vite resolves this to the hashed file.
 import chbLogUrl from '../assets/places/crappie-hole-bar-and-grill-logo.svg';                               // What: Crappie-Hole Logo URL. Why: Crappie Hole Bar & Grill's page and card show the logo made for the guide from its menu. How: Vite resolves this to the hashed file.
@@ -167,6 +172,40 @@ const PLA_IMA_OBJ : Record< string, PlaImaTyp > = { // What: Place Images Object
 		logUrlStr : tffLogUrl,
 		logWidNum : 2048,
 		losUrlStr : tffLogUrl
+
+
+	},
+
+	'caseys-at-hermitage' : { // What: Caseys-At-Hermitage Images. Why: Casey's at Hermitage has a photo of its store and the chain's logo, a little wider than it's tall. How: This holds the photo in two sizes, marked pale for the heavier shade its cloudy sky needs and held to its middle, where the Casey's sign shows past the words, and the logo as a drawing on white at its own shape, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : 'center',
+		froUrlStr : cahFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : cahFrsUrl,
+		logHeiNum : 1170,
+		logUrlStr : casLogUrl,
+		logWidNum : 1460,
+		losUrlStr : casLogUrl
+
+
+	},
+
+	'caseys-at-wheatland' : { // What: Caseys-At-Wheatland Images. Why: Casey's at Wheatland has a photo of its store and the chain's logo, a little wider than it's tall. How: This holds the photo in two sizes, marked pale for the heavier shade its bright sky needs and held to its middle, where the Casey's sign shows past the words, and the logo as a drawing on white at its own shape, used at both sizes.
+
+
+		froHeiNum : 1024,
+		froLigBoo : true,
+		froPosStr : 'center',
+		froUrlStr : cawFroUrl,
+		froWidNum : 2048,
+		frsUrlStr : cawFrsUrl,
+		logHeiNum : 1170,
+		logUrlStr : casLogUrl,
+		logWidNum : 1460,
+		losUrlStr : casLogUrl
 
 
 	},
