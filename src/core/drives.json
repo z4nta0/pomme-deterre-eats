@@ -1,6 +1,8 @@
 {
 	"Flemington": {
 		"254-cafe": 13.5,
+		"caseys-at-hermitage": 22.3,
+		"caseys-at-wheatland": 17.5,
 		"cashew-express": 22.2,
 		"crappie-hole-bar-and-grill": 18.8,
 		"godfathers-pizza-express": 21.6,
@@ -33,6 +35,8 @@
 	},
 	"Hermitage": {
 		"254-cafe": 8.2,
+		"caseys-at-hermitage": 0.2,
+		"caseys-at-wheatland": 4.9,
 		"cashew-express": 0.2,
 		"crappie-hole-bar-and-grill": 2.8,
 		"godfathers-pizza-express": 5.9,
@@ -65,6 +69,8 @@
 	},
 	"Pittsburg": {
 		"254-cafe": 12.2,
+		"caseys-at-hermitage": 10.2,
+		"caseys-at-wheatland": 14.9,
 		"cashew-express": 10.2,
 		"crappie-hole-bar-and-grill": 7.3,
 		"godfathers-pizza-express": 4.1,
@@ -97,6 +103,8 @@
 	},
 	"Preston": {
 		"254-cafe": 14.6,
+		"caseys-at-hermitage": 6.5,
+		"caseys-at-wheatland": 11.3,
 		"cashew-express": 6.5,
 		"crappie-hole-bar-and-grill": 9.2,
 		"godfathers-pizza-express": 6.1,
@@ -129,6 +137,8 @@
 	},
 	"Urbana": {
 		"254-cafe": 15.2,
+		"caseys-at-hermitage": 14.3,
+		"caseys-at-wheatland": 19.1,
 		"cashew-express": 14.3,
 		"crappie-hole-bar-and-grill": 10.3,
 		"godfathers-pizza-express": 7.1,
@@ -161,6 +171,8 @@
 	},
 	"Wheatland": {
 		"254-cafe": 5.9,
+		"caseys-at-hermitage": 4.8,
+		"caseys-at-wheatland": 0,
 		"cashew-express": 4.8,
 		"crappie-hole-bar-and-grill": 7.7,
 		"godfathers-pizza-express": 10.9,

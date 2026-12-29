@@ -160,6 +160,56 @@ const PHO_REC_ARR : PhoRecTyp[] = [ // What: Photo Record Array. Why: Every phot
 
 	},
 
+	{ // What: Casey's At Hermitage Front Row. Why: Casey's at Hermitage's hero fills its band with the store's stone front and canopy, so a visitor knows the building. How: This cuts a photo from the store's Google listing to a band twice as wide as it's tall, at 2,048px wide, set a little below its middle, which trims the sky.
+
+
+		focNum : 0.6,
+		heiNum : 1024,
+		outStr : 'assets/places/caseys-at-hermitage-front.webp',
+		souStr : "caseys-at-hermitage/Casey's at Hermitage Banner Upscaled.jpeg",
+		widNum : 2048
+
+
+	},
+
+	{ // What: Casey's At Hermitage Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.6,
+		heiNum : 640,
+		outStr : 'assets/places/caseys-at-hermitage-front-small.webp',
+		souStr : "caseys-at-hermitage/Casey's at Hermitage Banner Upscaled.jpeg",
+		widNum : 1280
+
+
+	},
+
+	{ // What: Casey's At Wheatland Front Row. Why: Casey's at Wheatland's hero fills its band with the store's red front under its canopy, so a visitor knows the building. How: This cuts a photo from the store's Google listing to a band twice as wide as it's tall, at 2,048px wide, from its full height.
+
+
+		focNum : 0.5,
+		heiNum : 1024,
+		outStr : 'assets/places/caseys-at-wheatland-front.webp',
+		souStr : "caseys-at-wheatland/Casey's at Wheatland Banner Upscaled.jpeg",
+		widNum : 2048,
+		acrNum : 0.3 // What: Across Note. Why: The store's door and the canopy's Casey's sign sit left of the photo's middle. How: This holds the band three tenths of the way across, which keeps both inside it.
+
+
+	},
+
+	{ // What: Casey's At Wheatland Front Small Row. Why: A phone shouldn't download the full-width photo. How: This cuts the same band at 1,280px wide, which the hero offers narrow screens.
+
+
+		focNum : 0.5,
+		heiNum : 640,
+		outStr : 'assets/places/caseys-at-wheatland-front-small.webp',
+		souStr : "caseys-at-wheatland/Casey's at Wheatland Banner Upscaled.jpeg",
+		widNum : 1280,
+		acrNum : 0.3 // What: Across Note. Why: The store's door and the canopy's Casey's sign sit left of the photo's middle. How: This holds the band three tenths of the way across, which keeps both inside it.
+
+
+	},
+
 	{ // What: Cashew Express Front Row. Why: Cashew Express's hero fills its band with its green trailer under its awning, its sign and rooster at the right. How: This cuts the user's own photo to a band twice as wide as it's tall, at 2,048px wide, set high enough to leave out most of the gravel.
 
 
